@@ -52,11 +52,13 @@ async function readBoundedJson(response) {
 // request headers, player bearer tokens, guest cookies or source URL from the
 // browser are forwarded. The original application owns play and writes.
 export function makeSurgerySource(env, fetcher = fetch) {
+  const local = env?.TRENCHES_LOCAL === '1';
+  const origin = local ? 'http://127.0.0.1:8787' : SURGERY_ORIGIN;
   const access = env?.MEME_SURGERY_SERVICE_TOKEN;
   async function read(path, accept) {
-    if (!access) throw new Error('The original game connection is unavailable.');
-    const response = await fetcher(SURGERY_ORIGIN + path, {
-      method:'GET', redirect:'manual', headers:{'OAI-Sites-Authorization':'Bearer '+access,accept,'cache-control':'no-cache'},
+    if (!local && !access) throw new Error('The original game connection is unavailable.');
+    const response = await fetcher(origin + path, {
+      method:'GET', redirect:'manual', headers:{...(local ? {} : {'OAI-Sites-Authorization':'Bearer '+access}),accept,'cache-control':'no-cache'},
       signal:AbortSignal.timeout(20000)
     });
     if (response.status === 404) return null;

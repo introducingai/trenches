@@ -1,6 +1,6 @@
 const GAME = 'https://meme-surgery-workflow.z3c4.chatgpt.site';
 const storageKey = 'trenches:surgery:wall-commission:1';
-const families = {vandal:'Vandal',captionist:'Captionist'};
+const families = {vandal:'Vandal',captionist:'Captionist',billposter:'Billposter',splicer:'Splicer'};
 const fits = {native:'Native fit',jersey:'Jersey fit',tailored:'Tailored fit'};
 const views = {native:1,jersey:2,tailored:3};
 const roomPattern = /^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$/;
@@ -9,7 +9,7 @@ const recordPattern = /^[a-z0-9-]{1,80}$/i;
 const $ = id => document.getElementById(id);
 const query = new URLSearchParams(location.search);
 const character = Object.hasOwn(families,query.get('character')) ? query.get('character') : 'vandal';
-const fit = Object.hasOwn(fits,query.get('fit')) ? query.get('fit') : 'native';
+const fit = !['billposter','splicer'].includes(character) && Object.hasOwn(fits,query.get('fit')) ? query.get('fit') : 'native';
 const phases = {
   waiting:'Players are gathering.', countdown:'The countdown has started.',
   creating:'Players are composing.', mutation_revealed:'The kit mutation is live.',
@@ -69,13 +69,14 @@ function showStudy() {
   const picked = saved?.character ?? character;
   const variant = saved?.fit ?? fit;
   const title = families[picked] + ' · ' + fits[variant];
-  $('selected-image').src = '/characters-' + (picked === 'vandal' ? 'v' : 'c') + views[variant] + '.jpg';
+  const print = ['billposter','splicer'].includes(picked);
+  $('selected-image').src = print ? '/'+picked+'.svg' : '/characters-' + (picked === 'vandal' ? 'v' : 'c') + views[variant] + '.jpg';
   $('selected-image').alt = title;
   $('study-label').textContent = title;
   const profile = '?character='+picked+'&fit='+variant;
   $('launch-game').href = GAME+'/create'+profile;
   $('join-game').href = GAME+'/join'+profile;
-  $('change-study').href = '/characters?character='+picked+'&fit='+variant;
+  $('change-study').href = print ? '/characters#'+picked : '/characters?character='+picked+'&fit='+variant;
 }
 function render() {
   $('form-panel').hidden = Boolean(saved);

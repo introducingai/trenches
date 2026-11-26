@@ -16,6 +16,8 @@ await mkdir(dataDir,{recursive:true});
 const database = new DatabaseSync(path.join(dataDir,'field.sqlite'));
 const store = localStore(database);
 const wall = localWallStore(database);
+const pilot = process.env.TRENCHES_LOCAL === '1';
+const fieldApi = request => fieldRequest(request,store,Date.now,pilot ? [] : undefined);
 const game = makeSurgerySource(process.env);
 const argv = process.argv.slice(2);
 const option = name => argv.includes(name) ? argv[argv.indexOf(name)+1] : undefined;
@@ -39,7 +41,7 @@ const server = http.createServer(async (input, output) => {
       } else if (target.pathname === '/api/surgery/room') {
         result = await surgeryStatus(req,game);
       } else {
-        result = await fieldRequest(req,store);
+        result = await fieldApi(req);
       }
       output.writeHead(result.status,Object.fromEntries(result.headers));
       output.end(Buffer.from(await result.arrayBuffer()));
@@ -59,6 +61,9 @@ const server = http.createServer(async (input, output) => {
         if (error.code !== 'ENOENT') throw error;
         output.writeHead(404).end();return;
       }
+      if (pilot && ['surgery.html','surgery.mjs','wall-view.mjs'].includes(filename)) {
+        body = body.toString().replaceAll('https://meme-surgery-workflow.z3c4.chatgpt.site','http://127.0.0.1:8787');
+      }
       if (note) body = readingPage(body.toString('utf8'));
       output.writeHead(200,{'Content-Type':contentType(note ? 'text/html' : type),'Cache-Control':'no-cache'});
       output.end(input.method === 'HEAD' ? undefined : body);
@@ -69,7 +74,7 @@ let ticking = false;
 async function tick() {
   if (ticking) return;
   ticking = true;
-  try { await fieldRequest(new Request('http://localhost/api/state'),store); }
+  try { await fieldApi(new Request('http://localhost/api/state')); }
   catch (error) { console.error('Field clock:',error.message); }
   finally { ticking = false; }
 }

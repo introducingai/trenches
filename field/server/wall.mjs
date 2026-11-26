@@ -224,7 +224,7 @@ async function mountRequest(request,store,source,clock,refreshField) {
   const {roundId,character}=input, fit=input.fit ?? 'native';
   const roomCode=typeof input.roomCode==='string' ? input.roomCode.trim().toUpperCase() : '';
   if (!/^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$/.test(roomCode) || (roundId!=null && !accepted(roundId)) ||
-      !['vandal','captionist'].includes(character) || !['native','jersey','tailored'].includes(fit)) throw fault(400,'Choose a valid room, character and fit.');
+      !( ['vandal','captionist'].includes(character) || (['billposter','splicer'].includes(character) && fit === 'native')) || !['native','jersey','tailored'].includes(fit)) throw fault(400,'Choose a valid room, character and fit.');
   if (roundId) {
     const prior=await store.existing(roomCode,roundId);
     if (prior) return jsonReply({work:prior});

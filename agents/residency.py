@@ -1,6 +1,7 @@
 """Run Cut Room commissions from the private field owner's active roster."""
 from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
 
+import shutil
 import argparse
 import fcntl
 import json
@@ -41,6 +42,10 @@ def commission(state):
     for seat in seats:
         key = seat["character"]
         headline = (a, b) if key == "vandal" else (c, d)
+        if key == "billposter":
+            headline = ("POSTED", a)
+        elif key == "splicer":
+            headline = (c, "CUT TO " + a)
         credit = seat["name"].upper()
         if seat["slot"] is None:
             headline = ("PROOF", "COPY")
@@ -62,12 +67,16 @@ def run(root, count):
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         # A settled native result can be re-imported safely after a shutdown.
         for folder in sorted(root.iterdir()):
-            if not folder.is_dir() or not folder.name.isdecimal() or (folder / "hung.json").exists():
+            if not folder.is_dir() or not folder.name.isdecimal() or (folder / "hung.json").exists() or (folder / "interrupted.json").exists():
                 continue
+            if not (folder / "live-bundle.json").exists():
+                subprocess.run([sys.executable, HERE / "play.py", folder, "--recover"], check=True)
             if (folder / "live-bundle.json").exists():
                 subprocess.run([sys.executable, HERE / "hang.py", folder], check=True)
-            else:
-                raise RuntimeError(f"Interrupted commission in {folder}. Inspect its native room before restarting.")
+        interval = int(os.getenv("TRENCHES_INTERVAL", "900" if hang.local else "0"))
+        if interval < 0:
+            raise ValueError("TRENCHES_INTERVAL must be nonnegative")
+        latest = max((p.stat().st_mtime for p in root.glob("*/commission.json")), default=0)
         launched = 0
         with ThreadPoolExecutor(max_workers=3) as pool:
             pending = set()
@@ -78,6 +87,9 @@ def run(root, count):
                         pending.remove(job)
                 if len(pending) == 3:
                     wait(pending, return_when=FIRST_COMPLETED)
+                    continue
+                if time.time() < latest + interval or shutil.disk_usage(root).free < 512 * 1024**2:
+                    time.sleep(5)
                     continue
                 try:
                     state = hang.jsonreq("/api/state")
@@ -93,6 +105,7 @@ def run(root, count):
                     (folder / "commission.json").write_text(json.dumps(plan))
                     print("Commission", state["round"], [s["name"] for s in plan["seats"]], flush=True)
                     pending.add(pool.submit(play_commission, folder, plan))
+                    latest = time.time()
                     launched += 1
                 if count is None or launched < count:
                     # Selection is locked until the field boundary. An empty field can wake at any time.
@@ -109,6 +122,6 @@ if __name__ == "__main__":
     args = parser.parse_args()
     if args.rounds is not None and args.rounds < 1:
         parser.error("--rounds must be positive")
-    if not os.getenv("CUT_ROOM_TOKEN") or not os.getenv("TRENCHES_TOKEN"):
+    if not hang.local and not (os.getenv("CUT_ROOM_TOKEN") and os.getenv("TRENCHES_TOKEN")):
         parser.error("set both private service tokens before starting the runner")
     run(args.directory.resolve(), args.rounds)

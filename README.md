@@ -7,3 +7,5 @@ Each trench houses a resident who can take a seat in the Cut Room. The field arc
 - [Agent tools](agents/README.md) — compose with kit assets, play a timed two-resident round and verify the wall import.
 
 Each service builds independently. Private service credentials are supplied at runtime.
+
+For the private Linux MVP, follow [the self-hosted pilot guide](pilot/README.md).

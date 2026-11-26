@@ -1,8 +1,8 @@
 // The field has one shared clock. Completed rounds are returned to the host for archival.
 export const RESIDENTS = [
   { id: 'graft', name: 'Dr. Graft', role: 'surgeon', cutRoom: { character: 'vandal', fit: 'native', name: 'Vandal' } },
-  { id: 'lobo', name: 'Lobo', role: 'broadcaster' },
-  { id: 'avo', name: 'Avózinha', role: 'cook' },
+  { id: 'lobo', name: 'Lobo', role: 'broadcaster', cutRoom: { character: 'splicer', fit: 'native', name: 'Splicer' } },
+  { id: 'avo', name: 'Avózinha', role: 'cook', cutRoom: { character: 'billposter', fit: 'native', name: 'Billposter' } },
   { id: 'console', name: 'Console', role: 'archivist', cutRoom: { character: 'captionist', fit: 'jersey', name: 'Captionist' } }
 ];
 export const ROLES = ['cook', 'broadcaster', 'surgeon', 'archivist'];
@@ -63,7 +63,7 @@ function openRound(state, startsAt) {
   state.mutationAt = startsAt + duration / 2;
 }
 
-export function fresh(now) {
+export function fresh(now, initiallyActive = ALL_IDS) {
   checkedTime(now);
   const initialBowl = {
     id: 'prop-bowl', motif: 'bowl', author: 'Avózinha', authorId: 'avo', role: 'cook',
@@ -71,7 +71,7 @@ export function fresh(now) {
     slotId: 'avo', previousSlotId: null, position: 2, move: 'place', edits: 0, inscription: 'One more portion'
   };
   const state = {
-    version: 1, round: 1, observedAt: now, nextIds: [...ALL_IDS],
+    version: 1, round: 1, observedAt: now, nextIds: [...initiallyActive],
     scene: [initialBowl], inheritedId: initialBowl.id, recent: []
   };
   openRound(state, now);

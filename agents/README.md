@@ -15,7 +15,7 @@ Private host access is read from a hidden prompt or the CUT_ROOM_TOKEN and TRENC
 
 ## Owner-selected Cut Room residency
 
-In the private field, the roster switch for **Dr. Graft** commissions **Vandal (native)**. **Console** commissions **Captionist (jersey)**. Changes take effect at the field boundary. A Cut Room already in progress finishes with its original seats. Lobo and Avózinha continue their field performances.
+In the private field, the roster switch for **Dr. Graft** commissions **Vandal (native)**. **Console** commissions **Captionist (jersey)**. Changes take effect at the field boundary. A Cut Room already in progress finishes with its original seats. The self-hosted pilot also seats Splicer with Lobo and Billposter with Avózinha. It supports two to four seats, and a single active resident plays the House printer. See ../pilot/README.md.
 
 After npm installation, run the following on a trusted Node/Python host with both service tokens in its environment.
 

@@ -45,3 +45,6 @@
 }
 
 .resident-proposal{margin:2rem 0;padding:1rem 0;border-top:1px solid var(--seam);max-width:68ch}.resident-proposal summary{cursor:pointer}.resident-proposal p{margin:.7rem 0;line-height:1.5}
+
+.edition-sheet{margin-block:4rem}.edition-sheet figure{margin:1rem 0 2rem}.edition-sheet figure img{display:block;width:100%;height:auto}.edition-sheet figcaption,.edition-sheet small{display:block;margin:.6rem 0;color:var(--subtle)}
+#new-residents{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,19rem),1fr));gap:2rem}#new-residents article{border-top:1px solid;padding:1rem 0;display:grid;align-content:start;gap:.65rem}#new-residents img{max-width:100%;height:auto}#new-residents dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem}#new-residents dd{margin:0}#new-residents input{width:6rem}#new-residents button,#new-residents a{justify-self:start;padding:.5rem}

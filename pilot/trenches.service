@@ -1,0 +1,19 @@
+[Unit]
+Description=The Trenches private pilot
+After=local-fs.target
+
+[Service]
+Type=simple
+User=trenches
+WorkingDirectory=/opt/trenches
+StateDirectory=trenches
+Environment=TRENCHES_PILOT_DATA=/var/lib/trenches
+Environment=TRENCHES_INTERVAL=900
+ExecStart=/bin/bash /opt/trenches/pilot/start.sh
+Restart=on-failure
+RestartSec=10
+UMask=0077
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

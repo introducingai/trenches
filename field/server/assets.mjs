@@ -2,6 +2,7 @@ export const fileTypes = Object.freeze({
   html: 'text/html',
   css: 'text/css',
   mjs: 'text/javascript',
+  svg: 'image/svg+xml',
   jpg: 'image/jpeg',
   jpeg: 'image/jpeg'
 });

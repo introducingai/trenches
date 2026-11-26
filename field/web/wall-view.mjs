@@ -1,5 +1,5 @@
 const $ = id => document.getElementById(id);
-const studyName = work => ({vandal:'Vandal', captionist:'Captionist'}[work.character] || 'Character');
+const studyName = work => ({vandal:'Vandal', captionist:'Captionist',billposter:'Billposter',splicer:'Splicer'}[work.character] || 'Character');
 const roundName = work => Number.isInteger(work.roundNumber) ? 'Meme Surgery round ' + work.roundNumber : 'Meme Surgery round';
 const workName = work => studyName(work) + ' commission · ' + roundName(work);
 const winningEntries = work => work.entries.filter(entry => entry.selected && entry.imageUrl);
@@ -137,11 +137,11 @@ export function createWallView({api,onMount}) {
       time ? (work.settledAt ? 'Settled ' : 'Hung ') + time : ''].filter(Boolean).join(' · ');
     $('wall-prompt').hidden = !work.prompt;
     $('wall-prompt').textContent = work.prompt || '';
-    $('wall-study').hidden = !['vandal','captionist'].includes(work.character);
+    $('wall-study').hidden = !['vandal','captionist','billposter','splicer'].includes(work.character);
     if (!$('wall-study').hidden) {
       const params = new URLSearchParams({character:work.character});
       if (work.fit) params.set('fit',work.fit);
-      $('wall-study-link').href = '/characters?' + params;
+      $('wall-study-link').href = (['billposter','splicer'].includes(work.character) ? '/characters#'+work.character : '/characters?' + params);
       $('wall-study-link').textContent = studyName(work) + (work.fit ? ' · '+work.fit+' fit' : '') + ' · Character study';
     }
     const plates = $('wall-plates');

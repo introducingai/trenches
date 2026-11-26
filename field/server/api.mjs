@@ -6,7 +6,7 @@ export function json(data, status = 200, extra = {}) {
 
 // Each persisted checkpoint is paired with exactly the archive entries it created.
 // Multiple readers can bring the same field up to date. Only one wins the revision.
-export async function fieldRequest(request, store, clock = Date.now) {
+export async function fieldRequest(request, store, clock = Date.now, initiallyActive) {
   const path = new URL(request.url);
   const kind = path.pathname.slice(5);
   const writing = kind === 'active' || kind === 'play';
@@ -31,7 +31,7 @@ export async function fieldRequest(request, store, clock = Date.now) {
   // A retry continues from the last durable boundary, without skipping any rounds.
   for (let attempt = 0; attempt < 8; attempt++) {
     const now = clock();
-    const {revision, state} = await store.load(fresh(now));
+    const {revision, state} = await store.load(fresh(now, initiallyActive));
     const time = Math.max(now, state.observedAt);
     const records = advance(state, time, 30);
     const behind = state.closesAt !== null && state.closesAt <= time;
