@@ -33,10 +33,16 @@ def entry(name):
 def run():
  # Fixed original owner-private host, free entries only. Never create another room over existing evidence.
  if (D/'live-room.json').exists():raise RuntimeError('A previous room exists. Inspect live-room.json before starting a new private room.')
- names=['Vandal · field agent','Captionist · field agent']
- people=[{'id':str(uuid.uuid4()),'displayName':n,'resident':r} for n,r in zip(names,['vandal-native','captionist-jersey'])]
- entries=[entry('vandal'),entry('captionist')]
+ plan_file=D/'commission.json'
+ plan=json.loads(plan_file.read_text()) if plan_file.exists() else None
+ seats=plan['seats'] if plan else [{'name':'Vandal','character':'vandal','fit':'native'},{'name':'Captionist','character':'captionist','fit':'jersey'}]
+ labels=[s['character'] for s in seats]
+ names=[s['name']+' · field agent' if s['fit'] else s['name'] for s in seats]
+ people=[{'id':str(uuid.uuid4()),'displayName':name,**({'resident':s['character']+'-'+s['fit']} if s['fit'] else {})} for s,name in zip(seats,names)]
+ entries=[entry(label) for label in labels]
  create={'title':'The Bend · Who gets wall space?','prompt':'Who gets wall space? Print a notice for a wall that is already occupied.','durationSeconds':60,'votingSeconds':90,'maxPlayers':2,'minimumPlayers':2,'kitId':'10000000-0000-4000-8000-000000000001','testMode':True,'isRanked':False,'isWager':False,'economyMode':'free','entryFeeLamports':0}
+ if plan:
+  create.update(title='The Bend · Field '+str(plan['fieldRound']),prompt=plan['prompt'])
  a=req('/api/game/rooms','POST',{'input':create,'user':people[0]});battle=a['battle'];ident=battle['id'];code=battle['roomCode'];host=a['seatToken'];route='/api/game/rooms/'+ident
  persist('live-room.json',{'id':ident,'code':code,'roundId':battle['roundId'],'source':base+'/battle/'+ident})
  mark('Original private room '+code+' · '+ident)
@@ -54,29 +60,29 @@ def run():
   manual=ex.submit(req,route+'/submit','POST',entries[0],host);auto=ex.submit(req,route+'/draft','PUT',entries[1],guest)
   manual.result();auto.result()
  draft=req(route+'/draft',seat=guest);assert draft['scene']==entries[1]['scene']
- mark('Vandal submitted manually. Captionist draft restored. Waiting for the real round deadline.')
+ mark('First submission received. Second seat draft restored. Waiting for the real round deadline.')
  wait_until(state['battle']['endsAt'],1)
  blind=req(route,seat=host);assert blind['battle']['status']=='voting',blind['battle']['status']
  subs={s['userId']:s for s in blind['submissions']};assert len(subs)==2
  assert all(subs[p['id']]['canvasScene']==en['scene'] for p,en in zip(people,entries))
- mark('Deadline promoted intact Captionist draft. Both entries reached blind voting.')
+ mark('Deadline promoted the intact draft. Both entries reached blind voting.')
  for index,seat in enumerate((host,guest)):
   req(route+'/vote','POST',{'choices':{'gold':subs[people[1-index]['id']]['id']}},seat)
  final=req(route);result=final['battle']['resultPayload']
  assert result['resultType']=='tie' and len(result['winnerSubmissionIds'])==2 and result['ballotCount']==2
  persist('live-bundle.json',final)
- for label,p in zip(('vandal','captionist'),people):
+ for label,p in zip(labels,people):
   s=subs[p['id']];data=req(s['imageUrl'],response='bytes');assert data==(D/(label+'.png')).read_bytes()
   (D/(label+'-production.png')).write_bytes(data)
  mark('Original v41 returned two jointly selected works, '+result['commitment']+'. Both downloaded production PNGs match the originals.')
  time.sleep(5)
  frozen=req(route);assert frozen['battle']['status']=='finished' and frozen['battle']['resultPayload']==result
- mark('Frozen result verified. Ready for wall import. /tmp/rt6/live-bundle.json')
+ mark('Frozen result verified. Ready for wall import.')
  if '--hold' in sys.argv:
   ask=input('Enter rematch only after both wall records have been imported, or press Return to finish: ')
   if ask=='rematch':
    rem=req(route+'/actions','POST',{'action':'rematch'},host)
    assert rem['battle']['roundNumber']==2 and len(rem['players'])==2 and rem['series']['roundsPlayed']==1
-   for label,p in zip(('vandal','captionist'),people):assert req(subs[p['id']]['imageUrl'],response='bytes')==(D/(label+'.png')).read_bytes()
+   for label,p in zip(labels,people):assert req(subs[p['id']]['imageUrl'],response='bytes')==(D/(label+'.png')).read_bytes()
    mark('Live rematch verified. Both original round images are still retrievable.')
 if __name__=='__main__':run()

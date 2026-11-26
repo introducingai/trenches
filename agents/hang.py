@@ -5,8 +5,10 @@ base='https://the-trenches-field-rehearsal.z3c4.chatgpt.site'
 class NoRedirect(urllib.request.HTTPRedirectHandler):
  def redirect_request(self,*a):return None
 import os
-key=os.getenv('TRENCHES_TOKEN') or getpass.getpass('Private Trenches credential: ')
+key=os.getenv('TRENCHES_TOKEN')
 def req(path,data=None):
+ global key
+ if not key:key=getpass.getpass('Private Trenches credential: ')
  hdr={'OAI-Sites-Authorization':'Bearer '+key}
  if data is not None:hdr.update({'content-type':'application/json','origin':base})
  r=urllib.request.Request(base+path,headers=hdr,data=(json.dumps(data).encode() if data is not None else None))
@@ -16,22 +18,29 @@ def main():
  d=Path(sys.argv[1]);b=json.loads((d/'live-bundle.json').read_text())['battle'];room,round=b['roomCode'],b['roundId']
  # Synthetic studio inputs already ran through the original private game on its production clock.
  item={'character':'vandal','fit':'native','roomCode':room,'roundId':round}
+ plan_file=d/'commission.json'
+ seats=json.loads(plan_file.read_text())['seats'] if plan_file.exists() else [dict(name='Vandal',character='vandal',fit='native'),dict(name='Captionist',character='captionist',fit='jersey')]
+ lead=seats[0];item.update(character=lead['character'],fit=lead['fit'])
+ expected_art={s['name']+(' · field agent' if s['fit'] else ''):s for s in seats}
  status=jsonreq('/api/surgery/room?code='+room);print('Verified original phase',status,flush=True)
  assert status['phase'] in ('reveal','finished') and status['outcome']=='tie'
  before=jsonreq('/api/state');assert len(before['roster'])==4 and before['round']>0
  work=jsonreq('/api/wall',item)['work'];winners=[e for e in work['entries'] if e['selected']]
  print('Comparison',len(winners),work['commitment']==b['resultPayload']['commitment'],work['roundId']==round,work.get('fieldRoundAtMount'),flush=True)
  assert len(winners)==2 and work['commitment']==b['resultPayload']['commitment'] and work['roundId']==round
- assert {e['resident'] for e in winners}=={'vandal-native','captionist-jersey'}
+ assert {e['artist'] for e in winners}==set(expected_art)
+ for e in winners:
+  seat=expected_art[e['artist']]
+  assert e['resident']==(seat['character']+'-'+seat['fit'] if seat['fit'] else None)
  print('Chamber record',work['id'],work['resultType'],'in field round',work['fieldRoundAtMount'],flush=True)
  def check(e):
   p=e['imageUrl'];assert p.startswith('/api/wall/'+str(work['id'])+'/art/')
-  v,code,ctype=req(p);expected=(d/('vandal-production.png' if e['artist'].startswith('Vandal') else 'captionist-production.png')).read_bytes()
+  v,code,ctype=req(p);expected=(d/(expected_art[e['artist']]['character']+'.png')).read_bytes()
   assert v==expected and hashlib.sha256(v).hexdigest()==e['imageSha256']
   return [e['artist'],len(v),ctype]
  with ThreadPoolExecutor(2) as pool:print('Durable originals:',list(pool.map(check,winners)),flush=True)
  assert jsonreq('/api/wall',item)['work']['id']==work['id'];assert jsonreq('/api/wall/'+str(work['id']))['work']['id']==work['id']
  (d/'hung.json').write_text(json.dumps({'id':work['id'],'room':room,'round':round,'field':work['fieldRoundAtMount']}))
  print('Idempotent repeat and public-facing archive detail verified.',flush=True)
-try:main()
-except urllib.error.HTTPError as err:print('HTTP problem',err.code,err.read().decode()[:400]);sys.exit(2)
+if __name__=='__main__':
+ main()

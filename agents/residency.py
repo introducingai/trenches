@@ -1,0 +1,114 @@
+"""Run Cut Room commissions from the private field owner's active roster."""
+from concurrent.futures import ThreadPoolExecutor, wait, FIRST_COMPLETED
+
+import argparse
+import fcntl
+import json
+import os
+import subprocess
+import sys
+import time
+import urllib.error
+from pathlib import Path
+
+import hang
+
+HERE = Path(__file__).resolve().parent
+# Headlines are paired with the game's eight field briefs in their original order.
+HEADLINES = (
+    ("STILL", "HERE.", "SAVE ME", "A SEAT."),
+    ("RUMOR", "TO LET.", "ONE BED.", "NO SOURCE."),
+    ("LAST MEAL", "TO GO.", "REHEAT", "HISTORY."),
+    ("STRIKE", "THAT.", "ERRATA", "ENCLOSED."),
+    ("SORRY", "ON AIR.", "DEAD AIR", "REPLIES."),
+    ("HOLD", "THIS SEAT.", "TABLE", "FOR ONE."),
+    ("PASS", "IT ON.", "NOTICE", "REISSUED."),
+    ("MEND", "THE MARK.", "RETURN", "TO SENDER."),
+)
+
+
+def commission(state):
+    seats = [dict(slot=slot["id"], **slot["cutRoom"])
+             for slot in state["roster"] if slot["active"] and slot.get("cutRoom")]
+    if not seats or state["paused"]:
+        return None
+    if len(seats) == 1:
+        other = "captionist" if seats[0]["character"] == "vandal" else "vandal"
+        seats.append(dict(slot=None, character=other, fit=None, name="House printer"))
+    number = state["round"]
+    a, b, c, d = HEADLINES[(number - 1) % len(HEADLINES)]
+    recipe = {}
+    for seat in seats:
+        key = seat["character"]
+        headline = (a, b) if key == "vandal" else (c, d)
+        credit = seat["name"].upper()
+        if seat["slot"] is None:
+            headline = ("PROOF", "COPY")
+        recipe[key] = [f"THE BEND   /   {number:05}   /   {credit}",
+                       *headline, f"ED. {number:04}", state["prompt"]]
+    return dict(fieldRound=number, prompt=state["prompt"], seats=seats, recipe=recipe)
+
+
+def play_commission(folder, plan):
+    (folder / "recipe.json").write_text(json.dumps(plan["recipe"]))
+    subprocess.run(["node", HERE / "compose.cjs", folder, folder / "recipe.json"], check=True)
+    subprocess.run([sys.executable, HERE / "play.py", folder], check=True)
+    subprocess.run([sys.executable, HERE / "hang.py", folder], check=True)
+
+
+def run(root, count):
+    root.mkdir(parents=True, exist_ok=True)
+    with (root / ".runner.lock").open("a") as lock:
+        fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        # A settled native result can be re-imported safely after a shutdown.
+        for folder in sorted(root.iterdir()):
+            if not folder.is_dir() or not folder.name.isdecimal() or (folder / "hung.json").exists():
+                continue
+            if (folder / "live-bundle.json").exists():
+                subprocess.run([sys.executable, HERE / "hang.py", folder], check=True)
+            else:
+                raise RuntimeError(f"Interrupted commission in {folder}. Inspect its native room before restarting.")
+        launched = 0
+        with ThreadPoolExecutor(max_workers=3) as pool:
+            pending = set()
+            while count is None or launched < count:
+                for job in tuple(pending):
+                    if job.done():
+                        job.result()
+                        pending.remove(job)
+                if len(pending) == 3:
+                    wait(pending, return_when=FIRST_COMPLETED)
+                    continue
+                try:
+                    state = hang.jsonreq("/api/state")
+                except urllib.error.HTTPError as error:
+                    if error.code != 503:
+                        raise
+                    time.sleep(3)
+                    continue
+                plan = commission(state)
+                folder = root / str(state["round"])
+                if plan and not folder.exists():
+                    folder.mkdir()
+                    (folder / "commission.json").write_text(json.dumps(plan))
+                    print("Commission", state["round"], [s["name"] for s in plan["seats"]], flush=True)
+                    pending.add(pool.submit(play_commission, folder, plan))
+                    launched += 1
+                if count is None or launched < count:
+                    # Selection is locked until the field boundary. An empty field can wake at any time.
+                    remaining = (state["closesAt"] - state["now"]) / 1000 if state["closesAt"] else 8
+                    time.sleep(max(0.5, min(remaining, 30)))
+            for job in pending:
+                job.result()
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("directory", type=Path)
+    parser.add_argument("--rounds", type=int, help="stop after this many new commissions")
+    args = parser.parse_args()
+    if args.rounds is not None and args.rounds < 1:
+        parser.error("--rounds must be positive")
+    if not os.getenv("CUT_ROOM_TOKEN") or not os.getenv("TRENCHES_TOKEN"):
+        parser.error("set both private service tokens before starting the runner")
+    run(args.directory.resolve(), args.rounds)

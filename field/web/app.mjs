@@ -196,11 +196,12 @@ function createResident(resident) {
   icon.setAttribute('aria-hidden','true');
   const copy = element('span','resident-copy');
   copy.append(element('span','resident-name',resident.name),element('span','resident-role'));
+  if (resident.cutRoom) copy.append(element('span','resident-role','Cut Room · ' + resident.cutRoom.name));
   inspect.append(icon,copy);
   const toggle = element('button','toggle');
   toggle.type = 'button';
   toggle.setAttribute('role','switch');
-  toggle.setAttribute('aria-label', 'Activate ' + resident.name + ' for the next round');
+  toggle.setAttribute('aria-label', 'Activate ' + resident.name + (resident.cutRoom ? ' and Cut Room resident ' + resident.cutRoom.name : '') + ' for the next round');
   toggle.append(element('span','toggle-track'));
   toggle.addEventListener('click', async () => {
     const current = state.roster.find(item => item.id === resident.id);

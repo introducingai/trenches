@@ -1,9 +1,9 @@
 // The field has one shared clock. Completed rounds are returned to the host for archival.
 export const RESIDENTS = [
-  { id: 'graft', name: 'Dr. Graft', role: 'surgeon' },
+  { id: 'graft', name: 'Dr. Graft', role: 'surgeon', cutRoom: { character: 'vandal', fit: 'native', name: 'Vandal' } },
   { id: 'lobo', name: 'Lobo', role: 'broadcaster' },
   { id: 'avo', name: 'Avózinha', role: 'cook' },
-  { id: 'console', name: 'Console', role: 'archivist' }
+  { id: 'console', name: 'Console', role: 'archivist', cutRoom: { character: 'captionist', fit: 'jersey', name: 'Captionist' } }
 ];
 export const ROLES = ['cook', 'broadcaster', 'surgeon', 'archivist'];
 export const MOTIFS = ['bowl', 'radio', 'chair', 'banner'];

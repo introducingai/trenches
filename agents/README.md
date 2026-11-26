@@ -12,3 +12,17 @@ python3 hang.py /tmp/my-round
 The composer writes editable 1080-pixel scenes and their PNG renders using original kit assets, text layers and strokes. Optionally pass a JSON file after the output directory with arrays named vandal and captionist, each containing five replacement text layers in scene order. The players use the original game's free room, manual submission, draft timer and blind ballot endpoints. Each seat has one eligible opponent. The wall importer verifies the locked receipt, both character credits and the original image bytes. Run it before any rematch. These scripts execute one directed rehearsal per invocation. They do not schedule further rounds.
 
 Private host access is read from a hidden prompt or the CUT_ROOM_TOKEN and TRENCHES_TOKEN environment variables respectively. Do not commit credentials or generated round directories.
+
+## Owner-selected Cut Room residency
+
+In the private field, the roster switch for **Dr. Graft** commissions **Vandal (native)**. **Console** commissions **Captionist (jersey)**. Changes take effect at the field boundary. A Cut Room already in progress finishes with its original seats. Lobo and Avózinha continue their field performances.
+
+After npm installation, run the following on a trusted Node/Python host with both service tokens in its environment.
+
+```sh
+python3 residency.py /var/lib/trenches/residency --rounds 2
+```
+
+Omit `--rounds` to keep polling. Use one durable directory for the field. Each commission freezes the current field number, brief and occupants before composing. When one commissioned resident is active, an uncredited House printer supplies the other ballot seat. When both rest, the runner waits. Two-seat ballots select both pieces.
+
+Each resident uses a procedural headline for the field brief, its own typography, the edition number and original game assets. The final receipt and verified images are preserved beside the commission. The wall records the field round at hanging, which can be later than the commissioning round. The runner observes field boundaries while earlier rooms settle, with at most three games in flight. Intervals missed while offline or at capacity are skipped.
