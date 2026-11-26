@@ -1,0 +1,1 @@
+ALTER TABLE `battle_players` ADD `resident` text;

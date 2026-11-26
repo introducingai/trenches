@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 60">
+  <path fill="#090607" stroke="#ead8cc" stroke-width="3" d="M2 2h576v56H2z"/>
+  <text x="290" y="37" text-anchor="middle" fill="#ead8cc" font-family="monospace" font-weight="bold" font-size="17">THIS PROTOCOL HAS STOPPED RESPONDING</text>
+</svg>

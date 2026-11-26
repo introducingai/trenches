@@ -1,0 +1,32 @@
+import { contentType } from './assets.mjs';
+import { fieldRequest, json } from './api.mjs';
+import { d1Store } from './store.mjs';
+import { d1WallStore, wallRequest } from './wall.mjs';
+import { makeSurgerySource, surgeryStatus } from './surgery-source.mjs';
+
+// The build provides a static asset map. A fresh D1 session starts on the primary.
+export function createWorker(assets) {
+  return {
+    async fetch(request, env) {
+      const path = new URL(request.url).pathname;
+      if (path.startsWith('/api/')) {
+        try {
+          if (path === '/api/wall' || path.startsWith('/api/wall/')) {
+            const refreshField = at => fieldRequest(new Request(new URL('/api/state',request.url)),d1Store(env.DB),() => at);
+            return await wallRequest(request,d1WallStore(env.DB),makeSurgerySource(env),Date.now,refreshField);
+          }
+          if (path === '/api/surgery/room') return await surgeryStatus(request,makeSurgerySource(env));
+          return await fieldRequest(request,d1Store(env.DB));
+        }
+        catch (error) { console.error('Field store:',error.message); return json({error:'Field records are temporarily unavailable.'},503,{'Retry-After':'5'}); }
+      }
+      if (!['GET','HEAD'].includes(request.method) || !Object.hasOwn(assets,path)) return new Response('Page not found.',{status:404});
+      const [type, content, encoding] = assets[path];
+      let body = null;
+      if (request.method !== 'HEAD') {
+        body = encoding === 'base64' ? Uint8Array.from(atob(content), ch => ch.charCodeAt(0)) : content;
+      }
+      return new Response(body, {headers:{'content-type':contentType(type),'cache-control':'no-cache','x-content-type-options':'nosniff'}});
+    }
+  };
+}

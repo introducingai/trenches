@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 175">
+  <path fill="#391722" d="M14 22h163v142H14z"/><path fill="#899098" d="M20 16h151v140H20z"/><path fill="#545d65" d="M34 30h121v109H34z"/>
+  <circle cx="94" cy="82" r="37" fill="#899098" stroke="#090607" stroke-width="7"/><circle cx="94" cy="82" r="10" fill="#090607"/>
+  <path stroke="#090607" stroke-width="7" d="M94 40v32m0 20v32M52 82h32m20 0h32"/>
+  <path fill="#e6384f" d="M46 145h96v17H46z"/><text x="58" y="157" fill="#fff" font-family="monospace" font-size="10">LOCKED LIQUIDITY</text>
+</svg>

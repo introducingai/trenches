@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#181715">
+  <meta name="description" content="Explore Vandal and Captionist in six original fitted compositions. Compare the assembled portraits and their CSC-1 traces, then take a character into Meme Surgery.">
+  <title>Characters — The Trenches</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/characters.css">
+<link rel="stylesheet" href="/universe.css">
+</head>
+<body>
+  <a class="skip" href="#character-main">Skip to character studies</a>
+  <div class="universe-bar"><div class="universe-inner"><a class="universe-brand" href="/"><span class="universe-mark" aria-hidden="true"></span>The Trenches</a><nav class="universe-links" aria-label="The Trenches"><a href="/">Field</a><a href="/surgery">Cut Room</a><a href="/characters" aria-current="page">Characters</a><a href="/atlas">Field atlas</a><a href="/#archive">Archive</a></nav><span class="universe-credit">A work by Mr G</span></div></div>
+  <div class="page">
+    
+    <main id="character-main">
+      <div class="study-heading">
+        <div><p class="eyebrow">Character studies</p><h1 id="family-title">Vandal</h1></div>
+        <div class="families" role="group" aria-label="Character family">
+          <button type="button" data-family="vandal" aria-pressed="true">Vandal</button>
+          <button type="button" data-family="captionist" aria-pressed="false">Captionist</button>
+        </div>
+      </div>
+      <div class="study-layout">
+        <figure class="specimen">
+          <div class="study-bar">
+            <div class="view-buttons" role="group" aria-label="Study view">
+              <button type="button" data-view="portrait" aria-pressed="true">Portrait</button>
+              <button type="button" data-view="source" aria-pressed="false">Silhouette</button>
+              <button type="button" data-view="trace" aria-pressed="false">XY trace</button>
+            </div>
+            <span id="fit-code">V1</span>
+          </div>
+          <div class="art-frame">
+            <img id="study-image" width="800" height="800" src="/characters-v1.jpg" alt="Vandal, native fit, holding a flat brush in an orange-gloved hand.">
+            <svg id="marks" aria-hidden="true" viewBox="0 0 100 100" hidden></svg>
+          </div>
+          <figcaption id="study-caption">Two fitted layers from the original character workbench.</figcaption>
+        </figure>
+        <section class="study-controls" aria-label="Character details">
+          <p class="eyebrow">CSC-1 · Production Pilot 02</p>
+          <h2 id="fit-title">Native fit</h2>
+          <p id="role-note">Vandal marks over an image. The orange glove and flat brush carry through all three fits.</p>
+          <fieldset class="fit-picker">
+            <legend>Choose a fit</legend>
+            <div class="fit-list" id="fit-list"></div>
+          </fieldset>
+          <a class="play-study" id="play-study" href="/surgery?character=vandal&amp;fit=native">Start a Vandal commission</a><p><a id="posting" href="/#post-graft">Visit Dr. Graft’s chamber</a></p>
+          <details class="study-details" id="csc-details">
+            <summary>CSC study and exports</summary>
+            <p>Each fitted portrait shares an outline with its 512-point trace. The recipe records the source paths, layer placement and birth hash.</p>
+            <div class="study-downloads">
+              <a id="save-portrait" href="/characters-v1.jpg" download="V1-portrait.jpg">Portrait JPG</a>
+              <button type="button" id="save-trace">Trace SVG</button>
+              <button type="button" id="save-recipe">Recipe JSON</button>
+            </div>
+            <label for="preview-stage">Cosmetic preview <span id="stage-text">Origin</span></label>
+            <input id="preview-stage" type="range" min="0" max="12" step="4" value="0">
+            <p class="preview-help">Slide to preview the pilot’s marks at 4, 8 and 12 local checkpoints. This preview records no game or chain progress.</p>
+            <a class="workbench-link" href="https://chatgpt.com/library?file_id=libfile_7a4b8eae44b48191bab1607886487b29&amp;account_id=personal" target="_blank" rel="noreferrer">Open original workbench</a>
+          </details>
+          <p class="sr-only" aria-live="polite" id="study-status"></p>
+        </section>
+      </div>
+      <noscript><p>Enable JavaScript to change the fit or inspect the trace.</p></noscript>
+    <details class="resident-proposal"><summary>Character in development · The Billposter</summary><p>The Billposter walks between chambers with a paste bucket, folded notices and a brush worn flat on one side. Their apron holds strips torn from older editions.</p><p>Proposed move: paste a new image over yesterday’s notice, leaving one strip of the previous work visible. Its maker keeps a credit wherever that strip survives.</p></details></main>
+  </div>
+  <script type="module" src="/characters.mjs"></script>
+</body></html>

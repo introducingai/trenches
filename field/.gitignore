@@ -1,0 +1,4 @@
+dist/
+.trenches/
+node_modules/
+*.sqlite*

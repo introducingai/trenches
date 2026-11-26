@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 165 170">
+  <path fill="none" stroke="#ead8cc" stroke-width="8" d="M60 18c-14 16 14 24 0 39m28-39c-14 16 14 24 0 39"/>
+  <path fill="#ead8cc" d="M25 62h93v79H25z"/><path fill="#d68555" d="M34 69h75v21H34z"/>
+  <path fill="none" stroke="#ead8cc" stroke-width="13" d="M112 79h27c27 0 25 39 0 39h-25"/>
+  <path fill="#391722" d="M16 140h130v13H16z"/><text x="37" y="117" fill="#9f1d35" font-family="monospace" font-weight="bold" font-size="13">BURN RATE</text>
+</svg>

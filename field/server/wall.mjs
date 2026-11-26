@@ -1,0 +1,294 @@
+// The original game freezes this ordered object before adding its derived result fields.
+// See Meme Surgery v41, lib/game/ranking.ts, resultPayload and shared-game.ts, lockRoundResult.
+const committedFields = ['schemaVersion','outcome','battleId','sessionId','roundId','roundNumber','roomCode','kitId','prompt','finishedAt','ranking','disqualified','votes','lockedAt'];
+const wallId = /^[A-Za-z0-9_-]{1,128}$/;
+const sourceOrigin = 'https://meme-surgery-workflow.z3c4.chatgpt.site';
+const maxImage = 5_000_000; // Original per-entry limit.
+const pieceSize = 192 * 1024; // Fits under D1's row limit, including representation overhead.
+const columns = 'id, record';
+const accepted = value => typeof value === 'string' && wallId.test(value);
+
+function fault(status, message) {
+  return Object.assign(new Error(message), { wallStatus:status });
+}
+async function digest(bytes) {
+  const sum = await crypto.subtle.digest('SHA-256', bytes);
+  return Array.from(new Uint8Array(sum),v=>v.toString(16).padStart(2,'0')).join('');
+}
+function jsonReply(data, status=200) {
+  return Response.json(data,{status,headers:{'cache-control':'no-store'}});
+}
+function asWork(row) {
+  if (!row) return null;
+  const work = JSON.parse(row.record);
+  work.id = row.id;
+  for (const entry of work.entries) {
+    entry.imageUrl = entry.imageSha256 ? '/api/wall/'+row.id+'/art/'+encodeURIComponent(entry.id) : null;
+  }
+  work.imageUrls = work.entries.filter(entry=>entry.selected).map(entry=>entry.imageUrl);
+  work.imageUrl = work.imageUrls[0];
+  return work;
+}
+// History is contiguous by round number; closed intervals are not contiguous when
+// the roster sleeps. Use the actual time interval, including at its left boundary.
+const findFieldRound = `WITH RECURSIVE
+  at(t) AS (VALUES (?)),
+  current_round AS (
+    SELECT json_extract(state,'$.round') AS n FROM field_checkpoint, at
+    WHERE id=1 AND json_extract(state,'$.startedAt')<=t AND t<json_extract(state,'$.closesAt')
+  ),
+  search(lo,hi,found,step) AS (
+    SELECT 1, COALESCE((SELECT MAX(round) FROM field_round),0), NULL, 0
+    WHERE NOT EXISTS (SELECT 1 FROM current_round)
+    UNION ALL
+    SELECT CASE WHEN json_extract(f.record,'$.closesAt')<=t THEN f.round+1 ELSE s.lo END,
+           CASE WHEN json_extract(f.record,'$.startedAt')>t THEN f.round-1 ELSE s.hi END,
+           CASE WHEN json_extract(f.record,'$.startedAt')<=t AND t<json_extract(f.record,'$.closesAt')
+                THEN f.round END, step+1
+    FROM search s CROSS JOIN field_round f ON f.round=s.lo+(s.hi-s.lo)/2 CROSS JOIN at
+    WHERE s.lo<=s.hi AND s.found IS NULL AND step<54
+  )
+  SELECT n AS round FROM current_round UNION ALL SELECT found FROM search WHERE found IS NOT NULL LIMIT 1`;
+
+function wallStore(driver) {
+  async function resolveHanging(row) {
+    const work=asWork(row);
+    if (!work || work.fieldRoundAtMount!=null) return work;
+    const ms=Date.parse(work.publishedAt);
+    if (!Number.isFinite(ms)) return work;
+    const match=await driver.first(findFieldRound,[ms]);
+    if (match) {
+      // The receipt and every archived image stay byte-for-byte identical. Other
+      // readers racing this backfill will derive the same immutable interval.
+      await driver.run(`UPDATE chamber_wall_work SET record=json_set(record,'$.fieldRoundAtMount',?)
+        WHERE id=? AND json_extract(record,'$.fieldRoundAtMount') IS NULL`,[match.round,work.id]);
+      work.fieldRoundAtMount=match.round;
+    }
+    return work;
+  }
+  return {
+    async work(id) {
+      return resolveHanging(await driver.first('SELECT '+columns+' FROM chamber_wall_work WHERE id=?',[id]));
+    },
+    async existing(room, round) {
+      return resolveHanging(await driver.first('SELECT '+columns+' FROM chamber_wall_work WHERE round_id=? AND (battle_id=? OR room_code=?)',[round,room,room.toUpperCase()]));
+    },
+    async list(before,limit) {
+      const rows = await driver.all('SELECT '+columns+' FROM chamber_wall_work WHERE id<? ORDER BY id DESC LIMIT ?',[before,limit]);
+      const works=[];
+      for (const row of rows) works.push(await resolveHanging(row));
+      return works;
+    },
+    async stageImage(hash,bytes,now) {
+      // Content-addressed chunks let a retry resume without changing already-published art.
+      // A work becomes visible only after every selected file has been stored.
+      for (let start=0, part=0; start<bytes.byteLength; start+=pieceSize, part++) {
+        const chunk = bytes.slice(start,start+pieceSize);
+        await driver.run(
+          'INSERT INTO chamber_wall_piece(digest,part,staged_at,bytes) VALUES(?,?,?,?) ON CONFLICT(digest,part) DO UPDATE SET staged_at=excluded.staged_at WHERE chamber_wall_piece.staged_at IS NOT NULL',
+          [hash,part,now,chunk]);
+      }
+    },
+    async mount(room,record) {
+      const encoded=JSON.stringify(record);
+      const inserted=await driver.mount([
+        [`INSERT INTO chamber_wall_work(battle_id,room_code,round_id,record)
+         VALUES(?,?,?,?)
+         ON CONFLICT(battle_id,round_id) DO NOTHING`,[record.battleId,room,record.roundId,encoded]],
+        [`UPDATE chamber_wall_piece SET staged_at=NULL WHERE digest IN (
+          SELECT json_extract(e.value,'$.imageSha256') FROM chamber_wall_work w,json_each(w.record,'$.entries') e
+          WHERE w.battle_id=? AND w.round_id=?) AND staged_at IS NOT NULL`,[record.battleId,record.roundId]]
+      ]);
+      return {work:await this.existing(record.battleId,record.roundId), inserted};
+    },
+    async cleanup(now) {
+      // NULL marks a published piece. Only abandoned one-day-old staging rows are candidates.
+      await driver.run('DELETE FROM chamber_wall_piece WHERE rowid IN (SELECT rowid FROM chamber_wall_piece WHERE staged_at<? LIMIT 32)',[now-86400000]);
+    },
+    async imagePiece(hash,index) {
+      const row=await driver.first('SELECT bytes FROM chamber_wall_piece WHERE digest=? AND part=?',[hash,index]);
+      if (!row) throw new Error('Stored chamber image is incomplete.');
+      return new Uint8Array(row.bytes);
+    }
+  };
+}
+export function localWallStore(db) {
+  return wallStore({
+    first:(sql,args)=>db.prepare(sql).get(...args),
+    all:(sql,args)=>db.prepare(sql).all(...args),
+    run:(sql,args)=>db.prepare(sql).run(...args).changes,
+    mount(statements) {
+      db.exec('BEGIN IMMEDIATE');
+      try {
+        const [first]=statements.map(([sql,args])=>db.prepare(sql).run(...args));
+        db.exec('COMMIT');
+        return first.changes===1;
+      } catch (error) { db.exec('ROLLBACK'); throw error; }
+    }
+  });
+}
+export function d1WallStore(binding) {
+  const db=binding.withSession?.('first-primary') ?? binding;
+  function statement(sql,args) {
+    // D1 accepts ArrayBuffer bindings. A typed view's offset must never leak other bytes.
+    const bindings=args.map(value=>value instanceof Uint8Array ? value.buffer.slice(value.byteOffset,value.byteOffset+value.byteLength) : value);
+    return db.prepare(sql).bind(...bindings);
+  }
+  return wallStore({
+    first:(sql,args)=>statement(sql,args).first(),
+    all:async (sql,args)=>(await statement(sql,args).all()).results,
+    run:async (sql,args)=>(await statement(sql,args).run()).meta.changes,
+    async mount(statements) {
+      const [first]=await db.batch(statements.map(([sql,args])=>statement(sql,args)));
+      return first.meta.changes===1;
+    }
+  });
+}
+
+async function verifyRound(bundle, room, requestedRound) {
+  const battle=bundle?.battle, result=battle?.resultPayload;
+  if (!battle) throw fault(404,'This Meme Surgery room could not be found.');
+  if (room!==battle.id && room.toUpperCase()!==battle.roomCode) throw fault(409,'The original game returned a different room.');
+  if (requestedRound && requestedRound!==(battle.roundId ?? battle.id)) throw fault(409,'The room has moved to a different round.');
+  if (!['reveal','finished'].includes(battle.status) || !result?.lockedAt) throw fault(409,'The original room is still playing. Finish blind voting to hang its result.');
+  if (result.resultType==='insufficient') throw fault(409,'This round closed without a scored result.');
+  const incomplete=()=>fault(422,'The original game did not provide a verifiable frozen result.');
+  if (!['winner','tie'].includes(result.resultType) || result.outcome!=='scored' ||
+      result.commitmentAlgorithm!=='sha256' || !/^[a-f0-9]{64}$/.test(result.commitment) ||
+      committedFields.some(key=>!Object.hasOwn(result,key)) ||
+      !accepted(battle.id) || !accepted(result.roundId) || result.battleId!==battle.id ||
+      result.roundId!==(battle.roundId ?? battle.id) || result.roomCode!==battle.roomCode ||
+      !Number.isSafeInteger(result.roundNumber) || result.roundNumber<1 ||
+      !Array.isArray(result.ranking) || result.ranking.length<2 || result.ranking.length>8 ||
+      !Array.isArray(result.winnerSubmissionIds) || !Array.isArray(bundle.players)) throw incomplete();
+  const base=Object.fromEntries(committedFields.map(key=>[key,result[key]]));
+  if (await digest(new TextEncoder().encode(JSON.stringify(base)))!==result.commitment) throw incomplete();
+  const ids=new Set(result.ranking.map(e=>e.submissionId));
+  if (ids.size!==result.ranking.length || !result.ranking.every(e=>accepted(e.submissionId) && accepted(e.creatorId) && e.medals && Number.isFinite(e.points))) throw incomplete();
+  const leading=result.ranking[0];
+  const leaders=battle.isWager ? [leading] : result.ranking.filter(e=>e.points===leading.points && ['gold','silver','bronze'].every(m=>e.medals[m]===leading.medals[m]));
+  if (leaders.length!==result.winnerSubmissionIds.length ||
+      !leaders.every((e,i)=>e.submissionId===result.winnerSubmissionIds[i]) ||
+      (leaders.length>1)!==(result.resultType==='tie')) throw incomplete();
+  return result;
+}
+function checkedImagePath(entry,result) {
+  if (typeof entry.imageUrl!=='string') throw fault(422,'The original round is missing its entry image.');
+  let url;
+  try { url=new URL(entry.imageUrl,sourceOrigin); } catch { throw fault(422,'The original image reference is invalid.'); }
+  if (url.origin!==sourceOrigin || url.pathname!=='/api/game/submissions/'+entry.submissionId+'/image' ||
+      url.searchParams.get('battleId')!==result.battleId || url.searchParams.get('roundId')!==result.roundId) {
+    throw fault(422,'The original image does not belong to this round.');
+  }
+  return url.pathname+url.search;
+}
+function rasterType(b) {
+  const tag=(i,s)=>Array.from(s).every((c,k)=>b[i+k]===c.charCodeAt(0));
+  if (b.length>=33 && b[0]===137 && tag(1,'PNG\r\n\x1a\n') && tag(12,'IHDR')) return 'image/png';
+  if (b.length>=4 && b[0]===255 && b[1]===216 && b[2]===255) return 'image/jpeg';
+  if (b.length>=16 && tag(0,'RIFF') && tag(8,'WEBP')) return 'image/webp';
+  return null;
+}
+async function archiveEntry(entry,result,players,source,store,now) {
+  const imageRef=checkedImagePath(entry,result);
+  const response=await source.readGameImage(imageRef);
+  if (!response?.ok || Number(response.headers.get('content-length'))>maxImage) throw fault(503,'An original entry image is unavailable. Try mounting this round again.');
+  const bytes=new Uint8Array(await response.arrayBuffer());
+  const type=rasterType(bytes);
+  // v41 labels deadline-promoted R2 drafts PNG even when the saved draft was JPEG or WebP.
+  // Check the bytes and serve their actual raster type.
+  const declared=response.headers.get('content-type')?.split(';')[0].trim().toLowerCase();
+  if (!type || !['image/png','image/jpeg','image/webp'].includes(declared) || bytes.byteLength>maxImage) {
+    throw fault(422,'The original round returned an unsupported entry image.');
+  }
+  const hash=await digest(bytes);
+  await store.stageImage(hash,bytes,now);
+  return {
+    id:entry.submissionId,
+    resident:players.find(p=>p.userId===entry.creatorId)?.resident ?? null,
+    artist:players.find(p=>p.userId===entry.creatorId)?.displayName || 'Uncredited participant',
+    selected:result.winnerSubmissionIds.includes(entry.submissionId),
+    position:entry.position, points:entry.points,
+    medals:entry.medals, imageSha256:hash, imageType:type, imageBytes:bytes.byteLength
+  };
+}
+async function mountRequest(request,store,source,clock,refreshField) {
+  const origin=request.headers.get('origin');
+  if (request.headers.get('sec-fetch-site')==='cross-site' || (origin && origin!==new URL(request.url).origin)) throw fault(403,'Open the chamber wall to hang a result.');
+  if (request.headers.get('content-type')?.split(';')[0].trim().toLowerCase()!=='application/json') throw fault(415,'A JSON room reference is required.');
+  const raw=await request.text();
+  if (raw.length>2048) throw fault(413,'The room reference is too long.');
+  let input;
+  try {input=JSON.parse(raw);} catch {throw fault(400,'Unreadable room reference.');}
+  if (!input || typeof input!=='object' || Array.isArray(input) || Object.keys(input).some(k=>!['roomCode','roundId','character','fit'].includes(k))) throw fault(400,'Send a room reference and a character study.');
+  const {roundId,character}=input, fit=input.fit ?? 'native';
+  const roomCode=typeof input.roomCode==='string' ? input.roomCode.trim().toUpperCase() : '';
+  if (!/^[ABCDEFGHJKLMNPQRSTUVWXYZ23456789]{6}$/.test(roomCode) || (roundId!=null && !accepted(roundId)) ||
+      !['vandal','captionist'].includes(character) || !['native','jersey','tailored'].includes(fit)) throw fault(400,'Choose a valid room, character and fit.');
+  if (roundId) {
+    const prior=await store.existing(roomCode,roundId);
+    if (prior) return jsonReply({work:prior});
+  }
+  const bundle=await source.readGameRound(roomCode);
+  const result=await verifyRound(bundle,roomCode,roundId);
+  const existing=await store.existing(result.battleId,result.roundId);
+  if (existing) return jsonReply({work:existing});
+  const now=clock();
+  await store.cleanup(now);
+  const entries=[];
+  // At most one image buffer is live at once, including an eight-seat room with full-size art.
+  for (const entry of result.ranking) entries.push(await archiveEntry(entry,result,bundle.players,source,store,now));
+  const mountedAt=clock();
+  const publishedAt=new Date(mountedAt).toISOString();
+  // Pin the observation before advancing the field. If the clock crosses a
+  // boundary while refreshing, the just-settled archive contains that interval.
+  if (refreshField) {
+    try { await refreshField(mountedAt); }
+    catch (error) { console.warn('Chamber field clock:',error.message); }
+  }
+  const record={
+    fieldRoundAtMount:null,character,fit,battleId:result.battleId,roundId:result.roundId,roundNumber:result.roundNumber,
+    settledAt:result.lockedAt,publishedAt,commitment:result.commitment,
+    resultType:result.resultType,prompt:result.prompt,kitId:result.kitId,entries
+  };
+  const saved=await store.mount(result.roomCode,record);
+  return jsonReply({work:saved.work},saved.inserted ? 201 : 200);
+}
+function serveImage(request,work,id,store) {
+  const entry=work.entries.find(e=>e.id===id);
+  if (!entry) throw fault(404,'This entry is not on the wall.');
+  const tag='"'+entry.imageSha256+'"';
+  const headers={'content-type':entry.imageType,'content-length':String(entry.imageBytes),
+    'cache-control':'private, max-age=31536000, immutable','etag':tag,'x-content-type-options':'nosniff'};
+  if (request.headers.get('if-none-match')===tag) return new Response(null,{status:304,headers:{etag:tag,'cache-control':headers['cache-control']}});
+  if (request.method==='HEAD') return new Response(null,{headers});
+  let index=0,remaining=entry.imageBytes;
+  const body=new ReadableStream({async pull(controller) {
+    const bytes=await store.imagePiece(entry.imageSha256,index++);
+    if (!bytes.byteLength || bytes.byteLength>remaining) throw new Error('Invalid chamber image data.');
+    controller.enqueue(bytes); remaining-=bytes.byteLength;
+    if (remaining===0) controller.close();
+  }});
+  return new Response(body,{headers});
+}
+export async function wallRequest(request,store,source,clock=Date.now,refreshField) {
+  try {
+    const url=new URL(request.url),route=url.pathname.match(/^\/api\/wall(?:\/([1-9]\d*)(?:\/art\/([a-zA-Z0-9_-]+))?)?$/);
+    if (!route) throw fault(404,'Unknown chamber wall route.');
+    if (request.method==='POST' && !route[1]) return await mountRequest(request,store,source,clock,refreshField);
+    if (request.method!=='GET' && !(request.method==='HEAD' && route[2])) throw fault(405,'Unsupported wall method.');
+    if (!route[1]) {
+      const before=Number(url.searchParams.get('before')??Number.MAX_SAFE_INTEGER);
+      if (!Number.isSafeInteger(before) || before<1) throw fault(400,'Invalid wall history cursor.');
+      const limit=12, works=await store.list(before,limit+1);
+      return jsonReply({works:works.slice(0,limit),more:works.length>limit});
+    }
+    const id=Number(route[1]);
+    const work=Number.isSafeInteger(id) && await store.work(id);
+    if (!work) throw fault(404,'This work is not on the wall.');
+    return route[2] ? serveImage(request,work,route[2],store) : jsonReply({work});
+  } catch (error) {
+    if (!error.wallStatus) console.warn('Chamber wall:',error.message);
+    return jsonReply({error:error.wallStatus ? error.message : 'The chamber records could not be reached. Try again shortly.'},error.wallStatus??503);
+  }
+}

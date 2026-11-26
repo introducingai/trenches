@@ -1,0 +1,79 @@
+import { fileTypes, notes, pages, contentType } from './assets.mjs';
+import { readingPage } from './reader.mjs';
+import http from 'node:http';
+import { DatabaseSync } from 'node:sqlite';
+import { mkdir, readFile } from 'node:fs/promises';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
+import { localStore } from './local-store.mjs';
+import { fieldRequest } from './api.mjs';
+import { localWallStore, wallRequest } from './wall.mjs';
+import { makeSurgerySource, surgeryStatus } from './surgery-source.mjs';
+
+const project = fileURLToPath(new URL('../',import.meta.url));
+const dataDir = process.env.TRENCHES_DATA_DIR || path.join(project,'.trenches');
+await mkdir(dataDir,{recursive:true});
+const database = new DatabaseSync(path.join(dataDir,'field.sqlite'));
+const store = localStore(database);
+const wall = localWallStore(database);
+const game = makeSurgerySource(process.env);
+const argv = process.argv.slice(2);
+const option = name => argv.includes(name) ? argv[argv.indexOf(name)+1] : undefined;
+const port = Number(option('--port') || process.env.PORT || 3000);
+const host = option('--hostname') || option('--host') || process.env.HOST || '127.0.0.1';
+const server = http.createServer(async (input, output) => {
+  try {
+    const target = new URL(input.url,'http://' + input.headers.host);
+    if (target.pathname.startsWith('/api/')) {
+      const chunks = [];
+      let size = 0;
+      for await (const piece of input) { size += piece.length; if (size > 2048) {output.writeHead(413).end(); return;} chunks.push(piece); }
+      const origin = input.headers.origin;
+      // Browser preview proxies can end TLS before this loopback-only Node listener.
+      if (origin && new URL(origin).host === target.host) target.protocol = new URL(origin).protocol;
+      const req = new Request(target, {method:input.method,headers:input.headers,body:chunks.length ? Buffer.concat(chunks) : undefined});
+      let result;
+      if (target.pathname === '/api/wall' || target.pathname.startsWith('/api/wall/')) {
+        const refreshField = at => fieldRequest(new Request(new URL('/api/state',req.url)),store,() => at);
+        result = await wallRequest(req,wall,game,Date.now,refreshField);
+      } else if (target.pathname === '/api/surgery/room') {
+        result = await surgeryStatus(req,game);
+      } else {
+        result = await fieldRequest(req,store);
+      }
+      output.writeHead(result.status,Object.fromEntries(result.headers));
+      output.end(Buffer.from(await result.arrayBuffer()));
+    } else {
+      if (!['GET','HEAD'].includes(input.method)) {output.writeHead(405).end();return;}
+      const publicPath = Object.hasOwn(pages,target.pathname) ? pages[target.pathname] : target.pathname;
+      const filename = publicPath.slice(1);
+      const type = fileTypes[path.extname(filename).slice(1)];
+      const note = Object.hasOwn(notes,publicPath) && notes[publicPath];
+      if (!note && (!/^[a-z0-9-]+\.[a-z]+$/.test(filename) || !type)) {
+        output.writeHead(404).end();return;
+      }
+      let body;
+      try {
+        body = await readFile(note ? path.join(project,note) : path.join(project,'web',filename));
+      } catch (error) {
+        if (error.code !== 'ENOENT') throw error;
+        output.writeHead(404).end();return;
+      }
+      if (note) body = readingPage(body.toString('utf8'));
+      output.writeHead(200,{'Content-Type':contentType(note ? 'text/html' : type),'Cache-Control':'no-cache'});
+      output.end(input.method === 'HEAD' ? undefined : body);
+    }
+  } catch (error) { console.error(error.message); output.writeHead(500).end('Field unavailable.'); }
+});
+let ticking = false;
+async function tick() {
+  if (ticking) return;
+  ticking = true;
+  try { await fieldRequest(new Request('http://localhost/api/state'),store); }
+  catch (error) { console.error('Field clock:',error.message); }
+  finally { ticking = false; }
+}
+await tick();
+const timer = setInterval(tick,10000);
+server.listen(port,host,() => console.log('Field rehearsal listening on ' + host + ':' + port));
+for (const signal of ['SIGTERM','SIGINT']) process.on(signal,()=>{clearInterval(timer);server.close(()=>database.close());});

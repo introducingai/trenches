@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540">
+  <path fill="#0b090c" d="M0 0h720v540H0z"/><path fill="#c6c1b9" d="M42 44h636v444H42z"/>
+  <path fill="#9f1d35" d="M42 44h636v35H42z"/><text x="62" y="67" fill="#fff" font-family="monospace" font-size="15">INTERNET EXPLORATION - protocol.local</text>
+  <path fill="#fff" d="M60 94h568v28H60z"/><text x="70" y="113" fill="#391722" font-family="monospace" font-size="13">http://corp.dao/liquidity/404</text>
+  <path fill="#090607" d="M60 144h594v320H60z"/>
+  <path fill="#e6384f" d="M60 159h190v18H60zm410 22h84v20h-84zM84 333h430v14H84zM306 237h322v17H306z"/>
+  <path fill="#ead8cc" d="M96 209h180v96H96z"/><text x="110" y="250" fill="#090607" font-family="monospace" font-size="16">NO SIGNAL</text>
+  <path fill="#47e3a6" d="M74 431h94v9H74z"/>
+</svg>

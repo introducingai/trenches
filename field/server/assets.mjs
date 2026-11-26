@@ -1,0 +1,24 @@
+export const fileTypes = Object.freeze({
+  html: 'text/html',
+  css: 'text/css',
+  mjs: 'text/javascript',
+  jpg: 'image/jpeg',
+  jpeg: 'image/jpeg'
+});
+
+export const notes = Object.freeze({
+  '/product': 'PRODUCT.md',
+  '/provenance': 'PROVENANCE.md',
+  '/materials': 'MATERIALS.md'
+});
+
+export const pages = Object.freeze({
+  '/': '/index.html',
+  '/atlas': '/atlas.html',
+  '/characters': '/characters.html',
+  '/surgery': '/surgery.html'
+});
+
+export function contentType(type) {
+  return type.startsWith('text/') ? type + '; charset=utf-8' : type;
+}

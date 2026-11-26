@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 190 160">
+  <path fill="#ead8cc" d="M8 8h174v145H8z"/><path fill="#391722" d="M8 8h174v27H8z"/>
+  <text x="17" y="26" fill="#fff" font-family="monospace" font-size="12">LOSS.xls</text>
+  <path stroke="#9f1d35" d="M20 48h150M20 70h150M20 92h150M20 114h150M55 44v92M105 44v92"/>
+  <path fill="#e6384f" d="M110 75h53v12H110zm-48 97h47v12H62z"/>
+  <text x="113" y="85" fill="#fff" font-family="monospace" font-size="9">-100%</text>
+</svg>

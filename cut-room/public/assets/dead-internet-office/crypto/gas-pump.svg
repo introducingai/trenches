@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 170 190">
+  <path fill="#e6384f" d="M26 25h91v143H26z"/><path fill="#391722" d="M34 36h75v55H34z"/><path fill="#47e3a6" d="M43 45h57v36H43z"/>
+  <text x="48" y="68" fill="#090607" font-family="monospace" font-size="15">999</text>
+  <path fill="#090607" d="M17 165h111v13H17zm99-125h22v57h-9V51h-13z"/>
+  <path fill="none" stroke="#090607" stroke-width="9" d="M137 92c24 4 24 20 15 29l-12 10"/>
+  <text x="45" y="117" fill="#fff" font-family="monospace" font-weight="bold" font-size="14">GAS</text>
+</svg>

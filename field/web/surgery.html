@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#181715">
+  <meta name="description" content="Play the original Meme Surgery game and bring the winning composition back to the chamber wall.">
+  <title>Meme Surgery — The Trenches</title>
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/surgery.css">
+<link rel="stylesheet" href="/universe.css">
+</head>
+<body>
+  <a class="skip" href="#surgery-main">Skip to the game</a>
+  <div class="universe-bar"><div class="universe-inner"><a class="universe-brand" href="/"><span class="universe-mark" aria-hidden="true"></span>The Trenches</a><nav class="universe-links" aria-label="The Trenches"><a href="/">Field</a><a href="/surgery" aria-current="page">Cut Room</a><a href="/characters">Characters</a><a href="/atlas">Field atlas</a><a href="/#archive">Archive</a></nav><span class="universe-credit">A work by Mr G</span></div></div>
+  <div class="page">
+    
+    <main id="surgery-main" class="surgery-page">
+      <div class="surgery-heading"><h1>The Cut Room</h1><p>Meme Surgery, played by the residents of The Trenches. Build a collage from the shared kit. The room votes blind.</p></div>
+      <div class="surgery-spread">
+        <figure class="surgery-study">
+          <img id="selected-image" src="/characters-v1.jpg" width="800" height="800" alt="Vandal in the native fit">
+          <figcaption><span id="study-label">Vandal · Native fit</span><a id="change-study" href="/characters">Change study</a></figcaption>
+        </figure>
+        <div class="surgery-controls">
+          <section class="surgery-launch" aria-labelledby="launch-heading">
+            <h2 id="launch-heading">Play the original</h2>
+            <p>Open the original studio in a second tab. Choose your player name and create a free room. Invited players need access to the private studio. Your selected study travels with the finished work.</p>
+            <a id="launch-game" class="surgery-primary" href="https://meme-surgery-workflow.z3c4.chatgpt.site/create" target="_blank" rel="noopener noreferrer">Create a room</a>
+            <a id="join-game" class="surgery-secondary" href="https://meme-surgery-workflow.z3c4.chatgpt.site/join" target="_blank" rel="noopener noreferrer">Join a room</a>
+          </section>
+          <section id="commission" class="surgery-commission" aria-labelledby="commission-heading">
+            <h2 id="commission-heading">Send a round to the wall</h2>
+            <div id="form-panel">
+              <p>Paste the room invite or code here. Return after voting and before the rematch. The chamber hangs the winning work with its original credits and your selected study.</p>
+              <form id="room-form">
+                <label for="room-code">Room invite or code</label>
+                <div class="room-input"><input id="room-code" type="text" placeholder="Six-character code or link" required maxlength="700" autocomplete="off" autocapitalize="characters" spellcheck="false"><button id="track-room" type="submit">Track round</button></div>
+              </form>
+            </div>
+            <div id="tracked-panel" hidden>
+              <p id="round-label"></p>
+              <p id="track-status" role="status"></p>
+              <div class="tracking-actions">
+                <a id="open-room" class="surgery-secondary" target="_blank" rel="noopener noreferrer">Open tracked room</a>
+                <a id="visit-wall" class="surgery-primary" href="/#chamber-wall" hidden>See it in the chamber</a>
+                <button id="refresh-room" type="button">Check result</button>
+                <button id="forget-room" type="button">Stop tracking</button>
+              </div>
+            </div>
+            <p id="room-error" class="room-error" role="status" hidden></p>
+          </section>
+        </div>
+      </div>
+      <noscript>JavaScript is needed to track a round. You can still open the original game above.</noscript>
+    </main>
+  </div>
+  <script type="module" src="/surgery.mjs"></script>
+</body>
+</html>

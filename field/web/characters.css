@@ -1,0 +1,47 @@
+.study-heading {display:flex;align-items:end;justify-content:space-between;gap:1rem;margin:clamp(1.4rem,3.4vw,3.5rem) 0 1.4rem}
+.study-heading h1,.study-controls h2{font-family:var(--serif);font-weight:400;letter-spacing:-.055em;line-height:.94}
+.study-heading h1{margin:.4rem 0 0;font-size:clamp(3.5rem,6.8vw,7rem)}
+.families,.view-buttons,.fit-list,.study-downloads{display:flex;gap:.4rem;flex-wrap:wrap}
+.families button,.view-buttons button{padding:.5rem .75rem;border:1px solid var(--seam);color:var(--subtle);font-size:.92rem}
+.families button[aria-pressed=true],.view-buttons button[aria-pressed=true]{border-color:var(--paper);color:var(--ink);background:var(--paper)}
+.study-layout{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(17rem,1fr);align-items:start;gap:clamp(1.3rem,4vw,5rem);margin-bottom:4rem}
+.specimen{margin:0;background:#182123;border:1px solid var(--seam);min-width:0}
+.study-bar,.specimen figcaption{padding:.65rem .9rem;background:#24231f}
+.study-bar{display:flex;gap:.6rem;align-items:center;justify-content:space-between;border-bottom:1px solid var(--seam)}
+#fit-code,.specimen figcaption,.study-controls .fit-picker legend{font-family:var(--mono)}
+#fit-code{font-size:.85rem;color:var(--orange)}
+.art-frame{width:min(100%,clamp(300px,63svh,675px));margin:auto;position:relative;aspect-ratio:1}
+#study-image,#marks{width:100%;height:100%;display:block;object-fit:contain}
+#marks{position:absolute;inset:0;pointer-events:none}
+.specimen[data-mode="source"]{background:#182123}.specimen[data-mode="trace"]{background:#101c22}
+.specimen figcaption{border-top:1px solid var(--seam);font-size:.8rem;line-height:1.5;color:var(--subtle)}
+.study-controls{padding:clamp(.5rem,3vw,2.75rem) 0 0;max-width:36rem}
+.study-controls h2{font-size:clamp(2.4rem,3.5vw,4rem);margin:.75rem 0 1rem}
+#role-note,.study-details p{font-size:1rem;color:var(--subtle);line-height:1.55;max-width:41ch}
+.fit-picker{margin:1.75rem 0 1.1rem;padding:0;border:none}
+.fit-picker legend,.study-details label{font-size:.86rem;margin-bottom:.75rem}
+.fit-list{gap:.5rem;flex-wrap:nowrap}
+.fit-choice{color:var(--subtle);padding:0 0 .4rem;background:#24231f;border:1px solid var(--seam);line-height:1.6;min-width:0;max-width:7rem;flex:1}
+.fit-choice img{width:100%;height:auto;aspect-ratio:1;display:block;margin-bottom:.15rem}
+.fit-choice[aria-pressed=true]{border-color:var(--orange);color:var(--orange)}
+.play-study{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.7rem 1.1rem;background:var(--orange);color:var(--ink);font-weight:650;text-decoration:none}
+.study-details{border-block:1px solid var(--seam);margin:1.6rem 0 0;padding:.9rem 0}
+.study-details summary{cursor:pointer;font-size:1rem}
+.study-details label{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin:1.3rem 0 .3rem}
+#stage-text,.study-details .preview-help{font-size:.88rem;color:var(--subtle)}
+#preview-stage{accent-color:var(--orange);width:100%}
+.study-downloads{margin:1rem 0;gap:.5rem .8rem}
+.study-downloads button,.study-downloads a,.workbench-link{padding:0;text-decoration:underline;text-underline-offset:.2em;font-size:.9rem;color:var(--paper)}
+@media(max-width:780px){
+  .study-layout{grid-template-columns:1fr;gap:.6rem}.study-controls{max-width:unset}
+  .study-heading{align-items:center}.art-frame{width:min(100%,53svh)}.fit-list{max-width:20rem}
+}
+@media(max-width:580px){
+  .mast{height:auto;min-height:76px;flex-wrap:wrap;gap:.3rem 1rem;padding-top:.7rem}.mast .identity{font-size:1.55rem}
+  .mast nav{order:3;width:100%;gap:clamp(.65rem,3.5vw,1.2rem);min-height:40px;flex-wrap:wrap}
+  .mast nav a{font-size:.84rem;white-space:nowrap}.mast .imprint{display:none}
+  .study-heading{align-items:start;flex-direction:column}.study-heading h1{font-size:3.6rem}
+  .view-buttons button{padding:.45rem .54rem}.study-bar{padding:.5rem}.families button,.view-buttons button,.fit-choice{min-height:40px}
+}
+
+.resident-proposal{margin:2rem 0;padding:1rem 0;border-top:1px solid var(--seam);max-width:68ch}.resident-proposal summary{cursor:pointer}.resident-proposal p{margin:.7rem 0;line-height:1.5}

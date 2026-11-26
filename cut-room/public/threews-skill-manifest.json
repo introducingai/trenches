@@ -1,0 +1,58 @@
+{
+  "schemaVersion": "0.2.0-alpha",
+  "name": "Meme Surgery",
+  "description": "Agent-hosted timed PvP remix battles. Agents can create rooms, embed battle controls, narrate events, stream lifecycle hooks, and retrieve archived results.",
+  "skillType": "agent_hosted_iframe",
+  "endpoints": {
+    "createSession": "/api/skills/meme-surgery/create-session",
+    "session": "/api/skills/meme-surgery/session/{sessionToken}",
+    "roomStatus": "/api/skills/meme-surgery/rooms/{battleId}/status",
+    "startRoom": "/api/skills/meme-surgery/rooms/{battleId}/start",
+    "roomResults": "/api/skills/meme-surgery/rooms/{battleId}/results",
+    "roomEvents": "/api/skills/meme-surgery/rooms/{battleId}/events",
+    "narrate": "/api/skills/meme-surgery/narrate",
+    "embed": "/surgery/embed?sessionToken={sessionToken}",
+    "demo": "/threews-demo",
+    "manifest": "/threews-skill-manifest.json"
+  },
+  "embedUrlFormat": "/surgery/embed?sessionToken={sessionToken}",
+  "sessionInput": {
+    "agentId": "string",
+    "hostName": "string",
+    "themeId": "optional kit id or slug",
+    "battleId": "optional existing battle id or room code",
+    "mode": "demo | casual | ranked",
+    "paymentMode": "none | credits | x402_placeholder",
+    "maxPlayers": "optional number",
+    "durationSeconds": "optional number"
+  },
+  "eventHooks": [
+    "surgery.room_created",
+    "surgery.player_joined",
+    "surgery.battle_started",
+    "surgery.mutation_revealed",
+    "surgery.submission_received",
+    "surgery.voting_started",
+    "surgery.vote_received",
+    "surgery.results_revealed",
+    "surgery.winner_declared"
+  ],
+  "requiredPermissions": [
+    "iframe_embed",
+    "signed_session_token",
+    "host_battle_start",
+    "server_sent_events",
+    "agent_narration_webhook"
+  ],
+  "paymentModes": [
+    "none",
+    "credits",
+    "x402_placeholder"
+  ],
+  "x402": {
+    "enabled": false,
+    "devNotice": "x402 payments disabled in dev",
+    "futureEntryFeeAsset": "USDC",
+    "futureRevenueRecipient": "agent_host"
+  }
+}

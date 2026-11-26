@@ -1,0 +1,31 @@
+.surgery-page{max-width:74rem;margin:0 auto;padding-bottom:3rem}
+.surgery-heading{margin:clamp(1.7rem,5vw,4.2rem) 0 1.5rem;border-bottom:1px solid var(--seam);padding-bottom:1.4rem}
+.surgery-heading h1{font:normal clamp(3.1rem,7vw,6.6rem)/.98 var(--serif);letter-spacing:-.06em;margin:0}
+.surgery-heading p,.surgery-controls p{color:var(--subtle);line-height:1.55}
+.surgery-heading p{margin:.8rem 0 0;font-size:1.03rem}
+.surgery-spread{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.12fr);gap:clamp(1.5rem,5vw,4.8rem);align-items:start}
+.surgery-study{margin:0;min-width:0}
+.surgery-study img{display:block;width:100%;height:auto;max-height:57vh;object-fit:contain;background:#292923}
+.surgery-study figcaption{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--seam);font-size:.92rem}
+.surgery-controls h2{font:normal clamp(1.65rem,3vw,2.45rem)/1.1 var(--serif);letter-spacing:-.035em;margin:.3rem 0 .65rem}
+.surgery-controls p{margin:.65rem 0 1.2rem;max-width:47ch}
+.surgery-launch{padding-bottom:1.6rem;border-bottom:1px solid var(--seam)}
+.surgery-commission{margin-top:1.5rem}
+.surgery-page a,.surgery-page button{touch-action:manipulation}
+.surgery-controls a,.surgery-controls button,.surgery-study a{color:var(--orange);text-underline-offset:3px}
+.surgery-controls button{font:inherit;cursor:pointer}
+.surgery-controls .surgery-primary,.room-input button{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1rem;border:1px solid var(--paper);background:var(--paper);color:var(--ink);border-radius:2px;text-decoration:none;font-weight:600}
+.surgery-controls .surgery-secondary{display:inline-flex;align-items:center;min-height:44px;margin-left:.8rem}
+#room-form label{display:block;font-size:.9rem;color:var(--paper);margin-bottom:.4rem}
+.room-input{display:flex;gap:.55rem;flex-wrap:wrap}
+.room-input input{width:100%;flex:1 1 13.5rem;min-width:0;min-height:45px;padding:.65rem .75rem;color:var(--paper);background:var(--surface);border:1px solid var(--seam);border-radius:2px}
+.room-input input::placeholder{color:var(--subtle)}
+.room-input button{flex:0 0 auto;white-space:nowrap}
+.tracking-actions{display:flex;gap:.35rem 1.05rem;align-items:center;flex-wrap:wrap}
+.tracking-actions .surgery-secondary{margin-left:0}
+.tracking-actions button{min-height:42px;background:transparent;border:0;padding:0;text-decoration:underline}
+#round-label{font:normal 1rem/1.5 var(--mono);color:var(--paper);margin-bottom:0}
+#track-status,#room-error{margin-top:.55rem}
+#room-error{color:var(--orange)}
+.surgery-controls button:disabled{opacity:.6;cursor:wait}
+@media(max-width:660px){.surgery-spread{display:flex;flex-direction:column;gap:1.4rem}.surgery-study{align-items:center;display:flex;gap:1rem;width:100%;border-bottom:1px solid var(--seam);padding-bottom:1.05rem}.surgery-study img{width:100px;height:100px}.surgery-study figcaption{flex-direction:column;justify-content:center;gap:.3rem;border-bottom:0}.surgery-controls{width:100%}.surgery-heading{margin-bottom:1rem}.surgery-page{padding-bottom:2rem}}

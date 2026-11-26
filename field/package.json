@@ -1,0 +1,14 @@
+{
+  "name": "the-trenches-field-rehearsal",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "engines": {"node": ">=22.13"},
+  "scripts": {
+    "start": "node server/index.mjs",
+    "dev": "node server/index.mjs",
+    "check": "node scripts/check.mjs",
+    "test": "node --test engine.test.mjs server/*.test.mjs scripts/test-relief-mesh.mjs",
+    "build": "node scripts/build.mjs"
+  }
+}

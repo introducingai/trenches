@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540">
+  <path fill="#073133" d="M0 0h720v508H0z"/><path fill="#bdb9b1" d="M0 508h720v32H0z"/>
+  <path fill="#fff" d="M18 22h44v33H18z"/><path fill="#ffc857" d="M18 20h23v8H18z"/>
+  <text x="14" y="72" fill="#fff" font-family="monospace" font-size="12">REPORTS</text>
+  <path fill="#fff" d="M18 98h44v33H18z"/><path fill="#ffc857" d="M18 96h23v8H18z"/>
+  <text x="14" y="148" fill="#fff" font-family="monospace" font-size="12">DAO_FILES</text>
+  <path fill="#fff" d="M18 174h44v33H18z"/><path fill="#ffc857" d="M18 172h23v8H18z"/>
+  <text x="15" y="224" fill="#fff" font-family="monospace" font-size="12">TRASH</text>
+  <path fill="#92918b" d="M10 513h86v22H10z"/><text x="26" y="528" fill="#090607" font-family="monospace" font-weight="bold" font-size="13">START</text>
+  <text x="598" y="528" fill="#090607" font-family="monospace" font-size="12">03:33 PM</text>
+</svg>

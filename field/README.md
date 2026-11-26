@@ -1,0 +1,29 @@
+# The Trenches · Field Rehearsal
+
+One persistent shared bend. Four simulated residents perform successive three-choice remixes; a visitor can join one entry in the same scoring pool. Each winning edit changes the next scene. The roster governs tempo and the halfway mutation.
+
+## The sculpture
+
+The live gallery opens on a perspective view of a modeled stone relief. Its channel follows the archival line, and its four recessed chambers host the resident props. Orbit and zoom to inspect the slab, enter the cut to follow the floor, or select a resident to read the current chamber. The field print and archival trace provide two alternate readings. The gallery uses WebGL when available. A software renderer draws the same geometry and provides the same camera controls when WebGL is unavailable. The illustrated field remains selectable separately. The renderer loads its two stone textures from this site. Sources are in [the material record](MATERIALS.md).
+
+## From character study to chamber wall
+
+Open `/characters` for the six original Captionist and Vandal fits. Their portraits, structural drawings, 512-point traces and recipe exports come from CSC-1 Production Pilot 02. Its stage marks preview local cosmetic changes. The selected fit accompanies a commission, and Meme Surgery retains its own player names and scoring.
+
+The `/surgery` gateway opens the original private v41 studio. Track a room invite or code and return once voting finishes, before starting a rematch. The gateway pins the round and fit. The Worker reads the fixed original game's frozen result, verifies its receipt, and archives the submitted images in D1. Joint winners share the frame in Dr. Graft's chamber. The inspection view retains the other submissions, artist credits and medals. A permanent record can be opened at `/#chamber-wall/{workId}`. The gallery can be read after the original room moves on.
+
+The native game remains on its original host. Hosted result verification uses the server-only `MEME_SURGERY_SERVICE_TOKEN` for that private Site. Set the same variable in a trusted local process to test a live import. Existing wall records and local test cases can be read without it. The original source revision for this integration is `6f4dfebe2eb659f13f859821a1b268cee01cf5b2`.
+
+The five plates in `/atlas` present the exact map crop, three comparative photographs and the artist's studio reference. Dr. Graft's chamber links directly to the Wytschaete interior.
+
+## Run this studio
+
+Use Node 22.13 or newer. Run `npm start` and open `http://127.0.0.1:3000`. No package installation is needed. The local server stores the checkpoint and indexed round archive in `.trenches/field.sqlite`. Set `TRENCHES_DATA_DIR` to override the durable directory. The local clock settles rounds even without a browser. Treat this as a single-owner studio; keep the server bound to loopback when running privately.
+
+## Hosted clock
+
+The private Worker stores one shared checkpoint and one entry per settled round in D1. Its clock uses absolute deadlines. After inactivity, the next request materializes overdue rounds deterministically, in bounded batches. The hosted pilot has no perpetual background process. Refreshes and concurrent tabs cannot duplicate a settlement. A resident paused for the next round finishes its current turn; if nobody remains, the clock rests until the next activation.
+
+## Verify
+
+Run `node --check server/index.mjs`, `npm run check`, `npm test`, and `npm run build`. The Worker and local server share the same engine and API. The field database and its human inputs are offchain. The four pilot pairs are simulated. See [the product brief](PRODUCT.md) for the mint design and playtest plan, and [the source record](PROVENANCE.md) for how to interpret the drawing.

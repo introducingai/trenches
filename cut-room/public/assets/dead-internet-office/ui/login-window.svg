@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 250 185">
+  <path fill="#c7c2ba" d="M4 4h242v177H4z"/><path fill="#9f1d35" d="M8 8h234v28H8z"/>
+  <text x="18" y="27" fill="#fff" font-family="monospace" font-size="13">DAO NETWORK LOGIN</text>
+  <text x="22" y="70" fill="#090607" font-family="monospace" font-size="12">MEMBER:</text><path fill="#fff" stroke="#555" d="M93 55h129v22H93z"/>
+  <text x="22" y="104" fill="#090607" font-family="monospace" font-size="12">SEED:</text><path fill="#fff" stroke="#555" d="M93 89h129v22H93z"/>
+  <path fill="#eee" stroke="#555" d="M103 134h69v27h-69z"/><text x="119" y="152" fill="#090607" font-family="monospace" font-size="12">ENTER</text>
+</svg>

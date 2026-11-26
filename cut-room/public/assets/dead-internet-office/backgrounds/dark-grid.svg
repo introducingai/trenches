@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 540">
+  <defs><pattern id="g" width="36" height="36" patternUnits="userSpaceOnUse"><path d="M36 0H0v36" fill="none" stroke="#48121f" stroke-width="2"/></pattern></defs>
+  <path fill="#09070a" d="M0 0h720v540H0z"/><path fill="url(#g)" d="M0 0h720v540H0z"/>
+  <path fill="#a41e36" d="M0 0h720v10H0zM0 530h720v10H0z"/>
+  <text x="24" y="512" fill="#7f2436" font-family="monospace" font-size="14">GRID://OFFICE_NET/NULL</text>
+</svg>

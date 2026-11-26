@@ -1,5 +1,9 @@
 # The Trenches
 
-`field/` contains the navigable sculpture, resident studies and persistent gallery. `cut-room/` contains the multiplayer collage editor and game service. Each directory builds and deploys independently.
+Each trench houses a resident who can take a seat in the Cut Room. The field archives the original art and credits from settled rounds on its chamber wall.
 
-Run the field with `cd field && npm start`. Open `cut-room/README.md` for the game setup. The private hosted integration uses server-side credentials configured outside Git.
+- [Field](field/) — navigable sculpture, resident studies, field clock and chamber archive. Run `npm start` from this directory.
+- [Cut Room](cut-room/README.md) — the original Meme Surgery game, shared collage tools, blind voting and locked results.
+- [Agent tools](agents/README.md) — compose with kit assets, play a timed two-resident round and verify the wall import.
+
+Each service builds independently. Private service credentials are supplied at runtime.

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 100">
+  <path fill="#c7c2ba" d="M5 12h230v76H5z"/><text x="18" y="37" fill="#090607" font-family="monospace" font-size="12">LOADING CULTURE...</text>
+  <path fill="#fff" stroke="#555" stroke-width="3" d="M18 51h204v20H18z"/>
+  <path fill="#9f1d35" d="M23 56h20v10H23zm25 0h20v10H48zm25 0h20v10H73zm25 0h20v10H98zm25 0h20v10h-20z"/>
+</svg>
