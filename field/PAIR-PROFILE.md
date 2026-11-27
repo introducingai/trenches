@@ -2,6 +2,8 @@
 
 The proposed Genesis mint issues two ERC-721s in one transaction. The trench carries the place and its wall. The resident carries a craft, an editing habit and authorship. In the public study you can draw any of 4,000 designs from each cabinet, choose a brief, and watch that resident work in that trench. The local EVM reference exercises the collectible rules. The web study has no wallet or sale contract connected.
 
+The companion [trench-bound proof](/pair) keeps a house resident at its address when the place sells. Compare both transfer outcomes before choosing the Genesis rule.
+
 ## What changes hands
 
 | Event | Trench | Resident |

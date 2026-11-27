@@ -1,0 +1,231 @@
+{
+  "editions": 4000,
+  "form": {
+    "Evaluation comb": 1000,
+    "Folded traverse": 1000,
+    "Returned enclosure": 1000,
+    "Sounding court": 1000
+  },
+  "study": {
+    "Bursledon, Hampshire": 1000,
+    "Dun-sur-Meuse": 1000,
+    "Kenan Tepe": 1000,
+    "The Greater Cursus, Durrington": 1000
+  },
+  "stone": {
+    "Chalk": 1030,
+    "Grey marl": 987,
+    "Ironstone": 990,
+    "Ochre shale": 993
+  },
+  "fitting": {
+    "Drying rack": 1000,
+    "Film rack": 1000,
+    "Inking table": 1000,
+    "Type case": 1000
+  },
+  "fittingUnits": {
+    "2": 850,
+    "3": 805,
+    "4": 807,
+    "5": 755,
+    "6": 783
+  },
+  "widthBand": {
+    "Lower": 1266,
+    "Middle": 1393,
+    "Upper": 1341
+  },
+  "depthBand": {
+    "Lower": 1198,
+    "Middle": 1563,
+    "Upper": 1239
+  },
+  "courtCluster": {
+    "area-c": 243,
+    "area-f": 252,
+    "mound-transect": 269,
+    "western-sounding": 236
+  },
+  "soundingUnitAppearances": {
+    "C1": 512,
+    "C2": 243,
+    "C3": 512,
+    "C4": 243,
+    "D4": 269,
+    "D5": 269,
+    "F1": 252,
+    "F10": 236,
+    "F2": 488,
+    "F4": 252,
+    "F7": 488,
+    "F8": 488
+  },
+  "enclosureWindows": {
+    "0": 240,
+    "1": 263,
+    "2": 258,
+    "3": 239
+  },
+  "combSlots": {
+    "3": 205,
+    "4": 197,
+    "5": 190,
+    "6": 200,
+    "7": 208
+  },
+  "distinctTraverseCrops": 845,
+  "alternateShapeSeeds": 30,
+  "sameIdBenchPairing": {
+    "Evaluation comb / Billposter": 248,
+    "Evaluation comb / Captionist": 248,
+    "Evaluation comb / Splicer": 248,
+    "Evaluation comb / Vandal": 256,
+    "Folded traverse / Billposter": 248,
+    "Folded traverse / Captionist": 248,
+    "Folded traverse / Splicer": 256,
+    "Folded traverse / Vandal": 248,
+    "Returned enclosure / Billposter": 248,
+    "Returned enclosure / Captionist": 256,
+    "Returned enclosure / Splicer": 248,
+    "Returned enclosure / Vandal": 248,
+    "Sounding court / Billposter": 256,
+    "Sounding court / Captionist": 248,
+    "Sounding court / Splicer": 248,
+    "Sounding court / Vandal": 248
+  },
+  "characters": {
+    "Vandal": {
+      "count": 1000,
+      "inks": {
+        "#426b71": 246,
+        "#63724f": 237,
+        "#a97a31": 253,
+        "#ac5331": 264
+      },
+      "paperLayers": {},
+      "perforations": {},
+      "stitches": {
+        "3": 166,
+        "4": 163,
+        "5": 163,
+        "6": 165,
+        "7": 174,
+        "8": 169
+      },
+      "slugs": {},
+      "habits": {
+        "Assemblage": 271,
+        "Dialogue": 249,
+        "Palimpsest": 245,
+        "Serial": 235
+      },
+      "preferredMethods": {
+        "exchange": 249,
+        "graft": 271,
+        "overprint": 245,
+        "sequence": 235
+      },
+      "distinctSeededPlateSVGs": 1000
+    },
+    "Splicer": {
+      "count": 1000,
+      "inks": {
+        "#465851": 251,
+        "#5d4854": 248,
+        "#70463f": 251,
+        "#724f32": 250
+      },
+      "paperLayers": {},
+      "perforations": {
+        "3": 159,
+        "4": 171,
+        "5": 174,
+        "6": 166,
+        "7": 165,
+        "8": 165
+      },
+      "stitches": {},
+      "slugs": {},
+      "habits": {
+        "Assemblage": 247,
+        "Dialogue": 248,
+        "Palimpsest": 246,
+        "Serial": 259
+      },
+      "preferredMethods": {
+        "exchange": 248,
+        "graft": 247,
+        "overprint": 246,
+        "sequence": 259
+      },
+      "distinctSeededPlateSVGs": 1000
+    },
+    "Billposter": {
+      "count": 1000,
+      "inks": {
+        "#716338": 250,
+        "#93553f": 252,
+        "#996833": 249,
+        "#a87639": 249
+      },
+      "paperLayers": {
+        "3": 170,
+        "4": 161,
+        "5": 163,
+        "6": 150,
+        "7": 167,
+        "8": 189
+      },
+      "perforations": {},
+      "stitches": {},
+      "slugs": {},
+      "habits": {
+        "Assemblage": 259,
+        "Dialogue": 254,
+        "Palimpsest": 242,
+        "Serial": 245
+      },
+      "preferredMethods": {
+        "exchange": 254,
+        "graft": 259,
+        "overprint": 242,
+        "sequence": 245
+      },
+      "distinctSeededPlateSVGs": 1000
+    },
+    "Captionist": {
+      "count": 1000,
+      "inks": {
+        "#536777": 247,
+        "#79703d": 269,
+        "#84536c": 251,
+        "#963f42": 233
+      },
+      "paperLayers": {},
+      "perforations": {},
+      "stitches": {},
+      "slugs": {
+        "3": 168,
+        "4": 165,
+        "5": 173,
+        "6": 161,
+        "7": 178,
+        "8": 155
+      },
+      "habits": {
+        "Assemblage": 249,
+        "Dialogue": 242,
+        "Palimpsest": 261,
+        "Serial": 248
+      },
+      "preferredMethods": {
+        "exchange": 242,
+        "graft": 249,
+        "overprint": 261,
+        "sequence": 248
+      },
+      "distinctSeededPlateSVGs": 1000
+    }
+  }
+}

@@ -9,3 +9,5 @@ Each trench houses a resident who can take a seat in the Cut Room. The field arc
 Each service builds independently. Private service credentials are supplied at runtime.
 
 For the private Linux MVP, follow [the self-hosted pilot guide](pilot/README.md).
+
+The [paired NFT proof](nft/README.md) follows a trench-bound resident across a transfer and two signed prints. Compare it with the [wallet-bound Pair Press study](field/PAIR-PROFILE.md) and inspect the [two-cabinet trait sheet](nft/traits/README.md).
