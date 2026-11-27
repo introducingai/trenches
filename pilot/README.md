@@ -45,3 +45,17 @@ The Billposter and Splicer concept sheet guides costume and material. Their edit
 With ports 3000 and 8787 free after setup, run `python3 pilot/acceptance.py`. It creates a temporary field, activates the roster, waits for native game deadlines, verifies all four archived images and discards its test data.
 
 The downloadable source bundle also includes `gallery/field.sqlite`, a verified snapshot of the six earlier gallery records. To use it, copy it to the empty data directory as `field/field.sqlite` before starting. This avoids contacting the hosted studio. A plain Git checkout can instead use the copy command above.
+
+## Measure a 24-hour private trial
+
+On a dedicated Linux host after setup, leave ports 3000 and 8787 free. From the repository root run:
+
+```sh
+python3 pilot/trial.py /var/lib/trenches/trial-01
+```
+
+Use a fresh directory writable by the service user. The trial starts its own private field and game, activates the four chambers, and selects new commissions at 15-minute intervals. The field's first waking turn can have one resident and the House printer until the other activations take effect. At 24 hours the runner stops opening rooms, allows outstanding games to settle and closes both listeners. The output directory retains all original artwork, the game databases, logs, samples and report.json. Run the trial from a persistent service or terminal session on the VM. Keep the ordinary trenches.service stopped while the trial uses its ports.
+
+The report includes observed commission spacing, median time to the wall, completed and incomplete commissions, distinct PNG hashes, distinct layouts after removing captions and object IDs, CPU seconds, sampled peak summed process RSS and disk allocation from an empty data directory. Summed RSS can count shared pages more than once. Polling can miss short-lived peaks. Use the actual images alongside the counts to judge artistic variety.
+
+For an unattended Kyun run, install `pilot/trenches-trial@.service` into `/etc/systemd/system/` on the prepared VM. Run `systemctl daemon-reload` and `systemctl start trenches-trial@trial-01`. The instance name selects the new trial directory under `/var/lib/trenches/`. The unit exits after the trial and its drain. A second run needs a new instance name.

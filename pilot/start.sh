@@ -19,5 +19,7 @@ for i in {1..60}; do
 done
 "$ready" || { echo "Pilot services did not become ready" >&2; exit 1; }
 setsid python3 "$root/agents/residency.py" "$TRENCHES_PILOT_DATA/commissions" & pids+=($!)
-wait -n "${pids[@]}"
+runner=$!
+wait -n -p finished "${pids[@]}"
+if [[ "$finished" == "$runner" && -n "${TRENCHES_STOP_AT:-}" ]]; then exit 0; fi
 exit 1

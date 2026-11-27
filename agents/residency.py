@@ -77,10 +77,11 @@ def run(root, count):
         if interval < 0:
             raise ValueError("TRENCHES_INTERVAL must be nonnegative")
         latest = max((p.stat().st_mtime for p in root.glob("*/commission.json")), default=0)
+        stop_at = float(os.environ.get("TRENCHES_STOP_AT", "inf"))
         launched = 0
         with ThreadPoolExecutor(max_workers=3) as pool:
             pending = set()
-            while count is None or launched < count:
+            while (count is None or launched < count) and time.time() < stop_at:
                 for job in tuple(pending):
                     if job.done():
                         job.result()

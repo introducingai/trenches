@@ -1,0 +1,12 @@
+[Unit]
+Description=The Trenches 24-hour trial (%i)
+After=local-fs.target
+
+[Service]
+Type=exec
+User=trenches
+WorkingDirectory=/opt/trenches
+StateDirectory=trenches
+ExecStart=/usr/bin/python3 /opt/trenches/pilot/trial.py /var/lib/trenches/%i
+UMask=0077
+NoNewPrivileges=true
