@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
 import solc from 'solc';
 import ganache from 'ganache';
 import {AbiCoder,BrowserProvider,Contract,ContractFactory,Wallet,TypedDataEncoder,id,keccak256} from 'ethers';
@@ -66,6 +67,9 @@ test('CSC Trenches local EVM profile',async t=>{
      pairs.push({trench,resident});all[0].add(trench);all[1].add(resident);
      for(const [c,key,partner,plate] of [[p,trench,resident,trenchPlate(trench)],[r,resident,trench,residentPlate(resident)]]){
        const meta=await uri(c,key);
+       const html=Buffer.from(meta.animation_url.split(',')[1],'base64').toString();
+       assert.ok(meta.animation_url.startsWith('data:text/html;base64,'));
+       assert.ok(html.includes('type="checkbox"') && html.includes(meta.image));
        assert.equal(meta.image,record(plate).image);assert.deepEqual(meta.properties,plate.properties);
        assert.deepEqual(meta.attributes.slice(0,-2),plate.attributes);assert.equal(meta.origin_partner,partner);
        assert.equal(await c.ownerOf(key),a);assert.equal(await c.originPartner(key),BigInt(partner));
@@ -120,12 +124,49 @@ test('CSC Trenches local EVM profile',async t=>{
    await assert.rejects(p.hang.staticCall(...args(old,oldSig)));
    await ok(p.vacate(trench));assert.equal(await p.occupant(trench),0n);
  });
- await t.test('a spectator can transfer study Supply and sponsor a brief, independently of NFT ownership',async()=>{
-   const supply=await deploy('SupplyStudy','SupplyStudy');
-   const s=supply.connect(guest),fee=await s.FEE();await ok(s.claimStudyCredits());
-   await assert.rejects(s.claimStudyCredits.staticCall());await assert.rejects(s.sponsor.staticCall(3));
-   await ok(s.transfer(b,fee));await ok(s.sponsor(1));await ok(supply.connect(bob).sponsor(1));
-   assert.equal(await s.commissions(1),2n);assert.equal(await s.totalSupply(),fee);
-   assert.equal(await p.balanceOf(await guest.getAddress()),0n);
+ await t.test('holders can end a posting by their own token ID, and an archived PNG verifies against its signed receipt',async()=>{
+   const pairUp=async()=>{await ok(p.connect(bob).invite(trench,resident));await ok(p.accept(trench,resident));};
+   await pairUp();
+   await assert.rejects(p.connect(guest).evictResident.staticCall(trench));
+   await assert.rejects(p.connect(bob).vacateTrench.staticCall(resident));
+   const evicted=await ok(p.connect(bob).evictResident(trench));
+   assert.equal(evicted.logs.filter(l=>l.topics[0]===id('MetadataUpdate(uint256)')).length,2);
+   await pairUp();await ok(p.vacateTrench(resident));
+   assert.equal(await p.postedAt(resident),0n);await pairUp();
+   const image=fs.readFileSync('../web/site-print-1.png');
+   const hash=bytes=>'0x'+createHash('sha256').update(bytes).digest('hex');
+   const contentHash=hash(image),otherHash=hash(image.subarray(1));
+   const domain={name:'The Trenches Pair Study',version:'1',chainId:31337,verifyingContract:pAddr};
+   const typed={HangWithContentHash:[...types.Hang,{name:'contentHash',type:'bytes32'}]};
+   const mark={trench,resident,previous:await p.head(trench),nonce:await p.nonces(trench),deadline:BigInt((await provider.getBlock('latest')).timestamp)+3600n,cells:'0xaa55aa55aa55aa55',ink:3,contentHash};
+   const sig=await walletB.signTypedData(domain,typed,mark);
+   const args=[trench,mark.previous,mark.nonce,mark.deadline,mark.cells,mark.ink];
+   await assert.rejects(p.hangWithContentHash.staticCall(...args,otherHash,sig));
+   await assert.rejects(p.hang.staticCall(...args,sig));
+   const confirmed=await ok(p.hangWithContentHash(...args,contentHash,sig));
+   assert.equal(confirmed.logs.filter(l=>l.topics[0]===id('ExhibitionPrint(uint256,uint256,bytes32)')).length,1);
+   const entry=await p.receipt(trench,1);assert.equal(entry.contentHash,contentHash);
+   assert.equal(entry.digest,TypedDataEncoder.hash(domain,typed,mark));
+   assert.equal((await p.receipt(trench,0)).contentHash,'0x'+'00'.repeat(32));
+   await ok(p.connect(bob)['safeTransferFrom(address,address,uint256)'](b,a,trench));
+   assert.equal(await p.occupant(trench),0n);assert.equal((await p.receipt(trench,1)).contentHash,hash(image));
+ });
+ await t.test('one winning brief per slot, with full refunds and permissionless settlement',async()=>{
+   const supply=await deploy('SupplyStudy','SupplyStudy'), fee=await supply.FEE();
+   const s=supply.connect(guest),other=supply.connect(bob),g=await guest.getAddress();
+   await ok(s.claimStudyCredits());await ok(other.claimStudyCredits());await assert.rejects(s.claimStudyCredits.staticCall());
+   const round=await s.openRound();
+   await assert.rejects(s.bid.staticCall(round+1n,0,fee));await assert.rejects(s.bid.staticCall(round,3,fee));
+   await ok(s.sponsor(0));await assert.rejects(other.sponsor.staticCall(1));
+   await ok(other.bid(round,1,2n*fee));assert.equal(await s.balanceOf(g),3n*fee);
+   await ok(other.bid(round,2,3n*fee));assert.equal(await s.balanceOf(b),0n);
+   await assert.rejects(s.bid.staticCall(round,0,4n*fee));assert.equal((await s.slots(round)).patron,b);
+   await assert.rejects(s.settle.staticCall(round));
+   await rpc.request({method:'evm_increaseTime',params:[900]});await rpc.request({method:'evm_mine',params:[]});
+   assert.equal(await s.openRound(),round+1n);await assert.rejects(s.bid.staticCall(round,1,4n*fee));
+   await ok(s.bid(round+1n,0,fee));await ok(supply.settle(round));await assert.rejects(s.settle.staticCall(round));
+   assert.equal(await s.commissions(2),1n);assert.equal(await s.commissions(1),0n);
+   assert.equal(await s.totalSupply(),3n*fee);assert.equal(await s.balanceOf(s.target),fee);
+   assert.equal((await s.slots(round)).settled,true);assert.equal(await p.balanceOf(g),0n);
  });
 });

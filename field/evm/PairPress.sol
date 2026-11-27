@@ -65,8 +65,11 @@ contract PairPress is BirthCollection, EIP712, ReentrancyGuard {
         uint256 deadline;
         bytes8 cells;
         uint8 ink;
+        bytes32 contentHash; // SHA-256 of exact exhibition bytes, zero for a standalone mark.
     }
     bytes32 public constant MARK_TYPEHASH=keccak256("Hang(uint256 trench,uint256 resident,bytes32 previous,uint256 nonce,uint256 deadline,bytes8 cells,uint8 ink)");
+    bytes32 public constant EXHIBITION_TYPEHASH=keccak256("HangWithContentHash(uint256 trench,uint256 resident,bytes32 previous,uint256 nonce,uint256 deadline,bytes8 cells,uint8 ink,bytes32 contentHash)");
+    event ExhibitionPrint(uint256 indexed trench,uint256 indexed sequence,bytes32 indexed contentHash);
     address public immutable curator;
     Residents public immutable residents;
     uint256 public immutable capacity;
@@ -131,6 +134,17 @@ contract PairPress is BirthCollection, EIP712, ReentrancyGuard {
         require(resident!=0&&(msg.sender==ownerOf(trench)||msg.sender==residents.ownerOf(resident)),"posting");
         _clear(trench);
     }
+    function evictResident(uint256 trenchId) external {
+        require(ownerOf(trenchId)==msg.sender && occupant[trenchId]!=0,"trench owner");
+        _clear(trenchId);
+    }
+
+    function vacateTrench(uint256 residentId) external {
+        uint256 trenchId=postedAt[residentId];
+        require(residents.ownerOf(residentId)==msg.sender && trenchId!=0,"resident holder");
+        _clear(trenchId);
+    }
+
     function _clear(uint256 trench) private {
         delete invitation[trench];nonces[trench]++;
         uint256 resident=occupant[trench];
@@ -148,15 +162,28 @@ contract PairPress is BirthCollection, EIP712, ReentrancyGuard {
     function receiptCount(uint256 trench) external view returns(uint256){return marks[trench].length;}
     function receipt(uint256 trench,uint256 index) external view returns(Receipt memory){return marks[trench][index];}
     function hang(uint256 trench,bytes32 previous,uint256 nonce,uint256 deadline,bytes8 cells,uint8 ink,bytes calldata signature) external {
+        _hang(trench,previous,nonce,deadline,cells,ink,bytes32(0),signature);
+    }
+
+    function hangWithContentHash(uint256 trench,bytes32 previous,uint256 nonce,uint256 deadline,bytes8 cells,uint8 ink,bytes32 contentHash,bytes calldata signature) external {
+        require(contentHash!=bytes32(0),"empty exhibition hash");
+        _hang(trench,previous,nonce,deadline,cells,ink,contentHash,signature);
+    }
+
+    function _hang(uint256 trench,bytes32 previous,uint256 nonce,uint256 deadline,bytes8 cells,uint8 ink,bytes32 contentHash,bytes calldata signature) private {
         address owner=ownerOf(trench);uint256 resident=occupant[trench];
         require(resident!=0&&residents.ownerOf(resident)==msg.sender,"maker");
         require(previous==head(trench)&&nonce==nonces[trench]&&deadline>=block.timestamp,"stale");
         require(cells!=0&&ink<4,"recipe");
-        bytes32 digest=_hashTypedDataV4(keccak256(abi.encode(MARK_TYPEHASH,trench,resident,previous,nonce,deadline,cells,ink)));
+        bytes32 actionHash=contentHash==0
+            ? keccak256(abi.encode(MARK_TYPEHASH,trench,resident,previous,nonce,deadline,cells,ink))
+            : keccak256(abi.encode(EXHIBITION_TYPEHASH,trench,resident,previous,nonce,deadline,cells,ink,contentHash));
+        bytes32 digest=_hashTypedDataV4(actionHash);
         require(SignatureChecker.isValidSignatureNow(owner,digest,signature),"authorization");
         uint256 seq=marks[trench].length+1;
         bytes32 commitment=keccak256(abi.encode(previous,seq,digest,owner,rightsHash));
-        marks[trench].push(Receipt(previous,commitment,digest,resident,msg.sender,owner,nonce,deadline,cells,ink));
+        marks[trench].push(Receipt(previous,commitment,digest,resident,msg.sender,owner,nonce,deadline,cells,ink,contentHash));
+        if (contentHash!=0) emit ExhibitionPrint(trench,seq,contentHash);
         nonces[trench]++;authored[resident]++;
         emit WallMark(trench,seq,resident,commitment);emit MetadataUpdate(trench);residents.refresh(resident);
     }

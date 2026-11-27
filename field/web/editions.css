@@ -29,3 +29,7 @@ button.primary{background:#eab183;border-color:#eab183;color:#241f19}
 .universe-links{min-width:0}
 #step{accent-color:#ecae7c}
 .plate-head strong,#procedure,.edition-origin a,.atlas-plates a,#field-notes>a{color:#eab183}
+
+.paper{position:relative}.paper canvas{display:block}
+#fold-paper{position:absolute;inset-block:0;background:repeating-linear-gradient(96deg,#bdac90 0,#c7b79e 2px,#c9b9a0 4px,#c9b9a0 9px);border-inline:2px solid #8c795d}
+#turn-corner{margin-top:.5rem;background:#403d31;color:#fcf7e9}

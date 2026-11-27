@@ -43,11 +43,21 @@ contract PairRenderer {
         return bytes.concat(result,bytes('</g></svg>'));
     }
 
+    function viewer(string memory image) private pure returns (string memory) {
+        // CSS handles the loupe even when a marketplace disables scripts in its frame.
+        return Base64.encode(abi.encodePacked(
+            '<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Plate loupe</title>',
+            '<style>body{background:#211f1c;color:#eee3ce;font:16px system-ui;margin:1rem}figure{overflow:auto;margin:1rem 0}img{display:block;width:100%;height:auto}input:checked~figure img{width:180%;max-width:none}label{cursor:pointer}</style>',
+            '<input id="zoom" type="checkbox"><label for="zoom"> Magnify plate</label><figure><img alt="Canonical studio plate" src="data:image/svg+xml;base64,',
+            image,'"></figure></html>'
+        ));
+    }
+
     function uri(address blob,uint256 partner,uint256 posting,uint256 count,bool resident,bytes8 cells,uint8 ink) external view returns (string memory) {
         (string memory prefix,string memory svg)=readPlate(blob);
         bytes memory overlay=count>0&&!resident?stamp(cells,ink):bytes('');
         string memory image=Base64.encode(abi.encodePacked(svg,overlay,'</svg>'));
         bytes memory counters=abi.encodePacked(',{"trait_type":"',resident?'Current trench':'Current resident','","value":',posting.toString(),'},{"trait_type":"',resident?'Marks authored':'Wall marks','","value":',count.toString(),'}]');
-        return string.concat("data:application/json;base64,",Base64.encode(abi.encodePacked(prefix,counters,',"origin_partner":',partner.toString(),',"image":"data:image/svg+xml;base64,',image,'"}')));
+        return string.concat("data:application/json;base64,",Base64.encode(abi.encodePacked(prefix,counters,',"origin_partner":',partner.toString(),',"image":"data:image/svg+xml;base64,',image,'","animation_url":"data:text/html;base64,',viewer(image),'"}')));
     }
 }

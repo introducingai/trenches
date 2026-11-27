@@ -68,6 +68,43 @@ function place(item,x,y,width,height,rotation=0){
 }
 function stroke(color,size,...points){return {id:crypto.randomUUID(),color,size,points};}
 
+// The return withholds its witness. Across the court both witnesses are in view.
+function printRumor(site, face, counter, alternate, accent, paper, parent, inheritance) {
+  const folded = site.kind === 'return';
+  const seam = Math.round(1080 * site.split);
+  const reflect = x => site.reverse ? 1080 - x : x;
+  const left = 38, right = 1042, gap = folded ? 14 : 50;
+  const window = (a,b,y) => ({ center: reflect((a+b)/2), width: b-a, y });
+  const rise = Math.round(site.tilt * 44) + (alternate ? 38 : 0);
+  const entrance = window(left,seam-gap,folded ? 430 : 404-rise);
+  const answer = window(seam+gap,right,folded ? 545 : 653+rise);
+  const nodes = [], strokes = [];
+  function frame(a,b,y) {
+    strokes.push(stroke('#88775b',6,reflect(a),y-188,reflect(b),y-188,
+      reflect(b),y+175,reflect(a),y+175,reflect(a),y-188));
+  }
+  if (folded) {
+    strokes.push(stroke('#827158',8,reflect(seam),48,reflect(seam),860,reflect(seam+46),1012));
+  } else {
+    frame(left,seam-gap,entrance.y);
+    frame(seam+gap,right,answer.y);
+  }
+  function cast(panel, actor, line, reply) {
+    const image = place(actor,panel.center,panel.y,Math.min(370,panel.width-28),270);
+    if (reply === !site.reverse) image.scaleX = -1;
+    nodes.push(image);
+    const headline = type(line,panel.center,panel.y-240,Math.min(58,Math.floor((panel.width-30)/(line.length*.8))),reply?accent:ink);
+    nodes.push(headline);
+  }
+  cast(entrance,face,folded?'MY SOURCE?':'WHO TOLD YOU?',false);
+  cast(answer,folded?face:counter,folded?'MY OWN ECHO.':'YOU DID.',true);
+  if(inheritance) nodes.push(type(inheritance,entrance.center,928,24,ink,'Courier New'));
+  if(parent) nodes.push(place(parent,answer.center,925,130,100));
+  const scene = {version:1,width:1080,height:1080,background:paper,nodes,strokes};
+  methodsByScene.set(scene,'exchange');
+  return scene;
+}
+
 export function composeScene(role,recipe={},commission=null){
   const policy=roles[role];
   if(!policy)throw new Error('Unknown studio resident.');
@@ -149,6 +186,10 @@ export function composeScene(role,recipe={},commission=null){
   const catalog=kit==='office'?officeMaterials:materials;
   const fragment=parent && catalog.find(m=>m.url===parent.assetUrl);
   if(fragment)nodes.push(place(fragment,alternate?334:738,alternate?720:390,192,162,alternate?-6:6));
+  if (commission?.stageRumor && role==='billposter' && brief==='Give a rumor somewhere to sleep.' &&
+      (site.kind==='return' || site.kind==='court')) {
+    return printRumor(site,face,counter,alternate,accent,choice(papers,seed),fragment,inheritance[motif]);
+  }
   const scene={version:1,width:1080,height:1080,background:choice(papers,seed),nodes,strokes};
   methodsByScene.set(scene,move);
   return stagePrint(scene,site,alternate?'reply':'span');

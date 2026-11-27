@@ -81,3 +81,18 @@ test('the same decision seed and inherited layer produce distinct room layouts a
   assert.deepEqual(reply,before);
   assert.ok(final.nodes.some(n=>n.scaleX===-1));
 });
+
+test('the Billposter rumor uses an echo behind the corner and a second witness across the court',()=>{
+  const stage=id=>composeScene('billposter',{},{
+    stageRumor:true,prompt:'Give a rumor somewhere to sleep.',fieldRound:1,decisionSeed:3,
+    seats:[{character:'billposter',editionId:id}]
+  });
+  const bend=stage(3),court=stage(3003);
+  const cast=s=>s.nodes.filter(n=>n.type==='asset').map(n=>n.assetUrl);
+  const lines=s=>s.nodes.filter(n=>n.type==='text').map(n=>n.text);
+  assert.deepEqual(lines(bend),['MY SOURCE?','MY OWN ECHO.']);
+  assert.deepEqual(lines(court),['WHO TOLD YOU?','YOU DID.']);
+  assert.equal(cast(bend)[0],cast(court)[0]);
+  assert.equal(cast(bend)[0],cast(bend)[1]);
+  assert.notEqual(cast(court)[0],cast(court)[1]);
+});

@@ -79,7 +79,19 @@ function prepare(control=null){
   const history=control?.history??rehearsalHistory;
   lastBench={index,round,parent,inherited,decisionSeed,history,maker};
   $('bench-cast').textContent=maker.craft.name+' #'+maker.id+' · '+maker.habit+' · working in trench #'+e.id;
-  const plan={prompt:brief,fieldRound:round,decisionSeed,inherited,history:{[role]:history},seats:[{character:role,editionId:e.id,parent,preferredMethod:maker.preferredMethod}]};
+  const stageRumor=index===0 && role==='billposter';
+  const folded=stageRumor && site.kind==='return';
+  const cover=$('fold-paper'),button=$('turn-corner');
+  cover.hidden=button.hidden=!folded;
+  cover.style.width=(100*(1-site.split))+'%';
+  cover.style.left=site.reverse?'0':'auto';cover.style.right=site.reverse?'auto':'0';
+  button.textContent='Turn the corner';button.setAttribute('aria-expanded','false');
+  button.onclick=()=>{
+    cover.hidden=!cover.hidden;
+    button.setAttribute('aria-expanded',String(cover.hidden));
+    button.textContent=cover.hidden?'Fold the print':'Turn the corner';
+  };
+  const plan={stageRumor,prompt:brief,fieldRound:round,decisionSeed,inherited,history:{[role]:history},seats:[{character:role,editionId:e.id,parent,preferredMethod:maker.preferredMethod}]};
   $('brief').textContent=brief;
   const recipe={[role]:['',a,b,'',brief]};
   scene=composeScene(role,recipe,plan);
@@ -90,7 +102,7 @@ function prepare(control=null){
   const memory=remember(scene),methods={graft:'Graft',exchange:'Dialogue',sequence:'Sequence',overprint:'Overprint'};
   $('procedure').textContent=site.label+' · '+methods[memory.method]+' · '+(kit==='office'?'Dead Internet Office':'Chain Goblin');
   rehearsalHistory=[memory,...history].slice(0,2);
-  steps=[{label:'Lay out the room on paper',kind:'strokes'},...scene.nodes.map(n=>({kind:n.type,node:n,label:operationLabel(n)})),
+  steps=[{label:'Lay out the room on paper',kind:'strokes'},...scene.nodes.map(n=>({kind:n.type,node:n,label:folded && n.text==='MY OWN ECHO.'?'Paste the reply behind the fold':operationLabel(n)})),
     {label:'Second layout · move the reply',art:reply},{label:'Halfway · '+rule+' Revise layout '+(useReply?'B':'A')+'.',art:revised}];
   $('layers').replaceChildren(...steps.map(s=>{const li=document.createElement('li');li.textContent=s.label;return li;}));
   $('step').max=steps.length;$('step').disabled=false;$('step').value=0;paint(0);
