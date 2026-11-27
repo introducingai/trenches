@@ -1,4 +1,5 @@
 import test from 'node:test';
+import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {DatabaseSync} from 'node:sqlite';
 import {BrowserProvider,ContractFactory,Wallet,sha256,toUtf8String,toUtf8Bytes} from 'ethers';
@@ -30,7 +31,11 @@ test('frozen game ballot reaches the NFT, survives a sale and revokes the runner
    }
    assert.fail('No sole winner across 24 valid games');
  }
- const a=await solo(originalBriefs[0]),b=await solo(originalBriefs[1]),c=await solo(originalBriefs[2]);
+ // Freeze a public round, including its offchain attestation input and on-screen art hash.
+ const a=JSON.parse(readFileSync(new URL('fixtures/field-round-1.json',import.meta.url),'utf8'));
+ assert.equal(a.receiptSha256,'0xcd795f74317d29d45a1eb8323ffed91c549da262fbe2cdba9177946e0330254c');
+ await call('/start',{brief:originalBriefs[0]}); // Reserve sequence 1 for the imported public result.
+ const b=await solo(originalBriefs[1]),c=await solo(originalBriefs[2]);
  const compiled=compile(),chain=ganache.provider({logging:{quiet:true},chain:{chainId:31337},wallet:{deterministic:true},miner:{timestampIncrement:1}});
  t.after(()=>chain.disconnect());await chain.request({method:'evm_setAccountCode',params:[registry,registryCode]});
  const rpc=new BrowserProvider(chain,undefined,{cacheTimeout:-1});rpc.pollingInterval=10;

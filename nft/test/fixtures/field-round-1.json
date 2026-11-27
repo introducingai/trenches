@@ -1,0 +1,168 @@
+{
+  "record": {
+    "schema": "trenches/press-result/1",
+    "id": "fa0eb92a-b051-4104-b3aa-3ae9fe8a6c63",
+    "fieldRound": 1,
+    "hostEdition": 3,
+    "seed": 2813732683599844,
+    "editionIds": [
+      1737,
+      1250,
+      3,
+      944
+    ],
+    "brief": "Correct the official version with one small edit.",
+    "rule": "Make the chart the villain.",
+    "motif": "banner",
+    "entries": [
+      {
+        "seat": "A",
+        "role": "vandal",
+        "editionId": 1737,
+        "draft": "0x010005010f030f2dd283020104223f6a6a010500a5593d3d030e000c0ace17544845204c494e4520414c574159532057454e542055500311000cc8cf135745205455524e454420544845205041504552",
+        "otherDraft": "0x010105010f030f2dd2830101046b3863630105000e593d3d030e00160ace17544845204c494e4520414c574159532057454e542055500311000cc8cf135745205455524e454420544845205041504552",
+        "recipe": "0x010007010f030f2dd283020104223f6a6a010500a5593d3d0108022d404e46030e000c0ace17544845204c494e4520414c574159532057454e542055500311000cc8cf135745205455524e454420544845205041504552030a020cb166105448452041584953204f574553204d45",
+        "selected": 0,
+        "scores": [
+          71,
+          56.5
+        ],
+        "method": "Repeat across the slots",
+        "carried": false,
+        "revision": "Deface the face on the price chart",
+        "roleIndex": 0,
+        "svgSha256": "0x97d02a1ce2df11a36956f71a89a2ed34f4976afe2cd8f6f93dc0613ec2e3d567"
+      },
+      {
+        "seat": "B",
+        "role": "splicer",
+        "editionId": 1250,
+        "draft": "0x010105010f030f2dd2830201046d3463630105000e5d3d3d031500500a940b4649525354204452414654030c000cc8cf1b484953544f5259204e454544532041205345434f4e442054414b45",
+        "otherDraft": "0x010005010f030f2dd283010104203b6a6a010500a55d3d3d0315000c0a940b4649525354204452414654030c000cc8cf1b484953544f5259204e454544532041205345434f4e442054414b45",
+        "recipe": "0x010108010f030f2dd283010701703763630401046d3435630105000e5d3d3d0501019e373563031500500a940b4649525354204452414654030c000cc8cf1b484953544f5259204e454544532041205345434f4e442054414b45030a0177b16d1152554e205448452054415045204241434b",
+        "selected": 1,
+        "scores": [
+          43.465,
+          68.42
+        ],
+        "method": "Repeat across the slots",
+        "carried": false,
+        "revision": "Cut the chart and reverse its right-hand panel",
+        "roleIndex": 1,
+        "svgSha256": "0xc51749b180ae5df756dcb6fa6e159d83f26026403edc5c362b2675874f5526ef"
+      },
+      {
+        "seat": "C",
+        "role": "captionist",
+        "editionId": 944,
+        "draft": "0x010105010e030f2dd2830201048f3454540105000e4e3636030e000f0a9811495320544849532056455249464945443f03110041c8a30f4f4e4c5920544845205354414d502e",
+        "otherDraft": "0x010005010e030f2dd2830201040d3b5454010500994e4949030e000c0a9811495320544849532056455249464945443f03110041c8a30f4f4e4c5920544845205354414d502e",
+        "recipe": "0x010107010e030f2dd2830201048f3454540105000e4e363602090273652c25030e000f0a9811495320544849532056455249464945443f03110041c8a30f4f4e4c5920544845205354414d502e030a026ab17a1354484520434c45524b2044454e494553204954",
+        "selected": 1,
+        "scores": [
+          63.185,
+          63.510000000000005
+        ],
+        "method": "Reply across two openings",
+        "carried": false,
+        "revision": "Give the exchange clerk a new line",
+        "roleIndex": 3,
+        "svgSha256": "0x7246aa5432180b57d1527089bebad9954c3e26df16272192efce9bc47b93686f"
+      },
+      {
+        "seat": "D",
+        "role": "billposter",
+        "editionId": 3,
+        "draft": "0x010005010d030f2dd2830101041e3b6a6a0105008f5d49490311000c0acf134f4646494349414c20434f5252454354494f4e030c0015c8cf1b504c454153452052455455524e204f5552204c4153542046414354",
+        "otherDraft": "0x010105010d030f2dd2830101046f346363010500185d3636031100150acf134f4646494349414c20434f5252454354494f4e030c0015c8cf1b504c454153452052455455524e204f5552204c4153542046414354",
+        "recipe": "0x010007010d030f2dd2830101041e3b6a6a0105008f5d4949010602245b59340311000c0acf134f4646494349414c20434f5252454354494f4e030c0015c8cf1b504c454153452052455455524e204f5552204c4153542046414354030a020cb173125445524d532048415645204348414e474544",
+        "selected": 0,
+        "scores": [
+          43.5,
+          34
+        ],
+        "method": "Read around the return",
+        "carried": false,
+        "revision": "Paste a torn correction across the chart",
+        "roleIndex": 2,
+        "svgSha256": "0x4f3f5d4ac46dc61ee813944a9e99a852fcc6d04ff721babc92810f534e024516"
+      }
+    ],
+    "votes": [
+      {
+        "seat": "A",
+        "picks": [
+          "C",
+          "D",
+          "B"
+        ]
+      },
+      {
+        "seat": "B",
+        "picks": [
+          "C",
+          "A",
+          "D"
+        ]
+      },
+      {
+        "seat": "C",
+        "picks": [
+          "B",
+          "A",
+          "D"
+        ]
+      },
+      {
+        "seat": "D",
+        "picks": [
+          "B",
+          "A",
+          "C"
+        ]
+      },
+      {
+        "seat": "guest",
+        "picks": [
+          "A",
+          "C",
+          "B"
+        ]
+      }
+    ],
+    "ranking": [
+      {
+        "seat": "C",
+        "points": 9,
+        "gold": 2,
+        "silver": 1,
+        "bronze": 1
+      },
+      {
+        "seat": "A",
+        "points": 9,
+        "gold": 1,
+        "silver": 3,
+        "bronze": 0
+      },
+      {
+        "seat": "B",
+        "points": 8,
+        "gold": 2,
+        "silver": 0,
+        "bronze": 2
+      },
+      {
+        "seat": "D",
+        "points": 4,
+        "gold": 0,
+        "silver": 1,
+        "bronze": 2
+      }
+    ],
+    "winners": [
+      "C"
+    ]
+  },
+  "receiptSha256": "0xcd795f74317d29d45a1eb8323ffed91c549da262fbe2cdba9177946e0330254c"
+}

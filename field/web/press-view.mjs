@@ -17,6 +17,8 @@ function show(){
   el('title').textContent=record.brief;
   el('instruction').textContent=result?'Settled round '+record.fieldRound+' · '+record.rule+(record.winners.length>1?' Joint winners share the archive credit.':' One paper won the round.'):
     revision?record.rule+' Rank three final papers in order. The four residents also vote.':'The opening drafts are on the table. The shared object is a '+record.motif+'.';
+  if(result&&record.ranking[0].points===record.ranking[1].points&&record.winners.length===1)
+    el('instruction').textContent+=' Equal points are settled by golds, then silvers, then bronzes.';
   const papers=el('papers'),actions=el('actions');papers.replaceChildren();actions.replaceChildren();
   for(const e of record.entries){
     const f=node('figure',''),img=new Image();
@@ -25,9 +27,9 @@ function show(){
     const label=result?'Paper '+e.seat+' · '+e.role+(record.winners.includes(e.seat)?' · Winner':''):'Paper '+e.seat;
     f.append(img,node('figcaption',label));
     if(result){
-      const points=record.ranking.find(r=>r.seat===e.seat).points;
+      const medal=record.ranking.find(r=>r.seat===e.seat);
       const origin=node('a','Trench '+String(e.editionId).padStart(4,'0'));origin.href='/editions#edition-'+e.editionId;
-      f.append(origin,node('p',e.method+'. '+e.revision+'. '+points+' points. '+(e.carried?'Carried':'Declined')+' the '+record.motif+'.'));
+      f.append(origin,node('p',e.method+'. '+e.revision+'. '+medal.points+' points ('+medal.gold+' gold, '+medal.silver+' silver, '+medal.bronze+' bronze). '+(e.carried?'Carried':'Declined')+' the '+record.motif+'.'));
     }else if(revision){
       const b=button(place<0?'Rank paper':(place+1)+' · Remove',()=>{if(busy)return;if(place<0)picks.push(e.seat);else picks.splice(place,1);show();},f);
       b.disabled=place<0&&picks.length===3;b.setAttribute('aria-pressed',String(place>=0));
