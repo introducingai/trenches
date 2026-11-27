@@ -67,6 +67,18 @@ function wallStore(driver) {
     return work;
   }
   return {
+    async commission(battle,round,record) {
+      // Older installations create this small registry on first commissioned play.
+      if(record) await driver.run('CREATE TABLE IF NOT EXISTS field_commission (battle TEXT NOT NULL, round TEXT NOT NULL, record TEXT NOT NULL, PRIMARY KEY(battle,round))',[]);
+      if(record) await driver.run('INSERT INTO field_commission VALUES(?,?,?) ON CONFLICT DO NOTHING',[battle,round,JSON.stringify(record)]);
+      try {
+        const row=await driver.first('SELECT record FROM field_commission WHERE battle=? AND round=?',[battle,round]);
+        return row ? JSON.parse(row.record) : null;
+      } catch(error) {
+        if(!record && /no such table: (?:main\.)?field_commission/i.test(error.message))return null;
+        throw error;
+      }
+    },
     async work(id) {
       return resolveHanging(await driver.first('SELECT '+columns+' FROM chamber_wall_work WHERE id=?',[id]));
     },
@@ -190,7 +202,7 @@ function rasterType(b) {
   if (b.length>=16 && tag(0,'RIFF') && tag(8,'WEBP')) return 'image/webp';
   return null;
 }
-async function archiveEntry(entry,result,players,source,store,now) {
+async function archiveEntry(entry,result,players,source,store,now,commission) {
   const imageRef=checkedImagePath(entry,result);
   const response=await source.readGameImage(imageRef);
   if (!response?.ok || Number(response.headers.get('content-length'))>maxImage) throw fault(503,'An original entry image is unavailable. Try mounting this round again.');
@@ -206,18 +218,16 @@ async function archiveEntry(entry,result,players,source,store,now) {
   await store.stageImage(hash,bytes,now);
   const resident=players.find(p=>p.userId===entry.creatorId)?.resident ?? null;
   const scene=entry.scene;
-  const stamp=Array.isArray(scene?.nodes) && /^TRENCH (\d{4}) \/ (VANDAL|SPLICER|BILLPOSTER|CAPTIONIST) \/ FIELD (\d+)$/.exec(scene.nodes[0]?.text ?? '');
-  const number=stamp?Number(stamp[1]):0;
-  const family=['vandal','splicer','billposter','captionist'][(number-1)%4];
-  const attributed=number>=1 && number<=4000 && stamp[2].toLowerCase()===family && resident?.startsWith(family+'-');
+  const seat=commission?.seats.find(s=>s.creator===entry.creatorId);
   return {
-    ...(attributed ? {editionId:number,fieldCommission:Number(stamp[3]),layers:scene.nodes.slice(0,24).map(n=>({
+    ...(seat?.edition ? {editionId:seat.edition,fieldCommission:commission.fieldRound,attribution:'commission',inherited:commission.inherited,
+      parent:seat.parent ?? null,layers:(scene?.nodes??[]).slice(0,24).map(n=>({
       kind:n.type,label:String(n.type==='asset'?n.name:n.text).slice(0,120),x:n.x,y:n.y,width:n.width,height:n.height,
       asset:n.type==='asset'?String(n.assetUrl).split('/').at(-1):undefined,size:n.fontSize,ink:n.fill,font:n.fontFamily
-    })),brushCount:scene.strokes?.length??0,paper:scene.background} : {}),
+    })),brushCount:scene?.strokes?.length??0,paper:scene?.background} : {}),
     id:entry.submissionId,
-    resident:players.find(p=>p.userId===entry.creatorId)?.resident ?? null,
-    artist:players.find(p=>p.userId===entry.creatorId)?.displayName || 'Uncredited participant',
+    resident:seat ? seat.resident : resident,
+    artist:seat ? (seat.resident ? seat.resident.split('-')[0].replace(/^./,ch=>ch.toUpperCase())+' · field agent' : 'House printer') : players.find(p=>p.userId===entry.creatorId)?.displayName || 'Uncredited participant',
     selected:result.winnerSubmissionIds.includes(entry.submissionId),
     position:entry.position, points:entry.points,
     medals:entry.medals, imageSha256:hash, imageType:type, imageBytes:bytes.byteLength
@@ -246,9 +256,10 @@ async function mountRequest(request,store,source,clock,refreshField) {
   if (existing) return jsonReply({work:existing});
   const now=clock();
   await store.cleanup(now);
+  const commission=await store.commission(result.battleId,result.roundId);
   const entries=[];
   // At most one image buffer is live at once, including an eight-seat room with full-size art.
-  for (const entry of result.ranking) entries.push(await archiveEntry(entry,result,bundle.players,source,store,now));
+  for (const entry of result.ranking) entries.push(await archiveEntry(entry,result,bundle.players,source,store,now,commission));
   const mountedAt=clock();
   const publishedAt=new Date(mountedAt).toISOString();
   // Pin the observation before advancing the field. If the clock crosses a
@@ -260,7 +271,8 @@ async function mountRequest(request,store,source,clock,refreshField) {
   const record={
     fieldRoundAtMount:null,character,fit,battleId:result.battleId,roundId:result.roundId,roundNumber:result.roundNumber,
     settledAt:result.lockedAt,publishedAt,commitment:result.commitment,
-    resultType:result.resultType,prompt:result.prompt,kitId:result.kitId,entries
+    resultType:result.resultType,prompt:result.prompt,kitId:result.kitId,entries,
+    ...(typeof bundle.battle.mutationRule==="string" ? {mutationRule:bundle.battle.mutationRule.slice(0,180)} : {})
   };
   const saved=await store.mount(result.roomCode,record);
   return jsonReply({work:saved.work},saved.inserted ? 201 : 200);
@@ -282,9 +294,33 @@ function serveImage(request,work,id,store) {
   }});
   return new Response(body,{headers});
 }
-export async function wallRequest(request,store,source,clock=Date.now,refreshField) {
+async function registerCommission(request,store,key) {
+  if (!key || request.method!=='POST' || request.headers.get('authorization')!=='Bearer '+key)
+    throw fault(403,'Only the residency runner can register a commission.');
+  const raw=await request.text();
+  if (raw.length>2048) throw fault(413,'Commission is too large.');
+  let c;try{c=JSON.parse(raw);}catch{throw fault(400,'Invalid commission.');}
+  const validParent=p=>p==null || ((p.work==null || (Number.isSafeInteger(p.work)&&p.work>0)) && accepted(p.entry) && /^[a-f0-9]{64}$/.test(p.receipt));
+  const families=['vandal-native','splicer-native','billposter-native','captionist-jersey'];
+  if (!accepted(c?.battle) || !accepted(c.round) || !Number.isSafeInteger(c.fieldRound) || c.fieldRound<1 ||
+      !Array.isArray(c.seats) || c.seats.length>4 ||
+      !c.seats.every(s=>s && accepted(s.creator) && (s.resident===null || families.includes(s.resident)) &&
+        (s.edition==null || (Number.isInteger(s.edition) && s.edition>=1 && s.edition<=4000 && families[(s.edition-1)%4]===s.resident)) && validParent(s.parent)) ||
+      new Set(c.seats.map(s=>s.creator)).size!==c.seats.length || new Set(c.seats.filter(s=>s.edition).map(s=>s.edition)).size!==c.seats.filter(s=>s.edition).length ||
+      (c.inherited!=null && !['bowl','chair','radio','banner'].includes(c.inherited)))
+    throw fault(400,'Invalid commission seats.');
+  const record={fieldRound:c.fieldRound,inherited:c.inherited??null,seats:c.seats.map(s=>({
+    creator:s.creator,edition:s.edition,resident:s.resident,parent:s.parent ? {work:s.parent.work??null,entry:s.parent.entry,receipt:s.parent.receipt}:null
+  }))};
+  const saved=await store.commission(c.battle,c.round,record);
+  if (JSON.stringify(saved)!==JSON.stringify(record)) throw fault(409,'This room already has its commission.');
+  return jsonReply({registered:true});
+}
+export async function wallRequest(request,store,source,clock=Date.now,refreshField,commissionKey) {
   try {
-    const url=new URL(request.url),route=url.pathname.match(/^\/api\/wall(?:\/([1-9]\d*)(?:\/art\/([a-zA-Z0-9_-]+))?)?$/);
+    const url=new URL(request.url);
+    if (url.pathname==='/api/wall/commission') return await registerCommission(request,store,commissionKey);
+    const route=url.pathname.match(/^\/api\/wall(?:\/([1-9]\d*)(?:\/art\/([a-zA-Z0-9_-]+))?)?$/);
     if (!route) throw fault(404,'Unknown chamber wall route.');
     if (request.method==='POST' && !route[1]) return await mountRequest(request,store,source,clock,refreshField);
     if (request.method!=='GET' && !(request.method==='HEAD' && route[2])) throw fault(405,'Unsupported wall method.');

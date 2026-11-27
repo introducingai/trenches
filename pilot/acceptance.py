@@ -36,6 +36,17 @@ with tempfile.TemporaryDirectory(prefix='trenches-test-') as folder:
             assert json.loads(read(field+'/api/state'))['paused']
             for slot in ('avo','lobo','graft','console'):
                 read(field+'/api/active',dict(id=slot,active=True,editionId={'graft':1,'lobo':2,'avo':3,'console':4}[slot]))
+            # The first resident completes a print before its 105-second field turn closes.
+            first=Path(folder)/'commissions/1/hung.json'
+            for _ in range(99):
+                if first.exists() or services.poll() is not None:break
+                time.sleep(1)
+            previous=json.loads(read(field+'/api/wall/'+str(json.loads(first.read_text())['id'])))['work']
+            origin=next(e for e in previous['entries'] if e.get('editionId')==3)
+            first_scene=json.loads((first.parent/'billposter.json').read_text())
+            # The first two briefs both use the Goblin kit; prefer an original meme member.
+            asset=next(n['assetUrl'].split('/')[-1] for n in first_scene['nodes'] if n.get('assetUrl','').startswith('/assets/memes/'))
+            read(field+'/api/active',dict(id='avo',active=True,editionId=3,carry=dict(work=previous['id'],entry=origin['id'],asset=asset)))
             result=Path(folder)/'commissions/2/hung.json'
             for _ in range(300):
                 if result.exists() or services.poll() is not None:
@@ -47,7 +58,19 @@ with tempfile.TemporaryDirectory(prefix='trenches-test-') as folder:
             for e in work['entries']:
                 assert hashlib.sha256(read(field+e['imageUrl'])).hexdigest()==e['imageSha256']
             assert {e['editionId'] for e in work['entries']}=={1,2,3,4}
+            billposter=next(e for e in work['entries'] if e['editionId']==3)
+            assert billposter['parent']==dict(work=previous['id'],entry=origin['id'],receipt=previous['commitment'])
+            assert any(n.get('asset')==asset for n in billposter['layers'])
+            commission=result.parent
+            midpoint=json.loads((commission/'midpoint.json').read_text())
+            assert midpoint['rule']
+            for role in ('vandal','splicer','billposter','captionist'):
+                draft=json.loads((commission/(role+'-draft.json')).read_text())
+                final=json.loads((commission/(role+'.json')).read_text())
+                assert draft!=final
+                assert all('TRENCH ' not in n.get('text','') for n in final['nodes'])
             for e in work['entries']:
+                assert e['attribution']=='commission' and e['inherited'] in {'chair','bowl','radio','banner'}
                 page=json.loads(read(field+'/api/wall?edition='+str(e['editionId'])))
                 assert any(w['id']==work['id'] for w in page['works'])
                 assert any(layer['kind']=='asset' for layer in e['layers'])
@@ -57,6 +80,8 @@ with tempfile.TemporaryDirectory(prefix='trenches-test-') as folder:
                 output=Path(os.environ['TRENCHES_EXPORT_PROOF'])
                 output.mkdir(exist_ok=True)
                 shutil.copy(Path(folder,'proof.json'),output)
+                (output/'parent.png').write_bytes(read(field+origin['imageUrl']))
+                (output/'revision.json').write_text(json.dumps({'parent':origin,'originReceipt':previous['commitment'],'rule':midpoint['rule']}))
                 for e in work['entries']:
                     (output/(str(e['editionId'])+'.png')).write_bytes(read(field+e['imageUrl']))
             battle=json.loads(read(game+'/api/game/rooms/'+work['battleId']))['battle']

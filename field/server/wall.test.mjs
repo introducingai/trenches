@@ -150,3 +150,23 @@ test('hanging time is pinned after image reads, refresh uses that instant, and a
     assert.equal((await store.work(work.id)).fieldRoundAtMount,null);
   } finally {db.close();}
 });
+test('a registered commission reveals the frozen seat on its own receipt',async()=>{
+  const {db,store}=setup();
+  const key='test-registry-key', room=bundle(false), source=sourceFor(room);
+  const register=(auth,edition)=>wallRequest(new Request('https://trench.local/api/wall/commission',{
+    method:'POST',headers:{authorization:'Bearer '+auth},body:JSON.stringify({battle:'battle-1',round:'round-1',
+      fieldRound:8,inherited:'chair',seats:[{creator:'player-x',edition,resident:'vandal-native'}]})
+  }),store,source,()=>now,null,key);
+  try{
+    assert.equal((await register('unregistered',1)).status,403);
+    assert.equal((await register(key,1)).status,200);
+    assert.equal((await register(key,1)).status,200);
+    assert.equal((await register(key,5)).status,409);
+    const {work}=await (await mount(store,source)).json();
+    assert.equal(work.entries[0].artist,'Vandal · field agent');
+    assert.deepEqual(work.entries.map(e=>e.editionId??null),[1,null]);
+    assert.equal(work.entries[0].fieldCommission,8);
+    assert.equal(work.entries[0].inherited,'chair');
+    assert.equal(work.entries[0].attribution,'commission');
+  }finally{db.close();}
+});

@@ -6,6 +6,10 @@ D=Path(sys.argv[1])
 class Direct(urllib.request.HTTPRedirectHandler):
  def redirect_request(self,*args):return None
 import os
+import secrets
+import subprocess
+from taste import preference
+import hang
 local = os.getenv('TRENCHES_LOCAL') == '1'
 if local: base = 'http://127.0.0.1:8787'
 secret = None if local else os.getenv('CUT_ROOM_TOKEN') or getpass.getpass('Private Meme Surgery site credential: ')
@@ -45,7 +49,12 @@ def run():
  seats=plan['seats'] if plan else [{'name':'Vandal','character':'vandal','fit':'native'},{'name':'Captionist','character':'captionist','fit':'jersey'}]
  labels=[s['character'] for s in seats]
  names=[s['name']+' · field agent' if s['fit'] else s['name'] for s in seats]
- people=[{'id':str(uuid.uuid4()),'displayName':name,**({'resident':s['character']+'-'+s['fit']} if s['fit'] else {})} for s,name in zip(seats,names)]
+ trusted=bool(plan and os.getenv('TRENCHES_COMMISSION_KEY'))
+ if plan and any(s.get('editionId') for s in seats) and not trusted:
+  raise RuntimeError('Set the same TRENCHES_COMMISSION_KEY on the field and trusted runner to post editions.')
+ if trusted:
+  names=['Paper '+secrets.token_hex(4) for _ in seats]
+ people=[{'id':str(uuid.uuid4()),'displayName':name,**({'resident':s['character']+'-'+s['fit']} if s['fit'] and not trusted else {})} for s,name in zip(seats,names)]
  entries=[entry(label) for label in labels]
  create={'title':'The Bend · Who gets wall space?','prompt':'Who gets wall space? Print a notice for a wall that is already occupied.','durationSeconds':60,'votingSeconds':90,'maxPlayers':len(seats),'minimumPlayers':2,'kitId':'10000000-0000-4000-8000-000000000001','testMode':True,'isRanked':False,'isWager':False,'economyMode':'free','entryFeeLamports':0}
  # Resolve the private room's existing kit from the actual submitted layers.
@@ -70,16 +79,39 @@ def run():
  # Private native rooms merge both catalogs by file URL. Shared drawings
  # can therefore have a newer ID in a live room than in the local kit.
  by_url={asset['assetUrl']:asset['id'] for asset in batch['kit']['assets'] if asset.get('assetUrl')}
- for en in entries:
-  for node in en['scene']['nodes']:
-   if node['type']=='asset':
-    if node['assetUrl'] not in by_url:raise ValueError('Material missing from the room catalog: '+node['name'])
-    node['materialAssetId']=by_url[node['assetUrl']]
-  en['placedAssetIds']=[node['materialAssetId'] for node in en['scene']['nodes'] if node['type']=='asset']
+ def catalog_entries():
+  latest=[entry(label) for label in labels]
+  for en in latest:
+   for node in en['scene']['nodes']:
+    if node['type']=='asset':
+     if node['assetUrl'] not in by_url:raise ValueError('Material missing from the room catalog: '+node['name'])
+     node['materialAssetId']=by_url[node['assetUrl']]
+   en['placedAssetIds']=[n['materialAssetId'] for n in en['scene']['nodes'] if n['type']=='asset']
+  return latest
+ if trusted:
+  registered=[]
+  for seat,person,en in zip(seats,people,entries):
+   parent=seat.get('parent')
+   used=parent and any(n.get('assetUrl')==parent['assetUrl'] for n in en['scene']['nodes'])
+   registered.append({'creator':person['id'],'resident':seat['character']+'-'+seat['fit'] if seat['fit'] else None,
+                      'edition':seat.get('editionId'),'parent':{'work':parent.get('work'),'entry':parent['entry'],'receipt':parent['receipt']} if used else None})
+  hang.req('/api/wall/commission',{'battle':ident,'round':battle['roundId'],'fieldRound':plan['fieldRound'],
+          'inherited':(plan.get('inherited') or {}).get('motif'),'seats':registered},os.environ['TRENCHES_COMMISSION_KEY'])
+ entries=catalog_entries()
  for token in tokens[1:]:
   req(route+'/actions','POST',{'action':'ready','ready':True},token)
  state=req(route+'/actions','POST',{'action':'start'},host)
  wait_until(state['battle']['startsAt'],1)
+ if plan:
+  for token,en in zip(tokens,entries):
+   req(route+'/draft','PUT',en,token)
+  wait_until(state['battle']['mutationRevealsAt'],0.4)
+  revealed=req(route,seat=host)['battle']
+  if revealed['status']!='mutation_revealed' or not revealed['mutationRule']:
+   raise RuntimeError('The native halfway instruction is unavailable.')
+  persist('midpoint.json',{'rule':revealed['mutationRule'],'observedAt':now().isoformat()})
+  subprocess.run(['node',str(Path(__file__).with_name('compose.cjs')),str(D),str(D/'recipe.json'),'--revise'],check=True)
+  entries=catalog_entries()
  for i,(token,en) in enumerate(zip(tokens,entries)):
   if i==len(entries)-1:
    req(route+'/draft','PUT',en,token)
@@ -93,14 +125,8 @@ def run():
  assert all(subs[p['id']]['canvasScene']==en['scene'] for p,en in zip(people,entries))
  for person,token,label in zip(people,tokens,labels):
   eligible=[s for uid,s in subs.items() if uid!=person['id']]
-  def preference(s):
-   scene=s['canvasScene']
-   assets=[n for n in scene['nodes'] if n['type']=='asset']
-   text_nodes=[n for n in scene['nodes'] if n['type']=='text']
-   score={'splicer':len(scene['strokes']), 'billposter':sum(n['width'] for n in assets),
-          'vandal':len(assets),'captionist':sum(len(n['text']) for n in text_nodes)}[label]
-   return score,hashlib.sha256(json.dumps(scene,sort_keys=True).encode()).hexdigest()
-  eligible.sort(key=preference,reverse=True)
+  motif=((plan or {}).get('inherited') or {}).get('motif')
+  eligible.sort(key=lambda sub:preference(label,sub['canvasScene'],create['prompt'],motif),reverse=True)
   choices={medal:s['id'] for medal,s in zip(('gold','silver','bronze'),eligible)}
   req(route+'/vote','POST',{'choices':choices},token)
  final=req(route);result=final['battle']['resultPayload']

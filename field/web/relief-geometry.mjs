@@ -2,8 +2,8 @@ import { installWallBoard } from './wall-mount.mjs';
 import {fitStudio} from './resident-sculpt.mjs';
 import { sourceTrace } from './source.mjs';
 
-// Metres here are studio units. Only the centre line is transcribed from the plate.
-// The thickness, cavities, sediment, fittings and light are sculptural inventions.
+// Dimensions here are studio units. The field Bend uses the map transcription.
+// Numbered editions carry their own route, openings, plinth and source record.
 export function buildRelief(edition = null) {
 const HALF_X = 3.2;
 const HALF_Z = 2.3;
@@ -71,7 +71,7 @@ function perimeter(x,z) {
 }
 
 const trace=edition?.path ?? sourceTrace.points.map(([u,v])=>({x:(u-.5)*6.38,z:(v-.5)*4.36}));
-const carvedTrace=edition && (edition.family!==0 || edition.turned)?trace:[{x:edition?Math.sign(trace[0].x)*3.48:trace[0].x-.27,z:trace[0].z+.32},...trace,{x:edition?Math.sign(trace.at(-1).x)*3.48:trace.at(-1).x+.45,z:trace.at(-1).z-.07}];
+const carvedTrace=edition?trace:[{x:trace[0].x-.27,z:trace[0].z+.32},...trace,{x:trace.at(-1).x+.45,z:trace.at(-1).z-.07}];
 const segments = carvedTrace.slice(1).map((b,i)=>{
   const a=carvedTrace[i],dx=b.x-a.x,dz=b.z-a.z;
   return {x:a.x,z:a.z,dx,dz,inv:1/(dx*dx+dz*dz)};
@@ -130,13 +130,26 @@ function gradient(fn,x,z) {
   return [dx/length,dz/length];
 }
 function stationsOnLine() {
-  // IDs follow the performing cast. These positions have no archival occupant.
-  return [{id:'graft',i:73,side:-1},{id:'lobo',i:120,side:-1},
-    {id:'avo',i:29,side:1},{id:'console',i:153,side:1}].map(({id,i,side})=>{
-    const candidates=edition?[0,3,-3,6,-6,9,-9,12,-12]:[0];
+  // The standalone archival Bend keeps its original four fictional stations.
+  // Edition stations are fitted independently in four non-overlapping stretches.
+  // A turn, trial cut or sounding is a better stopping point than a fixed index.
+  const cast=[{id:'graft',i:73,side:-1,band:1},{id:'lobo',i:120,side:-1,band:2},
+    {id:'avo',i:29,side:1,band:0},{id:'console',i:153,side:1,band:3}];
+  const landmarks=edition?[...edition.windows.map(r=>[r.x,r.z]),...edition.slots.map(s=>s.a)]:[];
+  const placed=[];
+  for(const {id,i,side,band} of cast){
+    const start=edition?Math.round(trace.length*(.045+.238*band)):i;
+    const end=edition?Math.round(trace.length*(.208+.238*band)):i;
     let best=null;
-    for(const delta of candidates){
-      const index=clamp(i+delta,4,trace.length-5), a=trace[index-4],b=trace[index+4],q=trace[index];
+    for(let index=start;index<=end;index+=2){
+      const a=trace[index-4],b=trace[index+4],q=trace[index];
+      let interest=0;
+      if(edition){
+        const ux=q.x-a.x,uz=q.z-a.z,vx=b.x-q.x,vz=b.z-q.z;
+        const cosine=(ux*vx+uz*vz)/Math.max(1e-9,Math.hypot(ux,uz)*Math.hypot(vx,vz));
+        interest=.50*clamp(1-cosine,0,1);
+        for(const [x,z] of landmarks)interest=Math.max(interest,.39*Math.exp(-Math.hypot(q.x-x,q.z-z)*2));
+      }
       const len=Math.hypot(b.x-a.x,b.z-a.z)||1,tx=(b.x-a.x)/len,tz=(b.z-a.z)/len;
       for(const bank of edition?[side,-side]:[side]){
         const nx=-tz*bank,nz=tx*bank;
@@ -144,14 +157,18 @@ function stationsOnLine() {
         while(reach<1.65 && cut(q.x+nx*reach,q.z+nz*reach)<0)reach+=.009;
         const wallX=q.x+nx*reach,wallZ=q.z+nz*reach;
         const margin=perimeter(wallX+nx*.44,wallZ+nz*.44);
-        const penalty=Math.max(0,-margin+.05)*8+Math.max(0,reach-.53)*2+Math.abs(delta)*.009+(bank===side?0:.07);
+        let penalty=Math.max(0,-margin+.05)*8+Math.max(0,reach-.53)*2+(bank===side?0:.07)-interest;
+        if(edition){
+          penalty+=.004*Math.abs(index-(start+end)/2);
+          for(const s of placed)penalty+=Math.max(0,.90-Math.hypot(wallX-s.wallX,wallZ-s.wallZ))*8;
+        }
         if(best && best.penalty<=penalty)continue;
         best={penalty,station:{id,x:q.x,y:earthY(q.x,q.z),z:q.z,pathIndex:index,wallX,wallZ,nx,nz,tx,tz}};
       }
-      if(best.penalty===0)break;
     }
-    return best.station;
-  });
+    placed.push(best.station);
+  }
+  return placed;
 }
 
 function meshWriter() {
@@ -433,7 +450,7 @@ function installations(w,stations) {
     const floor=s.y;
     const reach=(s.wallX-s.x)*s.nx+(s.wallZ-s.z)*s.nz;
     const back=reach+.35;
-    installWallBoard(w,s,reach);
+    installWallBoard(w,s,reach,edition?.resident.slot);
     // Three individually cut boards share two trestles and a lower stretcher.
     for(let i=0;i<3;i++){
       const depth=reach+.125+i*.062, width=[.508,.491,.498][i], tint=[.88,1,.935][i];

@@ -29,7 +29,7 @@ HEADLINES = (
 
 
 def commission(state):
-    seats = [dict(slot=slot["id"], editionId=slot.get("editionId"), **slot["cutRoom"])
+    seats = [dict(slot=slot["id"], editionId=slot.get("editionId"), carry=slot.get("carry"), **slot["cutRoom"])
              for slot in state["roster"] if slot["active"] and slot.get("cutRoom")]
     if not seats or state["paused"]:
         return None
@@ -41,17 +41,14 @@ def commission(state):
     recipe = {}
     for seat in seats:
         key = seat["character"]
-        headline = (a, b) if key == "vandal" else (c, d)
-        if key == "billposter":
-            headline = ("POSTED", a)
-        elif key == "splicer":
-            headline = (c, "CUT TO " + a)
+        # Everyone can draw from either phrase. The copy cannot identify a voter.
+        headline = (a, b) if (number + (seat.get("editionId") or 0)) % 3 else (c, d)
         credit = seat["name"].upper()
         if seat["slot"] is None:
             headline = ("PROOF", "COPY")
         recipe[key] = [f"THE BEND   /   {number:05}   /   {credit}",
                        *headline, f"ED. {number:04}", state["prompt"]]
-    return dict(fieldRound=number, prompt=state["prompt"], seats=seats, recipe=recipe)
+    return dict(fieldRound=number, prompt=state["prompt"], seats=seats, recipe=recipe, inherited=state.get("inherited"))
 
 
 def recent_choices(root, seats):
@@ -71,6 +68,29 @@ def recent_choices(root, seats):
                 if len(history[role]) == 2:
                     break
     return history
+
+
+def carry_fragments(plan):
+    # Only carry a native kit layer that can actually be submitted again.
+    for seat in plan["seats"]:
+        choice = seat.get("carry")
+        if choice:
+            try:
+                work = hang.jsonreq("/api/wall/" + str(int(choice["work"])))["work"]
+            except urllib.error.HTTPError as error:
+                if error.code != 404:
+                    raise
+                continue
+            entry = next((e for e in work["entries"] if e["id"] == choice["entry"]), None)
+            if entry and any(n.get("kind") == "asset" and n.get("asset") == choice["asset"] for n in entry.get("layers", [])):
+                seat["parent"] = dict(work=work["id"], entry=entry["id"], receipt=work["commitment"],
+                                      assetUrl="/assets/memes/" + choice["asset"])
+            continue
+        for prior in plan["history"].get(seat["character"], []):
+            parent = prior.get("parent")
+            if parent:
+                seat["parent"] = parent
+                break
 
 
 def play_commission(folder, plan):
@@ -122,6 +142,7 @@ def run(root, count):
                 folder = root / str(state["round"])
                 if plan and not folder.exists():
                     plan['history'] = recent_choices(root, plan['seats'])
+                    carry_fragments(plan)
                     folder.mkdir()
                     (folder / "commission.json").write_text(json.dumps(plan))
                     print("Commission", state["round"], [s["name"] for s in plan["seats"]], flush=True)

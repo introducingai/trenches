@@ -5,9 +5,9 @@ export const wallMount = Object.freeze({
   width: .292, boardHeight: .239, thickness: .014, margin: .009
 });
 
-export function installWallBoard(writer, station, reach) {
+export function installWallBoard(writer, station, reach, stationId=wallMount.stationId) {
   const m=wallMount;
-  if (station.id!==m.stationId) return;
+  if (station.id!==stationId) return;
   const bottom=station.y+m.height-m.boardHeight/2;
   for (const side of [-1,1]) {
     // Short battens project from the irregular stone to a level picture plane.
@@ -22,8 +22,8 @@ export function installWallBoard(writer, station, reach) {
   }
 }
 
-export function mountPrint(mesh, image) {
-  const m=wallMount, s=mesh.stations.find(station=>station.id===m.stationId);
+export function mountPrint(mesh, image, stationId=wallMount.stationId) {
+  const m=wallMount, s=mesh.stations.find(station=>station.id===stationId);
   if (!s || !(image.width>0 && image.height>0)) return null;
   const scale=Math.min((m.width-2*m.margin)/image.width,(m.boardHeight-2*m.margin)/image.height);
   const width=scale*image.width, height=scale*image.height;

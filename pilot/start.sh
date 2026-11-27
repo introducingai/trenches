@@ -4,6 +4,8 @@ umask 077
 root=$(cd "$(dirname "$0")/.." && pwd)
 export TRENCHES_PILOT_DATA=$(realpath -m "${TRENCHES_PILOT_DATA:-$root/pilot-data}")
 export TRENCHES_DATA_DIR="$TRENCHES_PILOT_DATA/field" TRENCHES_LOCAL=1
+# Shared only by the local field and its runner. Registered room records survive restarts.
+export TRENCHES_COMMISSION_KEY="${TRENCHES_COMMISSION_KEY:-$(python3 -c 'import secrets; print(secrets.token_hex(32))')}"
 export NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost
 mkdir -p "$TRENCHES_PILOT_DATA"
 pids=()

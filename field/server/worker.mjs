@@ -13,7 +13,7 @@ export function createWorker(assets) {
         try {
           if (path === '/api/wall' || path.startsWith('/api/wall/')) {
             const refreshField = at => fieldRequest(new Request(new URL('/api/state',request.url)),d1Store(env.DB),() => at);
-            return await wallRequest(request,d1WallStore(env.DB),makeSurgerySource(env),Date.now,refreshField);
+            return await wallRequest(request,d1WallStore(env.DB),makeSurgerySource(env),Date.now,refreshField,env.TRENCHES_COMMISSION_KEY);
           }
           if (path === '/api/surgery/room') return await surgeryStatus(request,makeSurgerySource(env));
           return await fieldRequest(request,d1Store(env.DB));

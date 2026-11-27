@@ -118,6 +118,7 @@ const homeOrbit = () => ({ yaw:HOME_YAW, elevation:HOME_ELEVATION, zoom:1, x:0, 
 
 export function createSculpture(canvas, callbacks = {}) {
   const mesh=buildRelief(callbacks.edition);
+  const wallStation=callbacks.edition?.resident.slot??wallMount.stationId;
   const route=routeSampler(mesh.path);
   const stationFractions=new Map(mesh.stations.map(s=>[s.id,route.closest(s)]));
   let renderer, backend='webgl';
@@ -176,7 +177,7 @@ export function createSculpture(canvas, callbacks = {}) {
       if (disposed || generation!==loadNumber) return;
       try {
         const sheet=contactSheet(images);
-        print=sheet ? mountPrint(mesh,sheet) : null;
+        print=sheet ? mountPrint(mesh,sheet,wallStation) : null;
         invalidate();
         if (images.every(Boolean)) return;
       } catch { /* Direct inspection remains available when pixels can't be read. */ }
@@ -329,7 +330,7 @@ export function createSculpture(canvas, callbacks = {}) {
     if (!pickingCamera) return;
     const rect=canvas.getBoundingClientRect();
     const clickX=clientX-rect.left, clickY=clientY-rect.top, m=pickingCamera.viewProjection;
-    if (mode==='inside' && nearbyId===wallMount.stationId && wallWork &&
+    if (mode==='inside' && nearbyId===wallStation && wallWork &&
         hitsPrint(print,pickingCamera,clickX,clickY,rect.width,rect.height)) {
       callbacks.onInspectWork?.(wallWork.id);
       return;

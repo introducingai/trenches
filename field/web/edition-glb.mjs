@@ -5,10 +5,10 @@ export function sculptureGlb(mesh,e){
   const bufferViews=buffers.map(b=>{const view={buffer:0,byteOffset:length,byteLength:b.byteLength,target:34962};length+=b.byteLength;return view;});
   const min=[Infinity,Infinity,Infinity],max=[-Infinity,-Infinity,-Infinity];
   for(let i=0;i<mesh.positions.length;i++){const v=mesh.positions[i],k=i%3;min[k]=Math.min(v,min[k]);max[k]=Math.max(v,max[k]);}
-  const doc={asset:{version:'2.0',generator:'The Trenches / edition study 2'},scene:0,scenes:[{nodes:[0]}],nodes:[{mesh:0,name:'Trench '+e.id}],
+  const doc={asset:{version:'2.0',generator:'The Trenches / edition study 3'},scene:0,scenes:[{nodes:[0]}],nodes:[{mesh:0,name:'Trench '+e.id}],
     meshes:[{primitives:[{attributes:{POSITION:0,NORMAL:1,COLOR_0:2},material:0}]}],materials:[{doubleSided:true,pbrMetallicRoughness:{metallicFactor:0,roughnessFactor:.95}}],
     buffers:[{byteLength:length}],bufferViews,accessors:buffers.map((_,i)=>({bufferView:i,componentType:5126,count:n,type:'VEC3',...(i===0?{min,max}:{})})),
-    extras:{edition:e.id,resident:e.resident.name,stone:e.stone,studio:e.module,form:e.form,study:e.evidence}};
+    extras:{edition:e.id,shapeSeed:e.shapeSeed,resident:e.resident.name,stone:e.stone,studio:e.module,form:e.form,study:e.evidence,sourceSelection:e.sourceSelection}};
   const json=new TextEncoder().encode(JSON.stringify(doc)),padded=(json.length+3)&~3;
   const bytes=new Uint8Array(28+padded+length),view=new DataView(bytes.buffer);
   function word(at,value){view.setUint32(at,value,true);}

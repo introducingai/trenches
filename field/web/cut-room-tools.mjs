@@ -1,4 +1,6 @@
 import {materials} from './studio-kit.mjs';
+import {edition} from './edition.mjs';
+import {printSite,stagePrint} from './print-room.mjs';
 
 import {materials as officeMaterials} from './office-kit.mjs';
 
@@ -20,10 +22,10 @@ function desks(catalog, office){
 const cabinets={office:desks(officeMaterials,true),goblin:desks(materials,false)};
 const ink='#272421';
 const roles={
-  vandal:{moves:['overprint','graft','sequence','exchange'], marks:'#b43121'},
-  splicer:{moves:['sequence','exchange','graft','overprint'], marks:'#8d4931'},
-  billposter:{moves:['graft','overprint','exchange','sequence'], marks:'#a13628'},
-  captionist:{moves:['exchange','sequence','overprint','graft'], marks:'#15595c'}
+  vandal:{moves:['overprint','graft','sequence','exchange']},
+  splicer:{moves:['sequence','exchange','graft','overprint']},
+  billposter:{moves:['graft','overprint','exchange','sequence']},
+  captionist:{moves:['exchange','sequence','overprint','graft']}
 };
 const subjects=[
   {test:/rumou?r|source|tell|whisper/i, cast:/smug|troll|elf|ape/i, prop:/vault|shield|coin/i, reactions:['🤫','👀','🤥'], lines:['SOURCE?','TRUST ME.']},
@@ -40,7 +42,9 @@ function fresh(pool,recent){
   const unseen=pool.filter(m=>!recent.has(m.id));
   return unseen.length?unseen:pool;
 }
+const methodsByScene=new WeakMap();
 export function readMethod(scene){
+  if(methodsByScene.has(scene))return methodsByScene.get(scene);
   const urls=scene.nodes.filter(n=>n.type==='asset').map(n=>n.assetUrl);
   if(urls.some(u=>u.includes('/stickman-')))return 'graft';
   if(urls.some(u=>u.includes('/caption_grafts/')||u.includes('/dead-internet-office/text/')))return 'overprint';
@@ -73,7 +77,7 @@ export function composeScene(role,recipe={},commission=null){
   const kit=commission?.studioKit??kitForBrief(brief);
   const {memetics,bodies,expressions,objects,balloons,effects,slips,backdrops}=cabinets[kit];
   const frame=subjects.find(s=>s.test.test(brief))??fallback;
-  const signature=hash(role+'|'+serial);
+  const signature=hash(role+'|'+(commission?.decisionSeed??serial));
   const seed=hash(brief+'|'+round+'|'+signature);
   const previous=commission?.history?.[role]??[];
   const recent=new Set(previous.flatMap(print=>print.assets));
@@ -89,21 +93,19 @@ export function composeScene(role,recipe={},commission=null){
     return (method===intent?2.0:0)+(method===exploring?1.8:0)+affinity+novelty-repetition;
   }
   const move=policy.moves.reduce((best,candidate)=>score(candidate)>score(best)?candidate:best);
-  const artist=seat?.name??role;
-  const stamp=serial?'TRENCH '+String(serial).padStart(4,'0')+' / '+artist.toUpperCase()+' / FIELD '+round:'FIELD '+round+' / '+artist.toUpperCase();
   const input=recipe[role];
   if(input&&(!Array.isArray(input)||input.length!==5||input.some(s=>typeof s!=='string'||s.length>120)))throw new Error('Provide five strings per character.');
   const words=input?.slice(1,3)??frame.lines;
-  const nodes=[type(stamp,540,39,19,ink,'Courier New')];
-  const strokes=[stroke(ink,3,63,86,1017,86),stroke(ink,3,63,972,1017,972)];
+  const nodes=[];
+  const strokes=[];
   const face=subjectPick(fresh(memetics,recent),frame.cast,seed,round%3===0);
   const counter=choice(fresh([...memetics,...expressions].filter(m=>m!==face),recent),hash(seed+'reply'));
   const officeProp=/repair|edit|erase|mend/i.test(brief)?/printer|spreadsheet|loading|broken|error/i:
     /notice|receipt|paperwork/i.test(brief)?/badge|folder|banner|printer|login/i:/cubicle|coffee|cursor|vault/i;
   const prop=subjectPick(fresh(objects,recent),kit==='office'?officeProp:frame.prop,hash(seed+'prop'),round%4===0);
   const emoji=choice(frame.reactions,hash(seed+'reaction'));
-  const accent=policy.marks, tilt=seed%2===0?-8:7;
-  let caption=words[1],footer=brief;
+  const accent=['#a13628','#15595c','#51395c','#7a4b2f'][hash(brief+'|'+round)%4], tilt=seed%2===0?-8:7;
+  let caption=words[1];
   if(move==='graft'){
     // Match a head to a headless pose. Anchor it at the upper joint.
     const body=choice(bodies,hash(seed+'body'));
@@ -132,8 +134,24 @@ export function composeScene(role,recipe={},commission=null){
     if(seed%2===0)nodes.push(type(emoji,240,316,87));
     for(let j=0;j<5;j++)strokes.push(stroke(accent,6,120+j*9,749+j*8,946-j*21,726+j*13));
   }
-  nodes.push(type(words[0],540,104,95),type(caption,540,817,85,accent),type(footer,540,994,24,ink,'Courier New'));
-  return {version:1,width:1080,height:1080,background:choice(papers,seed),nodes,strokes};
+  const site=printSite(Number.isInteger(serial)&&serial>=1&&serial<=4000?edition(serial):null);
+  const alternate=commission?.candidate==='reply';
+  const headlines={
+    court:[[240,185],[795,766]],return:[[355,227],[778,767]],
+    slots:[[300,172],[685,868]],line:[[320,238],[770,767]],sheet:[[530,162],[540,831]]
+  }[site.kind];
+  nodes.push(type(words[0],...headlines[0],site.kind==='court'?62:82),
+    type(caption,...headlines[1],site.kind==='court'?54:65,accent));
+  const motif=commission?.inherited?.motif;
+  const inheritance={chair:'RESERVED',bowl:'ONE MORE PORTION',radio:'STILL ON AIR',banner:'PASS IT ON'};
+  if(inheritance[motif]) nodes.push(type(inheritance[motif],alternate?350:725,alternate?810:362,28,ink,'Courier New'));
+  const parent=seat?.parent;
+  const catalog=kit==='office'?officeMaterials:materials;
+  const fragment=parent && catalog.find(m=>m.url===parent.assetUrl);
+  if(fragment)nodes.push(place(fragment,alternate?334:738,alternate?720:390,192,162,alternate?-6:6));
+  const scene={version:1,width:1080,height:1080,background:choice(papers,seed),nodes,strokes};
+  methodsByScene.set(scene,move);
+  return stagePrint(scene,site,alternate?'reply':'span');
 }
 
 export function operationLabel(node){
@@ -144,4 +162,52 @@ export function operationLabel(node){
   if(node.category==='backgrounds')return 'Frame with '+node.name;
   if(node.assetUrl.includes('/reactions/'))return 'Letter '+node.name;
   return 'Place '+node.name;
+}
+
+// Reuse the native room's published instruction and kit. This edits a candidate
+// after the clock reveals the rule. The draft remains available for comparison.
+export function revisePrint(draft,rule,kit) {
+  const scene=structuredClone(draft);
+  methodsByScene.set(scene,readMethod(draft));
+  const catalog=kit==='office'?officeMaterials:materials;
+  const nodes=scene.nodes;
+  const focal=nodes.find(n=>n.type==='asset'&&n.category==='memes')??nodes.find(n=>n.type==='asset');
+  if(!focal)return scene;
+  function add(find,w=225,h=170){
+    const asset=catalog.find(find);
+    if(asset)nodes.push(place(asset,Math.min(885,focal.x+92),Math.min(895,focal.y+83),w,h,-5));
+    return asset;
+  }
+  const word=String(rule).toLowerCase();
+  if(word.includes('exactly two chain')){
+    scene.nodes=nodes.filter(n=>n.category!=='crypto-objects');
+    const organs=catalog.filter(m=>m.category==='crypto-objects').slice(0,2);
+    organs.forEach((asset,i)=>scene.nodes.push(place(asset,372+i*325,710-i*140,192,175)));
+  }else if(word.includes('exactly one chart')){
+    scene.nodes=nodes.filter(n=>!(/chart/i.test(n.name??'')));
+    const chart=catalog.find(m=>/chart/i.test(m.name));
+    if(chart)scene.nodes.push(place(chart,560,522,260,210));
+  }else if(word.includes('flip'))focal.scaleX=-(focal.scaleX??1);
+  else if(word.includes('invert'))focal.inverted=true;
+  else if(word.includes('green')||word.includes('older')){
+    scene.background='#ddcfab';
+    for(const n of nodes){if(n.type==='asset')n.grayscale=true;else n.fill='#43392f';}
+    for(const s of scene.strokes)s.color='#665a47';
+  }else if(word.includes('face organ'))add(m=>m.category==='face-organs');
+  else if(word.includes('office object'))add(m=>m.category==='office-objects');
+  else if(word.includes('error popup'))add(m=>/error popup/i.test(m.name),320,250);
+  else if(word.includes('censor')){
+    nodes.push(type('██████',focal.x,focal.y,65,word.includes('red')?'#a53424':ink));
+  }else if(word.includes('warning')){
+    nodes.push(type(word.includes('medical')?'SIDE EFFECTS MAY INCLUDE':'WARNING',520,115,52,'#a53424','Courier New'));
+  }else if(word.includes('caption graft'))add(m=>m.url.includes('/caption_grafts/'),490,132);
+  else if(word.includes('chart')){
+    if(!add(m=>/chart/i.test(m.name),350,235))nodes.push(type('THE CHART DID IT',580,660,47));
+  }else{
+    // The field's authored seam rule is available in a bench rehearsal as well.
+    const x=Math.round(focal.x),y=Math.round(focal.y+45);
+    scene.strokes.push(stroke('#853925',12,x-112,y+14,x-40,y-12,x+15,y+7,x+98,y-16));
+    focal.rotation+=8;
+  }
+  return scene;
 }

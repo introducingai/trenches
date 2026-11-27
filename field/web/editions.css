@@ -17,3 +17,15 @@
 #brief-form div{margin-top:.4rem;display:flex;align-items:stretch;gap:.5rem}
 #brief-choice{min-width:0;flex:1;color:inherit;background:#fff9e9;border:1px solid #998f7d;font:inherit;font-size:1rem;padding:.45rem}
 #procedure{font-weight:600}
+body{background:#211f1c;color:#eee8db}
+.overline,dt,small,footer{color:#c6bbaa}
+#number,#compare-number,#brief-choice,#carry-choice{background:#2c2924;color:#f6e9d4;border-color:#82786a}
+button:hover,button:focus-visible,.stage button:hover{color:#211f1b;background:#e2c09a}
+button.primary{background:#eab183;border-color:#eab183;color:#241f19}
+#carry-choice{width:100%;font:inherit;min-height:42px;padding:.45rem}
+#brief-form label:not(:first-child){display:block;margin-top:.7rem}
+#brief-form button{flex:1}
+#brief-form div:last-child{flex-wrap:wrap}
+.universe-links{min-width:0}
+#step{accent-color:#ecae7c}
+.plate-head strong,#procedure,.edition-origin a,.atlas-plates a,#field-notes>a{color:#eab183}

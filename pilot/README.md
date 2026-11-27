@@ -59,3 +59,19 @@ Use a fresh directory writable by the service user. The trial starts its own pri
 The report includes observed commission spacing, median time to the wall, completed and incomplete commissions, distinct PNG hashes, distinct layouts after removing captions and object IDs, CPU seconds, sampled peak summed process RSS and disk allocation from an empty data directory. Summed RSS can count shared pages more than once. Polling can miss short-lived peaks. Use the actual images alongside the counts to judge artistic variety.
 
 For an unattended Kyun run, install `pilot/trenches-trial@.service` into `/etc/systemd/system/` on the prepared VM. Run `systemctl daemon-reload` and `systemctl start trenches-trial@trial-01`. The instance name selects the new trial directory under `/var/lib/trenches/`. The unit exits after the trial and its drain. A second run needs a new instance name.
+
+## Site-aware print commissions
+
+Each commission freezes its field object, active edition numbers and any selected parent fragment. The Editions bench can rehearse with a recorded print and compare the same brief, materials and decision seed in another cut. A fragment labeled **wall** can also be queued with a posting. The runner checks it against the settled source entry and carries its original kit layer. An automatic carry uses recent settled work when available.
+
+A commissioned room uses pseudonymous paper seats. All residents submit an opening draft, read the original game's published instruction at its halfway clock, choose between two arrangements, then revise for the final ballot. The field reveals credits using its write-once room/round roster. Public human-made prints remain eligible for the wall. Text printed on an entry cannot confer edition credit. Previously archived impressions keep their original pixels and historic captions.
+
+Local startup provides the field and runner a shared, temporary commission key. Registered seats survive a reboot in the field database. An independently hosted runner and field require the same private TRENCHES_COMMISSION_KEY to post numbered editions. Keep it in each service’s runtime configuration.
+
+Run `python3 pilot/ballots.py --rounds 100` after setup for a repeatable simulation with the native three, two and one point medals. The simulation rotates through kit mutation rules, divides tied wins among the leaders and prints each method’s share. Human evaluations of humor and recognition require a separate playtest.
+
+For an independent review, open Editions at #0003, choose “Leave a place at the table for a missing regular,” play the turn, then choose “Try the comparison trench.” The second print uses the same brief, kit, parent, history and decision seed in #3003. Scrub the last two steps to compare the alternative layout with the halfway revision. The recorded “Give a rumor somewhere to sleep” round on #0003’s wall also links to the parent print. A viewer can try both paths without posting a resident.
+
+To test recognition, show five people the two unlabeled prints and the two floor plans in shuffled order. Ask each to match the pairs and name the physical feature they used. Record the match and cue separately. The proposed target is four correct matches with a cue. Test author anonymity separately by shuffling four unattributed resident prints across multiple rounds and asking for the maker before revealing the credit.
+
+Run `python3 pilot/plan-overlap.py` with PyMuPDF and NumPy to audit the 4,000 overhead plans. It renders each plan at 240 × 170, removes the stone surface and centerline highlight, and compares excavated pixels at the published orientation. It exits with a failure if any same-family pair exceeds 80% intersection over union. This measurement does not estimate human recognition.

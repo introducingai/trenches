@@ -1,3 +1,4 @@
+import {kenanGroups,kenanSource,kenanUnits} from './kenan-study.mjs';
 import {sourceTrace} from './source.mjs';
 
 export const cast = [
@@ -15,13 +16,13 @@ const studies = [
     form: 'Folded traverse', site: 'Dun-sur-Meuse', kind: 'Military cartography',
     url: sourceTrace.catalogueUrl,
     observation: 'A hand-traced crop of the 6 October 1918 map preserves the repeated serrations of the marked line.',
-    translation: 'Four segments of the traced line bend and reflect across a fractured stone slab.'
+    translation: 'An edition selects a span of the traced line, then scales, turns and reflects it across a stone slab.'
   },
   {
     form: 'Sounding court', site: 'Kenan Tepe', kind: 'Excavation method',
-    url: 'https://opencontext.org/projects/3de4cd9c-259e-4c14-9b03-8b10454ba66e',
-    observation: 'The project records square soundings and rectangular trenches, including 3 × 10 m and 5 × 10 m units.',
-    translation: 'Square and elongated openings share a stepped plinth. Their positions, connecting cut and scale are invented.'
+    url: kenanSource.figureUrl,
+    observation: 'The 2001 plan locates the units selected in this edition.',
+    translation: 'Relative center spacing and unit proportions survive a uniform fit, turns and reflections. The paths between units, room magnification and depth belong to the studio.'
   },
   {
     form: 'Returned enclosure', site: 'The Greater Cursus, Durrington', kind: 'Excavated monument',
@@ -36,102 +37,193 @@ const studies = [
     translation: 'Repeated narrow slots cut across a low sampling slab; their count, orientation and connecting aisle are composed.'
   }
 ];
-const point=(x,z)=>({x:+x.toFixed(5),z:+z.toFixed(5)});
+const point = ([x,z]) => ({x:+x.toFixed(5),z:+z.toFixed(5)});
 
-// Equal-distance samples let the same walking controls traverse all the plans.
+// The family permutation is part of each edition's identity. Shape, material
+// and fittings have separate random streams so they can evolve independently.
+// During edition selection, keep the earliest available plan in each family.
+// These thirty editions use alternate shape seeds to keep plan overlap at or below 80%.
+const alternateShapeSeeds=new Map([
+  [671,4767], [699,4795], [1252,5348], [1534,5630], [1690,5786],
+  [1908,6004], [1986,6082], [2004,6100], [2444,6540], [2911,7007],
+  [2916,7012], [2947,7043], [3031,7127], [3091,7187], [3216,7312],
+  [3228,7324], [3415,7511], [3482,7578], [3504,7600], [3540,7636],
+  [3541,7637], [3590,7686], [3619,7715], [3686,11878], [3689,7785],
+  [3710,7806], [3734,7830], [3763,7859], [3890,7986], [3967,8063]
+]);
+
+function stream(id, salt) {
+  let state = (id ^ salt) >>> 0;
+  return () => {
+    state = (state + 0x9e3779b9) >>> 0;
+    let value = Math.imul(state ^ state >>> 16, 0x21f0aaad);
+    value = Math.imul(value ^ value >>> 15, 0x735a2d97);
+    return ((value ^ value >>> 15) >>> 0) / 4294967296;
+  };
+}
+
 function routeThrough(vertices) {
+  const route = vertices.filter(([x,z],i) => !i || Math.hypot(x-vertices[i-1][0],z-vertices[i-1][1])>1e-5);
   const stops=[0];
-  for(let i=1;i<vertices.length;i++)stops.push(stops[i-1]+Math.hypot(vertices[i][0]-vertices[i-1][0],vertices[i][1]-vertices[i-1][1]));
+  for(let i=1;i<route.length;i++) stops.push(stops[i-1]+Math.hypot(route[i][0]-route[i-1][0],route[i][1]-route[i-1][1]));
   let j=1;
   return sourceTrace.points.map((_,i)=>{
     const s=stops.at(-1)*i/(sourceTrace.points.length-1);
     while(j<stops.length-1 && s>stops[j])j++;
-    const f=(s-stops[j-1])/(stops[j]-stops[j-1]), a=vertices[j-1], b=vertices[j];
-    return point(a[0]+f*(b[0]-a[0]),a[1]+f*(b[1]-a[1]));
+    const f=(s-stops[j-1])/(stops[j]-stops[j-1]), a=route[j-1], b=route[j];
+    return point([a[0]+f*(b[0]-a[0]),a[1]+f*(b[1]-a[1])]);
   });
 }
-function buildPlan(family,b,code,width){
-  const sx=code&1?-1:1, sz=code&2?-1:1;
-  const flip=([x,z])=>[x*sx,z*sz];
-  const L=2.85+b[0]*.035, H=1.19+b[2]*.045;
-  let shape, route, relief=.86, windows=[], slots=[];
-  if(family===0){
-    shape=[[-3.10,-1.74],[-2.59,-2.24],[2.46,-2.24],[3.16,-1.64],[3.16,1.78],[2.63,2.23],[-2.65,2.22],[-3.10,1.74]];
-    const path=sourceTrace.points.map(([u,v],i,points)=>{
-      const span=4*i/(points.length-1),section=Math.min(3,Math.floor(span)),t=span-section;
-      const d=(b[section]-3.5)*.083*Math.sin(Math.PI*t)**2;
-      return point(...flip([(u-.5)*5.7+d,(v-.5)*3.85+d*(section%2?1.2:-1.2)]));
-    });
-    return {path,silhouette:shape.map(flip),windows,slots,relief};
-  }
-  if(family===1){
-    const l=2.45+b[0]*.052, h=1.72+b[3]*.045, inset=.35+b[1]*.07;
-    shape=[[-l,-h],[.42,-h],[.42,-h+.35],[l,-h+.35],[l,h-.65],[l-inset,h-.65],[l-inset,h],[-l+.46,h],[-l+.46,h-.58],[-l,h-.58]];
-    const x1=-1.58+b[1]*.052, x2=1.18+b[2]*.07, z1=-.81+b[0]*.045, z2=.65+b[3]*.042;
-    route=[[-l-.1,z1],[x1,z1],[x1,z2],[x2,z2],[x2,z1],[l+.1,z1]];
-    windows=[
-      {x:x1,z:z1,w:1+b[2]*.055,h:1+b[2]*.055},
-      {x:x1,z:z2,w:1.35+b[3]*.045,h:.52+b[1]*.036},
-      {x:x2,z:z2,w:.67+b[0]*.042,h:.67+b[0]*.042},
-      {x:x2,z:z1,w:.64+b[1]*.035,h:1.02+b[2]*.055}
-    ].map(r=>({...r,x:r.x*sx,z:r.z*sz}));
-    // Some plates expose additional square test windows off the passage.
-    if(b[1]>=3)windows.push({x:(x1+x2)/2*sx,z:z2*sz,w:.55+b[0]*.065,h:.55+b[0]*.065});
-    if(b[2]>=5)windows.push({x:(x1-.64)*sx,z:(z1+z2)*.5*sz,w:.81,h:.48+b[1]*.045});
-    relief=.87+b[0]*.046;
-  }else if(family===2){
-    shape=[[-L,-H],[-L+.24,-H-.12],[L-.35,-H-.12],[L,-H+.1],[L,H-.06],[L-.42,H+.1],[-L,H+.1]];
-    const x=-L+.52+b[1]*.105, n=-H+.38+b[3]*.067, s=H-.38-b[0]*.075;
-    route=[[L+.06,n],[x,n],[x,s],[L+.06,s]];
-    slots=[{a:[x,n],b:[x,s],r:width+.09+b[2]*.01}];
-    // Section windows echo the excavation strategy at the western terminal.
-    if(b[2]%3!==0)windows.push({x:(x+.43+b[1]*.16)*sx,z:n*sz,w:.35,h:.74+b[3]*.09});
-    if(b[2]%3===2)windows.push({x:(x+.52+b[0]*.11)*sx,z:s*sz,w:.42,h:.81});
-    relief=.60+b[1]*.049;
-  }else{
-    const hi=1.56+b[3]*.055, lo=-1.62-b[2]*.04, shoulder=.23+b[0]*.07;
-    shape=[[-3.14,lo+shoulder],[-2.68,lo],[2.5,lo],[3.12,lo+.53],[3.12,hi-.39],[2.49,hi],[-2.35,hi],[-3.14,hi-.58]];
-    const left=-2.55+b[1]*.045,right=2.62-b[0]*.033, alternating=b[0]>=4, aisle=alternating?-.1+b[2]*.05:lo+.55+b[2]*.034, n=3+b[1]%4;
-    route=[[-3.18,aisle+.12+b[3]*.025],[left,aisle],[right,aisle+.1+b[0]*.025],[3.17,aisle+.21]];
-    for(let i=0;i<n;i++){
-      const f=(i+.55)/n,x=left+(right-left)*f, z=aisle+(.1+b[0]*.025)*f;
-      const edge=alternating&&i%2===0?lo+.29:hi-.26, inward=edge>z?-1:1;
-      slots.push({a:[x,z],b:[x+(b[3]-3.5)*.068,edge+inward*((b[(i+1)%4]+i)%4)*.13],r:.102+b[(i+2)%4]*.009});
-    }
-    relief=.58;
-  }
-  return {path:routeThrough(route.map(flip)),silhouette:shape.map(flip),windows,
-    slots:slots.map(s=>({...s,a:flip(s.a),b:flip(s.b)})),relief};
+
+function slab(halfX,halfZ,chip) {
+  return [[-halfX,-halfZ+chip],[-halfX+chip*.76,-halfZ],[halfX-chip,-halfZ],
+    [halfX,-halfZ+chip*.67],[halfX,halfZ-chip*.85],[halfX-chip*.66,halfZ],
+    [-halfX+chip*1.4,halfZ],[-halfX,halfZ-chip*.75]];
 }
+
+function traverse(random) {
+  const count=62+Math.floor(random()*107);
+  const start=Math.floor(random()*(sourceTrace.points.length-count+1));
+  const slice=sourceTrace.points.slice(start,start+count);
+  // The source crop is 540 by 365 pixels. Restore its pixel aspect before
+  // converting it to an edition's scale and turning it on the sculptor's table.
+  const angle=(random()-.5)*Math.PI;
+  const cs=Math.cos(angle),sn=Math.sin(angle);
+  const trace=slice.map(([u,v])=>[540*u*cs-365*v*sn,540*u*sn+365*v*cs]);
+  const xs=trace.map(p=>p[0]),zs=trace.map(p=>p[1]);
+  const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...zs),bottom=Math.max(...zs);
+  const scale=Math.min((4.0+random()*1.6)/(right-left),(2.65+random()*.95)/(bottom-top));
+  const ox=(random()-.5)*.35,oz=(random()-.5)*.28;
+  const route=trace.map(([x,z])=>[(x-(left+right)/2)*scale+ox,(z-(top+bottom)/2)*scale+oz]);
+  return {route,silhouette:slab(3.08,2.16,.24+random()*.48),windows:[],slots:[],relief:.68+random()*.43,
+    sourceSelection:{firstVertex:start,lastVertex:start+count-1,traceVertexCount:sourceTrace.points.length}};
+}
+
+function soundingCourt(random) {
+  const group=kenanGroups[Math.floor(random()*kenanGroups.length)];
+  const turn=random()<.5;
+  const entries=group.units.map(label=>{
+    const unit=kenanUnits[label];
+    return {label,center:turn?[unit.z,-unit.x]:[unit.x,unit.z],sizeM:unit.sizeM};
+  });
+  const xs=entries.map(e=>e.center[0]),zs=entries.map(e=>e.center[1]);
+  const left=Math.min(...xs),right=Math.max(...xs),top=Math.min(...zs),bottom=Math.max(...zs);
+  let scale=Math.min((3.25+1.55*random())/(right-left),(1.9+.85*random())/(bottom-top));
+  const xShift=(random()-.5)*.6,zShift=(random()-.5)*.45;
+  // Display widths use a common studio magnification; unit aspect is retained.
+  const magnification=.076+random()*.042;
+  // Fit the complete footprints inside the stepped silhouette with one scale.
+  // Individual unit centers cannot be clipped or shifted independently.
+  for(const {center,sizeM} of entries){
+    const offsets=[center[0]-(right+left)/2,center[1]-(top+bottom)/2];
+    const bounds=[2.58,1.58],shifts=[xShift,zShift];
+    for(const [axis,offset] of offsets.entries()) {
+      if(Math.abs(offset)<1e-9)continue;
+      const halfSize=sizeM[turn?1-axis:axis]*magnification/2;
+      scale=Math.min(scale,(bounds[axis]-Math.sign(offset)*shifts[axis]-halfSize)/Math.abs(offset));
+    }
+  }
+  const windows=entries.map(({label,center,sizeM})=>({
+    x:(center[0]-(right+left)/2)*scale+xShift,z:(center[1]-(top+bottom)/2)*scale+zShift,
+    w:sizeM[turn?1:0]*magnification,h:sizeM[turn?0:1]*magnification,sourceUnit:label
+  }));
+  const silhouette=[[-3.12,-1.53],[-2.62,-1.53],[-2.62,-2.14],[.4,-2.14],[.4,-1.95],[2.95,-1.95],
+    [2.95,1.62],[2.21,1.62],[2.21,2.12],[-2.93,2.12],[-2.93,1.52],[-3.12,1.52]];
+  // Follow the selected units. Orthogonal doglegs are authored between their
+  // measured centers; some commissions approach the cluster from the other side.
+  const ordered=random()<.5?[...windows].reverse():windows;
+  const first=ordered[0],last=ordered.at(-1);
+  // Visitors enter by a chosen face of the cast slab. Changing the face changes
+  // which cluster is revealed on approach without moving any surveyed symbol.
+  const portal=room=>{
+    const face=Math.floor(random()*4);
+    const drift=(random()-.5)*1.45;
+    if(face<2)return [face===0?-2.77:2.77,Math.max(-1.32,Math.min(1.32,room.z+drift))];
+    return [Math.max(-2.04,Math.min(2.04,room.x+drift)),face===2?-1.83:1.79];
+  };
+  const route=[portal(first),[first.x,first.z]];
+  for(let i=1;i<ordered.length;i++){
+    const prev=ordered[i-1],next=ordered[i];
+    if(random()<.5)route.push([prev.x,next.z]);
+    else route.push([next.x,prev.z]);
+    route.push([next.x,next.z]);
+  }
+  route.push(portal(last));
+  return {route,silhouette,windows,slots:[],relief:.67+random()*.47,
+    sourceSelection:{id:group.id,label:group.label,units:group.units,figure:kenanSource.figure,
+      citation:kenanSource.publication,dimensionsUrl:kenanSource.dimensionUrl,
+      reading:kenanSource.reading,unitRecords:group.units.map(label=>({label,...kenanUnits[label]}))}};
+}
+
+function enclosure(random,width) {
+  const L=2.59+.56*random(),H=1.13+random()*.93;
+  const terminal=-L+.47+random()*1.18,n=-H+.25+random()*.58,s=H-.25-random()*.55;
+  const firstEnd=L-.36-random()*1.06,lastEnd=L-.36-random()*1.15;
+  const offset=(random()-.5)*.92;
+  const upper=[terminal,n],lower=[terminal+offset,s];
+  const topEnd=[firstEnd,n+(random()-.5)*.49],bottomEnd=[lastEnd,s+(random()-.5)*.49];
+  const sectionCount=Math.floor(random()*4),windows=[];
+  for(let i=0;i<sectionCount;i++){
+    const f=.15+(.64*(i+random()*.35))/Math.max(1,sectionCount-1+.35);
+    const a=i%2?lower:upper,b=i%2?bottomEnd:topEnd;
+    windows.push({x:a[0]+f*(b[0]-a[0]),z:a[1]+f*(b[1]-a[1]),w:.23+random()*.29,h:.67+random()*.58});
+  }
+  const route=[topEnd,upper,lower,bottomEnd];
+  return {route:random()<.5?route:route.reverse(),silhouette:slab(L,H,.16+random()*.31),windows,
+    slots:[{a:upper,b:lower,r:width+.07+random()*.17}],relief:.54+random()*.36};
+}
+
+function evaluation(random) {
+  const n=3+Math.floor(random()*5);
+  const staggered=random()<.5, startZ=staggered?(random()-.5)*1.1:-1.5+random()*.53;
+  const endZ=startZ+(random()-.5)*.85;
+  const left=-2.68+random()*.39,right=2.68-random()*.39, slots=[];
+  for(let i=0;i<n;i++){
+    const f=(i+.25+random()*.45)/n;
+    const x=left+f*(right-left),z=startZ+f*(endZ-startZ);
+    const tip=staggered&&i%2===0?-1.85+random()*.49:1.83-random()*.62;
+    slots.push({a:[x,z],b:[x+(random()-.5)*.64,tip],r:.09+random()*.075});
+  }
+  // In some plates one end of the walk leaves the aisle along a sampled unit.
+  const first=slots[0],last=slots.at(-1);
+  const route=[random()<.55?first.b:[-3.03,startZ],first.a,last.a,random()<.55?last.b:[3.03,endZ]];
+  return {route,silhouette:slab(3.12,2.17,.29+random()*.43),slots,windows:[],relief:.55+random()*.32};
+}
+
 export function edition(id){
   if(!Number.isInteger(id)||id<1||id>4000)throw RangeError('Choose an edition from 1 to 4000.');
-  const code=((id-1)*2389+1637)%4096, family=code>>10;
-  const bends=[0,3,6,9].map(shift=>(code>>shift)&7), resident=cast[(id-1)%4];
-  const [stone,color]=beds[(bends[0]+bends[2])%4], width=.205+bends[1]*.014;
-  const evidence=studies[family], plan=buildPlan(family,bends,code,width);
-  // A second casting mould turns one quarter of the layouts across the table.
-  // Apply the same transform to every opening and the walking route.
-  if((code>>7 & 3)===0){
-    const turn=([x,z])=>[z*1.22,-x*.69];
-    plan.path=plan.path.map(p=>point(...turn([p.x,p.z])));
-    plan.silhouette=plan.silhouette.map(turn);
-    plan.windows=plan.windows.map(r=>{const [x,z]=turn([r.x,r.z]);return {x,z,w:r.h*1.22,h:r.w*.69};});
-    plan.slots=plan.slots.map(s=>({...s,a:turn(s.a),b:turn(s.b)}));
-    plan.turned=true;
+  const code=((id-1)*2389+1637)%4096,family=code>>10;
+  const shapeSeed=alternateShapeSeeds.get(id)??id;
+  const random=stream(shapeSeed,0x7f4a7c15),surface=stream(id,0x4c29ec77),fitting=stream(id,0x23e21a35);
+  const width=.172+surface()*.148,depth=.16+surface()*.26;
+  const plan=[traverse,soundingCourt,enclosure,evaluation][family](random,width);
+  const sx=random()<.5?-1:1,sz=random()<.5?-1:1,flip=([x,z])=>[x*sx,z*sz];
+  const [stone,color]=beds[Math.floor(surface()*beds.length)];
+  const resident=cast[(id-1)%4],evidence={...studies[family]};
+  if(family===1){
+    evidence.observation=plan.sourceSelection.label+' · '+plan.sourceSelection.units.join(', ')+'. Unit centers follow figure 2 (2001 season); excavation dimensions come from p. 582.';
   }
-  return {id,code,bends,family,form:evidence.form,evidence,...plan,resident,stone,color,
-    module:['Inking table','Film rack','Drying rack','Type case'][(id-1)%4],pieces:2+bends[2]%5,width,depth:.16+bends[3]*.036};
+  if(family===0){
+    evidence.translation='Vertices '+plan.sourceSelection.firstVertex+'–'+plan.sourceSelection.lastVertex+' from the 168-point transcription supply this edition’s walk. The sculptor turns, reflects and scales the crop.';
+  }
+  return {id,shapeSeed,code,family,form:evidence.form,evidence,sourceSelection:plan.sourceSelection,
+    path:routeThrough(plan.route.map(flip)),silhouette:plan.silhouette.map(flip),
+    windows:plan.windows.map(r=>({...r,x:r.x*sx,z:r.z*sz})),
+    slots:plan.slots.map(s=>({...s,a:flip(s.a),b:flip(s.b)})),
+    relief:plan.relief,resident,stone,color,width,depth,
+    bends:Array.from({length:4},()=>Math.floor(fitting()*8)),
+    module:['Inking table','Film rack','Drying rack','Type case'][(id-1)%4],pieces:2+Math.floor(fitting()*5)};
 }
 export function planSvg(e){
   const xy=([x,z])=>[(x*67+240).toFixed(2),(z*67+170).toFixed(2)].join(',');
   const points=e.path.map(p=>xy([p.x,p.z])).join(' '), rgb=e.color.map(v=>Math.round(v*240)).join(',');
   const windows=e.windows.map(r=>'<rect x="'+((r.x-r.w/2)*67+240)+'" y="'+((r.z-r.h/2)*67+170)+'" width="'+r.w*67+'" height="'+r.h*67+'"/>').join('');
-  const slots=e.slots.map(s=>'<polyline points="'+xy(s.a)+' '+xy(s.b)+'" stroke-width="'+(s.r*134)+'"/>').join('');
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340"><rect width="480" height="340" fill="#e3d8bf"/><polygon points="'+e.silhouette.map(xy).join(' ')+'" fill="rgb('+rgb+')"/><g fill="#382f29">'+windows+'</g><g stroke="#382f29" fill="none" stroke-linecap="round" stroke-linejoin="round">'+slots+'<polyline points="'+points+'" stroke-width="'+(e.width*134)+'"/></g><polyline points="'+points+'" fill="none" stroke="#b9a992" stroke-width="2"/></svg>';
+  const slots=e.slots.map(s=>'<polyline stroke-linejoin="round" stroke-linecap="round" points="'+xy(s.a)+' '+xy(s.b)+'" stroke-width="'+(s.r*134)+'"/>').join('');
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340"><rect width="480" height="340" fill="#e3d8bf"/><polygon points="'+e.silhouette.map(xy).join(' ')+'" fill="rgb('+rgb+')"/><g fill="#382f29">'+windows+'</g><g stroke="#382f29" fill="none" stroke-linecap="round" stroke-linejoin="round">'+slots+'<polyline stroke-linejoin="round" stroke-linecap="round" points="'+points+'" stroke-width="'+(e.width*134)+'"/></g><polyline stroke-linejoin="round" stroke-linecap="round" points="'+points+'" fill="none" stroke="#b9a992" stroke-width="2"/></svg>';
 }
 export function metadata(e){
   return {name:'The Trenches / '+String(e.id).padStart(4,'0'),image:'data:image/svg+xml;base64,'+btoa(planSvg(e)),
     attributes:[['Form',e.form],['Study',e.evidence.site],['Stone',e.stone],['Resident',e.resident.name],['Tool',e.resident.tool],['Studio fitting',e.module],['Fitting units',e.pieces],['Cut width',e.width],['Cut depth below datum',e.depth]].map(([trait_type,value])=>({trait_type,value})),
-    properties:{schema:'trenches/sculpture-study/2',edition:e.id,collectionSize:4000,bends:e.bends,centerline:e.path,source:e.evidence.site,
+    properties:{schema:'trenches/sculpture-study/3',shapeSeed:e.shapeSeed,sourceSelection:e.sourceSelection,edition:e.id,collectionSize:4000,bends:e.bends,centerline:e.path,source:e.evidence.site,
       evidence:e.evidence,silhouette:e.silhouette,windows:e.windows,slots:e.slots,relief:e.relief,inventory:['carved slab','sediment floor','entry steps','four recessed benches','caged lamps','picture board','resident figure',e.resident.tool,e.module]}};
 }

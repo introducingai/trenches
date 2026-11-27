@@ -53,6 +53,7 @@ function hash(text) {
 function openRound(state, startsAt) {
   state.currentIds = [...state.nextIds];
   state.postings = {...state.nextPostings};
+  state.carries = {...state.nextCarries};
   state.human = null;
   if (state.currentIds.length === 0) {
     state.startedAt = state.closesAt = state.mutationAt = null;
@@ -94,12 +95,17 @@ function checkOpenAction(state, now) {
 }
 
 // A roster change takes effect at the next boundary, except waking an empty field.
-export function toggle(state, id, active, now = state.observedAt, editionId) {
+export function toggle(state, id, active, now = state.observedAt, editionId, carry) {
   if (!ALL_IDS.includes(id) || typeof active !== 'boolean') throw new Error('Select a resident and a valid activation state.');
   checkOpenAction(state, now);
   if (editionId !== undefined) {
     if (!Number.isInteger(editionId) || editionId<1 || editionId>4000 || ALL_IDS[(editionId-1)%4]!==id) throw new Error('Edition and resident do not match.');
     if (!active && state.nextPostings?.[id]!==editionId) throw new Error('A different edition is currently selected.');
+    if(carry!=null && (!Number.isSafeInteger(carry.work)||carry.work<1 ||
+        !/^[a-zA-Z0-9_-]{1,128}$/.test(carry.entry??'') || !/^[a-z0-9_-]+\.(png|svg|webp)$/i.test(carry.asset??'')))
+      throw new Error('Choose a settled fragment from the wall.');
+    if(!active || state.nextPostings?.[id]!==editionId || carry!==undefined)
+      state.nextCarries={...state.nextCarries,[id]:active && carry ? {work:carry.work,entry:carry.entry,asset:carry.asset}:null};
     state.nextPostings={...state.nextPostings,[id]:editionId};
   }
   state.nextIds = ALL_IDS.filter(key => key === id ? active : state.nextIds.includes(key));
@@ -231,7 +237,7 @@ export function project(state, now = state.observedAt) {
   checkedTime(now);
   const paused = state.currentIds.length === 0;
   const roster = RESIDENTS.map(resident => ({
-    ...resident, editionId:state.postings?.[resident.id] ?? null, nextEditionId:state.nextPostings?.[resident.id] ?? null, active: state.currentIds.includes(resident.id), nextActive: state.nextIds.includes(resident.id)
+    ...resident, carry:state.carries?.[resident.id]??null, nextCarry:state.nextCarries?.[resident.id]??null, editionId:state.postings?.[resident.id] ?? null, nextEditionId:state.nextPostings?.[resident.id] ?? null, active: state.currentIds.includes(resident.id), nextActive: state.nextIds.includes(resident.id)
   }));
   const mutationOwner = paused ? null : roster.find(resident => resident.id === mutationHost(state));
   const time = Math.max(state.observedAt, now);

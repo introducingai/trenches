@@ -59,3 +59,25 @@ test('each commission selects one original kit for the entire roster',()=>{
   console.log('Office brief: '+picked.size+' of '+allowed.size+' native assets used.');
   assert.ok(office.some(m=>m.category==='office-objects'&&picked.has(m.id)));
 });
+
+test('the same decision seed and inherited layer produce distinct room layouts and blind drafts',async()=>{
+  const {revisePrint}=await import('../web/cut-room-tools.mjs');
+  const fragment=materials.find(m=>m.name==='Trollface Cutout');
+  const sceneFor=(id,candidate='span')=>composeScene('billposter',{},{
+    prompt:'Give a rumor somewhere to sleep.',fieldRound:3,decisionSeed:19,candidate,
+    inherited:{motif:'chair'},seats:[{character:'billposter',editionId:id,parent:{assetUrl:fragment.url}}]
+  });
+  const first=sceneFor(3),second=sceneFor(3003),reply=sceneFor(3,'reply');
+  for(const s of [first,second,reply]){
+    assert.ok(s.nodes.some(n=>n.assetUrl===fragment.url));
+    assert.ok(s.nodes.some(n=>n.text==='RESERVED'));
+    assert.ok(s.nodes.every(n=>!/(TRENCH \d|BILLPOSTER|FIELD \d)/i.test(n.text??'')));
+    assert.equal(readMethod(s),readMethod(first));
+  }
+  assert.deepEqual(first.nodes.map(n=>n.name??n.text),second.nodes.map(n=>n.name??n.text));
+  assert.notDeepEqual(first.nodes.map(n=>[n.x,n.y]),second.nodes.map(n=>[n.x,n.y]));
+  assert.notDeepEqual(first.nodes.map(n=>[n.x,n.y]),reply.nodes.map(n=>[n.x,n.y]));
+  const before=structuredClone(reply),final=revisePrint(reply,'Flip one face horizontally.','goblin');
+  assert.deepEqual(reply,before);
+  assert.ok(final.nodes.some(n=>n.scaleX===-1));
+});

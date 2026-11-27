@@ -8,10 +8,11 @@ import os
 local = os.getenv('TRENCHES_LOCAL') == '1'
 if local: base = 'http://127.0.0.1:3000'
 key=os.getenv('TRENCHES_TOKEN')
-def req(path,data=None):
+def req(path,data=None,commission_key=None):
  global key
  if not local and not key:key=getpass.getpass('Private Trenches credential: ')
  hdr={} if local else {'OAI-Sites-Authorization':'Bearer '+key}
+ if commission_key:hdr['Authorization']='Bearer '+commission_key
  if data is not None:hdr.update({'content-type':'application/json','origin':base})
  r=urllib.request.Request(base+path,headers=hdr,data=(json.dumps(data).encode() if data is not None else None))
  with urllib.request.build_opener(NoRedirect).open(r,timeout=45) as resp:return resp.read(),resp.status,resp.headers.get_content_type()
@@ -42,6 +43,18 @@ def main():
   return [e['artist'],len(v),ctype]
  with ThreadPoolExecutor(2) as pool:print('Durable originals:',list(pool.map(check,work['entries'])),flush=True)
  assert jsonreq('/api/wall',item)['work']['id']==work['id'];assert jsonreq('/api/wall/'+str(work['id']))['work']['id']==work['id']
+ for e in work['entries']:
+  seat=expected_art[e['artist']]
+  role=seat['character']
+  choices=d/(role+'-choices.json')
+  if not choices.is_file():continue
+  scene=json.loads((d/(role+'.json')).read_text())
+  assets=[n for n in scene['nodes'] if n['type']=='asset']
+  fragment=next((n for n in assets if n['assetUrl'].startswith('/assets/memes/')),next(iter(assets),None))
+  if fragment:
+   memory=json.loads(choices.read_text())
+   memory['parent']={'work':work['id'],'entry':e['id'],'receipt':work['commitment'],'assetUrl':fragment['assetUrl']}
+   choices.write_text(json.dumps(memory))
  (d/'hung.json').write_text(json.dumps({'id':work['id'],'room':room,'round':round,'field':work['fieldRoundAtMount']}))
  print('Idempotent repeat and public-facing archive detail verified.',flush=True)
 if __name__=='__main__':

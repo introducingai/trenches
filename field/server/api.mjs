@@ -38,7 +38,7 @@ export async function fieldRequest(request, store, clock = Date.now, initiallyAc
     let actionError = null;
     if (writing && !behind) {
       try {
-        if (kind === 'active') toggle(state, form.id, form.active, time, form.editionId);
+        if (kind === 'active') toggle(state, form.id, form.active, time, form.editionId,form.carry);
         else submit(state, form, time);
       } catch (error) { actionError = error.message; }
     }

@@ -37,7 +37,7 @@ const server = http.createServer(async (input, output) => {
       let result;
       if (target.pathname === '/api/wall' || target.pathname.startsWith('/api/wall/')) {
         const refreshField = at => fieldRequest(new Request(new URL('/api/state',req.url)),store,() => at);
-        result = await wallRequest(req,wall,game,Date.now,refreshField);
+        result = await wallRequest(req,wall,game,Date.now,refreshField,process.env.TRENCHES_COMMISSION_KEY);
       } else if (target.pathname === '/api/surgery/room') {
         result = await surgeryStatus(req,game);
       } else {
