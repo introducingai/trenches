@@ -73,8 +73,9 @@ function wallStore(driver) {
     async existing(room, round) {
       return resolveHanging(await driver.first('SELECT '+columns+' FROM chamber_wall_work WHERE round_id=? AND (battle_id=? OR room_code=?)',[round,room,room.toUpperCase()]));
     },
-    async list(before,limit) {
-      const rows = await driver.all('SELECT '+columns+' FROM chamber_wall_work WHERE id<? ORDER BY id DESC LIMIT ?',[before,limit]);
+    async list(before,limit,edition=null) {
+      const filter=edition===null?'':" AND EXISTS (SELECT 1 FROM json_each(record,'$.entries') e WHERE json_extract(e.value,'$.editionId')=?)";
+      const rows=await driver.all('SELECT '+columns+' FROM chamber_wall_work WHERE id<?'+filter+' ORDER BY id DESC LIMIT ?',edition===null?[before,limit]:[before,edition,limit]);
       const works=[];
       for (const row of rows) works.push(await resolveHanging(row));
       return works;
@@ -203,7 +204,17 @@ async function archiveEntry(entry,result,players,source,store,now) {
   }
   const hash=await digest(bytes);
   await store.stageImage(hash,bytes,now);
+  const resident=players.find(p=>p.userId===entry.creatorId)?.resident ?? null;
+  const scene=entry.scene;
+  const stamp=Array.isArray(scene?.nodes) && /^TRENCH (\d{4}) \/ (VANDAL|SPLICER|BILLPOSTER|CAPTIONIST) \/ FIELD (\d+)$/.exec(scene.nodes[0]?.text ?? '');
+  const number=stamp?Number(stamp[1]):0;
+  const family=['vandal','splicer','billposter','captionist'][(number-1)%4];
+  const attributed=number>=1 && number<=4000 && stamp[2].toLowerCase()===family && resident?.startsWith(family+'-');
   return {
+    ...(attributed ? {editionId:number,fieldCommission:Number(stamp[3]),layers:scene.nodes.slice(0,24).map(n=>({
+      kind:n.type,label:String(n.type==='asset'?n.name:n.text).slice(0,120),x:n.x,y:n.y,width:n.width,height:n.height,
+      asset:n.type==='asset'?String(n.assetUrl).split('/').at(-1):undefined,size:n.fontSize,ink:n.fill,font:n.fontFamily
+    })),brushCount:scene.strokes?.length??0,paper:scene.background} : {}),
     id:entry.submissionId,
     resident:players.find(p=>p.userId===entry.creatorId)?.resident ?? null,
     artist:players.find(p=>p.userId===entry.creatorId)?.displayName || 'Uncredited participant',
@@ -280,7 +291,9 @@ export async function wallRequest(request,store,source,clock=Date.now,refreshFie
     if (!route[1]) {
       const before=Number(url.searchParams.get('before')??Number.MAX_SAFE_INTEGER);
       if (!Number.isSafeInteger(before) || before<1) throw fault(400,'Invalid wall history cursor.');
-      const limit=12, works=await store.list(before,limit+1);
+      const edition=url.searchParams.has('edition')?Number(url.searchParams.get('edition')):null;
+      if(edition!==null && (!Number.isInteger(edition)||edition<1||edition>4000))throw fault(400,'Invalid edition.');
+      const limit=12, works=await store.list(before,limit+1,edition);
       return jsonReply({works:works.slice(0,limit),more:works.length>limit});
     }
     const id=Number(route[1]);

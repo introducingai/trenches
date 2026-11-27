@@ -9,7 +9,7 @@ export function SiteNav() {
   const pathname = usePathname();
   if (pathname.startsWith("/surgery/embed")) return null;
   const field = process.env.NEXT_PUBLIC_TRENCHES_FIELD || "https://the-trenches-field-rehearsal.z3c4.chatgpt.site";
-  const universe = (<div className="universe-bar"><div className="universe-inner"><a className="universe-brand" href={field+"/"}><span className="universe-mark" aria-hidden="true"></span>The Trenches</a><nav className="universe-links" aria-label="The Trenches"><a href={field+"/"}>Field</a><a href={field+"/surgery"} aria-current="page">Cut Room</a><a href={field+"/characters"}>Characters</a><a href={field+"/atlas"}>Field atlas</a><a href={field+"/#archive"}>Archive</a></nav><span className="universe-credit">A work by Mr G</span></div></div>);
+  const universe = (<div className="universe-bar"><div className="universe-inner"><a className="universe-brand" href={field+"/"}><span className="universe-mark" aria-hidden="true"></span>The Trenches</a><nav className="universe-links" aria-label="The Trenches"><a href={field+"/"}>Field</a><a href={field+"/editions"}>Editions</a><a href={field+"/surgery"} aria-current="page">Cut Room</a><a href={field+"/characters"}>Characters</a><a href={field+"/atlas"}>Field atlas</a><a href={field+"/#archive"}>Archive</a></nav><span className="universe-credit">A work by Mr G</span></div></div>);
   if (pathname.startsWith("/battle/") || pathname.startsWith("/editor-lab")) return universe;
 
   const items = [

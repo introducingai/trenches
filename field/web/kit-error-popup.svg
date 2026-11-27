@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 160">
+  <path fill="#090607" d="M8 8h212v146H8z"/><path fill="#c7c2ba" d="M0 0h212v146H0z"/>
+  <path fill="#9f1d35" d="M4 4h204v27H4z"/><text x="12" y="22" fill="#fff" font-family="monospace" font-size="13">FATAL EXCEPTION</text>
+  <path fill="#e6384f" d="M18 54h37v37H18z"/><text x="31" y="81" fill="#fff" font-family="monospace" font-weight="bold" font-size="25">!</text>
+  <text x="68" y="61" fill="#090607" font-family="monospace" font-size="11">Protocol failed</text><text x="68" y="79" fill="#090607" font-family="monospace" font-size="11">to respond.</text>
+  <path fill="#fff" stroke="#444" d="M69 105h72v24H69z"/><text x="93" y="121" fill="#090607" font-family="monospace" font-size="12">OK</text>
+</svg>

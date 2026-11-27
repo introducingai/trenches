@@ -29,7 +29,7 @@ HEADLINES = (
 
 
 def commission(state):
-    seats = [dict(slot=slot["id"], **slot["cutRoom"])
+    seats = [dict(slot=slot["id"], editionId=slot.get("editionId"), **slot["cutRoom"])
              for slot in state["roster"] if slot["active"] and slot.get("cutRoom")]
     if not seats or state["paused"]:
         return None

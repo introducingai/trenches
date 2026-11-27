@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 150 190">
+  <path fill="#9f1d35" d="M59 8h32v41H59z"/><path fill="#ead8cc" stroke="#391722" stroke-width="7" d="M17 40h116v135H17z"/>
+  <path fill="#391722" d="M34 56h43v43H34z"/><path fill="#e6384f" d="M44 66h23v23H44z"/>
+  <text x="32" y="119" fill="#090607" font-family="monospace" font-size="12">INTERN</text><text x="32" y="137" fill="#090607" font-family="monospace" font-size="10">ACCESS: NULL</text>
+  <path fill="#090607" d="M32 150h68v10H32z"/>
+</svg>

@@ -52,6 +52,7 @@ function hash(text) {
 
 function openRound(state, startsAt) {
   state.currentIds = [...state.nextIds];
+  state.postings = {...state.nextPostings};
   state.human = null;
   if (state.currentIds.length === 0) {
     state.startedAt = state.closesAt = state.mutationAt = null;
@@ -93,9 +94,14 @@ function checkOpenAction(state, now) {
 }
 
 // A roster change takes effect at the next boundary, except waking an empty field.
-export function toggle(state, id, active, now = state.observedAt) {
+export function toggle(state, id, active, now = state.observedAt, editionId) {
   if (!ALL_IDS.includes(id) || typeof active !== 'boolean') throw new Error('Select a resident and a valid activation state.');
   checkOpenAction(state, now);
+  if (editionId !== undefined) {
+    if (!Number.isInteger(editionId) || editionId<1 || editionId>4000 || ALL_IDS[(editionId-1)%4]!==id) throw new Error('Edition and resident do not match.');
+    if (!active && state.nextPostings?.[id]!==editionId) throw new Error('A different edition is currently selected.');
+    state.nextPostings={...state.nextPostings,[id]:editionId};
+  }
   state.nextIds = ALL_IDS.filter(key => key === id ? active : state.nextIds.includes(key));
   if (state.currentIds.length === 0 && state.nextIds.length) openRound(state, now);
   state.observedAt = now;
@@ -225,7 +231,7 @@ export function project(state, now = state.observedAt) {
   checkedTime(now);
   const paused = state.currentIds.length === 0;
   const roster = RESIDENTS.map(resident => ({
-    ...resident, active: state.currentIds.includes(resident.id), nextActive: state.nextIds.includes(resident.id)
+    ...resident, editionId:state.postings?.[resident.id] ?? null, nextEditionId:state.nextPostings?.[resident.id] ?? null, active: state.currentIds.includes(resident.id), nextActive: state.nextIds.includes(resident.id)
   }));
   const mutationOwner = paused ? null : roster.find(resident => resident.id === mutationHost(state));
   const time = Math.max(state.observedAt, now);

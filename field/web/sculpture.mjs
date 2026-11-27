@@ -117,7 +117,7 @@ function routeSampler(points) {
 const homeOrbit = () => ({ yaw:HOME_YAW, elevation:HOME_ELEVATION, zoom:1, x:0, y:0, z:0 });
 
 export function createSculpture(canvas, callbacks = {}) {
-  const mesh=buildRelief();
+  const mesh=buildRelief(callbacks.edition);
   const route=routeSampler(mesh.path);
   const stationFractions=new Map(mesh.stations.map(s=>[s.id,route.closest(s)]));
   let renderer, backend='webgl';
@@ -477,6 +477,7 @@ export function createSculpture(canvas, callbacks = {}) {
   invalidate();
   return {
     get backend() {return backend;},
+    get geometry() {return mesh;},
     update(next,station) {
       state=next;
       selected=station ?? null;

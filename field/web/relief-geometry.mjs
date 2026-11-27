@@ -1,15 +1,17 @@
 import { installWallBoard } from './wall-mount.mjs';
+import {fitStudio} from './resident-sculpt.mjs';
 import { sourceTrace } from './source.mjs';
 
 // Metres here are studio units. Only the centre line is transcribed from the plate.
 // The thickness, cavities, sediment, fittings and light are sculptural inventions.
+export function buildRelief(edition = null) {
 const HALF_X = 3.2;
 const HALF_Z = 2.3;
 const BOTTOM = -0.9;
-const CUT_WIDTH = 0.256;
+const CUT_WIDTH = edition?.width ?? 0.256;
 const STRATA = [0, .085, .16, .24, .28, .36, .45, .50, .60, .635, .655, .69, .735, .83, .89, .94, .976, 1];
 const ROCK = [.75,.663,.557];
-const CROWN = [.843,.775,.675];
+const CROWN = edition?.color ?? [.843,.775,.675];
 const SEDIMENT = [.335,.288,.234];
 const TIMBER = [.292,.237,.181];
 const IRON = [.245,.203,.159];
@@ -44,7 +46,7 @@ function topY(x,z) {
     .014*(noise(x*6,z*6,6)-.5)+.014*(noise(x*12.7,z*12.7,9)-.5)+.017*z;
 }
 function earthY(x,z) {
-  return -.255+.046*(noise(x*2.1,z*2.1,28)-.5)+.018*(noise(x*8,z*8,16)-.5);
+  return -(edition?.depth ?? .255)+.046*(noise(x*2.1,z*2.1,28)-.5)+.018*(noise(x*8,z*8,16)-.5);
 }
 function perimeter(x,z) {
   const radius=.22;
@@ -56,8 +58,8 @@ function perimeter(x,z) {
   return broad+.115*(noise(4*x,4*z,12)-.5)+.047*(noise(11*x,11*z,33)-.5)+.060*(noise(x,z,20)-.5);
 }
 
-const trace=sourceTrace.points.map(([u,v])=>({x:(u-.5)*6.38,z:(v-.5)*4.36}));
-const carvedTrace=[{x:trace[0].x-.27,z:trace[0].z+.32},...trace,{x:trace.at(-1).x+.45,z:trace.at(-1).z-.07}];
+const trace=edition?.path ?? sourceTrace.points.map(([u,v])=>({x:(u-.5)*6.38,z:(v-.5)*4.36}));
+const carvedTrace=[{x:edition?Math.sign(trace[0].x)*3.48:trace[0].x-.27,z:trace[0].z+.32},...trace,{x:edition?Math.sign(trace.at(-1).x)*3.48:trace.at(-1).x+.45,z:trace.at(-1).z-.07}];
 const segments = carvedTrace.slice(1).map((b,i)=>{
   const a=carvedTrace[i],dx=b.x-a.x,dz=b.z-a.z;
   return {x:a.x,z:a.z,dx,dz,inv:1/(dx*dx+dz*dz)};
@@ -425,12 +427,13 @@ function installations(w,stations) {
   }
   return lamps;
 }
-export function buildRelief() {
+
   const writer=meshWriter(),stations=stationsOnLine();
   sculptStone(writer,stations);
   fractures(writer);
   gravel(writer);
   const lamps=installations(writer,stations);
+  if(edition)fitStudio(writer,stations.find(s=>s.id===edition.resident.slot),edition);
   const path=trace.map(({x,z})=>({x,y:earthY(x,z),z}));
   return {...writer.done(),stations,path,lamps};
 }

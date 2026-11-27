@@ -3,6 +3,7 @@ export const fileTypes = Object.freeze({
   css: 'text/css',
   mjs: 'text/javascript',
   svg: 'image/svg+xml',
+  png: 'image/png',
   jpg: 'image/jpeg',
   jpeg: 'image/jpeg'
 });
@@ -15,6 +16,7 @@ export const notes = Object.freeze({
 
 export const pages = Object.freeze({
   '/': '/index.html',
+  '/editions': '/editions.html',
   '/atlas': '/atlas.html',
   '/characters': '/characters.html',
   '/surgery': '/surgery.html'
