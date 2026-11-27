@@ -43,5 +43,20 @@ class ResidentTastes(unittest.TestCase):
         self.assertGreater(preference('vandal',together,'Correct the official version.')[0],
                            preference('vandal',apart,'Correct the official version.')[0])
 
+    def test_generic_overpaste_cannot_claim_an_inherited_chair(self):
+        one = {'nodes': [asset('Official badge', 350, 500), asset('Bubble', 900, 500)]}
+        other = {'nodes': [asset('Official badge', 350, 500), asset('Bubble', 450, 500)]}
+        self.assertEqual(preference('billposter',one,PROMPT,'chair')[0],
+                         preference('billposter',other,PROMPT,'chair')[0])
+        self.assertLess(preference('vandal',one,PROMPT,'chair')[0],preference('vandal',other,PROMPT,'chair')[0])
+
+    def test_residents_can_disagree_about_the_same_two_prints(self):
+        confrontation = {'nodes': [asset('Official badge', 180, 250), text('BROKEN', 185, 270)]}
+        memory = {'nodes': [asset('Soup bowl', 270, 600), text('One more portion', 245, 555)]}
+        def pick(role):
+            return preference(role, confrontation, PROMPT, 'bowl')[0] > preference(role, memory, PROMPT, 'bowl')[0]
+        self.assertTrue(pick('vandal'))
+        self.assertFalse(pick('billposter'))
+
 if __name__ == '__main__':
     unittest.main()

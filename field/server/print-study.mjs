@@ -1,8 +1,10 @@
 import {materials} from './study-materials.mjs';
+import {courtMaterials} from './court-study-materials.mjs';
 
-// Assignment and scores stay server-side. An unsubmitted session occupies no seat.
+// Assignment, treatment and scoring stay server-side.
 const target = 5;
-const cohort = 'room-and-maker-1';
+const legacy = 'room-and-maker-1';
+const courts = 'same-court-and-maker-2';
 const players = ['Billposter','Captionist','Splicer','Vandal'];
 const table = 'print_blind_study';
 const create = 'CREATE TABLE IF NOT EXISTS '+table+' (cohort TEXT NOT NULL, id TEXT NOT NULL, value TEXT NOT NULL, PRIMARY KEY(cohort,id))';
@@ -13,8 +15,24 @@ const response = (value,status=200)=>Response.json(value,{status,headers:{'cache
 const hex = bytes => Array.from(new Uint8Array(bytes), b=>b.toString(16).padStart(2,'0')).join('');
 const bytes = value => Uint8Array.from(value.match(/../g),pair=>parseInt(pair,16));
 
-function studyStore(db) {
+function studyStore(db,cohort=legacy) {
+  const slots='print_study_slots';
+  const owned='SELECT slot FROM '+slots+' WHERE cohort=? AND session_id=?';
   return {
+    forCohort:name=>studyStore(db,name),
+    async reserve(id,now){
+      // An anonymous reservation fixes the treatment on resume. If abandoned, its slot
+      // reopens in 30 minutes. Completions keep their slot permanently.
+      await db.run('CREATE TABLE IF NOT EXISTS '+slots+' (cohort TEXT NOT NULL, slot INTEGER NOT NULL, session_id TEXT NOT NULL, expires INTEGER NOT NULL, PRIMARY KEY(cohort,slot), UNIQUE(cohort,session_id))',[]);
+      await db.run('INSERT INTO '+slots+' (cohort,slot,session_id,expires) SELECT ?,c.slot,?,? '+
+        'FROM (SELECT 0 slot UNION ALL SELECT 1 UNION ALL SELECT 2 UNION ALL SELECT 3 UNION ALL SELECT 4) c '+
+        'LEFT JOIN '+slots+' s ON s.slot=c.slot AND s.cohort=? '+
+        'WHERE s.session_id IS NULL OR (s.expires<=? AND NOT EXISTS (SELECT 1 FROM '+table+' a WHERE a.cohort=s.cohort AND a.id=s.session_id)) '+
+        'ORDER BY c.slot LIMIT 1 ON CONFLICT(cohort,slot) DO UPDATE SET session_id=excluded.session_id,expires=excluded.expires',
+        [cohort,id,now+30*60*1000,cohort,now]);
+      return db.first(owned,[cohort,id]);
+    },
+    async slot(id){return db.first(owned,[cohort,id]);},
     async entries(){
       try{return await db.all(submissions,[cohort]);}
       catch(error){
@@ -34,8 +52,10 @@ function studyStore(db) {
       return crypto.subtle.importKey('raw',bytes(row.value),{name:'HMAC',hash:'SHA-256'},false,['sign','verify']);
     },
     async finish(id,record){
-      await db.run('INSERT OR IGNORE INTO '+table+' (cohort,id,value) SELECT ?,?,? WHERE '+count+' < ?',
-        [cohort,id,JSON.stringify(record),cohort,target]);
+      const args=[cohort,id,JSON.stringify(record),cohort,target];
+      const stillOwned=cohort===courts?' AND EXISTS ('+owned+')':'';
+      if(stillOwned)args.push(cohort,id);
+      await db.run('INSERT OR IGNORE INTO '+table+' (cohort,id,value) SELECT ?,?,? WHERE '+count+' < ?'+stillOwned,args);
     }
   };
 }
@@ -57,18 +77,18 @@ export function d1Study(binding){
   });
 }
 
-async function resolveSession(key,token){
+async function resolveSession(key,token,cohort){
   if(!/^[0-9a-f]{32}\.[0-9a-f]{64}$/.test(token))return null;
   const [id,tag]=token.split('.');
   const valid=await crypto.subtle.verify('HMAC',key,bytes(tag),encoder.encode(cohort+'/'+id));
   return valid?id:null;
 }
-async function startSession(key){
+async function startSession(key,cohort){
   const id=hex(crypto.getRandomValues(new Uint8Array(16)));
   return id+'.'+hex(await crypto.subtle.sign('HMAC',key,encoder.encode(cohort+'/'+id)));
 }
 
-async function assignment(key,id){
+async function assignment(key,id,rooms){
   let entropy=new Uint8Array(),pos=0,block=0;
   async function nextByte(){
     if(pos===entropy.length){
@@ -90,35 +110,47 @@ async function assignment(key,id){
     return out;
   }
   return {
-    plans:await shuffle(materials.rooms),prints:await shuffle(materials.rooms),
+    plans:await shuffle(rooms),prints:await shuffle(rooms),
     makers:await shuffle(materials.makers),names:await shuffle(players)
   };
 }
-function questions(order){
+async function condition(key,slot){
+  // Alternate slots, using a secret cohort coin to decide which condition receives the fifth.
+  const coin=new Uint8Array(await crypto.subtle.sign('HMAC',key,encoder.encode(courts+'/first-condition')))[0];
+  return (slot+coin)%2?'visible':'hidden';
+}
+function questions(order,arm){
   return {
-    plans:order.plans.map(r=>r.plan),prints:order.prints.map(r=>r.print),
+    plans:order.plans.map(r=>r.plan),prints:order.prints.map(r=>arm?r[arm]:r.print),
     makerPrints:order.makers.map(r=>r.print),names:order.names,
-    roomBrief:materials.roomBrief,makerBrief:materials.makerBrief,midpoint:materials.rule
+    roomBrief:arm?courtMaterials.brief:materials.roomBrief,makerBrief:materials.makerBrief,midpoint:materials.rule
   };
 }
-function report(rows){
+function report(rows,cohort){
   const scored=rows.map(row=>JSON.parse(row.value));
   return {
     roomMatches:scored.filter(r=>r.roomMatch).length,
+    ...(cohort===courts?{conditions:['visible','hidden'].map(guides=>{
+      const readers=scored.filter(r=>r.guides===guides);
+      return {guides,readers:readers.length,matches:readers.filter(r=>r.roomMatch).length};
+    })}:{}),
     makerMatches:scored.reduce((sum,r)=>sum+r.makerScore,0),
     makerTrials:scored.reduce((sum,r)=>sum+r.guesses.length,0),
     residents:players.map(role=>({role,correct:scored.filter(r=>r.guesses.find(g=>g.maker===role)?.guess===role).length})),
     // Printable anonymous records for independent cue coding after closure only.
-    answers:scored.map(r=>({planShown:r.plan,printChosen:r.chosen,roomMatch:r.roomMatch,cue:r.cue,guesses:r.guesses}))
+    answers:scored.map(r=>({planShown:r.plan,printChosen:r.chosen,roomMatch:r.roomMatch,cue:r.cue,guesses:r.guesses,...(r.guides?{guides:r.guides}:{})}))
   };
 }
-function snapshot(rows,id){
+function snapshot(rows,id,cohort){
   const closed=rows.length>=target;
-  return {completed:rows.length,target,closed,submitted:Boolean(id&&rows.some(r=>r.id===id)),...(closed?{report:report(rows)}:{})};
+  return {completed:rows.length,target,closed,submitted:Boolean(id&&rows.some(r=>r.id===id)),...(closed?{report:report(rows,cohort)}:{})};
 }
-export async function studyRequest(request,store){
+export async function studyRequest(request,store,now=Date.now){
   const url=new URL(request.url),path=url.pathname;
-  const read=path==='/api/print-study',start=path==='/api/print-study/start',finish=path==='/api/print-study/submit';
+  const modern=path==='/api/print-study/courts'||path.startsWith('/api/print-study/courts/');
+  const cohort=modern?courts:legacy,base=modern?'/api/print-study/courts':'/api/print-study';
+  const read=path===base,start=path===base+'/start',finish=path===base+'/submit';
+  if(modern)store=store.forCohort(cohort);
   if(!read&&!start&&!finish)return response({error:'Unknown study route.'},404);
   if(request.method!==(read?'GET':'POST'))return response({error:'Unsupported study method.'},405);
   if(!read){
@@ -128,15 +160,23 @@ export async function studyRequest(request,store){
   let rows=await store.entries();
   const bearer=request.headers.get('authorization')?.replace(/^Bearer /,'')??'';
   const key=(bearer||start)?await store.key():null;
-  let id=bearer&&key?await resolveSession(key,bearer):null;
+  let id=bearer&&key?await resolveSession(key,bearer,cohort):null;
   if(bearer&&!id)return response({error:'This session is invalid.'},401);
-  const state=snapshot(rows,id);
+  const state=snapshot(rows,id,cohort);
   if(read)return response(state);
   if(state.closed||state.submitted)return response(state);
   if(start){
-    const token=id?bearer:await startSession(key);
+    const returning=Boolean(id);
+    const token=returning?bearer:await startSession(key,cohort);
     id=token.split('.')[0];
-    return response({...state,token,questions:questions(await assignment(key,id))});
+    let arm;
+    if(modern){
+      const seat=returning?await store.slot(id):await store.reserve(id,now());
+      if(!seat)return response({error:returning?'Your reservation expired.':'Five readers currently hold the places. Check back in 30 minutes.'},409);
+      arm=await condition(key,seat.slot);
+    }
+    const order=await assignment(key,id,modern?courtMaterials.rooms:materials.rooms);
+    return response({...state,token,questions:questions(order,arm)});
   }
   if(!id)return response({error:'Start a study session first.'},401);
   const raw=await request.text();
@@ -146,10 +186,18 @@ export async function studyRequest(request,store){
   const cue=typeof input?.cue==='string'?input.cue.trim():'';
   if(![0,1].includes(input?.printChoice)||!cue||cue.length>180||!Array.isArray(input?.guesses)||input.guesses.length!==4||
      !input.guesses.every(role=>players.includes(role)))return response({error:'Choose a print, describe one cue and identify all four makers.'},422);
-  const order=await assignment(key,id);
+  let arm;
+  if(modern){
+    const seat=await store.slot(id);
+    if(!seat)return response({error:'Your reservation expired.'},409);
+    arm=await condition(key,seat.slot);
+  }
+  const order=await assignment(key,id,modern?courtMaterials.rooms:materials.rooms);
   const plan=order.plans[0],chosen=order.prints[input.printChoice];
   const guesses=order.makers.map((print,i)=>({maker:print.role,guess:input.guesses[i]}));
-  await store.finish(id,{plan:plan.form,chosen:chosen.form,roomMatch:chosen.form===plan.form,cue,guesses,makerScore:guesses.filter(g=>g.guess===g.maker).length});
+  await store.finish(id,{...(arm?{guides:arm}:{}),plan:plan.form,chosen:chosen.form,roomMatch:chosen.form===plan.form,cue,guesses,makerScore:guesses.filter(g=>g.guess===g.maker).length});
   rows=await store.entries();
-  return response(snapshot(rows,id));
+  const finalState=snapshot(rows,id,cohort);
+  if(modern&&!finalState.submitted&&!finalState.closed)return response({error:'Your reservation expired.'},409);
+  return response(finalState);
 }

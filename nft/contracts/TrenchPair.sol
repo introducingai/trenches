@@ -100,8 +100,8 @@ contract TrenchPair is ERC721, EIP712, ReentrancyGuard, ITrenchReplay {
     function birthCommitment() internal view virtual returns(bytes32) {
         return keccak256(abi.encode("csc-trenches/1",block.chainid,address(this),uint256(1),STUDY_EDITION,address(resident),desk,engineHash,rightsHash));
     }
-    function stateCount(uint256 id) public view returns (uint256) { _requireOwned(id); return prints.length+1; }
-    function transition(uint256 id,uint256 version) public view returns (Impression memory) {
+    function stateCount(uint256 id) public view virtual returns (uint256) { _requireOwned(id); return prints.length+1; }
+    function transition(uint256 id,uint256 version) public view virtual returns (Impression memory) {
         _requireOwned(id);
         require(version>0 && version<=prints.length,"impression");
         return prints[version-1];
@@ -118,7 +118,7 @@ contract TrenchPair is ERC721, EIP712, ReentrancyGuard, ITrenchReplay {
         Impression storage p=prints[prints.length-1];
         return renderer.trenchURI(prints.length,p.gesture,p.ink,address(resident),desk);
     }
-    function head() public view returns (bytes32) { return prints.length==0 ? birth : prints[prints.length-1].commitment; }
+    function head() public view virtual returns (bytes32) { return prints.length==0 ? birth : prints[prints.length-1].commitment; }
     function actionDigest(Action calldata a) public view returns (bytes32) {
         return _hashTypedDataV4(keccak256(abi.encode(ACTION_TYPEHASH,a)));
     }
@@ -143,7 +143,7 @@ contract TrenchPair is ERC721, EIP712, ReentrancyGuard, ITrenchReplay {
         from=super._update(to,id,auth);
         if(from!=address(0)) ++nonce;
     }
-    function supportsInterface(bytes4 id) public view override returns (bool) {
+    function supportsInterface(bytes4 id) public view virtual override returns (bool) {
         return id==type(ITrenchReplay).interfaceId || id==0x49064906 || super.supportsInterface(id);
     }
 }

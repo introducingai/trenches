@@ -6,7 +6,7 @@ import { readFile, writeFile, mkdir, copyFile, readdir } from 'node:fs/promises'
 // dependency-free and preserve the same tested service functions on both hosts.
 async function scope(name, file, exports, imports = '') {
   const source = await readFile(file,'utf8');
-  const body = source.replace(/^import [^\n]+;\r?$/gm,'').replace(/^export (?=(?:async )?(?:function|const) )/gm,'');
+  const body = source.replace(/^import [^\n]+;\r?$/gm,'').replace(/^export \{[^}]*\};?\r?$/gm,'').replace(/^export (?=(?:async )?(?:function|const) )/gm,'');
   return 'const '+name+' = (() => {\n'+imports+'\n'+body+'\nreturn { '+exports+' };\n})();\n';
 }
 const chunks = [
@@ -17,7 +17,8 @@ const chunks = [
   await scope('surgery','server/surgery-source.mjs','makeSurgerySource, surgeryStatus'),
   await scope('wall','server/wall.mjs','wallRequest, d1WallStore'),
   await scope('studyMaterials','server/study-materials.mjs','materials'),
-  await scope('study','server/print-study.mjs','studyRequest, d1Study','const {materials} = studyMaterials;'),
+  await scope('courtStudyMaterials','server/court-study-materials.mjs','courtMaterials'),
+  await scope('study','server/print-study.mjs','studyRequest, d1Study','const {materials} = studyMaterials; const {courtMaterials} = courtStudyMaterials;'),
   await scope('kenan','web/kenan-study.mjs','kenanGroups,kenanSource,kenanUnits'),
   await scope('line','web/source.mjs','sourceTrace'),
   await scope('plates','web/edition.mjs','edition','const {kenanGroups,kenanSource,kenanUnits}=kenan; const {sourceTrace}=line;'),
@@ -25,7 +26,12 @@ const chunks = [
   await scope('vectorKit','web/original-kit.mjs','papers,inks,cuts,startSvg,ticks'),
   await scope('recipes','web/original-press.mjs','renderRecipe,encodeRecipe,decodeRecipe','const {papers,inks,cuts,startSvg,ticks}=vectorKit;'),
   await scope('originalGame','web/original-game.mjs','originalBriefs,originalRoles,originalRound,originalRules,originalResult','const {edition}=plates; const {printSite}=rooms; const {encodeRecipe,decodeRecipe}=recipes;'),
-  await scope('press','server/press.mjs','pressRequest,d1Press','const {originalBriefs,originalRoles,originalRound,originalRules,originalResult}=originalGame; const {renderRecipe}=recipes;'),
+  await scope('secondKit','web/original-kit-v2.mjs','papers,inks,cuts,startSvg,ticks','const {cuts:firstCuts,papers,inks,startSvg,ticks}=vectorKit;'),
+  await scope('secondRecipes','web/original-press-v2.mjs','renderRecipe,encodeRecipe,decodeRecipe','const {papers,inks,cuts,startSvg,ticks}=secondKit;'),
+  await scope('plays','web/original-playbills.mjs','playbills'),
+  await scope('secondGame','web/original-game-v2.mjs','originalBriefs,originalRoles,originalRound,originalRules,originalResult','const {edition}=plates; const {printSite}=rooms; const {encodeRecipe,decodeRecipe}=secondRecipes; const {originalRoles,originalRules,originalBriefs}=originalGame; const {playbills}=plays;'),
+  await scope('versions','web/press-versions.mjs','originalBriefs,originalRoles,originalRound,originalRules,originalResult,renderRecipe','const first=originalGame,second=secondGame; const printFirst=recipes.renderRecipe,printSecond=secondRecipes.renderRecipe;'),
+  await scope('press','server/press.mjs','pressRequest,d1Press','const {originalBriefs,originalRoles,originalRound,originalRules,originalResult,renderRecipe}=versions;'),
   await scope('server','server/worker.mjs','createWorker','const {pressRequest,d1Press}=press; const {studyRequest, d1Study} = study; const { contentType } = assetTypes; const { d1Store } = storage; const { fieldRequest, json } = api; const { makeSurgerySource, surgeryStatus } = surgery; const { wallRequest, d1WallStore } = wall;')
 ];
 const assets = {};

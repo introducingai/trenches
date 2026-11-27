@@ -8,6 +8,10 @@ export TRENCHES_DATA_DIR="$TRENCHES_PILOT_DATA/field" TRENCHES_LOCAL=1
 export TRENCHES_COMMISSION_KEY="${TRENCHES_COMMISSION_KEY:-$(python3 -c 'import secrets; print(secrets.token_hex(32))')}"
 export NO_PROXY=127.0.0.1,localhost no_proxy=127.0.0.1,localhost
 mkdir -p "$TRENCHES_PILOT_DATA"
+if [[ ! -s "$root/cut-room/dist/server/index.js" || ! -d "$root/cut-room/dist/client" ]]; then
+  echo "Cut Room build is missing. Run bash pilot/setup.sh before starting the studio." >&2
+  exit 1
+fi
 pids=()
 stop() { trap - EXIT INT TERM; for pid in "${pids[@]}"; do kill -- "-$pid" 2>/dev/null || true; done; wait || true; }
 trap stop EXIT

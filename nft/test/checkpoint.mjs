@@ -1,41 +1,32 @@
 import test from 'node:test';
 import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
-import {DatabaseSync} from 'node:sqlite';
 import {BrowserProvider,ContractFactory,Wallet,sha256,toUtf8String,toUtf8Bytes} from 'ethers';
 import ganache from 'ganache';
 import {compile} from '../scripts/compile.mjs';
 import {deployArguments} from '../scripts/specimen.mjs';
 import {registry,registryCode} from '../scripts/registry.mjs';
 import {verifiedWinner,signWinner} from '../scripts/settled-winner.mjs';
-import {localPress,pressRequest} from '../../field/server/press.mjs';
-import {originalBriefs} from '../../field/web/original-game.mjs';
+import {originalBriefs,originalRound,originalRoles,originalResult} from '../../field/web/original-game.mjs';
 import {renderRecipe} from '../../field/web/original-press.mjs';
 
 test('frozen game ballot reaches the NFT, survives a sale and revokes the runner',async t=>{
- const sql=new DatabaseSync(':memory:');t.after(()=>sql.close());const store=localPress(sql);
- const call=(path,data)=>pressRequest(new Request('https://local/api/press'+path,data?{method:'POST',body:JSON.stringify(data)}:{}),store);
- async function solo(brief){
-   for(let i=0;i<24;i++){
-     const game=await (await call('/start',{brief})).json();
-     assert.ok(game.entries.every(p=>Object.keys(p).sort().join()==='draft,recipe,seat'));
-     assert.equal((await call('/results/'+game.id)).status,404);
-     const form={id:game.id,key:game.key,picks:['B','C','A']};
-     assert.equal((await call('/vote',{...form,key:'wrong'})).status,403);
-     const settled=await (await call('/vote',form)).json();
-     assert.deepEqual(await (await call('/results/'+game.id)).json(),settled);
-     assert.deepEqual(await (await call('/vote',form)).json(),settled);
-     assert.equal((await call('/vote',{...form,picks:['A','B','C']})).status,409);
-     if(settled.record.winners.length===1)return settled;
-     assert.throws(()=>verifiedWinner(settled),/Joint/);
-   }
-   assert.fail('No sole winner across 24 valid games');
- }
- // Freeze a public round, including its offchain attestation input and on-screen art hash.
  const a=JSON.parse(readFileSync(new URL('fixtures/field-round-1.json',import.meta.url),'utf8'));
  assert.equal(a.receiptSha256,'0xcd795f74317d29d45a1eb8323ffed91c549da262fbe2cdba9177946e0330254c');
- await call('/start',{brief:originalBriefs[0]}); // Reserve sequence 1 for the imported public result.
- const b=await solo(originalBriefs[1]),c=await solo(originalBriefs[2]);
+ // Replay the original v1 code directly; the live field only starts v2 games now.
+ function legacyRound(fieldRound){
+   for(let seed=1;seed<65;seed++){
+     const room=originalRound({seed,brief:originalBriefs[fieldRound-1],editionIds:[1,2,3,4]});
+     const entries=room.entries.map(e=>({...e,roleIndex:originalRoles.indexOf(e.role),svgSha256:sha256(toUtf8Bytes(renderRecipe(e.recipe)))}));
+     const ballot=originalResult(room,['B','C','A']);
+     if(ballot.winners.length!==1)continue;
+     const record={schema:'trenches/press-result/1',id:'00000000-0000-4000-8000-'+String(fieldRound).padStart(12,'0'),fieldRound,hostEdition:3,
+       seed,editionIds:room.editionIds,brief:room.brief,rule:room.rule,motif:room.motif,entries,...ballot};
+     return {record,receiptSha256:sha256(toUtf8Bytes(JSON.stringify(record)))};
+   }
+   throw Error('No unique winner in legacy fixture series');
+ }
+ const b=legacyRound(2),c=legacyRound(3);
  const compiled=compile(),chain=ganache.provider({logging:{quiet:true},chain:{chainId:31337},wallet:{deterministic:true},miner:{timestampIncrement:1}});
  t.after(()=>chain.disconnect());await chain.request({method:'evm_setAccountCode',params:[registry,registryCode]});
  const rpc=new BrowserProvider(chain,undefined,{cacheTimeout:-1});rpc.pollingInterval=10;

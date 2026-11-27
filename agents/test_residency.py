@@ -18,7 +18,9 @@ class ResidencyTests(unittest.TestCase):
         self.assertEqual([s["name"] for s in second["seats"]], ["Vandal", "House printer"])
         self.assertIsNone(second["seats"][1]["fit"])
         self.assertNotEqual(first["recipe"]["vandal"], second["recipe"]["vandal"])
-        self.assertEqual(second["recipe"]["vandal"][-1], second["prompt"])
+        self.assertEqual(len(second["recipe"]["vandal"]), 2)
+        self.assertNotIn("VANDAL", " ".join(second["recipe"]["vandal"]))
+        self.assertNotIn("ED.", " ".join(second["recipe"]["vandal"]))
 
     def test_captionist_can_lead_without_vandal(self):
         plan = commission(state(8, ["console"], []))

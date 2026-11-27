@@ -1,0 +1,898 @@
+{
+  "date": "2026-11-27",
+  "scope": "Classic free four-seat resident ballots in a deterministic offline simulation. Node 24 and Python. Original and revised geometry and agent policies are compared end to end.",
+  "baseline": {
+    "github_main": "aeaa1b25970c78e7bb89b439432818de66878adc",
+    "field_v17": "b167170ce6cfb11429c745c313dc4e6130ef827a"
+  },
+  "procedure": {
+    "current_command": "python3 pilot/ballots.py --rounds 400 --json /tmp/classic-ballots.json",
+    "baseline_command": "Run the same report harness and diagnostic features on field v17 and its original agents/taste.py preference. For the v17 generator pass the historical five-slot caption recipe; only the setup and reply are drawn. Forward the cohort offset in ballot-scenes.mjs.",
+    "training": "400 consecutive commissions on editions 1/2/3/4 with the native eight briefs, faction-neutral kit rotation and evolving per-seat memory.",
+    "exploration": "The next 400 commissions on the same four editions. Results were viewed during development.",
+    "confirmation": "A separate 400 commissions on editions 1001/1002/1003/1004, with field, kit-rule cycle and memory reset. The editions and the voter policy were fixed before this cohort was viewed. Prompts and source kits are shared. No weights changed afterward. For the follow-up, editions 2001–2004 were declared before measurement. The baseline, first revision and selected variant were compared on the same 400 fresh rooms at that offset; no further tuning followed.",
+    "medals": "Each seat votes on the three other seats. Points are 3/2/1. Tied points break by medal tally. Equal top tallies share one winner credit. Unanimous gold means one print got gold from its three eligible peers.",
+    "method_predictor": "Train win credits per submission by method on the initial 400; choose the highest-scoring method among entries in each room. Equally preferred entries split prediction probability. Hit baseline is number of joint winners / 4; fractional-credit baseline is 1/4.",
+    "feature_max": "Every feature is screened separately, without fitting. In a room the hit score is the fraction of joint winners tied for the feature maximum. The random-seat baseline is the number of entries tied at that maximum / 4. Ratio = mean hit / mean baseline, across rooms. A 4-way feature tie adds 1 hit and 1 baseline. v17_* preserves the old vocabulary and type-size threshold.",
+    "threshold": "Review target ≈1.3× chance per individual observable feature; no balancing quota is used in voting.",
+    "interpretation": "Keep the 1001–1004 first-revision result: original intervention 1.39×, strongest feature interruption 1.92×. In the newly declared 2001–2004 cohort, the selected variant reduced unanimous gold from 306/400 at v17 to 43/400. The old intervention detector dropped from 1.77× to 1.29×. The strongest remaining feature was caption/image relationship at 1.74×. The method-only predictor rose from +0.10 to +6.15 percentage points; the four method win shares nevertheless lay within 24.2–25.5%. The ≈1.3× target for every feature is unmet. Audiences have not been measured by this simulation.",
+    "selection": "The initial revision was evaluated on editions 1001–1004. A follow-up variant was selected using only the original 400 training rooms. Billposter had counted the same partial overlap as both interruption and inheritance. Now it prefers an inherited motif with a readable overlap or a recurring subject, leaving generic contradiction to Vandal."
+  },
+  "results": {
+    "v17": {
+      "Training, editions 1–4": {
+        "rooms": 400,
+        "method_win_shares": {
+          "exchange": 0.2725,
+          "graft": 0.23875,
+          "overprint": 0.24875,
+          "sequence": 0.24
+        },
+        "unanimous_gold_rooms": 276,
+        "tied_winner_rooms": 54,
+        "method_predictor": {
+          "hit": 0.287917,
+          "chance": 0.28375,
+          "fractional_win_credit": 0.254167,
+          "fractional_chance": 0.25
+        },
+        "feature_max": {
+          "intervention": {
+            "hit": 0.73,
+            "chance": 0.385625,
+            "times_chance": 1.893031
+          },
+          "sequence": {
+            "hit": 0.35,
+            "chance": 0.264375,
+            "times_chance": 1.323877
+          },
+          "inheritance": {
+            "hit": 0.37875,
+            "chance": 0.335,
+            "times_chance": 1.130597
+          },
+          "caption": {
+            "hit": 0.3325,
+            "chance": 0.255,
+            "times_chance": 1.303922
+          },
+          "echo": {
+            "hit": 0.25625,
+            "chance": 0.295,
+            "times_chance": 0.868644
+          },
+          "interruption": {
+            "hit": 0.415,
+            "chance": 0.25375,
+            "times_chance": 1.635468
+          },
+          "tempo": {
+            "hit": 0.25125,
+            "chance": 0.25125,
+            "times_chance": 1.0
+          },
+          "quiet": {
+            "hit": 0.2775,
+            "chance": 0.27,
+            "times_chance": 1.027778
+          },
+          "v17_intervention": {
+            "hit": 0.7425,
+            "chance": 0.385625,
+            "times_chance": 1.925446
+          },
+          "v17_sequence": {
+            "hit": 0.345,
+            "chance": 0.25875,
+            "times_chance": 1.333333
+          },
+          "v17_inheritance": {
+            "hit": 0.465,
+            "chance": 0.25,
+            "times_chance": 1.86
+          },
+          "v17_caption": {
+            "hit": 0.3175,
+            "chance": 0.254375,
+            "times_chance": 1.248157
+          }
+        }
+      },
+      "Exploratory next rooms, editions 1–4": {
+        "rooms": 400,
+        "method_win_shares": {
+          "exchange": 0.2825,
+          "graft": 0.24625,
+          "overprint": 0.23625,
+          "sequence": 0.235
+        },
+        "unanimous_gold_rooms": 284,
+        "tied_winner_rooms": 57,
+        "method_predictor": {
+          "hit": 0.308125,
+          "chance": 0.285625,
+          "fractional_win_credit": 0.275,
+          "fractional_chance": 0.25
+        },
+        "feature_max": {
+          "intervention": {
+            "hit": 0.72,
+            "chance": 0.3875,
+            "times_chance": 1.858065
+          },
+          "sequence": {
+            "hit": 0.30875,
+            "chance": 0.27875,
+            "times_chance": 1.107623
+          },
+          "inheritance": {
+            "hit": 0.4375,
+            "chance": 0.3325,
+            "times_chance": 1.315789
+          },
+          "caption": {
+            "hit": 0.33,
+            "chance": 0.251875,
+            "times_chance": 1.310174
+          },
+          "echo": {
+            "hit": 0.25125,
+            "chance": 0.29125,
+            "times_chance": 0.862661
+          },
+          "interruption": {
+            "hit": 0.41,
+            "chance": 0.2575,
+            "times_chance": 1.592233
+          },
+          "tempo": {
+            "hit": 0.2375,
+            "chance": 0.25125,
+            "times_chance": 0.945274
+          },
+          "quiet": {
+            "hit": 0.23375,
+            "chance": 0.261875,
+            "times_chance": 0.892601
+          },
+          "v17_intervention": {
+            "hit": 0.73625,
+            "chance": 0.3875,
+            "times_chance": 1.9
+          },
+          "v17_sequence": {
+            "hit": 0.3025,
+            "chance": 0.26875,
+            "times_chance": 1.125581
+          },
+          "v17_inheritance": {
+            "hit": 0.5475,
+            "chance": 0.250625,
+            "times_chance": 2.184539
+          },
+          "v17_caption": {
+            "hit": 0.30875,
+            "chance": 0.251875,
+            "times_chance": 1.225806
+          }
+        }
+      },
+      "Independent fresh cohort, editions 1001–1004": {
+        "rooms": 400,
+        "method_win_shares": {
+          "exchange": 0.38125,
+          "graft": 0.25875,
+          "overprint": 0.2625,
+          "sequence": 0.0975
+        },
+        "unanimous_gold_rooms": 296,
+        "tied_winner_rooms": 49,
+        "method_predictor": {
+          "hit": 0.369167,
+          "chance": 0.280625,
+          "fractional_win_credit": 0.335833,
+          "fractional_chance": 0.25
+        },
+        "feature_max": {
+          "intervention": {
+            "hit": 0.68625,
+            "chance": 0.37,
+            "times_chance": 1.85473
+          },
+          "sequence": {
+            "hit": 0.32125,
+            "chance": 0.26125,
+            "times_chance": 1.229665
+          },
+          "inheritance": {
+            "hit": 0.44375,
+            "chance": 0.35125,
+            "times_chance": 1.263345
+          },
+          "caption": {
+            "hit": 0.425,
+            "chance": 0.2825,
+            "times_chance": 1.504425
+          },
+          "echo": {
+            "hit": 0.325,
+            "chance": 0.3025,
+            "times_chance": 1.07438
+          },
+          "interruption": {
+            "hit": 0.4425,
+            "chance": 0.263125,
+            "times_chance": 1.68171
+          },
+          "tempo": {
+            "hit": 0.24875,
+            "chance": 0.25,
+            "times_chance": 0.995
+          },
+          "quiet": {
+            "hit": 0.2875,
+            "chance": 0.260625,
+            "times_chance": 1.103118
+          },
+          "v17_intervention": {
+            "hit": 0.69375,
+            "chance": 0.371875,
+            "times_chance": 1.865546
+          },
+          "v17_sequence": {
+            "hit": 0.32375,
+            "chance": 0.2575,
+            "times_chance": 1.257282
+          },
+          "v17_inheritance": {
+            "hit": 0.49125,
+            "chance": 0.250625,
+            "times_chance": 1.9601
+          },
+          "v17_caption": {
+            "hit": 0.4225,
+            "chance": 0.284375,
+            "times_chance": 1.485714
+          }
+        }
+      },
+      "Independent fresh cohort, editions 2001–2004": {
+        "rooms": 400,
+        "method_win_shares": {
+          "exchange": 0.2475,
+          "graft": 0.25125,
+          "overprint": 0.26125,
+          "sequence": 0.24
+        },
+        "unanimous_gold_rooms": 306,
+        "tied_winner_rooms": 52,
+        "method_predictor": {
+          "hit": 0.283542,
+          "chance": 0.2825,
+          "fractional_win_credit": 0.248333,
+          "fractional_chance": 0.25
+        },
+        "feature_max": {
+          "intervention": {
+            "hit": 0.715,
+            "chance": 0.405625,
+            "times_chance": 1.762712
+          },
+          "sequence": {
+            "hit": 0.36125,
+            "chance": 0.25625,
+            "times_chance": 1.409756
+          },
+          "inheritance": {
+            "hit": 0.40375,
+            "chance": 0.331875,
+            "times_chance": 1.216573
+          },
+          "caption": {
+            "hit": 0.2775,
+            "chance": 0.26625,
+            "times_chance": 1.042254
+          },
+          "echo": {
+            "hit": 0.3125,
+            "chance": 0.308125,
+            "times_chance": 1.014199
+          },
+          "interruption": {
+            "hit": 0.5125,
+            "chance": 0.25375,
+            "times_chance": 2.019704
+          },
+          "tempo": {
+            "hit": 0.3575,
+            "chance": 0.2525,
+            "times_chance": 1.415842
+          },
+          "quiet": {
+            "hit": 0.2625,
+            "chance": 0.251875,
+            "times_chance": 1.042184
+          },
+          "v17_intervention": {
+            "hit": 0.725,
+            "chance": 0.409375,
+            "times_chance": 1.770992
+          },
+          "v17_sequence": {
+            "hit": 0.365,
+            "chance": 0.254375,
+            "times_chance": 1.434889
+          },
+          "v17_inheritance": {
+            "hit": 0.46625,
+            "chance": 0.250625,
+            "times_chance": 1.860349
+          },
+          "v17_caption": {
+            "hit": 0.2675,
+            "chance": 0.265625,
+            "times_chance": 1.007059
+          }
+        }
+      }
+    },
+    "initial_revision": {
+      "Training, editions 1–4": {
+        "rooms": 400,
+        "method_win_shares": {
+          "exchange": 0.215625,
+          "graft": 0.199375,
+          "overprint": 0.3225,
+          "sequence": 0.2625
+        },
+        "unanimous_gold_rooms": 48,
+        "tied_winner_rooms": 48,
+        "method_predictor": {
+          "hit": 0.346667,
+          "chance": 0.29,
+          "fractional_win_credit": 0.297708,
+          "fractional_chance": 0.25
+        },
+        "feature_max": {
+          "intervention": {
+            "hit": 0.480625,
+            "chance": 0.385,
+            "times_chance": 1.248377
+          },
+          "sequence": {
+            "hit": 0.2975,
+            "chance": 0.26625,
+            "times_chance": 1.117371
+          },
+          "inheritance": {
+            "hit": 0.503125,
+            "chance": 0.335,
+            "times_chance": 1.501866
+          },
+          "caption": {
+            "hit": 0.30875,
+            "chance": 0.25125,
+            "times_chance": 1.228856
+          },
+          "echo": {
+            "hit": 0.38875,
+            "chance": 0.295,
+            "times_chance": 1.317797
+          },
+          "interruption": {
+            "hit": 0.44,
+            "chance": 0.25375,
+            "times_chance": 1.73399
+          },
+          "tempo": {
+            "hit": 0.315,
+            "chance": 0.250625,
+            "times_chance": 1.256858
+          },
+          "quiet": {
+            "hit": 0.271875,
+            "chance": 0.255625,
+            "times_chance": 1.06357
+          },
+          "v17_intervention": {
+            "hit": 0.470625,
+            "chance": 0.385,
+            "times_chance": 1.222403
+          },
+          "v17_sequence": {
+            "hit": 0.285,
+            "chance": 0.263125,
+            "times_chance": 1.083135
+          },
+          "v17_inheritance": {
+            "hit": 0.3275,
+            "chance": 0.25,
+            "times_chance": 1.31
+          },
+          "v17_caption": {
+            "hit": 0.2875,
+            "chance": 0.25125,
+            "times_chance": 1.144279
+          }
+        }
+      },
+      "Exploratory next rooms, editions 1–4": {
+        "rooms": 400,
+        "method_win_shares": {
+          "exchange": 0.256875,
+          "graft": 0.226875,
+          "overprint": 0.305,
+          "sequence": 0.21125
+        },
+        "unanimous_gold_rooms": 44,
+        "tied_winner_rooms": 51,
+        "method_predictor": {
+          "hit": 0.332917,
+          "chance": 0.291875,
+          "fractional_win_credit": 0.292292,
+          "fractional_chance": 0.25
+        },
+        "feature_max": {
+          "intervention": {
+            "hit": 0.5,
+            "chance": 0.388125,
+            "times_chance": 1.288245
+          },
+          "sequence": {
+            "hit": 0.26875,
+            "chance": 0.2625,
+            "times_chance": 1.02381
+          },
+          "inheritance": {
+            "hit": 0.504375,
+            "chance": 0.330625,
+            "times_chance": 1.52552
+          },
+          "caption": {
+            "hit": 0.31625,
+            "chance": 0.2525,
+            "times_chance": 1.252475
+          },
+          "echo": {
+            "hit": 0.3525,
+            "chance": 0.29125,
+            "times_chance": 1.2103
+          },
+          "interruption": {
+            "hit": 0.47375,
+            "chance": 0.2575,
+            "times_chance": 1.839806
+          },
+          "tempo": {
+            "hit": 0.26375,
+            "chance": 0.25,
+            "times_chance": 1.055
+          },
+          "quiet": {
+            "hit": 0.3125,
+            "chance": 0.2525,
+            "times_chance": 1.237624
+          },
+          "v17_intervention": {
+            "hit": 0.5025,
+            "chance": 0.388125,
+            "times_chance": 1.294686
+          },
+          "v17_sequence": {
+            "hit": 0.24875,
+            "chance": 0.255,
+            "times_chance": 0.97549
+          },
+          "v17_inheritance": {
+            "hit": 0.32125,
+            "chance": 0.25,
+            "times_chance": 1.285
+          },
+          "v17_caption": {
+            "hit": 0.285,
+            "chance": 0.2525,
+            "times_chance": 1.128713
+          }
+        }
+      },
+      "Independent fresh cohort, editions 1001–1004": {
+        "rooms": 400,
+        "method_win_shares": {
+          "exchange": 0.27875,
+          "graft": 0.206875,
+          "overprint": 0.251875,
+          "sequence": 0.2625
+        },
+        "unanimous_gold_rooms": 46,
+        "tied_winner_rooms": 52,
+        "method_predictor": {
+          "hit": 0.310208,
+          "chance": 0.29125,
+          "fractional_win_credit": 0.262292,
+          "fractional_chance": 0.25
+        },
+        "feature_max": {
+          "intervention": {
+            "hit": 0.514375,
+            "chance": 0.370625,
+            "times_chance": 1.387858
+          },
+          "sequence": {
+            "hit": 0.405,
+            "chance": 0.25625,
+            "times_chance": 1.580488
+          },
+          "inheritance": {
+            "hit": 0.52875,
+            "chance": 0.35,
+            "times_chance": 1.510714
+          },
+          "caption": {
+            "hit": 0.446875,
+            "chance": 0.258125,
+            "times_chance": 1.731235
+          },
+          "echo": {
+            "hit": 0.326875,
+            "chance": 0.3025,
+            "times_chance": 1.080579
+          },
+          "interruption": {
+            "hit": 0.486875,
+            "chance": 0.25375,
+            "times_chance": 1.918719
+          },
+          "tempo": {
+            "hit": 0.324375,
+            "chance": 0.25,
+            "times_chance": 1.2975
+          },
+          "quiet": {
+            "hit": 0.258125,
+            "chance": 0.26125,
+            "times_chance": 0.988038
+          },
+          "v17_intervention": {
+            "hit": 0.518125,
+            "chance": 0.3725,
+            "times_chance": 1.39094
+          },
+          "v17_sequence": {
+            "hit": 0.398125,
+            "chance": 0.253125,
+            "times_chance": 1.57284
+          },
+          "v17_inheritance": {
+            "hit": 0.329375,
+            "chance": 0.25,
+            "times_chance": 1.3175
+          },
+          "v17_caption": {
+            "hit": 0.440625,
+            "chance": 0.26,
+            "times_chance": 1.694712
+          }
+        }
+      },
+      "Independent fresh cohort, editions 2001–2004": {
+        "rooms": 400,
+        "method_win_shares": {
+          "exchange": 0.251875,
+          "graft": 0.23,
+          "overprint": 0.308125,
+          "sequence": 0.21
+        },
+        "unanimous_gold_rooms": 55,
+        "tied_winner_rooms": 32,
+        "method_predictor": {
+          "hit": 0.301667,
+          "chance": 0.27375,
+          "fractional_win_credit": 0.27625,
+          "fractional_chance": 0.25
+        },
+        "feature_max": {
+          "intervention": {
+            "hit": 0.525625,
+            "chance": 0.405625,
+            "times_chance": 1.29584
+          },
+          "sequence": {
+            "hit": 0.319375,
+            "chance": 0.258125,
+            "times_chance": 1.237288
+          },
+          "inheritance": {
+            "hit": 0.494375,
+            "chance": 0.331875,
+            "times_chance": 1.489642
+          },
+          "caption": {
+            "hit": 0.410625,
+            "chance": 0.256875,
+            "times_chance": 1.59854
+          },
+          "echo": {
+            "hit": 0.293125,
+            "chance": 0.308125,
+            "times_chance": 0.951318
+          },
+          "interruption": {
+            "hit": 0.400625,
+            "chance": 0.251875,
+            "times_chance": 1.590571
+          },
+          "tempo": {
+            "hit": 0.280625,
+            "chance": 0.250625,
+            "times_chance": 1.119701
+          },
+          "quiet": {
+            "hit": 0.285625,
+            "chance": 0.260625,
+            "times_chance": 1.095923
+          },
+          "v17_intervention": {
+            "hit": 0.526875,
+            "chance": 0.409375,
+            "times_chance": 1.287023
+          },
+          "v17_sequence": {
+            "hit": 0.324375,
+            "chance": 0.256875,
+            "times_chance": 1.262774
+          },
+          "v17_inheritance": {
+            "hit": 0.376875,
+            "chance": 0.250625,
+            "times_chance": 1.503741
+          },
+          "v17_caption": {
+            "hit": 0.378125,
+            "chance": 0.2575,
+            "times_chance": 1.468447
+          }
+        }
+      }
+    },
+    "selected_revision": {
+      "Training, editions 1–4": {
+        "rooms": 400,
+        "method_win_shares": {
+          "exchange": 0.23625,
+          "graft": 0.209375,
+          "overprint": 0.300625,
+          "sequence": 0.25375
+        },
+        "unanimous_gold_rooms": 52,
+        "tied_winner_rooms": 40,
+        "method_predictor": {
+          "hit": 0.323542,
+          "chance": 0.28125,
+          "fractional_win_credit": 0.292083,
+          "fractional_chance": 0.25
+        },
+        "feature_max": {
+          "intervention": {
+            "hit": 0.475625,
+            "chance": 0.385,
+            "times_chance": 1.23539
+          },
+          "sequence": {
+            "hit": 0.326875,
+            "chance": 0.26625,
+            "times_chance": 1.2277
+          },
+          "inheritance": {
+            "hit": 0.675625,
+            "chance": 0.475625,
+            "times_chance": 1.420499
+          },
+          "caption": {
+            "hit": 0.375625,
+            "chance": 0.25125,
+            "times_chance": 1.495025
+          },
+          "echo": {
+            "hit": 0.4525,
+            "chance": 0.295,
+            "times_chance": 1.533898
+          },
+          "interruption": {
+            "hit": 0.339375,
+            "chance": 0.25375,
+            "times_chance": 1.337438
+          },
+          "tempo": {
+            "hit": 0.364375,
+            "chance": 0.250625,
+            "times_chance": 1.453865
+          },
+          "quiet": {
+            "hit": 0.314375,
+            "chance": 0.255625,
+            "times_chance": 1.229829
+          },
+          "v17_intervention": {
+            "hit": 0.460625,
+            "chance": 0.385,
+            "times_chance": 1.196429
+          },
+          "v17_sequence": {
+            "hit": 0.316875,
+            "chance": 0.263125,
+            "times_chance": 1.204276
+          },
+          "v17_inheritance": {
+            "hit": 0.256875,
+            "chance": 0.25,
+            "times_chance": 1.0275
+          },
+          "v17_caption": {
+            "hit": 0.355625,
+            "chance": 0.25125,
+            "times_chance": 1.415423
+          }
+        }
+      },
+      "Exploratory next rooms, editions 1–4": {
+        "rooms": 400,
+        "method_win_shares": {
+          "exchange": 0.261875,
+          "graft": 0.2475,
+          "overprint": 0.233125,
+          "sequence": 0.2575
+        },
+        "unanimous_gold_rooms": 41,
+        "tied_winner_rooms": 45,
+        "method_predictor": {
+          "hit": 0.306458,
+          "chance": 0.289375,
+          "fractional_win_credit": 0.267083,
+          "fractional_chance": 0.25
+        },
+        "feature_max": {
+          "intervention": {
+            "hit": 0.45,
+            "chance": 0.388125,
+            "times_chance": 1.15942
+          },
+          "sequence": {
+            "hit": 0.319375,
+            "chance": 0.2625,
+            "times_chance": 1.216667
+          },
+          "inheritance": {
+            "hit": 0.674375,
+            "chance": 0.445,
+            "times_chance": 1.515449
+          },
+          "caption": {
+            "hit": 0.384375,
+            "chance": 0.2525,
+            "times_chance": 1.522277
+          },
+          "echo": {
+            "hit": 0.423125,
+            "chance": 0.29125,
+            "times_chance": 1.45279
+          },
+          "interruption": {
+            "hit": 0.336875,
+            "chance": 0.2575,
+            "times_chance": 1.308252
+          },
+          "tempo": {
+            "hit": 0.341875,
+            "chance": 0.25,
+            "times_chance": 1.3675
+          },
+          "quiet": {
+            "hit": 0.336875,
+            "chance": 0.2525,
+            "times_chance": 1.334158
+          },
+          "v17_intervention": {
+            "hit": 0.445,
+            "chance": 0.388125,
+            "times_chance": 1.146538
+          },
+          "v17_sequence": {
+            "hit": 0.295625,
+            "chance": 0.255,
+            "times_chance": 1.159314
+          },
+          "v17_inheritance": {
+            "hit": 0.231875,
+            "chance": 0.25,
+            "times_chance": 0.9275
+          },
+          "v17_caption": {
+            "hit": 0.359375,
+            "chance": 0.2525,
+            "times_chance": 1.423267
+          }
+        }
+      },
+      "Independent fresh cohort, editions 2001–2004": {
+        "rooms": 400,
+        "method_win_shares": {
+          "exchange": 0.2425,
+          "graft": 0.2475,
+          "overprint": 0.255,
+          "sequence": 0.255
+        },
+        "unanimous_gold_rooms": 43,
+        "tied_winner_rooms": 25,
+        "method_predictor": {
+          "hit": 0.332083,
+          "chance": 0.270625,
+          "fractional_win_credit": 0.30625,
+          "fractional_chance": 0.25
+        },
+        "feature_max": {
+          "intervention": {
+            "hit": 0.52875,
+            "chance": 0.405625,
+            "times_chance": 1.303544
+          },
+          "sequence": {
+            "hit": 0.36125,
+            "chance": 0.258125,
+            "times_chance": 1.399516
+          },
+          "inheritance": {
+            "hit": 0.644375,
+            "chance": 0.4575,
+            "times_chance": 1.40847
+          },
+          "caption": {
+            "hit": 0.44625,
+            "chance": 0.256875,
+            "times_chance": 1.737226
+          },
+          "echo": {
+            "hit": 0.37375,
+            "chance": 0.308125,
+            "times_chance": 1.212982
+          },
+          "interruption": {
+            "hit": 0.35625,
+            "chance": 0.251875,
+            "times_chance": 1.414392
+          },
+          "tempo": {
+            "hit": 0.3225,
+            "chance": 0.250625,
+            "times_chance": 1.286783
+          },
+          "quiet": {
+            "hit": 0.2975,
+            "chance": 0.260625,
+            "times_chance": 1.141487
+          },
+          "v17_intervention": {
+            "hit": 0.52875,
+            "chance": 0.409375,
+            "times_chance": 1.291603
+          },
+          "v17_sequence": {
+            "hit": 0.36125,
+            "chance": 0.256875,
+            "times_chance": 1.406326
+          },
+          "v17_inheritance": {
+            "hit": 0.35625,
+            "chance": 0.250625,
+            "times_chance": 1.421446
+          },
+          "v17_caption": {
+            "hit": 0.4075,
+            "chance": 0.2575,
+            "times_chance": 1.582524
+          }
+        }
+      }
+    }
+  }
+}

@@ -37,3 +37,9 @@ The Trenches is a collection of 4,000 digital sculptures inhabited by characters
 ## How similar can two editions be?
 
 We compare the excavated area of every plan with each of the other 999 in its family, at the published scale and orientation. An 80% overlap means four fifths of the combined footprint is shared. During selection, thirty editions received alternate shape seeds to bring their closest matches below that threshold. This affects the cut and the position of its stations. Each edition retains its original family and resident. The metadata includes the selected shape seed so another renderer can reproduce it.
+
+## Working from a measured seat
+
+In the unnumbered Perham Down study, move the paper from the aisle to the cut chalk bench and lift an impression. The contact surface supplies the reply. The four published edition families retain their assignments. [Pull the Perham Down proof](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/perham-study).
+
+The Kenan Tepe source register distinguishes the twelve mapped units from the six-season excavation total and records what can be substantiated for the next group. [Read the unit evidence](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/kenan-sources).

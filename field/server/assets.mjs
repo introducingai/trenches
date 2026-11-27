@@ -11,6 +11,7 @@ export const fileTypes = Object.freeze({
 });
 
 export const notes = Object.freeze({
+  '/kenan-sources': 'KENAN-SOURCES.md',
   '/research': 'RESEARCH.md',
   '/pair-profile': 'PAIR-PROFILE.md',
   '/product': 'PRODUCT.md',
@@ -20,8 +21,10 @@ export const notes = Object.freeze({
 
 export const pages = Object.freeze({
   '/': '/index.html',
+  '/perham-study': '/perham-study.html',
   '/press': '/press.html',
   '/print-study': '/print-study.html',
+  '/print-study/v1': '/print-study.html',
   '/pairs': '/pairs.html',
   '/pair': '/pair.html',
   '/editions': '/editions.html',

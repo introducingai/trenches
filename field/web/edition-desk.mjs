@@ -93,7 +93,7 @@ function prepare(control=null){
   };
   const plan={stageRumor,prompt:brief,fieldRound:round,decisionSeed,inherited,history:{[role]:history},seats:[{character:role,editionId:e.id,parent,preferredMethod:maker.preferredMethod}]};
   $('brief').textContent=brief;
-  const recipe={[role]:['',a,b,'',brief]};
+  const recipe={[role]:[a,b]};
   scene=composeScene(role,recipe,plan);
   const reply=composeScene(role,recipe,{...plan,candidate:'reply'});
   const rules=kit==='office'?['Add one error popup.','Make the image look older.','Add a red censor bar.']:['Flip one face horizontally.','Add one caption graft.','Make the image look like a medical warning.','Make the chart the villain.'];

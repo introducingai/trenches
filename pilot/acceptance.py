@@ -21,6 +21,17 @@ def read(url, payload=None):
         return res.read()
 
 
+def wait_for_artifact(path, services, timeout):
+    deadline = time.monotonic() + timeout
+    while not path.is_file():
+        status = services.poll()
+        if status is not None:
+            raise RuntimeError(f'Pilot exited {status} before producing {path.parent.name}/{path.name}')
+        if time.monotonic() >= deadline:
+            raise TimeoutError(f'Pilot did not produce {path.parent.name}/{path.name} in {timeout}s')
+        time.sleep(.5)
+
+
 with tempfile.TemporaryDirectory(prefix='trenches-test-') as folder:
     env = dict(os.environ,TRENCHES_PILOT_DATA=folder,TRENCHES_INTERVAL='0')
     with subprocess.Popen(['bash',root/'pilot/start.sh'],env=env) as services:
@@ -33,14 +44,14 @@ with tempfile.TemporaryDirectory(prefix='trenches-test-') as folder:
                     break
                 except OSError:
                     time.sleep(1)
+            else:
+                raise TimeoutError('Cut Room did not become ready on port 8787')
             assert json.loads(read(field+'/api/state'))['paused']
             for slot in ('avo','lobo','graft','console'):
                 read(field+'/api/active',dict(id=slot,active=True,editionId={'graft':1,'lobo':2,'avo':3,'console':4}[slot]))
             # The first resident completes a print before its 105-second field turn closes.
             first=Path(folder)/'commissions/1/hung.json'
-            for _ in range(99):
-                if first.exists() or services.poll() is not None:break
-                time.sleep(1)
+            wait_for_artifact(first, services, 99)
             previous=json.loads(read(field+'/api/wall/'+str(json.loads(first.read_text())['id'])))['work']
             origin=next(e for e in previous['entries'] if e.get('editionId')==3)
             first_scene=json.loads((first.parent/'billposter.json').read_text())
@@ -48,10 +59,7 @@ with tempfile.TemporaryDirectory(prefix='trenches-test-') as folder:
             asset=next(n['assetUrl'].split('/')[-1] for n in first_scene['nodes'] if n.get('assetUrl','').startswith('/assets/memes/'))
             read(field+'/api/active',dict(id='avo',active=True,editionId=3,carry=dict(work=previous['id'],entry=origin['id'],asset=asset)))
             result=Path(folder)/'commissions/2/hung.json'
-            for _ in range(300):
-                if result.exists() or services.poll() is not None:
-                    break
-                time.sleep(1)
+            wait_for_artifact(result, services, 300)
             record=json.loads(result.read_text())
             work=json.loads(read(field+'/api/wall/'+str(record['id'])))['work']
             assert {e['resident'] for e in work['entries']}=={'vandal-native','captionist-jersey','splicer-native','billposter-native'}

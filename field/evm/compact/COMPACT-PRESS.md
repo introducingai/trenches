@@ -62,16 +62,17 @@ Proposed manifest payload = `TPM1 | pageCount:u16 | (address:20, EXTCODEHASH:32,
 
 ## Budget for both cabinets
 
-The art budget is **100,000 decimal bytes in aggregate**, including the complete set of native renderers and any immutable per-edition art data. Fixed code and data stored at multiple addresses count each time. Generating DNA by ID avoids storing 8,000 × 32 = 256,000 word bytes on chain. Segment bounds and totals below can be rerun by the check script.
+The art budget is **100,000 decimal bytes in aggregate**, including the complete set of native renderers and any immutable per-edition art data. Fixed code and data stored at multiple addresses count each time. Generating DNA by ID avoids storing 8,000 × 32 = 256,000 word bytes on chain. The baseline checkout used 42,107 bytes for its two pages. Packaging the current reference source adds 474 bytes to page 0. Both runs produce the same catalogue corpus SHA-256, listed under Reproduce. The current budget follows.
 
 | Item | Bytes |
 |---|---:|
-| Shared page 0 including STOP | 20,408 |
+| Shared page 0 including STOP | 20,882 |
 | Shared page 1 including STOP | 21,699 |
+| Total page runtime | **42,581** |
 | Two-entry manifest including STOP, format budget | 115 |
-| Available for all deployed native drawing/metadata code and any additional immutable lookup data | **57,778** |
+| Available for all deployed native drawing/metadata code and any additional immutable lookup data | **57,304** |
 | Illustration, two renderer modules filled to the EIP-170 limit, 24,576 bytes each | 49,152 |
-| Remaining allowance in that illustration | 8,626 |
+| Remaining allowance in that illustration | 8,152 |
 
 Each code/data contract must fit the portable 24,576-byte runtime limit. Budget initcode separately under 49,152 bytes including constructor arguments. Store pages separately from deployment of the executable renderer so aggregate constructor calldata cannot overrun the initcode limit. Source references for [EIP-170](https://eips.ethereum.org/EIPS/eip-170) and [EIP-3860](https://eips.ethereum.org/EIPS/eip-3860).
 

@@ -43,11 +43,9 @@ def commission(state):
         key = seat["character"]
         # Everyone can draw from either phrase. The copy cannot identify a voter.
         headline = (a, b) if (number + (seat.get("editionId") or 0)) % 3 else (c, d)
-        credit = seat["name"].upper()
         if seat["slot"] is None:
             headline = ("PROOF", "COPY")
-        recipe[key] = [f"THE BEND   /   {number:05}   /   {credit}",
-                       *headline, f"ED. {number:04}", state["prompt"]]
+        recipe[key] = list(headline)
     return dict(fieldRound=number, prompt=state["prompt"], seats=seats, recipe=recipe, inherited=state.get("inherited"))
 
 

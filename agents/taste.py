@@ -22,19 +22,13 @@ MOTIFS = {
     'radio': {'radio', 'broadcast', 'fm', 'air', '📻', '🎤'},
     'banner': {'banner', 'notice', 'poster', 'sign', '📢'},
 }
-# Each tuple weights a different reading of the same anonymous print.
-WEIGHTS = {
-    'vandal':    (2.0, 0.8, 1.0, 0.5),
-    'splicer':   (0.6, 2.0, 0.9, 0.8),
-    'billposter': (0.8, 0.8, 2.0, 0.9),
-    'captionist':(0.8, 0.6, 0.9, 2.0),
-}
+FIELD_LINES = {'chair': 'reserved', 'bowl': 'one more portion', 'radio': 'still on air', 'banner': 'pass it on'}
 STAMP = re.compile(r'^(?:trench\s+\d+|field\s+\d+|ed\.\s*\d+)(?:\b|$)', re.I)
 
 def words(label):
     return set(re.findall(r"[^\W_]+|[^\w\s\u200d\ufe0f.,!?;:'’“”/\-]", label.lower()))
 
-def visible_marks(scene, prompt):
+def visible_marks(scene, prompt, min_type_height=.022):
     """Use legible text and recognizable objects; credits, chrome and paint counts carry no vote."""
     marks = []
     seen = set()
@@ -49,7 +43,7 @@ def visible_marks(scene, prompt):
             if min(node.get('width', 0) / width, node.get('height', 0) / height) < .024:
                 continue
             label = str(node.get('name') or '').strip()
-        elif kind == 'text' and node.get('fontSize', 0) / height >= .028:
+        elif kind == 'text' and node.get('fontSize', 0) / height >= min_type_height:
             label = str(node.get('text') or '').strip()
         else:
             continue
@@ -85,38 +79,55 @@ def visible_margin(under, over):
     return max(0, 1-abs(covered-.32)/.32)
 
 
-def preference(role, scene, prompt, motif=None):
-    """Sort descending. The tie breaker reads visible marks, never creator, submission ID or ink."""
-    marks = visible_marks(scene, prompt)
+def features(scene, prompt, motif=None, *, legacy=False):
+    """Read anonymous image relationships. Legacy mode preserves the v17 audit definitions."""
+    marks = visible_marks(scene, prompt, .028 if legacy else .022)
     prompt_words = words(prompt)
     brief_cues = {key for key, lex in CUES.items() if lex & prompt_words}
     motif_words = MOTIFS.get(motif, {str(motif).lower()} if motif else set())
     intervention = sequence = inheritance = caption = 0.0
+    echo = interruption = tempo = quiet = 0.0
     for (kind, label, x, y), lex, cues, _ in marks:
         if lex & motif_words:
-            inheritance = max(inheritance, 1.0 if kind == 'asset' else .8)
+            inheritance = max(inheritance, 1.0 if kind == 'asset' else (.8 if legacy else .85))
+        if not legacy and kind == 'text' and label == FIELD_LINES.get(motif):
+            inheritance = max(inheritance, 1.0)
         if kind == 'text' and 1 <= len(lex) <= 6:
             answers = len(cues & brief_cues) > 0
             if answers and lex - prompt_words:
                 caption = max(caption, .8)
     for (a, aw, ac, under), (b, bw, bc, over) in combinations(marks, 2):
-        if a[1] == b[1]:
-            continue
         dx, dy = abs(a[2]-b[2]), abs(a[3]-b[3])
+        if a[0] != b[0]:
+            # A runway of blank paper lets a short caption land after the object.
+            if ac != bc and (ac | bc) & brief_cues:
+                quiet = max(quiet, min(1, dx + dy))
+        if a[1] == b[1]:
+            if under and over:
+                # A recurring figure can carry a cut between two distinct frames.
+                echo = max(echo, min(1, max(dx, dy) / .48) * max(0, 1 - 3*min(dx, dy)))
+            continue
         proximity = max(0, 1 - math.hypot(dx, dy))
         conflict = (('authority' in ac or 'value' in ac) and 'distress' in bc
                     or ('authority' in bc or 'value' in bc) and 'distress' in ac
                     or 'distress' in ac and 'composure' in bc
                     or 'distress' in bc and 'composure' in ac)
+        if under and over and (('value' in ac or 'authority' in ac) != ('value' in bc or 'authority' in bc)):
+            interruption = max(interruption, visible_margin(under, over))
         if conflict:
             intervention = max(intervention, proximity)
         # A horizontal or vertical read connects a setup and response, including a two-part caption.
-        if under and over:
+        if under and over and (legacy or (aw | bw) & motif_words):
+            # A generic overlapping sticker does not preserve this commission's inherited motif.
             inheritance = max(inheritance, .9 * visible_margin(under, over))
         if a[0] == 'asset' and b[0] == 'asset' and aw != bw:
             # Two distinct subjects can make a before/after read without quoting the written brief.
             extent = max(dx, dy)
             paired = min(1, extent / .45) * max(0, 1 - 4 * min(dx, dy))
+            # Splicer reads timing differently depending on the brief: a pause wants distance,
+            # a correction wants two near-adjacent frames. Both still need a readable axis.
+            interval = .58 if brief_cues & {'absence', 'signal'} else .27
+            tempo = max(tempo, max(0, 1 - abs(extent-interval)/.48) * max(0, 1-3*min(dx,dy)))
             sequence = max(sequence, paired)
         elif ac != bc and (ac | bc) & brief_cues:
             alignment = max(dx * max(0, 1 - 3*dy), dy * max(0, 1 - 3*dx))
@@ -125,8 +136,29 @@ def preference(role, scene, prompt, motif=None):
             inheritance = max(inheritance, .65 + .55 * proximity)
         if a[0] != b[0] and (ac & brief_cues or bc & brief_cues) and ac != bc:
             caption = max(caption, .35 + .85 * proximity)
-    dimensions = (intervention, sequence, inheritance, caption)
-    score = sum(weight * value for weight, value in zip(WEIGHTS[role], dimensions))
+    values = dict(intervention=intervention, sequence=sequence, inheritance=inheritance, caption=caption,
+                  echo=echo, interruption=interruption, tempo=tempo, quiet=quiet)
     signatures = sorted(mark[0] for mark in marks)
+    return values, signatures
+
+
+def preference(role, scene, prompt, motif=None):
+    """Sort descending on each resident's readings, then a creator-independent deterministic tie break."""
+    cues, signatures = features(scene, prompt, motif)
+    intervention, sequence, inheritance, caption = (cues[k] for k in ('intervention','sequence','inheritance','caption'))
+    echo, interruption = cues['echo'], cues['interruption']
+    # Vandal interrupts a sign with another meaning. Splicer connects two frames or repeats
+    # a subject. Billposter preserves a recognizable trace; Captionist looks for text that
+    # answers the picture. When the primary readings tie a second visible cue settles it.
+    # Leave space for an absence; set a correction close to what it answers.
+    pause_brief = words(prompt) & {'empty', 'missing', 'sleep', 'place'}
+    caption_space = cues['quiet'] if pause_brief else 1 - cues['quiet']
+    readings = {
+        'vandal': (intervention + interruption, caption),
+        'splicer': (cues['tempo'] + .5 * sequence + echo, sequence),
+        'billposter': (inheritance, echo),
+        'captionist': (caption + .25 * caption_space, sequence),
+    }
+    score = tuple(round(value, 5) for value in readings[role])
     tie = hashlib.sha256(json.dumps([role,prompt,signatures],ensure_ascii=False).encode()).hexdigest()
-    return round(score, 5), tie
+    return score, tie

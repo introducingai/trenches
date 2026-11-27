@@ -1,5 +1,4 @@
-import {originalBriefs,originalRoles,originalRound,originalRules,originalResult} from '../web/original-game.mjs';
-import {renderRecipe} from '../web/original-press.mjs';
+import {originalBriefs,originalRoles,originalRound,originalRules,originalResult,renderRecipe} from '../web/press-versions.mjs';
 
 const hostEdition=3;
 const response=(data,status=200)=>Response.json(data,{status,headers:{'Cache-Control':'no-store'}});
@@ -16,15 +15,16 @@ export function d1Press(binding){
   return {run:(s,...p)=>query(s,p).run(),first:(s,...p)=>query(s,p).first()};
 }
 function publicRound(round){
-  return {hostEdition,brief:round.brief,rule:round.rule,motif:round.motif,
+  return {hostEdition,...(round.sponsorship?{sponsorship:round.sponsorship}:{}),brief:round.brief,rule:round.rule,motif:round.motif,
     entries:round.entries.map(({seat,draft,recipe})=>({seat,draft,recipe}))};
 }
 async function settle(row,picks){
   const round=JSON.parse(row.round), ballot=originalResult(round,picks);
   const entries=await Promise.all(round.entries.map(async e=>({...e,roleIndex:originalRoles.indexOf(e.role),
     svgSha256:await hash(renderRecipe(e.recipe))})));
-  const record={schema:'trenches/press-result/1',id:row.id,fieldRound:row.seq,hostEdition,seed:round.seed,editionIds:round.editionIds,
-    brief:round.brief,rule:round.rule,motif:round.motif,entries,...ballot};
+  const schemaVersion=round.version??1;
+  const record={schema:'trenches/press-result/'+schemaVersion,id:row.id,fieldRound:row.seq,hostEdition,seed:round.seed,editionIds:round.editionIds,
+    brief:round.brief,rule:round.rule,motif:round.motif,...(round.sponsorship?{sponsorship:round.sponsorship}:{}),entries,...ballot};
   return {record,receiptSha256:await hash(JSON.stringify(record))};
 }
 export async function pressRequest(request,db){
@@ -43,13 +43,22 @@ export async function pressRequest(request,db){
   if(!data||typeof data!=='object')return response({error:'Invalid request'},400);
   if(path==='/start'){
     if(!originalBriefs.includes(data.brief))return response({error:'Choose a listed brief.'},400);
+    const witness=db.sponsor?.next();
+    const brief=witness?.brief??data.brief;
     const [a,b,c,d,vandal,splicer,captionist]=crypto.getRandomValues(new Uint32Array(7));
     const editionIds=[1+4*(vandal%1000),2+4*(splicer%1000),hostEdition,4+4*(captionist%1000)];
-    const round=originalRound({seed:a*1048576+(b>>>12),editionIds,brief:data.brief,rule:originalRules[c%originalRules.length],
+    const round=originalRound({seed:a*1048576+(b>>>12),editionIds,brief,rule:originalRules[c%originalRules.length],
       motif:['bowl','chair','radio','banner'][d%4]});
     const id=crypto.randomUUID(),key=crypto.randomUUID(),now=Date.now();
     await db.run('DELETE FROM press_games WHERE result IS NULL AND opened<?',now-lifetime);
-    await db.run('INSERT INTO press_games(id,capability,opened,round) VALUES(?,?,?,?)',id,await hash(key),now,JSON.stringify(round));
+    const capability=await hash(key);
+    if(witness){
+      round.sponsorship={...witness,pressRoundId:id};
+      if(!db.sponsor.open(witness,{id,capability,opened:now,round:JSON.stringify(round)}))
+        return response({error:'This sponsored brief was already commissioned. Open the press again.'},409);
+    }else{
+      await db.run('INSERT INTO press_games(id,capability,opened,round) VALUES(?,?,?,?)',id,capability,now,JSON.stringify(round));
+    }
     return response({id,key,...publicRound(round)},201);
   }
   if(typeof data.id!=='string'||typeof data.key!=='string'||!Array.isArray(data.picks)||data.picks.length!==3||

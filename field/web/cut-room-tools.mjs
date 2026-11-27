@@ -1,7 +1,7 @@
 import {materials} from './studio-kit.mjs';
 import {fitPrint,inkBounds,printedSlip,placePanel,UnreadablePrint} from './print-legibility.mjs';
 import {edition} from './edition.mjs';
-import {printSite,stagePrint} from './print-room.mjs';
+import {printSite,stagePrint,siteInk,courtPanels} from './print-room.mjs';
 
 import {materials as officeMaterials} from './office-kit.mjs';
 
@@ -89,20 +89,10 @@ function printRumor(site, face, counter, alternate, accent, paper, parent, inher
   const reflect = x => site.reverse ? 1080 - x : x;
   const left = 38, right = 1042, gap = folded ? 14 : 50;
   const window = (a,b,y) => ({ center: reflect((a+b)/2), width: b-a, y });
-  const rise = Math.round(site.tilt * 44) + (alternate ? 38 : 0);
-  const entrance = window(left,seam-gap,folded ? (alternate?382:430) : 404-rise);
-  const answer = window(seam+gap,right,folded ? (alternate?638:545) : 653+rise);
-  const nodes = [], strokes = [];
-  function frame(a,b,y) {
-    strokes.push(stroke('#88775b',6,reflect(a),y-188,reflect(b),y-188,
-      reflect(b),y+175,reflect(a),y+175,reflect(a),y-188));
-  }
-  if (folded) {
-    strokes.push(stroke('#827158',8,reflect(seam),48,reflect(seam),860,reflect(seam+46),1012));
-  } else {
-    frame(left,seam-gap,entrance.y);
-    frame(seam+gap,right,answer.y);
-  }
+  const [entrance,answer] = folded
+    ? [window(left,seam-gap,alternate?382:430),window(seam+gap,right,alternate?638:545)]
+    : courtPanels(site,alternate);
+  const nodes = [], strokes = siteInk(site);
   function cast(panel, actor, line, reply) {
     const image = place(actor,panel.center,panel.y,Math.min(370,panel.width-28),270);
     if (reply === !site.reverse) image.scaleX = -1;
@@ -145,8 +135,10 @@ export function composeScene(role,recipe={},commission=null){
   }
   const move=policy.moves.reduce((best,candidate)=>score(candidate)>score(best)?candidate:best);
   const input=recipe[role];
-  if(input&&(!Array.isArray(input)||input.length!==5||input.some(s=>typeof s!=='string'||s.length>120)))throw new Error('Provide five strings per character.');
-  const words=input?.slice(1,3)??frame.lines;
+  if(input && (!Array.isArray(input) || ![2,5].includes(input.length) || input.some(s=>typeof s!=='string'||s.length>120)))
+    throw new Error('Provide a setup and a reply for each character.');
+  // Older five-line recipes included private seat details around these two printable lines.
+  const words=input?.length===5 ? input.slice(1,3) : input??frame.lines;
   const nodes=[];
   const strokes=[];
   const face=subjectPick(fresh(memetics,recent),frame.cast,seed,round%3===0);

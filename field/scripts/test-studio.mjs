@@ -186,3 +186,46 @@ test('the House printer gets two distinct arrangements on its open sheet',()=>{
   assert.deepEqual(span.nodes.map(n=>n.name??n.text),reply.nodes.map(n=>n.name??n.text));
   assert.notDeepEqual(span.nodes.map(n=>[n.x,n.y]),reply.nodes.map(n=>[n.x,n.y]));
 });
+
+test('native stage follows the edition trace, measured court openings and slot endpoints',async()=>{
+  const {printSite,siteInk,courtPanels}=await import('../web/print-room.mjs');
+  const {edition}=await import('../web/edition.mjs');
+  const {createHash}=await import('node:crypto');
+  const digest=createHash('sha256');
+  for(let i=1;i<=4000;i++){
+    const e=edition(i);
+    const {kind,label,split,reverse,tilt,geometry}=printSite(e);
+    digest.update(JSON.stringify([i,kind,label,split,reverse,tilt])+'\n');
+    assert.deepEqual(geometry.route[0],[.5+e.path[0].x*.137,.5+e.path[0].z*.137]);
+    assert.equal(geometry.openings.length,e.windows.length);
+    assert.equal(geometry.slots.length,e.slots.length);
+  }
+  assert.equal(digest.digest('hex'),'a336d5593dc43aac95109ac4ff32b8d048de5cd967c15a78b8ef8b10729e846b');
+  const scene=id=>composeScene('billposter',{},{
+    prompt:'Give a rumor somewhere to sleep.',fieldRound:1,decisionSeed:3,seats:[{character:'billposter',editionId:id}]
+  });
+  const horizontal=scene(3003),vertical=scene(1467);
+  const actors=s=>s.nodes.filter(n=>n.type==='asset');
+  assert.deepEqual(actors(horizontal).map(n=>n.assetUrl),actors(vertical).map(n=>n.assetUrl));
+  const vector=s=>{const [a,b]=actors(s);return [Math.abs(b.x-a.x),Math.abs(b.y-a.y)];};
+  const [hx,hy]=vector(horizontal),[vx,vy]=vector(vertical);
+  assert.ok(hx>2*hy&&vy>2*vx);
+  for(const id of [3003,1467]){
+    const site=printSite(edition(id)),ink=siteInk(site);
+    const expected=site.geometry.route.map(p=>p.map(v=>Math.round(v*1080)));
+    const n=Math.ceil((expected.length-1)/42);
+    const observed=ink.slice(0,n).flatMap((s,i)=>i?s.points.slice(2):s.points);
+    assert.deepEqual(observed,expected.flat());
+    assert.deepEqual(courtPanels(site,true),courtPanels(site,false).toReversed());
+    assert.ok(!Object.hasOwn(site.geometry.openings[0],'sourceUnit'));
+  }
+});
+
+test('older five-slot caption recipes print only the same anonymous setup and reply as current drafts',()=>{
+  const plan={prompt:'Who checks the cupboard?',fieldRound:2,seats:[{character:'vandal',editionId:1}]};
+  const ink=recipe=>composeScene('vandal',{vandal:recipe},plan).nodes.filter(n=>n.type==='text').map(n=>n.text);
+  const current=ink(['HELLO','AGAIN']);
+  assert.deepEqual(ink(['THE BEND / VANDAL','HELLO','AGAIN','ED. 0002','OLD FOOTER']),current);
+  assert.ok(current.includes('HELLO'));
+  assert.ok(!current.some(line=>/THE BEND|VANDAL|ED\. 0002|OLD FOOTER/.test(line)));
+});

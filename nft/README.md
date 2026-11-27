@@ -1,5 +1,7 @@
 # CSC paired mint · trench-bound rehearsal
 
+The current field checkpoint profile is [Strata v2](STRATA.md). It keeps the paired ownership model and adds replayable original-press wins, explicit agent/human credits and a rotatable witness quorum.
+
 One free opening issues ERC-721 trench token **1**, representing field study **0003**, and resident token **1**, representing that study’s Billposter. This fixed specimen lets a reviewer reproduce a sale, inspect both titles, and recover the wall at birth and after two signed impressions.
 
 [Interactive reader and Robinhood testnet wallet](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/pair) · [Ownership, token and mint design](DESIGN.md) · [Trait sheet and rarity census](traits/README.md) · [Wallet-bound alternative](../field/PAIR-PROFILE.md)

@@ -2,12 +2,12 @@
 import {readFileSync} from 'node:fs';
 import {pathToFileURL} from 'node:url';
 import {resolve} from 'node:path';
-const [root,mode,count] = process.argv.slice(2);
+const [root,mode,count,offset='0'] = process.argv.slice(2);
 const app = path => import(pathToFileURL(resolve(root,path)));
 if (mode==='field') {
   const {fresh,toggle,advance,project} = await app('field/engine.mjs');
   const state = fresh(0);
-  for (const [index,id] of ['graft','lobo','avo','console'].entries()) toggle(state,id,true,0,index+1);
+  for (const [index,id] of ['graft','lobo','avo','console'].entries()) toggle(state,id,true,0,Number(offset)+index+1);
   for (let i=0;i<Number(count);i++) {
     advance(state,state.closesAt);
     const frame = project(state,state.startedAt);

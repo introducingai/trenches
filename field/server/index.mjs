@@ -7,6 +7,7 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { localStore } from './local-store.mjs';
 import { fieldRequest } from './api.mjs';
+import {localSponsors} from './sponsor.mjs';
 import { pressRequest, localPress } from './press.mjs';
 import { studyRequest, localStudy } from './print-study.mjs';
 import { localWallStore, wallRequest } from './wall.mjs';
@@ -20,6 +21,8 @@ const store = localStore(database);
 const wall = localWallStore(database);
 const printStudy = localStudy(database);
 const pilot = process.env.TRENCHES_LOCAL === '1';
+const press=localPress(database);
+if(pilot && process.env.TRENCHES_SUPPLY_STUDY==='1')press.sponsor=localSponsors(database);
 const fieldApi = request => fieldRequest(request,store,Date.now,pilot ? [] : undefined);
 const game = makeSurgerySource(process.env);
 const argv = process.argv.slice(2);
@@ -39,7 +42,7 @@ const server = http.createServer(async (input, output) => {
       const req = new Request(target, {method:input.method,headers:input.headers,body:chunks.length ? Buffer.concat(chunks) : undefined});
       let result;
       if (target.pathname === '/api/press' || target.pathname.startsWith('/api/press/')) {
-        result = await pressRequest(req,localPress(database));
+        result = await pressRequest(req,press);
       } else if (target.pathname === '/api/print-study' || target.pathname.startsWith('/api/print-study/')) {
         result = await studyRequest(req,printStudy);
       } else if (target.pathname === '/api/wall' || target.pathname.startsWith('/api/wall/')) {

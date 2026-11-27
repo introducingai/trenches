@@ -27,6 +27,21 @@ async function get(path,form) {
   return worker.fetch(new Request('https://stage.invalid'+path,form ? {method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(form)} : undefined),{DB:db});
 }
 for (const path of ['/','/pairs','/pair-profile','/pairs.mjs','/pair-profile.mjs','/pair-census.mjs','/commission-briefs.mjs','/app.mjs','/sculpture.mjs','/relief-geometry.mjs','/relief-render.mjs','/relief-software.mjs','/slate.mjs','/chamber.mjs','/field.mjs','/source.mjs','/style.css','/product','/provenance','/materials','/characters','/characters.mjs','/characters-studies.mjs','/atlas','/atlas.mjs','/atlas-records.mjs','/surgery','/surgery.mjs','/surgery.css','/wall-view.mjs','/wall-mount.mjs']) assert.equal((await get(path)).status,200,path);
+for(const route of ['/print-study','/print-study/v1','/print-study.mjs','/print-study.css']){
+  assert.equal((await get(route)).status,200,route);
+}
+for(const api of ['/api/print-study','/api/print-study/courts']){
+  assert.equal((await (await get(api)).json()).completed,0);
+  const {questions}=await (await get(api+'/start',{})).json();
+  assert.equal(questions.plans.length,2);
+  assert.equal(questions.prints.length,2);
+  assert.equal(questions.makerPrints.length,4);
+  for(const image of [...questions.plans,...questions.prints,...questions.makerPrints]){
+    assert.equal((await get(image)).headers.get('content-type'),'image/webp');
+  }
+  assert.equal((await (await get(api)).json()).completed,0);
+}
+assert.equal((await get('/server/court-study-materials.mjs')).status,404);
 assert.equal(studies.length,6);
 for (const study of studies) {
   const image = '/characters-' + study.id.toLowerCase() + '.jpg';
@@ -45,9 +60,11 @@ for (const name of ['stone-study.jpeg','stone-color.jpg','stone-normal.jpg']) {
 const config=await (await get('/api/press')).json();
 const fresh=await (await get('/api/press/start',{brief:config.briefs[0]})).json();
 assert.equal(fresh.entries.length,4);
+assert.ok(fresh.entries.every(e=>e.recipe.startsWith('0x02')),'Worker issued the current print kit');
 assert.ok(fresh.entries.every(entry=>!('role' in entry)));
 const frozen=await (await get('/api/press/vote',{id:fresh.id,key:fresh.key,picks:['D','B','A']})).json();
 assert.deepEqual(frozen,await (await get('/api/press/results/'+fresh.id)).json());
+assert.equal(frozen.record.schema,'trenches/press-result/2');
 assert.ok(frozen.record.winners.length && frozen.receiptSha256.length===66);
 for(const path of ['/press','/print-study'])assert.equal((await get(path)).status,200);
 const first=await (await get('/api/state')).json();

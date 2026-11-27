@@ -1,6 +1,20 @@
-# Five-reader blind study
+# Five-reader blind studies
 
-Open `/print-study` on the field site. Invite five people who have never seen these six prints to participate independently, once each, before they inspect the source or the editions. The page needs no wallet or account. A returning browser resumes its assigned order. An abandoned session does not take one of the five places. The database counts completed browser sessions. Recruitment is how the facilitator establishes that five different people participated.
+## Current release — two Sounding Courts
+
+Open `/print-study`. Enrol five independent readers who have never seen either edition or the maker stimuli. Use one browser per person. The first task compares court plans and prints from the same family. Each person sees a single condition. Readers should finish in one sitting, without consulting the public edition desk, code or other readers. Postpone discussion until collection closes. The anonymous cue will appear publicly after the fifth submission, so ask people to omit names and contact details.
+
+The court plans come from editions 3003 and 1467. Both are Kenan Tepe studies. One plan groups four excavated units into two neighboring pairs. The other separates F10 from three neighboring units. Plan stock is rendered in one neutral tone. The Billposter receives identical seed, brief, rule, inherited motif and other seats. Only the resident’s room changes. Each of the two selected, revised v2 original-kit recipes is frozen once. The hidden version filters the guide layers from that same recipe. Its subjects, paper, type, orientation and revision stay in place. There are two plans and four image files.
+
+Five anonymous places alternate the two treatments. A cohort coin determines which condition gets three readers and which gets two. Thirty-minute reservations keep simultaneous starts balanced. Abandoned places can be reassigned with the same condition. A resumed session gets its original assignment, and a displaced reader cannot enter another condition using that session. The introductory screen does not reveal the condition. Plan and print orders are independently shuffled. A forced choice matches both plans, so count one trial per reader.
+
+After closure, report matches **with guides** out of that group’s two or three readers, and matches **without guides** out of the other group’s two or three. Read and code the explanations using the steps below. Record cue-qualified matches separately in each condition and specify whether the reader cited figure or text placement, spacing between openings, a guide line, or a guess. Report role attributions separately out of 20. The four maker prints are the independent, frozen classic-kit station from v1 and stay identical in both conditions. They do not measure whether a reader can recognize a maker in the original vector kit. These tiny groups support descriptive comparisons only.
+
+Use `node agents/build-court-study.cjs` in the full project checkout to reproduce the assets after installing the agents package dependencies. The site serves the frozen WebPs without the native renderer. The scored v2 status path is `/api/print-study/courts`. The original cohort retains its own scores and signed sessions at `/api/print-study`.
+
+## Earlier cross-family study
+
+Open `/print-study/v1` on the field site. Invite five people who have never seen these six prints to participate independently, once each, before they inspect the source or the editions. The page needs no wallet or account. A returning browser resumes its assigned order. An abandoned session does not take one of the five places. The database counts completed browser sessions. Recruitment is how the facilitator establishes that five different people participated.
 
 ## Procedure
 

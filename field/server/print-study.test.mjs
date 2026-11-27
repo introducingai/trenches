@@ -5,15 +5,16 @@ import {createHash} from 'node:crypto';
 import {DatabaseSync} from 'node:sqlite';
 import {localStudy, d1Study, studyRequest} from './print-study.mjs';
 import {materials} from './study-materials.mjs';
+import {courtMaterials} from './court-study-materials.mjs';
 
 const path='/api/print-study';
-function client(store){
+function client(store,pathBase=path,now=Date.now){
   return async (action='',token='',body=null,overrides={})=>{
     const headers={...(token?{authorization:'Bearer '+token}:{}),...(body===null?{}:{'content-type':'application/json'}),...overrides};
-    const request=new Request('http://study.test'+path+action,{
+    const request=new Request('http://study.test'+pathBase+action,{
       method:body===null?'GET':'POST',headers,...(body===null?{}:{body:JSON.stringify(body)})
     });
-    const res=await studyRequest(request,store);
+    const res=await studyRequest(request,store,now);
     return {status:res.status,...await res.json()};
   };
 }
@@ -86,5 +87,85 @@ test('the eight blind assets are distinct, content-addressed and usable offline'
     const data=await readFile(new URL('../web'+file,import.meta.url));
     assert.equal('/study-'+createHash('sha256').update(data).digest('hex').slice(0,20)+'.webp',file);
     assert.equal(data.subarray(8,12).toString(),'WEBP');
+  }
+});
+
+function treatment(questions){
+  const arms=['visible','hidden'].filter(arm=>questions.prints.every(print=>courtMaterials.rooms.some(r=>r[arm]===print)));
+  assert.equal(arms.length,1);
+  return arms[0];
+}
+function courtAnswers(questions){
+  const arm=treatment(questions);
+  const target=courtMaterials.rooms.find(room=>room.plan===questions.plans[0]);
+  return {printChoice:questions.prints.indexOf(target[arm]),cue:'One opening sat far from the rest.',
+    guesses:questions.makerPrints.map(print=>materials.makers.find(m=>m.print===print).role)};
+}
+for(const adapter of ['sqlite','d1']){
+  test(adapter+': court readers see one balanced treatment, stay blind and stay separate from v1',async t=>{
+    const db=new DatabaseSync(':memory:');t.after(()=>db.close());
+    const store=adapter==='sqlite'?localStudy(db):d1Study(memoryD1(db));
+    let now=10;
+    const courts=client(store,path+'/courts',()=>now);
+    const old=client(store);
+    const v1=await old('/start','',{});
+    assert.equal((await courts('',v1.token)).status,401);
+    const sessions=await Promise.all(Array.from({length:5},()=>courts('/start','',{})));
+    for(const session of sessions){
+      assert.equal(session.status,200);
+      assert.deepEqual(Object.keys(session.questions).sort(),['makerBrief','makerPrints','midpoint','names','plans','prints','roomBrief']);
+      assert(!/guides|court-[af]|\b1467\b|\b3003\b|recipe/i.test(JSON.stringify(session.questions)));
+      assert.deepEqual((await courts('/start',session.token,{})).questions,session.questions);
+    }
+    const arms=sessions.map(s=>treatment(s.questions));
+    assert.deepEqual(['hidden','visible'].map(arm=>arms.filter(a=>a===arm).length).sort(),[2,3]);
+    assert.equal((await old('',sessions[0].token)).status,401);
+    assert.equal((await courts('/start','',{})).status,409);
+    const saved=await courts('/submit',sessions[0].token,courtAnswers(sessions[0].questions));
+    assert.equal(saved.completed,1);assert(!('report' in saved));
+    assert.equal((await courts('/submit',sessions[0].token,{})).completed,1);
+    // A dropout can be replaced without teaching the returning person the other treatment.
+    now+=31*60*1000;
+    const fresh=await courts('/start','',{});
+    assert.equal(fresh.status,200);
+    const displaced=(await Promise.all(sessions.slice(1).map(async s=>({s,reply:await courts('/start',s.token,{})})))).find(x=>x.reply.status===409).s;
+    assert.equal(treatment(fresh.questions),treatment(displaced.questions));
+    assert.equal((await courts('/submit',displaced.token,courtAnswers(displaced.questions))).status,409);
+    const final=[...sessions.slice(1).filter(s=>s!==displaced),fresh];
+    await Promise.all(final.map(s=>courts('/submit',s.token,courtAnswers(s.questions))));
+    const result=await courts();
+    assert.equal(result.closed,true);assert.equal(result.completed,5);
+    assert.equal(result.report.roomMatches,5);
+    assert.deepEqual(result.report.conditions.map(c=>c.readers).sort(),[2,3]);
+    assert(result.report.conditions.every(c=>c.matches===c.readers));
+    assert.equal(result.report.makerMatches,20);
+    assert.equal(result.report.answers.length,5);
+    assert.equal((await old()).completed,0);
+    assert.equal((await old('/submit',v1.token,answers(v1.questions))).completed,1);
+    assert.equal((await courts()).completed,5);
+  });
+}
+
+test('the court study uses distinct neutral plans and both views of each frozen recipe',async()=>{
+  assert.deepEqual(courtMaterials.rooms.map(r=>r.editionId),[3003,1467]);
+  assert.equal(new Set(courtMaterials.rooms.map(r=>r.form)).size,2);
+  const paths=courtMaterials.rooms.flatMap(r=>[r.plan,r.visible,r.hidden]);
+  assert.equal(new Set(paths).size,6);
+  for(const pathname of paths){
+    const file=await readFile(new URL('../web'+pathname,import.meta.url));
+    assert.equal('/study-'+createHash('sha256').update(file).digest('hex').slice(0,20)+'.webp',pathname);
+    assert.equal(file.subarray(8,12).toString(),'WEBP');
+  }
+  const {originalRound}=await import('../web/original-game-v2.mjs');
+  const {renderRecipe,renderStudyPrint,decodeRecipe,encodeRecipe}=await import('../web/original-press-v2.mjs');
+  const {brief,rule,seed,motif}=courtMaterials;
+  for(const r of courtMaterials.rooms){
+    const round=originalRound({brief,rule,seed,motif,editionIds:[1,2,r.editionId,4]});
+    assert.equal(round.entries.find(e=>e.editionId===r.editionId).recipe,r.recipe);
+    const page=decodeRecipe(r.recipe);
+    const layers=page.layers.filter(l=>l.kind!=='cut'||l.asset<13||l.asset>16);
+    assert(layers.length<page.layers.length);
+    assert.equal(renderStudyPrint(r.recipe,{guides:true}),renderRecipe(r.recipe));
+    assert.equal(renderStudyPrint(r.recipe,{guides:false}),renderRecipe(encodeRecipe({...page,layers})));
   }
 });

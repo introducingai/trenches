@@ -1,4 +1,5 @@
-import {renderRecipe} from './original-press.mjs';
+import {renderRecipe} from './press-versions.mjs';
+import {edition,planSvg} from './edition.mjs';
 const el=id=>document.getElementById(id);
 const node=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
 let current,revision=false,picks=[],result,busy=false;
@@ -11,6 +12,24 @@ async function act(fn){
   try{await fn();el('status').textContent='';}catch(err){el('status').textContent=err.message;}finally{busy=false;}
 }
 function button(label,fn,parent){const b=node('button',label);b.onclick=fn;parent.append(b);return b;}
+function compareRoom(entry){
+  const details=node('details','');
+  details.className='press-reading';
+  details.append(node('summary','Read the room and drafts'));
+  const room=edition(entry.editionId);
+  const plan=new Image();
+  plan.alt=room.form+' plan for trench '+entry.editionId;
+  plan.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(planSvg(room));
+  const caption=node('p',room.form+' · '+room.evidence.site+'. '+entry.method+'.');
+  details.append(plan,caption);
+  for(const [recipe,label] of [[entry.draft,'Chosen draft'],[entry.otherDraft,'Other draft']]){
+    const figure=node('figure','');
+    const image=new Image();image.loading='lazy';image.alt=label+' by '+entry.role;
+    image.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(renderRecipe(recipe));
+    figure.append(image,node('figcaption',label));details.append(figure);
+  }
+  return details;
+}
 function show(){
   el('opening').hidden=true;el('work').hidden=false;
   const record=result?.record??current;
@@ -19,6 +38,7 @@ function show(){
     revision?record.rule+' Rank three final papers in order. The four residents also vote.':'The opening drafts are on the table. The shared object is a '+record.motif+'.';
   if(result&&record.ranking[0].points===record.ranking[1].points&&record.winners.length===1)
     el('instruction').textContent+=' Equal points are settled by golds, then silvers, then bronzes.';
+  if(record.sponsorship)el('instruction').textContent+=' Sponsored by '+record.sponsorship.patron+' through auction slot '+record.sponsorship.auctionRound+'.';
   const papers=el('papers'),actions=el('actions');papers.replaceChildren();actions.replaceChildren();
   for(const e of record.entries){
     const f=node('figure',''),img=new Image();
@@ -29,7 +49,7 @@ function show(){
     if(result){
       const medal=record.ranking.find(r=>r.seat===e.seat);
       const origin=node('a','Trench '+String(e.editionId).padStart(4,'0'));origin.href='/editions#edition-'+e.editionId;
-      f.append(origin,node('p',e.method+'. '+e.revision+'. '+medal.points+' points ('+medal.gold+' gold, '+medal.silver+' silver, '+medal.bronze+' bronze). '+(e.carried?'Carried':'Declined')+' the '+record.motif+'.'));
+      f.append(origin,node('p',e.method+'. '+e.revision+'. '+medal.points+' points ('+medal.gold+' gold, '+medal.silver+' silver, '+medal.bronze+' bronze). '+(e.carried?'Carried':'Declined')+' the '+record.motif+'.'),compareRoom(e));
     }else if(revision){
       const b=button(place<0?'Rank paper':(place+1)+' · Remove',()=>{if(busy)return;if(place<0)picks.push(e.seat);else picks.splice(place,1);show();},f);
       b.disabled=place<0&&picks.length===3;b.setAttribute('aria-pressed',String(place>=0));

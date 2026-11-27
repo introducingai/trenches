@@ -1,61 +1,146 @@
-"""Audit all aligned excavation footprints. Requires PyMuPDF and NumPy."""
+"""Audit fixed-frame plan footprints including reflections. Requires PyMuPDF and NumPy."""
+import argparse
+from collections import defaultdict
+from dataclasses import dataclass
 import json
 from pathlib import Path
 import re
 import statistics
 import subprocess
-import sys
 
 import fitz
 import numpy as np
 
 FIELD = Path(__file__).resolve().parents[1] / "field"
-THRESHOLD = 0.8
+THRESHOLD = .8
+TRANSFORMS = ("aligned", "left-right", "top-bottom", "half-turn")
 
 
-def footprint(svg):
-    # Remove the stone bed and the centerline highlight before measuring excavated area.
-    ink = re.sub(r'rgb\([^)]*\)', '#ffffff', svg).replace('#e3d8bf', '#ffffff').replace('#b9a992', '#382f29')
-    with fitz.open(stream=ink.encode(), filetype="svg") as doc:
-        pixels = doc[0].get_pixmap(matrix=fitz.Matrix(.5, .5), alpha=False)
-        red = np.frombuffer(pixels.samples, dtype=np.uint8).reshape(pixels.h, pixels.w, 3)[:, :, 0]
-        return int.from_bytes(np.packbits(red < 160).tobytes(), 'big')
+@dataclass
+class Plan:
+    id: int
+    family: str
+    seed: int
+    masks: tuple
+    area: int
 
 
-def read_plans():
-    program = """import {edition, planSvg} from './web/edition.mjs';
-      for(let id=1;id<=4000;id++){
-        const e=edition(id);
-        console.log(JSON.stringify({id, family:e.form, svg:planSvg(e)}));
+def read_plans(candidates=None):
+    program = """import {edition,candidateEdition,planSvg} from './web/edition.mjs';
+      import {readFileSync} from 'node:fs';
+      const selected=JSON.parse(readFileSync(0,'utf8'));
+      const ids=selected??Array.from({length:4000},(_,i)=>[i+1]);
+      for(const [id,seed] of ids){
+        const e=seed===undefined?edition(id):candidateEdition(id,seed);
+        console.log(JSON.stringify({id,seed:e.shapeSeed,family:e.form,svg:planSvg(e)}));
       }"""
     result = subprocess.run(["node", "--input-type=module", "-e", program], cwd=FIELD,
-                            check=True, capture_output=True, text=True)
-    return (json.loads(line) for line in result.stdout.splitlines())
+                            input=json.dumps(candidates), check=True, capture_output=True, text=True)
+    for line in result.stdout.splitlines():
+        record = json.loads(line)
+        ink = re.sub(r'rgb\([^)]*\)', '#ffffff', record["svg"]).replace('#e3d8bf', '#ffffff').replace('#b9a992', '#382f29')
+        with fitz.open(stream=ink.encode(), filetype="svg") as doc:
+            img = doc[0].get_pixmap(matrix=fitz.Matrix(.5, .5), alpha=False)
+            red = np.frombuffer(img.samples,dtype=np.uint8).reshape(img.h,img.w,3)[:,:,0]
+            cut = red < 160
+            views = (cut,cut[:,::-1],cut[::-1,:],cut[::-1,::-1])
+            masks = tuple(int.from_bytes(np.packbits(v).tobytes(),'big') for v in views)
+        yield Plan(record["id"],record["family"],record["seed"],masks,masks[0].bit_count())
 
 
-def audit():
-    families = {}
-    for record in read_plans():
-        mask = footprint(record['svg'])
-        families.setdefault(record['family'], []).append((record['id'], mask, mask.bit_count()))
-    exceeded = 0
-    for family, editions in families.items():
-        nearest = [0.] * len(editions)
-        closest = (0., 0, 0)
-        for i, (edition, mask, area) in enumerate(editions):
+def compare(plan, other):
+    # Each transformation preserves area. The largest pixel intersection
+    # therefore also maximizes intersection/union. Ties favor aligned readings.
+    hits = [(plan.masks[0] & mask).bit_count() for mask in other.masks]
+    maximum = max(hits)
+    total = plan.area + other.area
+    return hits[0]/(total-hits[0]), maximum/(total-maximum), hits.index(maximum)
+
+
+def audit(families):
+    pairs = []
+    stats = {}
+    for name, group in families.items():
+        aligned = [0.] * len(group)
+        mirrored = [0.] * len(group)
+        for i,a in enumerate(group):
             for j in range(i):
-                other, candidate, other_area = editions[j]
-                shared = (mask & candidate).bit_count()
-                overlap = shared / (area + other_area - shared)
-                nearest[i] = max(nearest[i], overlap)
-                nearest[j] = max(nearest[j], overlap)
-                closest = max(closest, (overlap, edition, other))
-        count = sum(x > THRESHOLD for x in nearest)
-        exceeded += count
-        print(f'{family}: median {statistics.median(nearest):.1%}, closest {closest[0]:.2%} '
-              f'(#{closest[1]} / #{closest[2]}), {count} editions above {THRESHOLD:.0%}', flush=True)
-    return int(exceeded > 0)
+                b=group[j]
+                base, score, transform = compare(a,b)
+                aligned[i],aligned[j]=max(aligned[i],base),max(aligned[j],base)
+                mirrored[i],mirrored[j]=max(mirrored[i],score),max(mirrored[j],score)
+                if score>THRESHOLD:
+                    pairs.append({'editions':[b.id,a.id], 'family':name,'transform':TRANSFORMS[transform],
+                                  'iou':round(score,6),'alignedIoU':round(base,6)})
+        stats[name] = {}
+        for label,values in [('aligned',aligned),('mirrorAware',mirrored)]:
+            stats[name][label]={'above':sum(n>THRESHOLD for n in values),'median':round(statistics.median(values),6),'maximum':round(max(values),6)}
+        print(name, json.dumps(stats[name]), flush=True)
+    return pairs,stats
 
 
-if __name__ == '__main__':
-    sys.exit(audit())
+def replacements(families,pairs):
+    # Keep lower-numbered neighbours when possible. Replace only in a working
+    # copy. Every accepted replacement must pass against both the whole family
+    # and any candidates already accepted. A bounded unsuccessful search is kept.
+    affected=sorted({max(p['editions']) for p in pairs})
+    proposed=[]
+    by_id={r.id:r for group in families.values() for r in group}
+    seeds={r.seed for r in by_id.values()}
+    # Give each ID a deterministic sequence in the 14-bit shape field.
+    pending=[]
+    for id in affected:
+        options=[]
+        for attempt in range(8):
+            seed=4001+((id*911+attempt*1031)%12383)
+            if seed not in seeds:options.append([id,seed])
+        pending.extend(options)
+    alternatives=defaultdict(list)
+    for item in read_plans(pending): alternatives[item.id].append(item)
+    for id in affected:
+        current=by_id[id]
+        group=families[current.family]
+        index=group.index(current)
+        # Earlier accepted replacements may already have resolved this clash.
+        def closest(plan):
+            match=max((compare(plan,peer)[1],peer.id) for peer in group if peer.id!=id)
+            return match
+        score,peer=closest(current)
+        if score<=THRESHOLD:continue
+        best=None
+        for option in alternatives[id]:
+            if option.seed in seeds:continue
+            fit,neighbour=closest(option)
+            if best is None or fit<best[0]:best=(fit,neighbour,option)
+            if fit<=THRESHOLD:break
+        if best is None or best[0]>THRESHOLD:
+            proposed.append({'edition':id,'status':'unresolved','nearest':peer,'beforeIoU':round(score,6)})
+            continue
+        fit,neighbour,option=best
+        proposed.append({'edition':id,'status':'candidate','catalogueSeed':current.seed,'proposedSeed':option.seed,
+                         'beforeIoU':round(score,6),'beforeNearest':peer,'afterIoU':round(fit,6),'afterNearest':neighbour})
+        group[index]=option
+        seeds.add(option.seed)
+    return proposed
+
+
+if __name__=='__main__':
+    args=argparse.ArgumentParser(description=__doc__)
+    args.add_argument('--report',type=Path,help='write the full list of same-family pairs above the threshold')
+    args.add_argument('--candidates',action='store_true',help='audit proposed seeds in memory, preserving the frozen catalogue')
+    args.add_argument('--strict',action='store_true',help='exit nonzero when any frozen plan has a mirror-aware twin over the threshold')
+    options=args.parse_args()
+    families=defaultdict(list)
+    for item in read_plans():families[item.family].append(item)
+    pairs,stats=audit(families)
+    report={'schema':'trenches/plan-audit/2','catalogue':'v1','raster':[240,170],'threshold':THRESHOLD,
+            'transforms':TRANSFORMS,'families':stats,'pairs':pairs}
+    if options.candidates:
+        report['candidates']=replacements(families,pairs)
+        print('Proposed catalogue, in memory only',flush=True)
+        remaining,proposed_stats=audit(families)
+        report['proposalAudit']={'families':proposed_stats,'pairs':remaining,
+              'appliedToCatalogue':False}
+    if options.report:options.report.write_text(json.dumps(report,indent=2)+'\n')
+    print(len(pairs),'same-family pairs above threshold')
+    raise SystemExit(int(options.strict and bool(pairs)))

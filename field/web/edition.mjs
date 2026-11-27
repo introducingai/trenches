@@ -192,8 +192,19 @@ function evaluation(random) {
 
 export function edition(id){
   if(!Number.isInteger(id)||id<1||id>4000)throw RangeError('Choose an edition from 1 to 4000.');
+  return generateEdition(id,alternateShapeSeeds.get(id)??id);
+}
+
+// Audit-only preview of a proposed shape. All catalogue reads, exports, press
+// DNA and historical records continue through edition(id) and its frozen seeds.
+export function candidateEdition(id,shapeSeed){
+  if(!Number.isInteger(id)||id<1||id>4000||!Number.isInteger(shapeSeed)||shapeSeed<1||shapeSeed>16383)
+    throw RangeError('Invalid candidate edition or shape seed.');
+  return generateEdition(id,shapeSeed);
+}
+
+function generateEdition(id,shapeSeed){
   const code=((id-1)*2389+1637)%4096,family=code>>10;
-  const shapeSeed=alternateShapeSeeds.get(id)??id;
   const random=stream(shapeSeed,0x7f4a7c15),surface=stream(id,0x4c29ec77),fitting=stream(id,0x23e21a35);
   const width=.172+surface()*.148,depth=.16+surface()*.26;
   const plan=[traverse,soundingCourt,enclosure,evaluation][family](random,width);

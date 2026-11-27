@@ -1,5 +1,8 @@
 const $=id=>document.getElementById(id);
-const storageKey='trenches/room-and-maker-1';
+const legacy=location.pathname==='/print-study/v1';
+const endpoint=legacy?'/api/print-study':'/api/print-study/courts';
+const storageKey=legacy?'trenches/room-and-maker-1':'trenches/same-court-and-maker-2';
+if(!legacy)$('room-task').textContent='One resident worked in two courts from the same source family. Both prints share the brief, materials and starting seed. Which print belongs to Plan A? The other belongs to Plan B.';
 let token='';
 try{token=localStorage.getItem(storageKey)??'';}catch{}
 let busy=false;
@@ -12,7 +15,7 @@ function figure(src,label){
   card.append(image,cap);return {card,cap};
 }
 async function api(action='',body=null){
-  const res=await fetch('/api/print-study'+action,{method:body?'POST':'GET',cache:'no-store',
+  const res=await fetch(endpoint+action,{method:body?'POST':'GET',cache:'no-store',
     headers:{...(token?{authorization:'Bearer '+token}:{}),...(body?{'content-type':'application/json'}:{})},
     ...(body?{body:JSON.stringify(body)}:{})});
   const result=await res.json();
@@ -24,13 +27,18 @@ async function api(action='',body=null){
 }
 function report(r){
   const box=$('results');box.hidden=false;box.replaceChildren(el('h2','What the five readers saw'));
-  box.append(el('p',r.roomMatches+' of 5 matched both prints to their rooms. The proposed target is four correct matches with an explanation that names a physical cue. Read their explanations to assess that second condition.'),
+  if(r.conditions){
+    const comparisons=el('ul','');
+    for(const c of r.conditions)comparisons.append(el('li','Room guides '+c.guides+' — '+c.matches+' of '+c.readers+' readers matched the courts.'));
+    box.append(comparisons,el('p','Each reader saw one version of the same pair. Groups of two and three can suggest what to examine in a larger study. Read the explanations for evidence that the arrangement of subjects and captions carried the match.'));
+  }
+  box.append(el('p',r.roomMatches+' of 5 matched both prints to their rooms. Review the physical cue in each explanation before counting a cue-supported match.'),
     el('p',r.makerMatches+' of '+r.makerTrials+' maker guesses were correct. Random independent guesses among four names would average 5 of 20. This small study describes these prints and readers.'));
   const scores=el('ul','');
   for(const row of r.residents)scores.append(el('li',row.role+' identified by '+row.correct+' of 5 readers.'));
   const details=el('details',''),answers=el('ol','');details.append(el('summary','Read anonymous answers'));
   for(const entry of r.answers){
-    const li=el('li',entry.roomMatch?'Matched both rooms. ':'Reversed the rooms. ');li.append(el('q',entry.cue),el('br',''),el('small','Plan A: '+entry.plan+'. Selected print: '+entry.printChosen+'. Maker guesses: '+entry.guesses.map(g=>g.maker+' → '+g.guess).join(', ')+'.'));answers.append(li);
+    const li=el('li',entry.roomMatch?'Matched both rooms. ':'Reversed the rooms. ');li.append(el('q',entry.cue),el('br',''),el('small',(entry.guides?'Room guides '+entry.guides+'. ':'')+'Plan A: '+entry.planShown+'. Selected print: '+entry.printChosen+'. Maker guesses: '+entry.guesses.map(g=>g.maker+' → '+g.guess).join(', ')+'.'));answers.append(li);
   }
   details.append(answers);box.append(scores,details);
 }

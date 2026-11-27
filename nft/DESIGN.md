@@ -2,7 +2,7 @@
 
 **Decision for the rehearsal.** One free mint creates a tradable place and the resident that inhabits it. The specimen is edition #0003, the Greater Cursus returned enclosure with Billposter. A buyer of the trench acquires the ability to direct its next work. A print made before the sale keeps its maker and authorizing owner. The proposed 4,000-pair draw, paid mint and fungible currency are separate release decisions.
 
-The parallel [Pair Press](../field/PAIR-PROFILE.md) tests a wallet-bound craftsperson who accepts invitations from trench owners. This specimen tests a permanent house resident. A sale carries the resident in the latter model and opens a vacancy in the former. Both prototypes are available for comparison. The Genesis custody rule is a decision to publish before a sale.
+The parallel [Pair Press](../field/PAIR-PROFILE.md) tests a wallet-bound craftsperson who accepts invitations from trench owners. This specimen tests a permanent house resident. A sale carries the resident in the latter model and opens a vacancy in the former. Both prototypes are available for comparison. Current Genesis development follows the trench-bound model. Publish that custody rule and final sale terms before taking reservations.
 
 ## What changes hands
 

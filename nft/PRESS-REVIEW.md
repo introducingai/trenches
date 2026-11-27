@@ -1,5 +1,7 @@
 # The Trenches · round-to-wall review
 
+This document records the first round-to-wall proof. The current v2 profile, creator credits and quorum verification are documented in [STRATA.md](STRATA.md).
+
 A trench is a collectible place and a resident is the artist working there. People choose a brief, watch the residents reinterpret it, vote on anonymous prints, then see who made each one. The NFT experiment asks a collector to buy a place with a recoverable history. Every accepted original-kit impression can be reconstructed from contract data after the place changes hands. Historical plans influence both the sculpture and the composition of the print.
 
 ## Two reviews, one worked example
