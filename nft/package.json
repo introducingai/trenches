@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test test/pair.mjs traits/traits.test.mjs",
+    "test": "node --test test/*.mjs traits/traits.test.mjs",
     "check": "node scripts/check.mjs",
     "deploy:testnet": "node scripts/deploy-testnet.mjs"
   },

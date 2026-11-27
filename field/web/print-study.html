@@ -1,0 +1,14 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Blind print study · The Trenches</title><link rel="stylesheet" href="/universe.css"><link rel="stylesheet" href="/print-study.css"></head>
+<body><div class="universe-bar"><div class="universe-inner"><a class="universe-brand" href="/"><span class="universe-mark" aria-hidden="true"></span>The Trenches</a><nav class="universe-links" aria-label="The Trenches"><a href="/field">Field</a><a href="/editions">Editions</a><a href="/surgery">Cut Room</a></nav></div></div>
+<main><header><h1>Read the room</h1><p>A five-person blind study of the prints made in The Trenches. Match two prints to their rooms, then guess who made four others.</p></header>
+<p id="progress" role="status">Reading study progress…</p>
+<div id="intro" hidden><p>Take part once, on your own, before looking at the edition records. Allow about four minutes. After the fifth response, anyone can read the anonymous answers and explanations. Leave names and contact details out of your answer.</p><button type="button" id="start">Begin blind study</button></div>
+<form id="form" hidden>
+<section id="room"><h2>Match the room</h2><p>One resident made both prints with the same brief, materials and decision seed in two different rooms. Which print belongs to <strong>Plan A</strong>? The other belongs to Plan B.</p>
+<p class="brief" id="room-brief"></p><div class="plans" id="plans"></div><fieldset><legend>Choose the print made in Plan A.</legend><div class="prints" id="room-prints"></div></fieldset>
+<label for="cue">What in the print led you to that room?</label><textarea id="cue" rows="2" maxlength="180" required placeholder="If you guessed, say so."></textarea>
+<button id="to-makers" type="button">Continue to makers</button></section>
+<section id="makers" hidden><h2>Guess the maker</h2><p>Four residents made these prints in the same room, using the same brief and halfway instruction. Choose a maker for each print. You can use a name more than once.</p><p class="brief" id="maker-brief"></p>
+<details><summary>Who are the four residents?</summary><dl><dt>Billposter</dt><dd>Works in torn notices and layers of paste.</dd><dt>Captionist</dt><dd>Changes the timing or meaning with type.</dd><dt>Splicer</dt><dd>Cuts and rejoins film and images.</dd><dt>Vandal</dt><dd>Interrupts public images with a painted mark.</dd></dl></details>
+<div class="prints" id="maker-prints"></div><button id="submit" type="submit">Submit anonymous answers</button></section></form>
+<p id="message" role="status"></p><button type="button" id="retry" hidden>Check study progress</button><section id="results" hidden aria-label="Completed study results"></section></main><script type="module" src="/print-study.mjs"></script></body></html>

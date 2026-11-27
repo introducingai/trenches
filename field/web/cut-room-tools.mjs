@@ -1,4 +1,5 @@
 import {materials} from './studio-kit.mjs';
+import {fitPrint,inkBounds,printedSlip,placePanel,UnreadablePrint} from './print-legibility.mjs';
 import {edition} from './edition.mjs';
 import {printSite,stagePrint} from './print-room.mjs';
 
@@ -52,7 +53,20 @@ export function readMethod(scene){
   return 'exchange';
 }
 export function remember(scene){
-  return {method:readMethod(scene),assets:scene.nodes.filter(n=>n.type==='asset').map(n=>n.materialAssetId)};
+  return {method:readMethod(scene),carried:scene.nodes.some(n=>Object.values(fieldLines).includes(n.text)),assets:scene.nodes.filter(n=>n.type==='asset').map(n=>n.materialAssetId)};
+}
+const fieldLines={chair:'RESERVED',bowl:'ONE MORE PORTION',radio:'STILL ON AIR',banner:'PASS IT ON'};
+const carryTaste={
+  vandal: {chair:.15,bowl:.23,radio:.49,banner:.58},
+  splicer: {chair:.35,bowl:.38,radio:.60,banner:.37},
+  billposter: {chair:.62,bowl:.45,radio:.23,banner:.75},
+  captionist: {chair:.37,bowl:.36,radio:.61,banner:.48}
+};
+const motifFit={chair:/seat|sleep|missing/,bowl:/meal|regular|table/,radio:/broadcast|audience/,banner:/pass|notice/};
+function fieldLine(role,motif,brief,previous,seed){
+  if(!Object.hasOwn(fieldLines,motif))return '';
+  const affinity=carryTaste[role][motif]+(motifFit[motif].test(brief) ? .19 : 0)-(previous[0]?.carried ? .30 : 0);
+  return hash(seed+'|carry|'+motif)/2**32<affinity?fieldLines[motif]:'';
 }
 function subjectPick(pool, pattern, seed, alternative=false){
   const shortlist=pool.filter(m=>pattern.test(m.name));
@@ -76,8 +90,8 @@ function printRumor(site, face, counter, alternate, accent, paper, parent, inher
   const left = 38, right = 1042, gap = folded ? 14 : 50;
   const window = (a,b,y) => ({ center: reflect((a+b)/2), width: b-a, y });
   const rise = Math.round(site.tilt * 44) + (alternate ? 38 : 0);
-  const entrance = window(left,seam-gap,folded ? 430 : 404-rise);
-  const answer = window(seam+gap,right,folded ? 545 : 653+rise);
+  const entrance = window(left,seam-gap,folded ? (alternate?382:430) : 404-rise);
+  const answer = window(seam+gap,right,folded ? (alternate?638:545) : 653+rise);
   const nodes = [], strokes = [];
   function frame(a,b,y) {
     strokes.push(stroke('#88775b',6,reflect(a),y-188,reflect(b),y-188,
@@ -180,19 +194,19 @@ export function composeScene(role,recipe={},commission=null){
   nodes.push(type(words[0],...headlines[0],site.kind==='court'?62:82),
     type(caption,...headlines[1],site.kind==='court'?54:65,accent));
   const motif=commission?.inherited?.motif;
-  const inheritance={chair:'RESERVED',bowl:'ONE MORE PORTION',radio:'STILL ON AIR',banner:'PASS IT ON'};
-  if(inheritance[motif]) nodes.push(type(inheritance[motif],alternate?350:725,alternate?810:362,28,ink,'Courier New'));
+  const inheritedLine=fieldLine(role,motif,brief,previous,seed);
+  if(inheritedLine) nodes.push(type(inheritedLine,alternate?350:725,alternate?810:362,28,ink,'Courier New'));
   const parent=seat?.parent;
   const catalog=kit==='office'?officeMaterials:materials;
   const fragment=parent && catalog.find(m=>m.url===parent.assetUrl);
   if(fragment)nodes.push(place(fragment,alternate?334:738,alternate?720:390,192,162,alternate?-6:6));
-  if (commission?.stageRumor && role==='billposter' && brief==='Give a rumor somewhere to sleep.' &&
+  if (commission?.stageRumor!==false && role==='billposter' && brief==='Give a rumor somewhere to sleep.' &&
       (site.kind==='return' || site.kind==='court')) {
-    return printRumor(site,face,counter,alternate,accent,choice(papers,seed),fragment,inheritance[motif]);
+    return fitPrint(printRumor(site,face,counter,alternate,accent,choice(papers,seed),fragment,inheritedLine));
   }
   const scene={version:1,width:1080,height:1080,background:choice(papers,seed),nodes,strokes};
   methodsByScene.set(scene,move);
-  return stagePrint(scene,site,alternate?'reply':'span');
+  return fitPrint(stagePrint(scene,site,alternate?'reply':'span'));
 }
 
 export function operationLabel(node){
@@ -205,50 +219,156 @@ export function operationLabel(node){
   return 'Place '+node.name;
 }
 
-// Reuse the native room's published instruction and kit. This edits a candidate
-// after the clock reveals the rule. The draft remains available for comparison.
-export function revisePrint(draft,rule,kit) {
+// The same traits score both anonymous layouts. Positions, image areas, and
+// the space around captions are visible to a resident before the rule arrives.
+function layoutTaste(scene,role) {
+  const images=scene.nodes.filter(n=>n.type==='asset'&&!printedSlip(n)&&n.category!=='backgrounds');
+  const focal=images.find(n=>n.category==='memes')??images[0];
+  const letters=scene.nodes.filter(n=>n.type==='text'&&!/\p{Extended_Pictographic}/u.test(n.text));
+  const panels=images.filter(n=>n!==focal);
+  if(!focal||!letters.length)return 0;
+  const distance=(a,b)=>Math.hypot(a.x-b.x,a.y-b.y);
+  const overlap=(a,b)=>{
+    const x=inkBounds(a),y=inkBounds(b);
+    return Math.max(0,Math.min(x.r,y.r)-Math.max(x.l,y.l))*Math.max(0,Math.min(x.b,y.b)-Math.max(x.t,y.t))
+      /Math.max(1,Math.min(a.width*a.height,b.width*b.height));
+  };
+  const cluster=Math.max(0,...panels.map(p=>overlap(focal,p)));
+  const spread=Math.max(0,...panels.map(p=>Math.abs(focal.x-p.x)/1080));
+  const reply=letters.at(-1),head=letters[0];
+  const pace=1-Math.min(1,Math.abs(reply.y-head.y-410)/650);
+  const headline=head.fontSize/85;
+  const openSide=Math.min(focal.x,1080-focal.x)/540;
+  const closeness=1-Math.min(1,distance(reply,focal)/950);
+  const features=[cluster,spread,pace,headline,openSide,closeness];
+  const weights={
+    vandal:[2,.25,.45,.25,-.8,.45],splicer:[-.6,1.6,1.4,.25,.1,-.4],
+    billposter:[1.3,-.5,.3,.8,1.3,.65],captionist:[-.25,.2,.7,1.7,.2,1.8]
+  }[role];
+  return features.reduce((total,v,i)=>total+v*weights[i],0);
+}
+export function chooseRevision(role,span,reply,rule,kit) {
+  if(!roles[role])throw new Error('Unknown studio resident.');
+  const scores=[layoutTaste(span,role),layoutTaste(reply,role)];
+  const fingerprint=span.nodes.map(n=>[n.name??n.text,n.x,n.y].join(',')).join('|');
+  const preferred=scores[0]===scores[1]?hash(role+'|'+fingerprint)%2:Number(scores[1]>scores[0]);
+  for(const index of [preferred,1-preferred]){
+    try{
+      const scene=revisePrint(index?reply:span,rule,kit,role);
+      return {index,scores,scene,action:revisionActions[role]};
+    }catch(error){
+      if(!(error instanceof UnreadablePrint)||index!==preferred)throw error;
+    }
+  }
+}
+const revisionActions={vandal:'deface',splicer:'cut and reverse',billposter:'overpaste',captionist:'recaption'};
+const chartItem=m=>/red candle chart|^red candle$|^green candle$/i.test(m.name??'');
+// Re-cut the four candles of the kit's native chart. Splitting its SVG raster
+// into cropped layers would lose the crop in the original editor. These wick
+// and body strokes survive its scene format and preserve the four data marks.
+function spliceChart(scene,target) {
+  const before=scene.nodes;
+  scene.nodes=before.filter(n=>n!==target);
+  const panel=placePanel(scene,target.x,target.y,346,156);
+  if(!panel){scene.nodes=before;return false;}
+  const green=target.name==='Green Candle';
+  const data=green?[[53,144,82,125],[28,128,55,107],[44,145,70,123],[21,111,43,94]]:
+    [[43,132,63,112],[26,107,44,93],[45,157,73,128],[22,92,41,78]];
+  const tint=green?'#218564':'#b92c46';
+  // Read 0,1 | 3,2. Drop the second half one registration mark below the first.
+  for(let half=0;half<2;half++){
+    const x=panel.x+(half?81:-81),y=panel.y+(half?13:-13);
+    scene.strokes.push(stroke('#282323',116,x-20,y,x+20,y));
+    for(const [i,k] of (half?[3,2]:[0,1]).entries()){
+      const xx=x+(i?22:-22),[top,bottom,open,close]=data[k].map(v=>y+(v-90)*.67);
+      scene.strokes.push(stroke(tint,4,xx,top,xx,bottom),stroke(green?'#54d8ac':'#fa5972',14,xx,open,xx,close));
+    }
+  }
+  for(let k=-2;k<=2;k++)scene.strokes.push(stroke('#513f36',5,panel.x-4,panel.y+k*21,panel.x+4,panel.y+k*21+2));
+  return true;
+}
+export function revisePrint(draft,rule,kit,role='vandal') {
   const scene=structuredClone(draft);
   methodsByScene.set(scene,readMethod(draft));
   const catalog=kit==='office'?officeMaterials:materials;
-  const nodes=scene.nodes;
-  const focal=nodes.find(n=>n.type==='asset'&&n.category==='memes')??nodes.find(n=>n.type==='asset');
-  if(!focal)return scene;
-  function add(find,w=225,h=170){
-    const asset=catalog.find(find);
-    if(asset)nodes.push(place(asset,Math.min(885,focal.x+92),Math.min(895,focal.y+83),w,h,-5));
-    return asset;
-  }
   const word=String(rule).toLowerCase();
-  if(word.includes('exactly two chain')){
-    scene.nodes=nodes.filter(n=>n.category!=='crypto-objects');
-    const organs=catalog.filter(m=>m.category==='crypto-objects').slice(0,2);
-    organs.forEach((asset,i)=>scene.nodes.push(place(asset,372+i*325,710-i*140,192,175)));
-  }else if(word.includes('exactly one chart')){
-    scene.nodes=nodes.filter(n=>!(/chart/i.test(n.name??'')));
-    const chart=catalog.find(m=>/chart/i.test(m.name));
-    if(chart)scene.nodes.push(place(chart,560,522,260,210));
+  const focal=scene.nodes.find(n=>n.type==='asset'&&n.category==='memes')??scene.nodes.find(n=>n.type==='asset');
+  if(!focal)return fitPrint(scene);
+  const add=(asset,x,y,w,h,r=0)=>{
+    if(!asset)return null;
+    const n=place(asset,x,y,w,h,r);scene.nodes.push(n);return n;
+  };
+  let target=focal;
+  if(word.includes('chart')){
+    if(word.includes('exactly'))scene.nodes=scene.nodes.filter(n=>!chartItem(n));
+    target=scene.nodes.find(chartItem)??add(catalog.find(chartItem),focal.x<530?685:397,502,304,232,-4)??focal;
+  }else if(word.includes('exactly two chain')){
+    scene.nodes=scene.nodes.filter(n=>n.category!=='crypto-objects');
+    catalog.filter(m=>m.category==='crypto-objects').slice(0,2).forEach((m,i)=>add(m,375+i*312,695-i*135,184,165));
   }else if(word.includes('flip'))focal.scaleX=-(focal.scaleX??1);
   else if(word.includes('invert'))focal.inverted=true;
-  else if(word.includes('green')||word.includes('older')){
-    scene.background='#ddcfab';
-    for(const n of nodes){if(n.type==='asset')n.grayscale=true;else n.fill='#43392f';}
-    for(const s of scene.strokes)s.color='#665a47';
-  }else if(word.includes('face organ'))add(m=>m.category==='face-organs');
-  else if(word.includes('office object'))add(m=>m.category==='office-objects');
-  else if(word.includes('error popup'))add(m=>/error popup/i.test(m.name),320,250);
-  else if(word.includes('censor')){
-    nodes.push(type('██████',focal.x,focal.y,65,word.includes('red')?'#a53424':ink));
+  else if(word.includes('face organ')||word.includes('office object')||word.includes('error popup')||word.includes('caption graft')){
+    const asset=catalog.find(m=>word.includes('face organ')?m.category==='face-organs':
+      word.includes('office object')?m.category==='office-objects':
+      word.includes('error popup')?/error popup/i.test(m.name):m.url.includes('/caption_grafts/'));
+    target=add(asset,Math.min(842,focal.x+102),Math.min(851,focal.y+91),word.includes('caption graft')?407:242,175,-5)??focal;
+  }else if(word.includes('censor')){
+    const bar=add(catalog.find(m=>m.name==='Censor Bar'),focal.x,focal.y-15,Math.min(282,focal.width*.85),76);
+    if(bar&&word.includes('red')) {
+      // The kit bar is black. The wide red brush around its ends remains visible.
+      scene.strokes.push(stroke('#ab291c',23,bar.x-bar.width*.7,bar.y,bar.x+bar.width*.7,bar.y));
+    }
   }else if(word.includes('warning')){
-    nodes.push(type(word.includes('medical')?'SIDE EFFECTS MAY INCLUDE':'WARNING',520,115,52,'#a53424','Courier New'));
-  }else if(word.includes('caption graft'))add(m=>m.url.includes('/caption_grafts/'),490,132);
-  else if(word.includes('chart')){
-    if(!add(m=>/chart/i.test(m.name),350,235))nodes.push(type('THE CHART DID IT',580,660,47));
-  }else{
-    // The field's authored seam rule is available in a bench rehearsal as well.
-    const x=Math.round(focal.x),y=Math.round(focal.y+45);
-    scene.strokes.push(stroke('#853925',12,x-112,y+14,x-40,y-12,x+15,y+7,x+98,y-16));
-    focal.rotation+=8;
+    const prefix=word.includes('medical')?'SIDE EFFECT':'WARNING';
+    scene.nodes.push(type(prefix,525,120,44,'#8e3025','Courier New'));
   }
-  return scene;
+  // All four residents obey the same material constraint and then handle the
+  // target with their own tool. Keep drawn seams outside opaque asset edges.
+  const x=target.x,y=target.y,w=target.width,h=target.height;
+  if(role==='splicer' && word.includes('villain') && spliceChart(scene,target)){
+    return fitPrint(scene);
+  }
+  if(role==='splicer'){
+    const witness=word.includes('exactly')||printedSlip(target)?focal:target;
+    const original=structuredClone(witness);
+    witness.x=Math.max(130,x-w*.32);witness.width=Math.max(36,Math.round(witness.width*.58));
+    const reversed={...original,id:crypto.randomUUID(),x:Math.min(939,x+w*.36),y:y+23,
+      width:witness.width,height:Math.max(32,Math.round(original.height*.86)),scaleX:-(original.scaleX??1)};
+    scene.nodes.push(reversed);
+    for(let yy=y-h*.53;yy<y+h*.55;yy+=27)scene.strokes.push(stroke('#48372e',6,x+4,yy,x+13,yy+1));
+  }else if(role==='billposter'){
+    const sticker=catalog.find(m=>kit==='office'?m.name==='Folder Icon':m.name==='Liquidation Stamp');
+    const cover=add(sticker??catalog.find(m=>m.category==='effects'),x+w*.2,y+h*.20,Math.max(80,w*.64),Math.max(66,h*.61),-13);
+    if(cover){
+      const left=x-w*.29,baseline=y+h*.57;
+      const teeth=Array.from({length:13},(_,i)=>[left+i*w*.08,baseline+(i%2?10:-6)]).flat();
+      scene.strokes.push(stroke('#5c4436',12,...teeth),stroke('#f8e8ca',6,...teeth));
+    }
+  }else if(role==='captionist'){
+    const caption=scene.nodes.findLast(n=>n.type==='text'&&!Object.values(fieldLines).includes(n.text)&&
+      !/warning|side effect|\p{Extended_Pictographic}/iu.test(n.text));
+    const prompts=word.includes('chart')?['WHO MOVED THE AXIS?','THE ALIBI TRENDS UP.','ASK THE RED CANDLE.']:
+      word.includes('warning')?['READ THE FINE PRINT.','MAY CAUSE A REPLY.']:
+      word.includes('flip')||word.includes('invert')?['LOOK AGAIN.','OTHER SIDE OF THE STORY.']:
+      ['AMENDED IN THE MARGIN.','ACCORDING TO WHOM?','SEE REVERSE.'];
+    const text=choice(prompts,hash((caption?.text??'')+target.name));
+    if(caption)caption.text=text;
+    else scene.nodes.push(type(text,535,820,54));
+  }else{
+    if(word.includes('villain')){target.inverted=true;target.rotation-=14;}
+    const scar=catalog.find(m=>word.includes('villain')?m.name==='Censor Bar':/cracked screen|cracked glass/i.test(m.name));
+    add(scar,x,y,Math.max(90,w*1.08),Math.max(85,h*.98),word.includes('villain')?-37:17);
+    const slash=[x-w*.64,y+h*.53,x-w*.35,y+h*.1,x+w*.15,y-h*.12,x+w*.61,y-h*.55];
+    scene.strokes.push(stroke('#9c2e20',16,...slash));
+  }
+  if(word.includes('exactly two chain')){
+    let number=0;
+    scene.nodes=scene.nodes.filter(n=>n.category!=='crypto-objects'||++number<=2);
+  }
+  if(word.includes('green')||word.includes('older')){
+    scene.background='#ddcfab';
+    for(const n of scene.nodes){if(n.type==='asset')n.grayscale=true;else n.fill='#43392f';}
+    for(const s of scene.strokes)s.color='#665a47';
+  }
+  return fitPrint(scene);
 }

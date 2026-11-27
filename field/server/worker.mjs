@@ -1,5 +1,7 @@
 import { contentType } from './assets.mjs';
 import { fieldRequest, json } from './api.mjs';
+import { pressRequest, d1Press } from './press.mjs';
+import { studyRequest, d1Study } from './print-study.mjs';
 import { d1Store } from './store.mjs';
 import { d1WallStore, wallRequest } from './wall.mjs';
 import { makeSurgerySource, surgeryStatus } from './surgery-source.mjs';
@@ -11,6 +13,8 @@ export function createWorker(assets) {
       const path = new URL(request.url).pathname;
       if (path.startsWith('/api/')) {
         try {
+          if (path === '/api/press' || path.startsWith('/api/press/')) return await pressRequest(request,d1Press(env.DB));
+          if (path === '/api/print-study' || path.startsWith('/api/print-study/')) return await studyRequest(request,d1Study(env.DB));
           if (path === '/api/wall' || path.startsWith('/api/wall/')) {
             const refreshField = at => fieldRequest(new Request(new URL('/api/state',request.url)),d1Store(env.DB),() => at);
             return await wallRequest(request,d1WallStore(env.DB),makeSurgerySource(env),Date.now,refreshField,env.TRENCHES_COMMISSION_KEY);

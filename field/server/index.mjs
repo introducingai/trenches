@@ -7,6 +7,8 @@ import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 import { localStore } from './local-store.mjs';
 import { fieldRequest } from './api.mjs';
+import { pressRequest, localPress } from './press.mjs';
+import { studyRequest, localStudy } from './print-study.mjs';
 import { localWallStore, wallRequest } from './wall.mjs';
 import { makeSurgerySource, surgeryStatus } from './surgery-source.mjs';
 
@@ -16,6 +18,7 @@ await mkdir(dataDir,{recursive:true});
 const database = new DatabaseSync(path.join(dataDir,'field.sqlite'));
 const store = localStore(database);
 const wall = localWallStore(database);
+const printStudy = localStudy(database);
 const pilot = process.env.TRENCHES_LOCAL === '1';
 const fieldApi = request => fieldRequest(request,store,Date.now,pilot ? [] : undefined);
 const game = makeSurgerySource(process.env);
@@ -35,7 +38,11 @@ const server = http.createServer(async (input, output) => {
       if (origin && new URL(origin).host === target.host) target.protocol = new URL(origin).protocol;
       const req = new Request(target, {method:input.method,headers:input.headers,body:chunks.length ? Buffer.concat(chunks) : undefined});
       let result;
-      if (target.pathname === '/api/wall' || target.pathname.startsWith('/api/wall/')) {
+      if (target.pathname === '/api/press' || target.pathname.startsWith('/api/press/')) {
+        result = await pressRequest(req,localPress(database));
+      } else if (target.pathname === '/api/print-study' || target.pathname.startsWith('/api/print-study/')) {
+        result = await studyRequest(req,printStudy);
+      } else if (target.pathname === '/api/wall' || target.pathname.startsWith('/api/wall/')) {
         const refreshField = at => fieldRequest(new Request(new URL('/api/state',req.url)),store,() => at);
         result = await wallRequest(req,wall,game,Date.now,refreshField,process.env.TRENCHES_COMMISSION_KEY);
       } else if (target.pathname === '/api/surgery/room') {

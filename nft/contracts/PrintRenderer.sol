@@ -60,6 +60,11 @@ contract PrintRenderer {
             version==0 ? '<text x="38" y="419" font-family="monospace" fill="#625d50">THE WALL IS OPEN</text>' : printSvg(gesture,ink),
             '<text x="445" y="420" font-family="monospace" font-size="15" fill="#373127">WALL STATE ',version.toString(),'</text></svg>');
     }
+    function gameURI(bytes calldata svg,uint256 version,address resident,address desk) external view returns(string memory) {
+        return jsonURI(abi.encodePacked('{"name":"Trench 0003 / Returned Enclosure","description":"Winning original-kit impression from the Cut Room.","image":"',
+            imageURI(svg),'","attributes":',read(trenchTraits),',"properties":{"profile":"csc-trenches/press/1","wall_version":',version.toString(),
+            ',"study_edition":3,"resident_collection":"',Strings.toHexString(resident),'","resident_token_id":"1","resident_account":"',Strings.toHexString(desk),'","plan_image":"',imageURI(read(plan)),'"}}'));
+    }
     function trenchURI(uint256 version,uint8 gesture,uint8 ink,address resident,address desk) external view returns (string memory) {
         bytes memory traits=read(trenchTraits);
         require(traits.length>=2 && traits[traits.length-1]=="]","trait list");

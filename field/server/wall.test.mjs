@@ -54,6 +54,10 @@ for(const d1 of [false,true]) {
       const {work}=await responses[0].json();
       assert.equal(work.fieldRoundAtMount,37);assert.equal(work.fit,'jersey');assert.equal(work.resultType,'tie');assert.equal(work.imageUrls.length,2);
       assert.deepEqual(work.entries.map(e=>e.artist),['One','Two']);assert.equal(work.entries[0].imageSha256,hash(tinyWebP));
+      const recipe=await get(work.entries[0].recipeUrl,store);
+      const serialized=await recipe.text();
+      assert.equal(hash(serialized),work.entries[0].recipeSha256);
+      assert.deepEqual(JSON.parse(serialized).scene,bundle().battle.resultPayload.ranking[0].scene);
       const picture=await get(work.imageUrl,store);
       assert.equal(picture.headers.get('content-type'),'image/webp');assert.deepEqual(Buffer.from(await picture.arrayBuffer()),tinyWebP);
       const echo=await mount(store,{readGameRound:()=>{throw new Error('unavailable');}},
@@ -62,7 +66,7 @@ for(const d1 of [false,true]) {
       assert.deepEqual((await (await get('/api/wall',store)).json()).works,[work]);
       const other=await get(work.imageUrls[1],store);assert.deepEqual(Buffer.from(await other.arrayBuffer()),tinyPNG);
       await store.cleanup(now+86400000*7);
-      assert.equal(db.prepare('SELECT count(*) AS n FROM chamber_wall_piece').get().n,2);
+      assert.equal(db.prepare('SELECT count(*) AS n FROM chamber_wall_piece').get().n,3);
     } finally {db.close();}
   });
 }
@@ -88,7 +92,7 @@ test('after a partial bitmap failure the wall stays empty, abandoned chunks expi
     const broken={...source,readGameImage:path=>path.includes('/y/')?new Response(null,{status:503}):source.readGameImage(path)};
     assert.equal((await mount(store,broken)).status,503);
     assert.equal((await store.list(100,12)).length,0);
-    assert.equal(db.prepare('SELECT count(*) AS n FROM chamber_wall_piece').get().n,1);
+    assert.equal(db.prepare('SELECT count(*) AS n FROM chamber_wall_piece').get().n,2);
     await store.cleanup(now+86400001);
     assert.equal(db.prepare('SELECT count(*) AS n FROM chamber_wall_piece').get().n,0);
     const published=await mount(store,source);

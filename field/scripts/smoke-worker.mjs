@@ -42,6 +42,14 @@ for (const name of ['stone-study.jpeg','stone-color.jpg','stone-normal.jpg']) {
   assert.equal(response.headers.get('content-type'),'image/jpeg');
   assert.deepEqual(Buffer.from(await response.arrayBuffer()),await readFile('web/'+name));
 }
+const config=await (await get('/api/press')).json();
+const fresh=await (await get('/api/press/start',{brief:config.briefs[0]})).json();
+assert.equal(fresh.entries.length,4);
+assert.ok(fresh.entries.every(entry=>!('role' in entry)));
+const frozen=await (await get('/api/press/vote',{id:fresh.id,key:fresh.key,picks:['D','B','A']})).json();
+assert.deepEqual(frozen,await (await get('/api/press/results/'+fresh.id)).json());
+assert.ok(frozen.record.winners.length && frozen.receiptSha256.length===66);
+for(const path of ['/press','/print-study'])assert.equal((await get(path)).status,200);
 const first=await (await get('/api/state')).json();
 assert.equal(first.roster.length,4);
 const played=await (await get('/api/play',{round:1,role:'cook',motif:'chair',move:'place'})).json();

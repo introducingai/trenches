@@ -8,17 +8,18 @@ if (!out) throw new Error('Supply an output directory and optionally a caption r
 fs.mkdirSync(out,{recursive:true});
 const recipe=process.argv[3]?JSON.parse(fs.readFileSync(process.argv[3],'utf8')):{};
 async function render(key){
- const {composeScene,remember,revisePrint,kitForBrief}=await import('../field/web/cut-room-tools.mjs');
+ const {composeScene,remember,chooseRevision,kitForBrief}=await import('../field/web/cut-room-tools.mjs');
  const source=path.join(out,'commission.json');
  const commission=fs.existsSync(source)?JSON.parse(fs.readFileSync(source,'utf8')):null;
  const revision=process.argv[4]==='--revise';
  const draftFile=path.join(out,key+'-draft.json');
- let scene;
+ let scene,decision;
  if(revision){
    const {rule}=JSON.parse(fs.readFileSync(path.join(out,'midpoint.json'),'utf8'));
-   const useReply=/flip|face|chart|warning|caption|office object/i.test(rule);
-   const candidate=JSON.parse(fs.readFileSync(useReply?path.join(out,key+'-reply.json'):draftFile,'utf8'));
-   scene=revisePrint(candidate,rule,commission?.studioKit??kitForBrief(commission?.prompt??''));
+   const span=JSON.parse(fs.readFileSync(draftFile,'utf8'));
+   const reply=JSON.parse(fs.readFileSync(path.join(out,key+'-reply.json'),'utf8'));
+   decision=chooseRevision(key,span,reply,rule,commission?.studioKit??kitForBrief(commission?.prompt??''));
+   scene=decision.scene;
  }else{
    scene=composeScene(key,recipe,commission);
    fs.writeFileSync(draftFile,JSON.stringify(scene));
@@ -38,15 +39,14 @@ async function render(key){
   }
   const font=n.fontFamily==='Arial'?'Liberation Sans':'Liberation Mono';
   ctx.font='bold '+n.fontSize+'px "'+font+'", "Noto Color Emoji"';ctx.fillStyle=n.fill;ctx.textAlign='center';ctx.textBaseline='middle';
-  const w=ctx.measureText(n.text).width;
-  const span=Math.min(900,Math.max(48,2*Math.min(n.x-16,1064-n.x)));
-  if(w>span){n.fontSize=Math.max(8,Math.floor(n.fontSize*span/w));ctx.font='bold '+n.fontSize+'px "'+font+'", "Noto Color Emoji"';}
   ctx.save();ctx.translate(n.x,n.y-20+n.fontSize/2);ctx.scale(n.scaleX??1,1);ctx.fillText(n.text,0,0);ctx.restore();
  }
  fs.writeFileSync(path.join(out,key+'.json'),JSON.stringify(scene));
  fs.writeFileSync(path.join(out,key+'.png'),c.toBuffer('image/png'));
  if(revision){
    const memory=JSON.parse(fs.readFileSync(path.join(out,key+'-choices.json'),'utf8'));
+   memory.revision={layout:decision.index?'B':'A',action:decision.action,scores:decision.scores};
+   memory.carried=remember(scene).carried;
    memory.assets=scene.nodes.filter(n=>n.type==='asset').map(n=>n.materialAssetId);
    fs.writeFileSync(path.join(out,key+'-choices.json'),JSON.stringify(memory));
  }

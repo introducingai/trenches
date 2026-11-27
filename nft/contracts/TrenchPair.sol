@@ -70,7 +70,7 @@ contract TrenchPair is ERC721, EIP712, ReentrancyGuard, ITrenchReplay {
     bytes32 public immutable rightsHash;
     bytes32 public birth;
     uint256 public nonce;
-    Impression[] private prints;
+    Impression[] internal prints;
     struct Action {
         uint256 tokenId; uint256 policyVersion; bytes32 previous; uint256 nonce; uint256 deadline;
         address maker; uint64 fieldRound; uint8 gesture; uint8 ink; bytes32 evidence;
@@ -92,11 +92,13 @@ contract TrenchPair is ERC721, EIP712, ReentrancyGuard, ITrenchReplay {
     }
     function openCut() external nonReentrant {
         require(msg.sender==opener && _ownerOf(1)==address(0),"one rehearsal pair");
-        birth=keccak256(abi.encode("csc-trenches/1",block.chainid,address(this),uint256(1),STUDY_EDITION,
-            address(resident),desk,engineHash,rightsHash));
+        birth=birthCommitment();
         resident.seat(desk);
         _safeMint(msg.sender,1);
         emit Opened(1,address(resident),desk,birth);
+    }
+    function birthCommitment() internal view virtual returns(bytes32) {
+        return keccak256(abi.encode("csc-trenches/1",block.chainid,address(this),uint256(1),STUDY_EDITION,address(resident),desk,engineHash,rightsHash));
     }
     function stateCount(uint256 id) public view returns (uint256) { _requireOwned(id); return prints.length+1; }
     function transition(uint256 id,uint256 version) public view returns (Impression memory) {
@@ -104,13 +106,13 @@ contract TrenchPair is ERC721, EIP712, ReentrancyGuard, ITrenchReplay {
         require(version>0 && version<=prints.length,"impression");
         return prints[version-1];
     }
-    function render(uint256 id,uint256 version) external view returns (bytes memory) {
+    function render(uint256 id,uint256 version) external view virtual returns (bytes memory) {
         require(version<stateCount(id),"version");
         if(version==0) return renderer.render(0,0,0);
         Impression storage p=prints[version-1];
         return renderer.render(version,p.gesture,p.ink);
     }
-    function tokenURI(uint256 id) public view override returns (string memory) {
+    function tokenURI(uint256 id) public view virtual override returns (string memory) {
         _requireOwned(id);
         if(prints.length==0) return renderer.trenchURI(0,0,0,address(resident),desk);
         Impression storage p=prints[prints.length-1];
@@ -120,7 +122,7 @@ contract TrenchPair is ERC721, EIP712, ReentrancyGuard, ITrenchReplay {
     function actionDigest(Action calldata a) public view returns (bytes32) {
         return _hashTypedDataV4(keccak256(abi.encode(ACTION_TYPEHASH,a)));
     }
-    function hang(Action calldata a,bytes calldata ownerSig,bytes calldata makerSig) external nonReentrant {
+    function hang(Action calldata a,bytes calldata ownerSig,bytes calldata makerSig) external virtual nonReentrant {
         address holder=ownerOf(a.tokenId);
         require(a.policyVersion==1 && a.previous==head() && a.nonce==nonce,"stale policy or state");
         require(block.timestamp<=a.deadline && a.maker!=address(0) && a.evidence!=0,"print receipt");
@@ -136,7 +138,7 @@ contract TrenchPair is ERC721, EIP712, ReentrancyGuard, ITrenchReplay {
         emit Hung(a.tokenId,version,a.maker,commitment);
         emit MetadataUpdate(a.tokenId);
     }
-    function _update(address to,uint256 id,address auth) internal override returns (address from) {
+    function _update(address to,uint256 id,address auth) internal virtual override returns (address from) {
         require(to!=desk && to!=address(this) && to!=address(resident),"cannot own own trench");
         from=super._update(to,id,auth);
         if(from!=address(0)) ++nonce;

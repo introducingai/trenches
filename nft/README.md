@@ -4,6 +4,8 @@ One free opening issues ERC-721 trench token **1**, representing field study **0
 
 [Interactive reader and Robinhood testnet wallet](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/pair) · [Ownership, token and mint design](DESIGN.md) · [Trait sheet and rarity census](traits/README.md) · [Wallet-bound alternative](../field/PAIR-PROFILE.md)
 
+The [round-to-wall review](PRESS-REVIEW.md) covers the playable original-kit game, field archive, updated recipe-backed NFT, bounded runner and independent reader study.
+
 ## Reproduce the proof
 
 From this directory with Node 22 or later, run `npm ci`, `npm run check` and `npm test`. Tests create a local EVM, install the ERC-6551 standard’s exact singleton runtime at its canonical address, open one pair, record a print, transfer the trench and record a second print. Every historical image must reproduce its original SHA-256 and every state commitment must independently recompute. To regenerate the web reader’s fixtures, run `EXPORT_PAIR_PROOF=1 npm test`. Test keys exist only inside the local EVM. The site’s recorded account addresses, hashes and artworks come from this local run.

@@ -64,7 +64,7 @@ test('the same decision seed and inherited layer produce distinct room layouts a
   const {revisePrint}=await import('../web/cut-room-tools.mjs');
   const fragment=materials.find(m=>m.name==='Trollface Cutout');
   const sceneFor=(id,candidate='span')=>composeScene('billposter',{},{
-    prompt:'Give a rumor somewhere to sleep.',fieldRound:3,decisionSeed:19,candidate,
+    stageRumor:false,prompt:'Give a rumor somewhere to sleep.',fieldRound:3,decisionSeed:19,candidate,
     inherited:{motif:'chair'},seats:[{character:'billposter',editionId:id,parent:{assetUrl:fragment.url}}]
   });
   const first=sceneFor(3),second=sceneFor(3003),reply=sceneFor(3,'reply');
@@ -95,4 +95,94 @@ test('the Billposter rumor uses an echo behind the corner and a second witness a
   assert.equal(cast(bend)[0],cast(court)[0]);
   assert.equal(cast(bend)[0],cast(bend)[1]);
   assert.notEqual(cast(court)[0],cast(court)[1]);
+});
+
+test('256 revised prints clear every caption and printed slip in both drafts and the submission',async()=>{
+  const {chooseRevision}=await import('../web/cut-room-tools.mjs');
+  const {inkBounds,printedSlip}=await import('../web/print-legibility.mjs');
+  const {edition}=await import('../web/edition.mjs');
+  const rules={
+    goblin:['Use at least one face organ.','Use exactly two chain organs.','Invert one object.','Add a censor bar.',
+      'Make the image look like a medical warning.','Add one caption graft.','Flip one face horizontally.','Make the chart the villain.'],
+    office:['Add one error popup.','Use at least one office object.','Add a fake warning label.',
+      'Make the image look older.','Remove all green.','Add a red censor bar.','Include exactly one chart object.']
+  };
+  const layouts={},history={},carries={},families=new Set(),actions=new Set();
+  const split={goblin:0,office:0};
+  let checked=0;
+  for(let round=1;round<=64;round++){
+    const kit=round%2?'goblin':'office',catalog=kit==='office'?office:materials;
+    const rule=rules[kit][split[kit]++%rules[kit].length];
+    for(const [i,role] of roles.entries()){
+      const serial=1+((round*61+i*887)%4000);
+      families.add(edition(serial).family);
+      const previous=history[role]??[];
+      const plan={prompt:briefs[round%briefs.length],studioKit:kit,fieldRound:round,
+        inherited:{motif:['bowl','chair','banner','radio'][round%4]},history:{[role]:previous},
+        seats:[{editionId:serial,character:role,parent:{assetUrl:catalog.find(x=>x.name==='Trollface Cutout').url}}]};
+      const draft=composeScene(role,{},plan),reply=composeScene(role,{},{...plan,candidate:'reply'});
+      const {scene,index,scores,action}=chooseRevision(role,draft,reply,rule,kit);
+      actions.add(action);
+      assert.equal(scores[index],Math.max(...scores));
+      (layouts[role]??=[0,0])[index]++;
+      const memory=remember(scene);(carries[role]??=[0,0])[Number(memory.carried)]++;
+      history[role]=[memory,...previous].slice(0,2);
+      for(const artwork of [draft,reply,scene]){
+        for(const [j,n] of artwork.nodes.entries()){
+          if(n.type!=='text'&&!printedSlip(n))continue;
+          const a=inkBounds(n);
+          assert.ok(a.l>=0&&a.r<=1080&&a.t>=0&&a.b<=1080);
+          for(const [k,m] of artwork.nodes.entries()){
+            if(k===j)continue;
+            const b=inkBounds(m);
+            assert.ok(a.r<=b.l||b.r<=a.l||a.b<=b.t||b.b<=a.t,role+' '+rule+' '+(n.text??n.name));
+          }
+        }
+      }
+      if(rule.includes('two chain'))assert.equal(scene.nodes.filter(n=>n.category==='crypto-objects').length,2);
+      if(rule.includes('one chart'))assert.equal(scene.nodes.filter(n=>n.name==='Red Candle Chart').length,1);
+      checked++;
+    }
+  }
+  assert.equal(checked,256);assert.equal(actions.size,4);assert.equal(families.size,4);
+  for(const role of roles)assert.ok([...layouts[role],...carries[role]].every(n=>n>0),role);
+  console.log('256 final prints and 512 drafts, all 15 halftime rules; chosen A/B',layouts,'declined/carried',carries);
+});
+
+test('four hands answer the same chart rule with four visible edits',async()=>{
+  const {chooseRevision}=await import('../web/cut-room-tools.mjs');
+  const results={};
+  for(const role of roles){
+    const plan={prompt:briefs[0],fieldRound:3,decisionSeed:19,inherited:{motif:'bowl'},
+      seats:[{character:role,editionId:3}]};
+    const recipe={[role]:['','RUMOR','TO LET.','','']};
+    const draft=composeScene(role,recipe,plan),reply=composeScene(role,recipe,{...plan,candidate:'reply'});
+    results[role]=chooseRevision(role,draft,reply,'Make the chart the villain.','goblin').scene;
+  }
+  assert.ok(results.vandal.nodes.some(n=>n.name==='Censor Bar'&&n.rotation<0));
+  assert.ok(results.vandal.nodes.some(n=>/candle/i.test(n.name)&&n.inverted));
+  assert.equal(results.splicer.strokes.filter(s=>s.size===116).length,2);
+  assert.ok(results.billposter.nodes.some(n=>n.name==='Liquidation Stamp'));
+  assert.ok(results.billposter.strokes.some(s=>s.color==='#f8e8ca'&&s.points.length===26));
+  assert.ok(results.captionist.nodes.some(n=>n.text==='WHO MOVED THE AXIS?'));
+  const count=Object.values(results).filter(scene=>remember(scene).carried).length;
+  assert.ok(count>0&&count<4);
+});
+test('impossible type is rejected and a surviving alternative can still win',async()=>{
+  const {chooseRevision}=await import('../web/cut-room-tools.mjs');
+  const {UnreadablePrint}=await import('../web/print-legibility.mjs');
+  const draft=play('captionist',4,3,briefs[1]);
+  const covered={...draft,nodes:[...structuredClone(draft.nodes),{
+    ...draft.nodes.find(n=>n.type==='asset'),category:'backgrounds',x:540,y:540,width:4000,height:4000
+  }]};
+  const args=['Flip one face horizontally.','goblin'];
+  assert.equal(chooseRevision('captionist',covered,draft,...args).index,1);
+  assert.equal(chooseRevision('captionist',draft,covered,...args).index,0);
+  assert.throws(()=>chooseRevision('captionist',covered,covered,...args),UnreadablePrint);
+});
+test('the House printer gets two distinct arrangements on its open sheet',()=>{
+  const plan={prompt:briefs[0],fieldRound:1,seats:[{character:'vandal',editionId:null}]};
+  const span=composeScene('vandal',{},plan),reply=composeScene('vandal',{},{...plan,candidate:'reply'});
+  assert.deepEqual(span.nodes.map(n=>n.name??n.text),reply.nodes.map(n=>n.name??n.text));
+  assert.notDeepEqual(span.nodes.map(n=>[n.x,n.y]),reply.nodes.map(n=>[n.x,n.y]));
 });

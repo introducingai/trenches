@@ -23,6 +23,7 @@ function asWork(row) {
   const work = JSON.parse(row.record);
   work.id = row.id;
   for (const entry of work.entries) {
+    if(entry.recipeSha256)entry.recipeUrl='/api/wall/'+row.id+'/recipe/'+encodeURIComponent(entry.id);
     entry.imageUrl = entry.imageSha256 ? '/api/wall/'+row.id+'/art/'+encodeURIComponent(entry.id) : null;
   }
   work.imageUrls = work.entries.filter(entry=>entry.selected).map(entry=>entry.imageUrl);
@@ -110,7 +111,9 @@ function wallStore(driver) {
          ON CONFLICT(battle_id,round_id) DO NOTHING`,[record.battleId,room,record.roundId,encoded]],
         [`UPDATE chamber_wall_piece SET staged_at=NULL WHERE digest IN (
           SELECT json_extract(e.value,'$.imageSha256') FROM chamber_wall_work w,json_each(w.record,'$.entries') e
-          WHERE w.battle_id=? AND w.round_id=?) AND staged_at IS NOT NULL`,[record.battleId,record.roundId]]
+          WHERE w.battle_id=? AND w.round_id=?
+          UNION SELECT json_extract(e.value,'$.recipeSha256') FROM chamber_wall_work w,json_each(w.record,'$.entries') e
+          WHERE w.battle_id=? AND w.round_id=?) AND staged_at IS NOT NULL`,[record.battleId,record.roundId,record.battleId,record.roundId]]
       ]);
       return {work:await this.existing(record.battleId,record.roundId), inserted};
     },
@@ -218,6 +221,13 @@ async function archiveEntry(entry,result,players,source,store,now,commission) {
   await store.stageImage(hash,bytes,now);
   const resident=players.find(p=>p.userId===entry.creatorId)?.resident ?? null;
   const scene=entry.scene;
+  let recipe=null;
+  if(scene && typeof scene==='object') {
+    const raw=new TextEncoder().encode(JSON.stringify({schema:'trenches/classic-record/1',kitId:result.kitId,scene}));
+    const recipeSha256=await digest(raw);
+    await store.stageImage(recipeSha256,raw,now);
+    recipe={recipeSha256,recipeBytes:raw.byteLength};
+  }
   const seat=commission?.seats.find(s=>s.creator===entry.creatorId);
   return {
     ...(seat?.edition ? {editionId:seat.edition,fieldCommission:commission.fieldRound,attribution:'commission',inherited:commission.inherited,
@@ -225,6 +235,7 @@ async function archiveEntry(entry,result,players,source,store,now,commission) {
       kind:n.type,label:String(n.type==='asset'?n.name:n.text).slice(0,120),x:n.x,y:n.y,width:n.width,height:n.height,
       asset:n.type==='asset'?String(n.assetUrl).split('/').at(-1):undefined,size:n.fontSize,ink:n.fill,font:n.fontFamily
     })),brushCount:scene?.strokes?.length??0,paper:scene?.background} : {}),
+    mediaMode:'recorded-raster',...recipe,
     id:entry.submissionId,
     resident:seat ? seat.resident : resident,
     artist:seat ? (seat.resident ? seat.resident.split('-')[0].replace(/^./,ch=>ch.toUpperCase())+' · field agent' : 'House printer') : players.find(p=>p.userId===entry.creatorId)?.displayName || 'Uncredited participant',
@@ -277,17 +288,21 @@ async function mountRequest(request,store,source,clock,refreshField) {
   const saved=await store.mount(result.roomCode,record);
   return jsonReply({work:saved.work},saved.inserted ? 201 : 200);
 }
-function serveImage(request,work,id,store) {
+function serveAsset(request,work,id,kind,store) {
   const entry=work.entries.find(e=>e.id===id);
   if (!entry) throw fault(404,'This entry is not on the wall.');
-  const tag='"'+entry.imageSha256+'"';
-  const headers={'content-type':entry.imageType,'content-length':String(entry.imageBytes),
+  const isRecipe=kind==='recipe';
+  const hash=isRecipe?entry.recipeSha256:entry.imageSha256;
+  const size=isRecipe?entry.recipeBytes:entry.imageBytes;
+  if(!hash)throw fault(404,'No archived recipe for this entry.');
+  const tag='"'+hash+'"';
+  const headers={'content-type':isRecipe?'application/json':entry.imageType,'content-length':String(size),
     'cache-control':'private, max-age=31536000, immutable','etag':tag,'x-content-type-options':'nosniff'};
   if (request.headers.get('if-none-match')===tag) return new Response(null,{status:304,headers:{etag:tag,'cache-control':headers['cache-control']}});
   if (request.method==='HEAD') return new Response(null,{headers});
-  let index=0,remaining=entry.imageBytes;
+  let index=0,remaining=size;
   const body=new ReadableStream({async pull(controller) {
-    const bytes=await store.imagePiece(entry.imageSha256,index++);
+    const bytes=await store.imagePiece(hash,index++);
     if (!bytes.byteLength || bytes.byteLength>remaining) throw new Error('Invalid chamber image data.');
     controller.enqueue(bytes); remaining-=bytes.byteLength;
     if (remaining===0) controller.close();
@@ -320,7 +335,7 @@ export async function wallRequest(request,store,source,clock=Date.now,refreshFie
   try {
     const url=new URL(request.url);
     if (url.pathname==='/api/wall/commission') return await registerCommission(request,store,commissionKey);
-    const route=url.pathname.match(/^\/api\/wall(?:\/([1-9]\d*)(?:\/art\/([a-zA-Z0-9_-]+))?)?$/);
+    const route=url.pathname.match(/^\/api\/wall(?:\/([1-9]\d*)(?:\/(art|recipe)\/([a-zA-Z0-9_-]+))?)?$/);
     if (!route) throw fault(404,'Unknown chamber wall route.');
     if (request.method==='POST' && !route[1]) return await mountRequest(request,store,source,clock,refreshField);
     if (request.method!=='GET' && !(request.method==='HEAD' && route[2])) throw fault(405,'Unsupported wall method.');
@@ -335,7 +350,7 @@ export async function wallRequest(request,store,source,clock=Date.now,refreshFie
     const id=Number(route[1]);
     const work=Number.isSafeInteger(id) && await store.work(id);
     if (!work) throw fault(404,'This work is not on the wall.');
-    return route[2] ? serveImage(request,work,route[2],store) : jsonReply({work});
+    return route[2] ? serveAsset(request,work,route[3],route[2],store) : jsonReply({work});
   } catch (error) {
     if (!error.wallStatus) console.warn('Chamber wall:',error.message);
     return jsonReply({error:error.wallStatus ? error.message : 'The chamber records could not be reached. Try again shortly.'},error.wallStatus??503);

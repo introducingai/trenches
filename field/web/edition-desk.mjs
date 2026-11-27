@@ -4,7 +4,7 @@ import {rehearsal} from './edition-run.mjs';
 import {siteRound} from './site-round.mjs';
 import {studioRound} from './studio-round.mjs';
 import {edition,metadata,planSvg,cast} from './edition.mjs';
-import {composeScene,operationLabel,remember,revisePrint,kitForBrief} from './cut-room-tools.mjs';
+import {composeScene,operationLabel,remember,chooseRevision,kitForBrief} from './cut-room-tools.mjs';
 import {printSite} from './print-room.mjs';
 import {materials,tile,columns} from './studio-kit.mjs';
 import {materials as officeMaterials} from './office-kit.mjs';
@@ -96,14 +96,14 @@ function prepare(control=null){
   const recipe={[role]:['',a,b,'',brief]};
   scene=composeScene(role,recipe,plan);
   const reply=composeScene(role,recipe,{...plan,candidate:'reply'});
-  const rules=kit==='office'?['Add one error popup.','Make the image look older.','Add a red censor bar.']:['Flip one face horizontally.','Add one caption graft.','Make the image look like a medical warning.'];
-  const rule=rules[(round-1)%rules.length],useReply=/flip|caption|warning/i.test(rule);
-  const revised=revisePrint(useReply?reply:scene,rule,kit);
-  const memory=remember(scene),methods={graft:'Graft',exchange:'Dialogue',sequence:'Sequence',overprint:'Overprint'};
+  const rules=kit==='office'?['Add one error popup.','Make the image look older.','Add a red censor bar.']:['Flip one face horizontally.','Add one caption graft.','Make the image look like a medical warning.','Make the chart the villain.'];
+  const rule=rules[(round-1)%rules.length];
+  const decision=chooseRevision(role,scene,reply,rule,kit),revised=decision.scene;
+  const memory=remember(revised),methods={graft:'Graft',exchange:'Dialogue',sequence:'Sequence',overprint:'Overprint'};
   $('procedure').textContent=site.label+' · '+methods[memory.method]+' · '+(kit==='office'?'Dead Internet Office':'Chain Goblin');
   rehearsalHistory=[memory,...history].slice(0,2);
   steps=[{label:'Lay out the room on paper',kind:'strokes'},...scene.nodes.map(n=>({kind:n.type,node:n,label:folded && n.text==='MY OWN ECHO.'?'Paste the reply behind the fold':operationLabel(n)})),
-    {label:'Second layout · move the reply',art:reply},{label:'Halfway · '+rule+' Revise layout '+(useReply?'B':'A')+'.',art:revised}];
+    {label:'Second layout · move the reply',art:reply},{label:'Halfway · '+rule+' Revise layout '+(decision.index?'B':'A')+' · '+decision.action+'.',art:revised}];
   $('layers').replaceChildren(...steps.map(s=>{const li=document.createElement('li');li.textContent=s.label;return li;}));
   $('step').max=steps.length;$('step').disabled=false;$('step').value=0;paint(0);
 }
@@ -128,9 +128,8 @@ async function paint(count){
       g.drawImage(sheet,(index%columns)*tile,Math.floor(index/columns)*tile,tile,tile,-n.width/2,-n.height/2,n.width,n.height);
       g.restore();continue;
     }
-    g.font='bold '+n.fontSize+'px '+(n.fontFamily==='Arial'?'Arial':'monospace');let size=n.fontSize;
-    const w=g.measureText(n.text).width;const span=Math.min(900,Math.max(48,2*Math.min(n.x-16,1064-n.x)));if(w>span)size=Math.max(8,Math.floor(size*span/w));
-    g.font='bold '+size+'px '+(n.fontFamily==='Arial'?'Arial':'monospace');g.fillStyle=n.fill;g.textAlign='center';g.textBaseline='middle';g.fillText(n.text,n.x,n.y-20+size/2);
+    g.font='bold '+n.fontSize+'px '+(n.fontFamily==='Arial'?'Arial':'monospace');
+    g.fillStyle=n.fill;g.textAlign='center';g.textBaseline='middle';g.fillText(n.text,n.x,n.y-20+n.fontSize/2);
   }
   $('step').value=count;$('op').textContent=count?steps[count-1].label:'Paper ready';
   Array.from($('layers').children).forEach((li,i)=>{li.classList.toggle('current',i===count-1);li.style.opacity=i<count?'1':'.5';});

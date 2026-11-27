@@ -16,7 +16,17 @@ const chunks = [
   await scope('api','server/api.mjs','fieldRequest, json','const { fresh, advance, toggle, submit, project } = engine;'),
   await scope('surgery','server/surgery-source.mjs','makeSurgerySource, surgeryStatus'),
   await scope('wall','server/wall.mjs','wallRequest, d1WallStore'),
-  await scope('server','server/worker.mjs','createWorker','const { contentType } = assetTypes; const { d1Store } = storage; const { fieldRequest, json } = api; const { makeSurgerySource, surgeryStatus } = surgery; const { wallRequest, d1WallStore } = wall;')
+  await scope('studyMaterials','server/study-materials.mjs','materials'),
+  await scope('study','server/print-study.mjs','studyRequest, d1Study','const {materials} = studyMaterials;'),
+  await scope('kenan','web/kenan-study.mjs','kenanGroups,kenanSource,kenanUnits'),
+  await scope('line','web/source.mjs','sourceTrace'),
+  await scope('plates','web/edition.mjs','edition','const {kenanGroups,kenanSource,kenanUnits}=kenan; const {sourceTrace}=line;'),
+  await scope('rooms','web/print-room.mjs','printSite'),
+  await scope('vectorKit','web/original-kit.mjs','papers,inks,cuts,startSvg,ticks'),
+  await scope('recipes','web/original-press.mjs','renderRecipe,encodeRecipe,decodeRecipe','const {papers,inks,cuts,startSvg,ticks}=vectorKit;'),
+  await scope('originalGame','web/original-game.mjs','originalBriefs,originalRoles,originalRound,originalRules,originalResult','const {edition}=plates; const {printSite}=rooms; const {encodeRecipe,decodeRecipe}=recipes;'),
+  await scope('press','server/press.mjs','pressRequest,d1Press','const {originalBriefs,originalRoles,originalRound,originalRules,originalResult}=originalGame; const {renderRecipe}=recipes;'),
+  await scope('server','server/worker.mjs','createWorker','const {pressRequest,d1Press}=press; const {studyRequest, d1Study} = study; const { contentType } = assetTypes; const { d1Store } = storage; const { fieldRequest, json } = api; const { makeSurgerySource, surgeryStatus } = surgery; const { wallRequest, d1WallStore } = wall;')
 ];
 const assets = {};
 for (const name of await readdir('web')) {

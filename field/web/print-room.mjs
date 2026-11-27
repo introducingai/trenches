@@ -30,7 +30,7 @@ export function stagePrint(scene,site,variation) {
     if(site.kind==='court')return [reflect(95+x*.81+(x<540?-27:27)),round(180+y*.63+(x<540?-1:1)*(85+55*site.tilt)*(alternate?-1:1))];
     if(site.kind==='slots')return [reflect(60+x*.88),round(130+y*.73+Math.sin(x/190)*(alternate?66:38))];
     if(site.kind==='line')return [reflect(64+x*.86),round(105+y*.78+(x-540)*site.tilt*(alternate?-.35:.28))];
-    return [x,y];
+    return alternate?[Math.round(1006-x*.86),Math.round(86+y*.83)]:[x,y];
   };
   for(const n of scene.nodes){
     [n.x,n.y]=map(n.x,n.y);
