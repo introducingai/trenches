@@ -48,6 +48,13 @@ def run():
  people=[{'id':str(uuid.uuid4()),'displayName':name,**({'resident':s['character']+'-'+s['fit']} if s['fit'] else {})} for s,name in zip(seats,names)]
  entries=[entry(label) for label in labels]
  create={'title':'The Bend · Who gets wall space?','prompt':'Who gets wall space? Print a notice for a wall that is already occupied.','durationSeconds':60,'votingSeconds':90,'maxPlayers':len(seats),'minimumPlayers':2,'kitId':'10000000-0000-4000-8000-000000000001','testMode':True,'isRanked':False,'isWager':False,'economyMode':'free','entryFeeLamports':0}
+ # Resolve the private room's existing kit from the actual submitted layers.
+ # This also preserves older saved Dead Internet Office compositions.
+ kit_prefixes={n['materialAssetId'].partition('-')[0] for en in entries for n in en['scene']['nodes'] if n['type']=='asset'}
+ if len(kit_prefixes)>1 or not kit_prefixes.issubset({'10000000','20000000'}):
+  raise ValueError('A private round must use materials from one original kit.')
+ if kit_prefixes:
+  create['kitId']=next(iter(kit_prefixes))+'-0000-4000-8000-000000000001'
  if plan:
   create.update(title='The Bend · Field '+str(plan['fieldRound']),prompt=plan['prompt'])
  a=req('/api/game/rooms','POST',{'input':create,'user':people[0]});battle=a['battle'];ident=battle['id'];code=battle['roomCode'];host=a['seatToken'];route='/api/game/rooms/'+ident
@@ -60,10 +67,15 @@ def run():
  assert len(set(tokens))==len(seats)
  batch=req(route,seat=tokens[-1])
  assert {p['displayName'] for p in batch['players']}==set(names)
- allowed={s['id']:s['assetUrl'] for s in batch['kit']['assets']}
+ # Private native rooms merge both catalogs by file URL. Shared drawings
+ # can therefore have a newer ID in a live room than in the local kit.
+ by_url={asset['assetUrl']:asset['id'] for asset in batch['kit']['assets'] if asset.get('assetUrl')}
  for en in entries:
-  for n in en['scene']['nodes']:
-   if n['type']=='asset':assert allowed.get(n['materialAssetId'])==n['assetUrl']
+  for node in en['scene']['nodes']:
+   if node['type']=='asset':
+    if node['assetUrl'] not in by_url:raise ValueError('Material missing from the room catalog: '+node['name'])
+    node['materialAssetId']=by_url[node['assetUrl']]
+  en['placedAssetIds']=[node['materialAssetId'] for node in en['scene']['nodes'] if node['type']=='asset']
  for token in tokens[1:]:
   req(route+'/actions','POST',{'action':'ready','ready':True},token)
  state=req(route+'/actions','POST',{'action':'start'},host)

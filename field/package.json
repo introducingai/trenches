@@ -10,7 +10,7 @@
     "start": "node server/index.mjs",
     "dev": "node server/index.mjs",
     "check": "node scripts/check.mjs",
-    "test": "node --test engine.test.mjs server/*.test.mjs scripts/test-relief-mesh.mjs scripts/test-editions.mjs",
+    "test": "node --test engine.test.mjs server/*.test.mjs scripts/test-relief-mesh.mjs scripts/test-editions.mjs scripts/test-studio.mjs",
     "build": "node scripts/build.mjs"
   }
 }

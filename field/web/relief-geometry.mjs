@@ -42,13 +42,25 @@ const pigment = (rgb,n) => [rgb[0]*n,rgb[1]*n,rgb[2]*n];
 function topY(x,z) {
   // Broad, nearly planar bedding planes leave most of the crown quiet.
   const fold = .062*Math.abs(x*.36-z*.58+.21);
-  return .867+fold+.036*(noise(x*.79,z*.79,3)-.5)+.026*(noise(x*2.5,z*2.5,67)-.5)+
+  return (edition?.relief ?? .867)+fold+.036*(noise(x*.79,z*.79,3)-.5)+.026*(noise(x*2.5,z*2.5,67)-.5)+
     .014*(noise(x*6,z*6,6)-.5)+.014*(noise(x*12.7,z*12.7,9)-.5)+.017*z;
 }
 function earthY(x,z) {
   return -(edition?.depth ?? .255)+.046*(noise(x*2.1,z*2.1,28)-.5)+.018*(noise(x*8,z*8,16)-.5);
 }
 function perimeter(x,z) {
+  if(edition?.silhouette){
+    // Signed distance to the authored plinth, including the steps around sounding courts.
+    let inside=false, nearest=Infinity;
+    const outline=edition.silhouette;
+    for(let i=0,j=outline.length-1;i<outline.length;j=i++){
+      const [ax,az]=outline[j],[bx,bz]=outline[i],dx=bx-ax,dz=bz-az;
+      const t=clamp(((x-ax)*dx+(z-az)*dz)/(dx*dx+dz*dz));
+      nearest=Math.min(nearest,(x-ax-t*dx)**2+(z-az-t*dz)**2);
+      if((az>z)!==(bz>z) && x<(bx-ax)*(z-az)/(bz-az)+ax)inside=!inside;
+    }
+    return (inside?1:-1)*Math.sqrt(nearest)+.036*(noise(4*x,4*z,12)-.5);
+  }
   const radius=.22;
   const qx=Math.abs(x+.034*Math.sin(z*1.8))-HALF_X+radius;
   const qz=Math.abs(z+.028*Math.sin(x*1.7+.2))-HALF_Z+radius;
@@ -59,7 +71,7 @@ function perimeter(x,z) {
 }
 
 const trace=edition?.path ?? sourceTrace.points.map(([u,v])=>({x:(u-.5)*6.38,z:(v-.5)*4.36}));
-const carvedTrace=[{x:edition?Math.sign(trace[0].x)*3.48:trace[0].x-.27,z:trace[0].z+.32},...trace,{x:edition?Math.sign(trace.at(-1).x)*3.48:trace.at(-1).x+.45,z:trace.at(-1).z-.07}];
+const carvedTrace=edition && (edition.family!==0 || edition.turned)?trace:[{x:edition?Math.sign(trace[0].x)*3.48:trace[0].x-.27,z:trace[0].z+.32},...trace,{x:edition?Math.sign(trace.at(-1).x)*3.48:trace.at(-1).x+.45,z:trace.at(-1).z-.07}];
 const segments = carvedTrace.slice(1).map((b,i)=>{
   const a=carvedTrace[i],dx=b.x-a.x,dz=b.z-a.z;
   return {x:a.x,z:a.z,dx,dz,inv:1/(dx*dx+dz*dz)};
@@ -90,7 +102,17 @@ function distanceToLine(x,z) {
   return Math.sqrt(nearest2);
 }
 function cut(x,z) {
-  return distanceToLine(x,z)-CUT_WIDTH-.014-.035*(noise(x*2.7,z*2.7,14)-.5)-.036*(noise(x*10,z*10,50)-.5);
+  let clearance=distanceToLine(x,z)-CUT_WIDTH;
+  for(const r of edition?.windows ?? []){
+    const dx=Math.abs(x-r.x)-r.w/2,dz=Math.abs(z-r.z)-r.h/2;
+    clearance=Math.min(clearance,Math.hypot(Math.max(0,dx),Math.max(0,dz))+Math.min(0,Math.max(dx,dz)));
+  }
+  for(const s of edition?.slots ?? []){
+    const dx=s.b[0]-s.a[0],dz=s.b[1]-s.a[1];
+    const t=clamp(((x-s.a[0])*dx+(z-s.a[1])*dz)/(dx*dx+dz*dz));
+    clearance=Math.min(clearance,Math.hypot(x-s.a[0]-t*dx,z-s.a[1]-t*dz)-s.r);
+  }
+  return clearance-.014-.035*(noise(x*2.7,z*2.7,14)-.5)-.036*(noise(x*10,z*10,50)-.5);
 }
 function crownY(x,z) {
   const clearance=Math.min(perimeter(x,z),cut(x,z));
@@ -111,13 +133,24 @@ function stationsOnLine() {
   // IDs follow the performing cast. These positions have no archival occupant.
   return [{id:'graft',i:73,side:-1},{id:'lobo',i:120,side:-1},
     {id:'avo',i:29,side:1},{id:'console',i:153,side:1}].map(({id,i,side})=>{
-    const a=trace[i-4],b=trace[i+4], q=trace[i];
-    const len=Math.hypot(b.x-a.x,b.z-a.z), tx=(b.x-a.x)/len, tz=(b.z-a.z)/len;
-    const nx=-tz*side, nz=tx*side;
-    // Find this bank of the actual widened trace, including its printed serrations.
-    let reach=.03;
-    while(reach<.65 && cut(q.x+nx*reach,q.z+nz*reach)<0) reach+=.009;
-    return {id,x:q.x,y:earthY(q.x,q.z),z:q.z,pathIndex:i,wallX:q.x+nx*reach,wallZ:q.z+nz*reach,nx,nz,tx,tz};
+    const candidates=edition?[0,3,-3,6,-6,9,-9,12,-12]:[0];
+    let best=null;
+    for(const delta of candidates){
+      const index=clamp(i+delta,4,trace.length-5), a=trace[index-4],b=trace[index+4],q=trace[index];
+      const len=Math.hypot(b.x-a.x,b.z-a.z)||1,tx=(b.x-a.x)/len,tz=(b.z-a.z)/len;
+      for(const bank of edition?[side,-side]:[side]){
+        const nx=-tz*bank,nz=tx*bank;
+        let reach=.03;
+        while(reach<1.65 && cut(q.x+nx*reach,q.z+nz*reach)<0)reach+=.009;
+        const wallX=q.x+nx*reach,wallZ=q.z+nz*reach;
+        const margin=perimeter(wallX+nx*.44,wallZ+nz*.44);
+        const penalty=Math.max(0,-margin+.05)*8+Math.max(0,reach-.53)*2+Math.abs(delta)*.009+(bank===side?0:.07);
+        if(best && best.penalty<=penalty)continue;
+        best={penalty,station:{id,x:q.x,y:earthY(q.x,q.z),z:q.z,pathIndex:index,wallX,wallZ,nx,nz,tx,tz}};
+      }
+      if(best.penalty===0)break;
+    }
+    return best.station;
   });
 }
 

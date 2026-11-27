@@ -1,54 +1,147 @@
-const pink='#d49b67',ink='#1b1817', ivory='#f4e7d1', ochre='#d1ac59';
-function txt(text,x,y,size,fill,font='Arial') { return {id:crypto.randomUUID(),type:'text',text,x,y,fill,fontSize:size,fontFamily:font,strokeEnabled:false,rotation:0}; }
-function asset(suffix,name,rel,category,x,y,width,height){
- return {id:crypto.randomUUID(),type:'asset',materialAssetId:'10000000-0000-4000-8000-00000000'+suffix,name,assetUrl:'/assets/dead-internet-office/'+rel,category,x,y,width,height,rotation:0};
-}
-function line(color,size,points){return {id:crypto.randomUUID(),color,size,points}}
-const lineH=(color,y,l=65,r=1015,size=3)=>line(color,size,[l,y,r,y]);
-const lineV=(c,x,y1,y2)=>line(c,3,[x,y1,x,y2]);
-export function composeScene(role,recipe,commission){
- const vandal=role==='vandal',paper=role==='billposter'?'#cfb16b':role==='splicer'?'#c6b6ac':vandal?pink:ivory;
- const nodes=[txt('FIELD REHEARSAL     /     TYPE DEPARTMENT',540,67,22,ink,'Courier New')];
- if(role==='billposter'){
-  nodes.push(txt('PASTE',540,132,122,ink),txt('OVER',540,270,111,ink),
-    asset('0206','Folder Icon','ui/folder.svg','ui-elements',445,578,600,370),
-    asset('0204','Warning Banner','ui/warning-banner.svg','ui-elements',620,625,620,142),
-    txt('NOTICE',540,825,100,ink),txt('KEEP THE EDGE.',540,1004,26,ink));
- }else if(role==='splicer'){
-  nodes.push(txt('CUT',540,134,130,ink),txt('REJOIN',540,273,111,ink),
-    asset('0103','Corrupted Browser Window','backgrounds/corrupted-browser.svg','backgrounds',340,578,365,270),
-    asset('0501','Scanlines','effects/scanlines.svg','effects',733,578,365,270),
-    txt('TAKE TWO',540,825,96,ink),txt('KEEP THE SPLICE.',540,1004,26,ink));
- }else if(vandal){
-  nodes.push(txt('OFFICE',540,132,136,ink),txt('HOURS',540,264,107,ink),asset('0401','Printer','office/printer.svg','office-objects',540,573,530,487),txt('FOREVER.',540,827,112,ink),txt('A PRINT JOB IS STILL A JOB.',540,1004,29,ink,'Courier New'));
- }else{
-  nodes.push(txt('OUT OF OFFICE.',540,145,101,ink),txt('MY REPLY',540,271,113,ink),asset('0202','Loading Bar','ui/loading-bar.svg','ui-elements',540,535,795,330),asset('0205','Cursor','ui/cursor.svg','ui-elements',796,691,128,128),txt('IS LOADING.',540,825,108,ink),txt('ESTIMATED WAIT: ONE MORE ROUND.',540,1004,26,ink,'Courier New'));
- }
- const strokes=[lineH(ink,101),lineH(ink,968),lineV(ink,62,432,719),lineV(ink,1018,432,719)];
- for(const x of [62,1018])for(let y=432;y<=720;y+=48){strokes.push(line(ink,2,[x+(x===62?0:-13),y,x+(x===62?13:0),y]));}
- if(role==='splicer') for(let x=158;x<=910;x+=42) strokes.push(line(ink,9,[x,412,x+17,412]),line(ink,9,[x,750,x+17,750]));
- if(role==='billposter') for(let i=0;i<5;i++) strokes.push(line(i%2?ochre:ink,8,[125+i*12,730+i*6,935-i*16,755+i*7]));
- const seat=commission?.seats.find(s=>s.character===role);
- const captions=recipe[role]?.slice();
- if(seat?.editionId && captions){
-   const matrix=((seat.editionId-1)*2389+1637)%4096;
-   const shift=((matrix&7)-3.5)*21;
-   const frames=nodes.filter(n=>n.type==='asset');
-   frames.forEach((n,i)=>{n.x+=i%2?-shift:shift;n.y+=(((matrix>>3)&7)-3.5)*12;});
-   // Choose an actual kit object by the subject of this round's brief.
-   const brief=commission.prompt.toLowerCase();
-   const found=/meal|table/.test(brief)?['0405','Coffee Cup','office/coffee-cup.svg','office-objects']:
-     /broadcast|rumor/.test(brief)?['0201','Error Popup','ui/error-popup.svg','ui-elements']:
-     /repair|edit/.test(brief)?['0503','Cracked Glass','effects/cracked-glass.svg','effects']:
-     ['0402','Badge','office/badge.svg','office-objects'];
-   nodes.splice(3,0,asset(...found,238+((matrix>>6)&7)*85,608,162,135));
-   captions[0]='TRENCH '+String(seat.editionId).padStart(4,'0')+' / '+seat.name.toUpperCase()+' / FIELD '+commission.fieldRound;
- }
+import {materials} from './studio-kit.mjs';
 
- if(captions){
-   const words=nodes.filter(n=>n.type==='text');
-   if(!Array.isArray(captions)||captions.length!==words.length||captions.some(v=>typeof v!=='string'||v.length>120))throw new Error('Provide five strings per character.');
-   words.forEach((n,i)=>n.text=captions[i]);
- }
- return {version:1,width:1080,height:1080,background:paper,nodes,strokes};
+import {materials as officeMaterials} from './office-kit.mjs';
+
+export function kitForBrief(brief){
+  return /office|notice|repair|mend|paperwork|bureau|receipt|correct|edit|erase|redact/i.test(brief)?'office':'goblin';
+}
+function desks(catalog, office){
+  return {
+    memetics:catalog.filter(m=>m.category==='memes'&&!m.url.includes('stickman-')),
+    bodies:catalog.filter(m=>m.url.includes('/stickman-')),
+    expressions:catalog.filter(m=>m.category==='face-organs'),
+    objects:catalog.filter(m=>office?['office-objects','crypto-objects','ui-elements'].includes(m.category):m.category==='crypto-objects'),
+    balloons:catalog.filter(m=>office?m.category==='ui-elements':m.url.includes('/reactions/')),
+    effects:catalog.filter(m=>m.category==='effects'),
+    slips:catalog.filter(m=>office?m.category==='text-snippets':m.url.includes('/caption_grafts/')),
+    backdrops:catalog.filter(m=>m.category==='backgrounds')
+  };
+}
+const cabinets={office:desks(officeMaterials,true),goblin:desks(materials,false)};
+const ink='#272421';
+const roles={
+  vandal:{moves:['overprint','graft','sequence','exchange'], marks:'#b43121'},
+  splicer:{moves:['sequence','exchange','graft','overprint'], marks:'#8d4931'},
+  billposter:{moves:['graft','overprint','exchange','sequence'], marks:'#a13628'},
+  captionist:{moves:['exchange','sequence','overprint','graft'], marks:'#15595c'}
+};
+const subjects=[
+  {test:/rumou?r|source|tell|whisper/i, cast:/smug|troll|elf|ape/i, prop:/vault|shield|coin/i, reactions:['🤫','👀','🤥'], lines:['SOURCE?','TRUST ME.']},
+  {test:/meal|table|seat|regular|missing/i, cast:/crying|penguin|wojak|intern/i, prop:/vault|dollar|pump/i, reactions:['🪑','☕','🙃'], lines:['SAVED YOU','A SEAT.']},
+  {test:/repair|mend|retouch|edit|correct/i, cast:/stunt|bat |chud|glasses/i, prop:/gas pump|bridge|diamond/i, reactions:['🔧','🧲','💡'], lines:['GOOD AS','USED.']},
+  {test:/apology|broadcast|audience|sorry/i, cast:/stare|sailor|lavender|derp/i, prop:/portal|shield|stamp/i, reactions:['🎤','📺','😬'], lines:['IS THIS','THING ON?']},
+  {test:/pass|carry|notice|message/i, cast:/frog|chad|smug|goth/i, prop:/bridge|coin|stripes/i, reactions:['👉','📢','🤝'], lines:['YOUR TURN','TO CARRY IT.']}
+];
+const fallback={cast:/.*/,prop:/.*/,reactions:['💭','🙃','👀','🤔'],lines:['STILL','HERE.']};
+const papers=['#efe1c7','#d6dbce','#d4af88','#e7cba7','#e0d6c8','#d4c6cc'];
+function hash(text){let h=2166136261;for(const c of text)h=Math.imul(h^c.codePointAt(0),16777619);return h>>>0;}
+function choice(pool, seed){return pool[seed % pool.length];}
+function fresh(pool,recent){
+  const unseen=pool.filter(m=>!recent.has(m.id));
+  return unseen.length?unseen:pool;
+}
+export function readMethod(scene){
+  const urls=scene.nodes.filter(n=>n.type==='asset').map(n=>n.assetUrl);
+  if(urls.some(u=>u.includes('/stickman-')))return 'graft';
+  if(urls.some(u=>u.includes('/caption_grafts/')||u.includes('/dead-internet-office/text/')))return 'overprint';
+  if(scene.nodes.some(n=>n.category==='backgrounds'))return 'sequence';
+  return 'exchange';
+}
+export function remember(scene){
+  return {method:readMethod(scene),assets:scene.nodes.filter(n=>n.type==='asset').map(n=>n.materialAssetId)};
+}
+function subjectPick(pool, pattern, seed, alternative=false){
+  const shortlist=pool.filter(m=>pattern.test(m.name));
+  return choice(shortlist.length&&!alternative?shortlist:pool,seed);
+}
+function type(text,x,y,fontSize,fill=ink,fontFamily='Arial'){
+  return {type:'text',id:crypto.randomUUID(),text,x,y,fontSize,fill,fontFamily,rotation:0,strokeEnabled:false};
+}
+function place(item,x,y,width,height,rotation=0){
+  const w=Math.min(width,height*item.aspect);
+  return {type:'asset',id:crypto.randomUUID(),materialAssetId:item.id,assetUrl:item.url,name:item.name,
+    category:item.category,x,y,width:Math.max(1,Math.round(w)),height:Math.max(1,Math.round(w/item.aspect)),rotation};
+}
+function stroke(color,size,...points){return {id:crypto.randomUUID(),color,size,points};}
+
+export function composeScene(role,recipe={},commission=null){
+  const policy=roles[role];
+  if(!policy)throw new Error('Unknown studio resident.');
+  const seat=commission?.seats?.find(s=>s.character===role);
+  const round=commission?.fieldRound??1, serial=seat?.editionId??0;
+  const brief=commission?.prompt??'Who gets wall space?';
+  const kit=commission?.studioKit??kitForBrief(brief);
+  const {memetics,bodies,expressions,objects,balloons,effects,slips,backdrops}=cabinets[kit];
+  const frame=subjects.find(s=>s.test.test(brief))??fallback;
+  const signature=hash(role+'|'+serial);
+  const seed=hash(brief+'|'+round+'|'+signature);
+  const previous=commission?.history?.[role]??[];
+  const recent=new Set(previous.flatMap(print=>print.assets));
+  const exploring=policy.moves[(signature%4+(round-1))%4];
+  const intent=/repair|mend|edit/i.test(brief)?'graft':/sorry|apology|rumou?r|seat/i.test(brief)?'exchange':
+    /pass|history|sequence|broadcast/i.test(brief)?'sequence':'overprint';
+  // Balance what would answer the prompt, the resident's habits, and deliberate exploration.
+  // Newly posted editions have no previous prints and start from those same three signals.
+  function score(method){
+    const novelty=hash(seed+':'+method)%100/60;
+    const affinity=(3-policy.moves.indexOf(method))*.48;
+    const repetition=previous.reduce((n,print,i)=>n+(method===print.method?(i===0?8:3):0),0);
+    return (method===intent?2.0:0)+(method===exploring?1.8:0)+affinity+novelty-repetition;
+  }
+  const move=policy.moves.reduce((best,candidate)=>score(candidate)>score(best)?candidate:best);
+  const artist=seat?.name??role;
+  const stamp=serial?'TRENCH '+String(serial).padStart(4,'0')+' / '+artist.toUpperCase()+' / FIELD '+round:'FIELD '+round+' / '+artist.toUpperCase();
+  const input=recipe[role];
+  if(input&&(!Array.isArray(input)||input.length!==5||input.some(s=>typeof s!=='string'||s.length>120)))throw new Error('Provide five strings per character.');
+  const words=input?.slice(1,3)??frame.lines;
+  const nodes=[type(stamp,540,39,19,ink,'Courier New')];
+  const strokes=[stroke(ink,3,63,86,1017,86),stroke(ink,3,63,972,1017,972)];
+  const face=subjectPick(fresh(memetics,recent),frame.cast,seed,round%3===0);
+  const counter=choice(fresh([...memetics,...expressions].filter(m=>m!==face),recent),hash(seed+'reply'));
+  const officeProp=/repair|edit|erase|mend/i.test(brief)?/printer|spreadsheet|loading|broken|error/i:
+    /notice|receipt|paperwork/i.test(brief)?/badge|folder|banner|printer|login/i:/cubicle|coffee|cursor|vault/i;
+  const prop=subjectPick(fresh(objects,recent),kit==='office'?officeProp:frame.prop,hash(seed+'prop'),round%4===0);
+  const emoji=choice(frame.reactions,hash(seed+'reaction'));
+  const accent=policy.marks, tilt=seed%2===0?-8:7;
+  let caption=words[1],footer=brief;
+  if(move==='graft'){
+    // Match a head to a headless pose. Anchor it at the upper joint.
+    const body=choice(bodies,hash(seed+'body'));
+    const cx=425+(seed%105);
+    nodes.push(place(body,cx,618,370,440),place(face,cx+12,365,325,282,tilt));
+    nodes.push(place(prop,cx+225,568,198,156,-tilt),type(emoji,cx-221,350,84));
+    strokes.push(stroke(accent,6,cx-138,433,cx-62,445,cx+53,434,cx+143,440));
+    for(let i=-2;i<=2;i++)strokes.push(stroke(accent,4,cx+i*34,420,cx+i*34+8,449));
+  }else if(move==='exchange'){
+    nodes.push(place(face,310,580,445,440),place(counter,810,598,340,392));
+    nodes.push(place(choice(balloons,seed),735,323,420,210),type(emoji,726,259,83));
+    strokes.push(stroke(accent,7,100,808,416,808),stroke(accent,7,649,812,971,812));
+    caption=frame.lines.join(' ');
+  }else if(move==='sequence'){
+    const background=choice(backdrops,hash(seed+'backdrop'));
+    nodes.push(place(background,540,539,920,479));
+    // A reaction changes the outcome across a three-frame strip.
+    nodes.push(place(face,241,545,250,331),place(prop,540,534,210,246),place(counter,837,550,256,334));
+    nodes.push(type(emoji,831,325,70));
+    for(const x of [388,697])strokes.push(stroke(accent,11,x,283,x,795));
+    for(let x=102;x<1002;x+=52)strokes.push(stroke(ink,8,x,267,x+18,267));
+  }else{
+    const effect=choice(effects,hash(seed+'effect'));
+    nodes.push(place(prop,354,560,500,440,tilt),place(face,647,524,479,427,-tilt));
+    nodes.push(place(effect,551,614,490,176),place(choice(slips,hash(seed+'slip')),594,718,515,151,tilt));
+    if(seed%2===0)nodes.push(type(emoji,240,316,87));
+    for(let j=0;j<5;j++)strokes.push(stroke(accent,6,120+j*9,749+j*8,946-j*21,726+j*13));
+  }
+  nodes.push(type(words[0],540,104,95),type(caption,540,817,85,accent),type(footer,540,994,24,ink,'Courier New'));
+  return {version:1,width:1080,height:1080,background:choice(papers,seed),nodes,strokes};
+}
+
+export function operationLabel(node){
+  if(node.type==='text')return /\p{Extended_Pictographic}/u.test(node.text)?'Stamp '+node.text:'Set “'+node.text+'”';
+  if(node.assetUrl.includes('/stickman-'))return 'Pose '+node.name;
+  if(node.category==='memes')return 'Graft '+node.name;
+  if(node.category==='effects')return 'Overprint '+node.name;
+  if(node.category==='backgrounds')return 'Frame with '+node.name;
+  if(node.assetUrl.includes('/reactions/'))return 'Letter '+node.name;
+  return 'Place '+node.name;
 }

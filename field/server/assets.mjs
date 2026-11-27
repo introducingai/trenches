@@ -4,11 +4,13 @@ export const fileTypes = Object.freeze({
   mjs: 'text/javascript',
   svg: 'image/svg+xml',
   png: 'image/png',
+  webp: 'image/webp',
   jpg: 'image/jpeg',
   jpeg: 'image/jpeg'
 });
 
 export const notes = Object.freeze({
+  '/research': 'RESEARCH.md',
   '/product': 'PRODUCT.md',
   '/provenance': 'PROVENANCE.md',
   '/materials': 'MATERIALS.md'

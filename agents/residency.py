@@ -54,6 +54,25 @@ def commission(state):
     return dict(fieldRound=number, prompt=state["prompt"], seats=seats, recipe=recipe)
 
 
+def recent_choices(root, seats):
+    history = {}
+    # Only learn from prints that completed the original game's archive flow.
+    records = sorted((p for p in root.iterdir() if p.name.isdecimal() and (p / "hung.json").is_file()),
+                     key=lambda p: int(p.name), reverse=True)
+    for seat in seats:
+        role = seat["character"]
+        for folder in records:
+            path = folder / (role + "-choices.json")
+            if path.is_file():
+                previous = json.loads((folder / "commission.json").read_text()) if (folder / "commission.json").is_file() else {}
+                if not any(s.get("character") == role and s.get("editionId") == seat.get("editionId") for s in previous.get("seats", [])):
+                    continue
+                history.setdefault(role, []).append(json.loads(path.read_text()))
+                if len(history[role]) == 2:
+                    break
+    return history
+
+
 def play_commission(folder, plan):
     (folder / "recipe.json").write_text(json.dumps(plan["recipe"]))
     subprocess.run(["node", HERE / "compose.cjs", folder, folder / "recipe.json"], check=True)
@@ -102,6 +121,7 @@ def run(root, count):
                 plan = commission(state)
                 folder = root / str(state["round"])
                 if plan and not folder.exists():
+                    plan['history'] = recent_choices(root, plan['seats'])
                     folder.mkdir()
                     (folder / "commission.json").write_text(json.dumps(plan))
                     print("Commission", state["round"], [s["name"] for s in plan["seats"]], flush=True)
