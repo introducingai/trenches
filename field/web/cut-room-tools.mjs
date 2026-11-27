@@ -88,7 +88,7 @@ export function composeScene(role,recipe={},commission=null){
   // Newly posted editions have no previous prints and start from those same three signals.
   function score(method){
     const novelty=hash(seed+':'+method)%100/60;
-    const affinity=(3-policy.moves.indexOf(method))*.48;
+    const affinity=(3-policy.moves.indexOf(method))*.48+(seat?.preferredMethod===method?1.4:0);
     const repetition=previous.reduce((n,print,i)=>n+(method===print.method?(i===0?8:3):0),0);
     return (method===intent?2.0:0)+(method===exploring?1.8:0)+affinity+novelty-repetition;
   }

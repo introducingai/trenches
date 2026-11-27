@@ -223,7 +223,7 @@ export function planSvg(e){
 }
 export function metadata(e){
   return {name:'The Trenches / '+String(e.id).padStart(4,'0'),image:'data:image/svg+xml;base64,'+btoa(planSvg(e)),
-    attributes:[['Form',e.form],['Study',e.evidence.site],['Stone',e.stone],['Resident',e.resident.name],['Tool',e.resident.tool],['Studio fitting',e.module],['Fitting units',e.pieces],['Cut width',e.width],['Cut depth below datum',e.depth]].map(([trait_type,value])=>({trait_type,value})),
+    attributes:[['Form',e.form],['Study',e.evidence.site],['Stone',e.stone],['Studio fitting',e.module],['Fitting units',e.pieces],['Cut width',e.width],['Cut depth below datum',e.depth]].map(([trait_type,value])=>({trait_type,value})),
     properties:{schema:'trenches/sculpture-study/3',shapeSeed:e.shapeSeed,sourceSelection:e.sourceSelection,edition:e.id,collectionSize:4000,bends:e.bends,centerline:e.path,source:e.evidence.site,
       evidence:e.evidence,silhouette:e.silhouette,windows:e.windows,slots:e.slots,relief:e.relief,inventory:['carved slab','sediment floor','entry steps','four recessed benches','caged lamps','picture board','resident figure',e.resident.tool,e.module]}};
 }

@@ -1,7 +1,7 @@
 // Formats the bundled editorial notes. Only these trusted, checked-in files are read.
 export function readingPage(note) {
   const esc=value => value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
-  const inline=value => esc(value).replace(/\[([^\]]+)\]\((https:\/\/[^\s]+)\)(?=\s|$)/g,'<a href="$2">$1</a>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/`([^`]+)`/g,'<code>$1</code>');
+  const inline=value => esc(value).replace(/\[([^\]]+)\]\((https:\/\/[^\s]+)\)(?=[\s.,)]|$)/g,'<a href="$2">$1</a>').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\*([^*]+)\*/g,'<em>$1</em>').replace(/`([^`]+)`/g,'<code>$1</code>');
   const blocks=note.trim().split(/\r?\n\s*\r?\n/);
   const parts=blocks.map(block=>{
     if(block.startsWith('# ')) return '<h1>'+inline(block.slice(2))+'</h1>';

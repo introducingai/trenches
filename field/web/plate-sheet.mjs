@@ -6,7 +6,7 @@ for(const [family,e] of Object.entries(editions)){
   root.append(article);
   const get=s=>article.querySelector(s),seed=get('input'),status=get('small'),link=get('a'),button=get('button');
   get('h3').textContent=e.name;get('p').textContent=e.voice;seed.value=e.seed;
-  get('.commission').href='/surgery?character='+family+'&fit=native';
+  get('.commission').href='/surgery?character='+family+'&fit='+(e.fit??'native');
   let impression=null,rev=0;
   async function draw(){
     const generation=++rev;
@@ -26,7 +26,7 @@ for(const [family,e] of Object.entries(editions)){
       const response=await fetch('/api/wall');if(!response.ok)throw Error();
       const {works}=await response.json();
       for(const work of works){
-        const entry=work.entries.find(x=>x.resident===family+'-native');
+        const entry=work.entries.find(x=>x.resident===family+'-'+(e.fit??'native'));
         if(!entry)continue;
         impression={wallId:work.id,commitment:work.commitment,imageSha256:entry.imageSha256};
         button.textContent='Return to birth';await draw();return;

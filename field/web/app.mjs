@@ -316,7 +316,7 @@ function renderMap() {
   $('chamber-register').hidden = !chamber;
   $('chamber-hanging').hidden = !(chamber && current.id === 'graft');
   $('slate-key').hidden = !(chamber && hasSculpture);
-  const posting = current?.id === 'graft' ? ['vandal','Vandal','wall painter','v1'] : current?.id === 'lobo' ? ['captionist','Captionist','broadcast editor','c1'] : null;
+  const posting = current?.id === 'graft' ? ['vandal','Vandal','wall painter','v1'] : current?.id === 'console' ? ['captionist','Captionist','type editor','c2'] : null;
   const post = $('resident-post');
   post.hidden = !(posting && chamber);
   if (posting && chamber) {
@@ -483,7 +483,7 @@ function setRoute() {
   archiveMode = location.hash === '#archive';
   const wallRoute = /^#chamber-wall(?:\/(\d+))?$/.exec(location.hash);
   enterPictureWall = Boolean(wallRoute);
-  const postingRoute = /^#post-(graft|lobo)$/.exec(location.hash);
+  const postingRoute = /^#post-(graft|lobo|avo|console)$/.exec(location.hash);
   if (postingRoute) { selected=postingRoute[1]; view=sculptureFailed?'print':'sculpture'; enterPictureWall=true; sculpture?.focus(selected); }
   if (wallRoute) {
     selected = 'graft';

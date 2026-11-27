@@ -11,6 +11,7 @@ export const fileTypes = Object.freeze({
 
 export const notes = Object.freeze({
   '/research': 'RESEARCH.md',
+  '/pair-profile': 'PAIR-PROFILE.md',
   '/product': 'PRODUCT.md',
   '/provenance': 'PROVENANCE.md',
   '/materials': 'MATERIALS.md'
@@ -18,6 +19,7 @@ export const notes = Object.freeze({
 
 export const pages = Object.freeze({
   '/': '/index.html',
+  '/pairs': '/pairs.html',
   '/editions': '/editions.html',
   '/atlas': '/atlas.html',
   '/characters': '/characters.html',

@@ -1,0 +1,19 @@
+{
+  "name": "trenches-pair-rehearsal",
+  "version": "0.1.0",
+  "description": "Trenches pair catalogue and local EVM reference",
+  "scripts": {
+    "test": "node --test test/*.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "Apache-2.0",
+  "type": "module",
+  "dependencies": {
+    "@openzeppelin/contracts": "5.0.2",
+    "ethers": "6.15.0",
+    "ganache": "7.9.2",
+    "solc": "0.8.30"
+  },
+  "private": true
+}

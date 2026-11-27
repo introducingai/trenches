@@ -11,7 +11,7 @@ import {materials as officeMaterials} from './office-kit.mjs';
 const studioMaterial=new Map([...materials,...officeMaterials].map(m=>[m.id,m]));
 const carryMaterials=new Map(materials.filter(m=>m.url.startsWith('/assets/memes/') && officeMaterials.some(o=>o.url===m.url)).map(m=>[m.url.split('/').at(-1),m]));
 import {createSculpture} from './sculpture.mjs';
-import {tokenRecord} from './resident-plates.mjs';
+import {residentBirth,residentPlate,record} from './pair-profile.mjs';
 
 const $=id=>document.getElementById(id);
 const proof=globalThis.TRENCH_PROOF;
@@ -27,7 +27,7 @@ const voices=[
  ['Paste brush','Favors torn notices and overpasting. The brief can call for a different move.'],
  ['Retitle','Turns a loading screen into a delayed reply.']
 ];
-const prompts=['Give a rumor somewhere to sleep.','Broadcast an apology to the empty seats.','Repair an object so its last owner would recognize it.','Leave a place at the table for a missing regular.','Correct the official version with one small edit.','Turn a hand-me-down into a public notice.'];
+import {prompts} from './commission-briefs.mjs';
 const headlines=[['ROOM','TO LET'],['SORRY','ON AIR'],['MEND','THE MARK'],['HOLD','THIS SEAT'],['ERRATA','ENCLOSED'],['NOTICE','REISSUED']];
 for (const [index,prompt] of prompts.entries()) {
   const option=document.createElement('option');
@@ -42,20 +42,15 @@ function download(link,data,name){
   link.href='data:application/json;charset=utf-8,'+encodeURIComponent(JSON.stringify(data));
   link.download=name+'.json';
 }
-async function residentRecord(e,v){
-  const family=e.resident.name.toLowerCase();let data;
-  if(['billposter','splicer'].includes(family))data=await tokenRecord(family,e.id);
-  else {
-    const picture=await loadImage(e.resident.image);
-    const c=document.createElement('canvas');c.width=c.height=384;const g=c.getContext('2d');
-    g.drawImage(picture,0,0,384,384);g.fillStyle='#28261c';g.fillRect(0,346,384,38);
-    g.fillStyle='#f3ecd9';g.font='16px monospace';g.fillText(e.resident.name.toUpperCase()+'  /  '+String(e.id).padStart(4,'0'),15,371);
-    data={name:e.resident.name+' / '+e.id,image:c.toDataURL('image/png'),attributes:[{trait_type:'Tool',value:e.resident.tool}],properties:{renderer:'trenches/study-fit/1',seed:e.id}};
-  }
-  if(v!==version)return;
-  data.properties={...data.properties,pairedTrench:e.id,assetClass:'resident-study'};
-  download($('resident-record'),data,family+'-'+e.id);
+function residentRecord(e){
+  const plate=residentPlate(e.id),data=record(plate);
+  data.properties={...data.properties,rehearsalTrench:e.id,evidenceClass:'field rehearsal'};
+  download($('resident-record'),data,'resident-'+e.id);
 }
+const params=new URLSearchParams(location.search);
+if(/^[0-2]$/.test(params.get('brief')??''))$('brief-choice').value=params.get('brief');
+const guestId=Number(params.get('resident'));
+const guest=Number.isInteger(guestId)&&guestId>=1&&guestId<=4000?residentBirth(guestId):null;
 function carryMenu(works,liveReceipts){
   const select=$('carry-choice'),previous=select.value;
   carryOptions=new Map();
@@ -75,15 +70,16 @@ function carryMenu(works,liveReceipts){
 }
 function prepare(control=null){
   clearInterval(timer);
-  const e=current,role=e.resident.name.toLowerCase(),index=control?.index??($('brief-choice').value===''?(turn+e.id-1)%prompts.length:Number($('brief-choice').value));
+  const e=current,maker=control?.maker??guest??residentBirth(e.id),role=maker.craft.name.toLowerCase(),index=control?.index??($('brief-choice').value===''?(turn+e.id-1)%prompts.length:Number($('brief-choice').value));
   const brief=prompts[index],kit=kitForBrief(brief),site=printSite(e);
   const [a,b]=headlines[index];
   const parent=control?control.parent:carryOptions.get($('carry-choice').value)??null;
   const inherited=control?.inherited??remote?.inherited??{motif:'bowl'};
-  const round=control?.round??turn+1,decisionSeed=control?.decisionSeed??e.id;
+  const round=control?.round??turn+1,decisionSeed=control?.decisionSeed??maker.id;
   const history=control?.history??rehearsalHistory;
-  lastBench={index,round,parent,inherited,decisionSeed,history};
-  const plan={prompt:brief,fieldRound:round,decisionSeed,inherited,history:{[role]:history},seats:[{character:role,editionId:e.id,parent}]};
+  lastBench={index,round,parent,inherited,decisionSeed,history,maker};
+  $('bench-cast').textContent=maker.craft.name+' #'+maker.id+' · '+maker.habit+' · working in trench #'+e.id;
+  const plan={prompt:brief,fieldRound:round,decisionSeed,inherited,history:{[role]:history},seats:[{character:role,editionId:e.id,parent,preferredMethod:maker.preferredMethod}]};
   $('brief').textContent=brief;
   const recipe={[role]:['',a,b,'',brief]};
   scene=composeScene(role,recipe,plan);
@@ -129,6 +125,7 @@ async function paint(count){
 }
 function reflect(){
   const slot=remote?.roster?.find(s=>s.id===current.resident.slot);
+  if(guest&&guest.id!==current.id){$('post').hidden=true;$('posting').textContent='Guest rehearsal · '+guest.craft.name+' #'+guest.id;return;}
   $('post').hidden=!slot;$('post').disabled=posting;
   if(!slot){$('posting').textContent='Studio rehearsal available offline.';return;}
   const on=slot.nextActive&&slot.nextEditionId===current.id;
@@ -178,10 +175,10 @@ function open(id){
   $('chamber').textContent=['Dr. Graft','Lobo','Avózinha','Console'][(id-1)%4];
   $('name').textContent=e.resident.name;$('face').src=file(e.resident.image);$('face').alt=e.resident.name;
   [$('specialty').textContent,$('voice').textContent]=voices[(id-1)%4];
-  $('watch').textContent='Watch '+e.resident.name+' work';$('map').hidden=true;$('map').src='data:image/svg+xml;base64,'+btoa(planSvg(e));$('plan').textContent='View plan';
+  $('watch').textContent='Watch '+(guest?.craft.name??e.resident.name)+' work';$('map').hidden=true;$('map').src='data:image/svg+xml;base64,'+btoa(planSvg(e));$('plan').textContent='View plan';
   $('camera-label').textContent='Orbit view';$('enter').textContent='Visit resident';
-  const meta=metadata(e);meta.properties.pairedResident=id;download($('record'),meta,'trench-'+id);$('resident-record').removeAttribute('href');
-  residentRecord(e,v).catch(()=>{$('resident-record').textContent='Resident export unavailable';});
+  const meta=metadata(e);meta.properties.rehearsalResident=id;download($('record'),meta,'trench-'+id);$('resident-record').removeAttribute('href');
+  residentRecord(e);
   sculpture?.dispose();const canvas=document.createElement('canvas');canvas.id='relief';canvas.tabIndex=0;canvas.setAttribute('aria-label','Interactive trench relief');
   $('frame').replaceChildren(canvas);
   try{
@@ -217,4 +214,4 @@ $('mesh-download').onclick=()=>{
   const bytes=sculptureGlb(sculpture?.geometry??buildRelief(current),current),url=URL.createObjectURL(new Blob([bytes],{type:'model/gltf-binary'}));
   const a=document.createElement('a');a.download='trench-'+current.id+'.glb';a.href=url;a.click();setTimeout(()=>URL.revokeObjectURL(url),60000);
 };
-window.addEventListener('hashchange',route);route();if(!proof)setInterval(()=>{if(!document.hidden&&!posting)refresh(version);},15000);
+window.addEventListener('hashchange',route);route();if(guest&&params.get('bench')==='1')$('watch').click();if(!proof)setInterval(()=>{if(!document.hidden&&!posting)refresh(version);},15000);

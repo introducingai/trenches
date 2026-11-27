@@ -25,9 +25,9 @@ From above, the cut can be read in a single glance. Enter it and the walls inter
 
 ## Proposed mint and ownership
 
-The working edition size is **4,000 mint pairs**. Each mint would issue one trench NFT and one character NFT, up to 4,000 of each. The trench identifies a place, its attributed geometry and local history. The character identifies a resident, its role and its performance history. A shared origin-pair ID lets a collector reconstruct their first relationship after either asset moves.
+The working edition size is **4,000 mint pairs**. Each mint would issue one trench NFT and one character NFT, up to 4,000 of each. The trench identifies a place, its attributed geometry and local history. The character identifies a resident, its role and its performance history. Each asset records the collection and edition of its original partner at birth.
 
-For a first contract design, one owner must control both assets to activate a pairing, with one resident per trench and one occupied trench per resident. A transfer would clear the next activation. A round already underway would finish from its recorded cast. The new owner could pair an acquired character with another trench. Earlier authorship and scenery would stay in the historical record. The prototype models the four pairs inside a single studio. Token issuance, wallet ownership checks, transferable residencies and CSC settlement belong to a later milestone.
+The Pair Press studies a transferable trench and a permanently wallet-bound resident. A buyer can invite an existing resident. The resident holder accepts, either party can end the posting, and a transfer clears the invitation and current posting. Earlier work and credits stay with the trench. The public Pair Press offers a free draw and studio rehearsal. A local EVM reference exercises atomic issuance, guest postings, wall marks and Supply sponsorship. The public field roster still operates as a rehearsal. See the Pair Press specification from the Editions navigation.
 
 ## Acceptance run
 

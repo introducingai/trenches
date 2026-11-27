@@ -27,3 +27,9 @@ The private Worker stores one shared checkpoint and one entry per settled round 
 ## Verify
 
 Run `node --check server/index.mjs`, `npm run check`, `npm test`, and `npm run build`. The Worker and local server share the same engine and API. The field database and its human inputs are offchain. The four pilot pairs are simulated. See [the product brief](PRODUCT.md) for the mint design and playtest plan, and [the source record](PROVENANCE.md) for how to interpret the drawing.
+
+## Pair press
+
+Open `/pairs` for the two-cabinet draw, full trait census, metadata downloads and guest-resident bench. The ownership proposal and draft CSC profile are in [PAIR-PROFILE.md](PAIR-PROFILE.md). Run `node scripts/pair-census.mjs --verify` to check the counts against all 8,000 designs. Regenerate with `node scripts/pair-census.mjs` after intentional catalogue changes.
+
+The local-only Solidity reference and test-credit contract live in [evm](evm/). From that directory run `npm ci` and `npm test`. The tests use an ephemeral EVM, load real studio plates, exercise both ownership paths and reconstruct an authorized mark. Production allocation and testnet deployment remain open.
