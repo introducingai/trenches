@@ -1,5 +1,7 @@
 import { createHash } from 'node:crypto';
 import { pathToFileURL } from 'node:url';
+import { parseArgs } from 'node:util';
+import { currentCatalogueVersion } from '../../field/web/edition.mjs';
 import { residentBirth, residentPlate, supply, trenchPlate } from '../../field/web/pair-profile.mjs';
 
 function dimensionBand(value, low, high) {
@@ -10,11 +12,11 @@ function dimensionBand(value, low, high) {
 
 const indexed = attributes => Object.fromEntries(attributes.map(a=>[a.trait_type,a.value]));
 
-export function fieldBirth(id) {
-  const trench=trenchPlate(id), character=residentBirth(id), resident=residentPlate(id);
+export function fieldBirth(id, catalogueVersion=currentCatalogueVersion) {
+  const trench=trenchPlate(id,catalogueVersion), character=residentBirth(id), resident=residentPlate(id);
   const ground=indexed(trench.attributes), traits=indexed(resident.attributes), props=trench.properties;
   const source=props.sourceSelection, form=ground['Plan family'];
-  return {id, shapeSeed:props.shapeSeed, form, study:ground['Source study'], stone:ground.Stone,
+  return {id, ...(catalogueVersion===1?{}:{catalogueVersion}), shapeSeed:props.shapeSeed, form, study:ground['Source study'], stone:ground.Stone,
     fitting:ground['Studio fitting'], units:ground['Fitting units'], depth:props.cutDepth, width:props.cutWidth,
     depthBand:dimensionBand(props.cutDepth,.24,.34), widthBand:dimensionBand(props.cutWidth,.22,.27),
     cluster:source?.id, sourceUnits:source?.units, cropStart:source?.firstVertex, cropEnd:source?.lastVertex,
@@ -35,6 +37,8 @@ function frequencies(values) {
 }
 
 export function fieldCensus(rows) {
+  const catalogueVersion=rows[0]?.catalogueVersion;
+  if(rows.some(row=>row.catalogueVersion!==catalogueVersion))throw Error('A census needs one catalogue version');
   const counts = getter => frequencies(rows.map(getter));
   const characters = {};
   for (const role of new Set(rows.map(row=>row.resident.role))) {
@@ -49,7 +53,7 @@ export function fieldCensus(rows) {
     };
   }
   const crops = rows.filter(r => r.cropStart !== undefined);
-  return {editions:rows.length,form:counts(x=>x.form),study:counts(x=>x.study),
+  return {...(catalogueVersion===undefined?{}:{catalogueVersion}),editions:rows.length,form:counts(x=>x.form),study:counts(x=>x.study),
     stone:counts(x=>x.stone),fitting:counts(x=>x.fitting),fittingUnits:counts(x=>x.units),
     widthBand:counts(x=>x.widthBand),depthBand:counts(x=>x.depthBand),
     courtCluster:counts(x=>x.cluster),soundingUnitAppearances:frequencies(rows.flatMap(x=>x.sourceUnits??[])),
@@ -60,10 +64,14 @@ export function fieldCensus(rows) {
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
-  const mode = process.argv[2] ?? '--summary';
-  if (!['--summary','--records'].includes(mode)) throw Error('Choose --summary or --records');
-  const births = Array.from({length:supply},(_,i)=>fieldBirth(i+1));
-  if (mode === '--records') {
+  const {values}=parseArgs({options:{
+    summary:{type:'boolean'}, records:{type:'boolean'}, catalogue:{type:'string',default:String(currentCatalogueVersion)}
+  }});
+  if(values.summary && values.records)throw Error('Choose --summary or --records');
+  if(!['1','2'].includes(values.catalogue))throw Error('Choose catalogue 1 or 2');
+  const version=Number(values.catalogue);
+  const births = Array.from({length:supply},(_,i)=>fieldBirth(i+1,version));
+  if (values.records) {
     for (const birth of births) console.log(JSON.stringify(birth));
   } else console.log(JSON.stringify(fieldCensus(births),null,2));
 }

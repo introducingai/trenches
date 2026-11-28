@@ -30,7 +30,7 @@ export function localSponsors(db) {
     },
     open(witness,row) {
       const game=JSON.parse(row.round),attached=game.sponsorship;
-      if(!attached || game.version!==2 || game.brief!==witness.brief ||
+      if(!attached || ![2,3].includes(game.version) || game.brief!==witness.brief ||
         JSON.stringify(attached)!==JSON.stringify({...witness,pressRoundId:row.id}))
         throw Error('The commissioned round differs from the verified auction.');
       db.exec('BEGIN IMMEDIATE');

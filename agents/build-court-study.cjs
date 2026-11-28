@@ -19,12 +19,12 @@ async function freeze(svg,width) {
 }
 
 async function main() {
-  const {edition,planSvg} = await import('../field/web/edition.mjs');
+  const {archivedEdition,planSvg} = await import('../field/web/edition.mjs');
   const {originalRound} = await import('../field/web/original-game-v2.mjs');
   const {renderRecipe,renderStudyPrint} = await import('../field/web/original-press-v2.mjs');
   const rooms = [];
   for(const id of [3003,1467]){
-    const model = edition(id);
+    const model = archivedEdition(id);
     const round = originalRound({seed,brief,rule,motif,editionIds:[1,2,id,4]});
     const {recipe} = round.entries.find(entry=>entry.editionId===id);
     const visible = renderRecipe(recipe);

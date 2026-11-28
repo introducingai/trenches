@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Read the room · The Trenches</title><link rel="stylesheet" href="/universe.css"><link rel="stylesheet" href="/print-study.css"></head>
+<body><div class="universe-bar"><div class="universe-inner"><a class="universe-brand" href="/">The Trenches</a><nav class="universe-links" aria-label="The Trenches"><a href="/field">Field</a><a href="/editions">Editions</a><a href="/press">Press</a></nav></div></div>
+<main><header><h1>Read the room</h1><p>Which room made the joke work? Match three pairs of original prints to their plans, then identify the makers of four other prints.</p></header>
+<p id="progress" role="status">Reading study progress…</p><p id="archive" hidden></p>
+<section id="intro" hidden><p>Enter once if you have never seen these prints. Work alone, leave the edition records closed and allow about eight minutes. Everyone sees the same prints. When five readers finish, the anonymous choices and explanations become public. Leave names and contact details out of your answers.</p><button id="start" type="button">Begin blind study</button></section>
+<section id="trial" hidden><h2 id="trial-title" tabindex="-1"></h2><p>One resident answered the same brief in two rooms from the same family. Choose the print made in Plan A. The other print belongs to Plan B. Tap any image to see it full size.</p>
+<p id="brief" class="brief"></p><div id="plans" class="plans"></div>
+<form id="match"><fieldset><legend>Which print belongs to Plan A?</legend><div id="prints" class="prints"></div></fieldset>
+<label for="cue">Name a feature in Plan A and describe where it appears in the placement of a figure, object or words.</label><textarea id="cue" rows="3" maxlength="180"></textarea>
+<p><label><input type="checkbox" id="guessed"> I guessed. I could not identify a physical cue.</label></p><button id="next">Save and continue</button></form></section>
+<section id="maker" hidden><h2 id="maker-title" tabindex="-1">Guess the maker</h2><p>All four residents worked in the same room with the same original kit, story and halfway instruction. Choose a maker for each print. You may use a name more than once.</p><p class="brief" id="maker-brief"></p>
+<details><summary>Who are the four residents?</summary><dl><dt>Billposter</dt><dd>Works in torn notices and layers of paste.</dd><dt>Captionist</dt><dd>Changes the timing or meaning with type.</dd><dt>Splicer</dt><dd>Cuts and rejoins images.</dd><dt>Vandal</dt><dd>Interrupts an image with a painted mark.</dd></dl></details>
+<form id="makers"><div id="maker-prints" class="prints"></div><p><button id="submit">Submit anonymous answers</button></p></form></section>
+<p id="message" role="status"></p><button id="retry" type="button" hidden>Check study progress</button><section id="results" hidden></section>
+</main><script type="module" src="/recognition-study.mjs"></script></body></html>

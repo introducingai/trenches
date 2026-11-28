@@ -1,4 +1,4 @@
-import {renderRecipe} from './press-versions.mjs';
+import {renderRecipe,resultVersion} from './press-versions.mjs';
 import {edition,planSvg} from './edition.mjs';
 const el=id=>document.getElementById(id);
 const node=(tag,text)=>Object.assign(document.createElement(tag),{textContent:text});
@@ -12,11 +12,11 @@ async function act(fn){
   try{await fn();el('status').textContent='';}catch(err){el('status').textContent=err.message;}finally{busy=false;}
 }
 function button(label,fn,parent){const b=node('button',label);b.onclick=fn;parent.append(b);return b;}
-function compareRoom(entry){
+function compareRoom(entry,catalogue){
   const details=node('details','');
   details.className='press-reading';
   details.append(node('summary','Read the room and drafts'));
-  const room=edition(entry.editionId);
+  const room=edition(entry.editionId,catalogue);
   const plan=new Image();
   plan.alt=room.form+' plan for trench '+entry.editionId;
   plan.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(planSvg(room));
@@ -48,8 +48,9 @@ function show(){
     f.append(img,node('figcaption',label));
     if(result){
       const medal=record.ranking.find(r=>r.seat===e.seat);
-      const origin=node('a','Trench '+String(e.editionId).padStart(4,'0'));origin.href='/editions#edition-'+e.editionId;
-      f.append(origin,node('p',e.method+'. '+e.revision+'. '+medal.points+' points ('+medal.gold+' gold, '+medal.silver+' silver, '+medal.bronze+' bronze). '+(e.carried?'Carried':'Declined')+' the '+record.motif+'.'),compareRoom(e));
+      const catalogue=resultVersion(record.schema)>=3?2:1;
+      const origin=node('a','Trench '+String(e.editionId).padStart(4,'0'));origin.href='/editions?catalogue='+catalogue+'#edition-'+e.editionId;
+      f.append(origin,node('p',e.method+'. '+e.revision+'. '+medal.points+' points ('+medal.gold+' gold, '+medal.silver+' silver, '+medal.bronze+' bronze). '+(e.carried?'Carried':'Declined')+' the '+record.motif+'.'),compareRoom(e,catalogue));
     }else if(revision){
       const b=button(place<0?'Rank paper':(place+1)+' · Remove',()=>{if(busy)return;if(place<0)picks.push(e.seat);else picks.splice(place,1);show();},f);
       b.disabled=place<0&&picks.length===3;b.setAttribute('aria-pressed',String(place>=0));

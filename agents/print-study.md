@@ -1,8 +1,10 @@
 # Five-reader blind studies
 
-## Current release — two Sounding Courts
+See **[Production recognition study v3](recognition-study.md)** for the current protocol. This document preserves the earlier protocols and stimuli.
 
-Open `/print-study`. Enrol five independent readers who have never seen either edition or the maker stimuli. Use one browser per person. The first task compares court plans and prints from the same family. Each person sees a single condition. Readers should finish in one sitting, without consulting the public edition desk, code or other readers. Postpone discussion until collection closes. The anonymous cue will appear publicly after the fifth submission, so ask people to omit names and contact details.
+## Archived v2 — two Sounding Courts
+
+Open `/print-study/v2`. Enrol five independent readers who have never seen either edition or the maker stimuli. Use one browser per person. The first task compares court plans and prints from the same family. Each person sees a single condition. Readers should finish in one sitting, without consulting the public edition desk, code or other readers. Postpone discussion until collection closes. The anonymous cue will appear publicly after the fifth submission, so ask people to omit names and contact details.
 
 The court plans come from editions 3003 and 1467. Both are Kenan Tepe studies. One plan groups four excavated units into two neighboring pairs. The other separates F10 from three neighboring units. Plan stock is rendered in one neutral tone. The Billposter receives identical seed, brief, rule, inherited motif and other seats. Only the resident’s room changes. Each of the two selected, revised v2 original-kit recipes is frozen once. The hidden version filters the guide layers from that same recipe. Its subjects, paper, type, orientation and revision stay in place. There are two plans and four image files.
 

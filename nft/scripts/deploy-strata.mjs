@@ -23,7 +23,7 @@ async function deploy(name,args=[]){
 }
 const council=await deploy('FieldWitnesses',[members,threshold]);
 const press=await deploy('RecipePressV2');
-const pair=await deploy('StrataPair',[...deployArguments(),await press.getAddress(),await council.getAddress()]);
+const pair=await deploy(process.argv.includes('--legacy-v2')?'StrataPair':'StrataTextPair',[...deployArguments(),await press.getAddress(),await council.getAddress()]);
 const tx=await pair.openCut();
 await tx.wait();
 console.log('Free test specimen',await pair.getAddress(),'opening',tx.hash,'owner',await pair.ownerOf(1),'paired resident',await pair.resident());

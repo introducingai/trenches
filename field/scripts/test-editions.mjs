@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {createHash} from 'node:crypto';
-import {edition,metadata} from '../web/edition.mjs';
+import {edition,archivedEdition,metadata,planSvg} from '../web/edition.mjs';
 import {kenanUnits} from '../web/kenan-study.mjs';
 import {sculptureGlb} from '../web/edition-glb.mjs';
 import {buildRelief} from '../web/relief-geometry.mjs';
@@ -29,6 +29,32 @@ test('all 4000 births retain their family and resident, with distinct walks on t
   assert.equal(groups.size,4);
   assert.equal(profiles.size,4000);
   for(const id of [0,-1,4001,1.5])assert.throws(()=>edition(id));
+});
+test('the founding cabinet changes only the 56 audited seed assignments',()=>{
+  const changed=[];
+  for(let id=1;id<=4000;id++){
+    const {catalogueVersion,...current}=edition(id),old=archivedEdition(id);
+    assert.equal(catalogueVersion,2);
+    if(current.shapeSeed===old.shapeSeed){assert.deepEqual(current,old);continue;}
+    changed.push([id,current.shapeSeed]);
+    for(const key of ['id','family','resident','stone','width','depth','module','pieces','bends'])
+      assert.deepEqual(current[key],old[key]);
+    assert.notEqual(planSvg(current),planSvg(old));
+  }
+  assert.equal(changed.length,56);
+  assert.equal(createHash('sha256').update(JSON.stringify(changed)).digest('hex'),'9a9d203b86120ea3868bb3dc092f658a9a23d4803921b885624b7d1ef6fff64f');
+  const current=edition(1357),old=edition(1357,1);
+  assert.equal(metadata(current).properties.catalogueVersion,2);
+  assert.deepEqual(old,archivedEdition(1357));
+  assert.throws(()=>edition(1357,3),/catalogue version/);
+});
+test('both historical press versions replay four revised IDs against their original goldens',async()=>{
+  const first=await import('../web/original-game.mjs'),second=await import('../web/original-game-v2.mjs');
+  const options={editionIds:[1357,298,3091,416],seed:3};
+  for(const [game,hash] of [[first,'fdd568e1ae24da84d43fbd7b825624e3173e1f323bbe387a12b014166e119232'],
+    [second,'8e17cb28b62f4653ba9eee64b6598e26a6548ec902820e4d2457f2be2d73fd4f']]){
+    assert.equal(createHash('sha256').update(JSON.stringify(game.originalRound(options))).digest('hex'),hash);
+  }
 });
 test('the birth profile drives mesh, route and exported print',()=>{
   for(const id of [1,2,3,4,4000]){

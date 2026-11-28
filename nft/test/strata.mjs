@@ -3,14 +3,14 @@ import test from 'node:test';
 import {DatabaseSync} from 'node:sqlite';
 import {readFileSync} from 'node:fs';
 import {AbiCoder,BrowserProvider,ContractFactory,TypedDataEncoder,Wallet,ZeroAddress,ZeroHash,
-  keccak256,sha256,toUtf8Bytes,toUtf8String} from 'ethers';
+  id,keccak256,sha256,toUtf8Bytes,toUtf8String} from 'ethers';
 import ganache from 'ganache';
 import {compile} from '../scripts/compile.mjs';
 import {deployArguments} from '../scripts/specimen.mjs';
 import {registry,registryCode} from '../scripts/registry.mjs';
 import {prepareStrataWinner,strataTypes,creditTypes,verifiedWinnerV2,verifiedWinner} from '../scripts/settled-winner.mjs';
 import {localPress,pressRequest} from '../../field/server/press.mjs';
-import {originalBriefs,renderRecipe} from '../../field/web/press-versions.mjs';
+import {originalBriefs,originalGameRound,renderRecipe} from '../../field/web/press-versions.mjs';
 
 const encode=x=>sha256(toUtf8Bytes(x));
 const order=(a,b)=>a.toLowerCase().localeCompare(b.toLowerCase());
@@ -20,23 +20,30 @@ async function approvals(wallets,domain,types,value){
   return result.sort((a,b)=>order(a.signer,b.signer));
 }
 
-test('a v2 blind ballot becomes a replayable stratum, with distinct witnesses, maker, owner and runner',async t=>{
+test('archived v2 blind ballots remain replayable strata, with distinct witnesses, maker, owner and runner',async t=>{
   const sql=new DatabaseSync(':memory:');t.after(()=>sql.close());const db=localPress(sql);
   async function post(path,data){
     const response=await pressRequest(new Request('http://field.local/api/press/'+path,{method:'POST',body:JSON.stringify(data)}),db);
     assert.equal(response.status,path==='start'?201:200);return response.json();
   }
-  async function settle(brief){
-    for(let i=0;i<50;i++){
-      const room=await post('start',{brief});
-      const settled=await post('vote',{id:room.id,key:room.key,picks:['B','C','A']});
-      assert.equal(settled.record.schema,'trenches/press-result/2');
-      if(settled.record.winners.length===1)return settled;
-      await assert.rejects(verifiedWinnerV2(settled),/Joint/);
-    }
-    assert.fail('No unique winner across fifty rounds');
+  const a=JSON.parse(readFileSync(new URL('fixtures/field-round-v2.json',import.meta.url)));
+  assert.equal(a.receiptSha256,'0xde1e721ff05ba1911ace96672fce0b3c39663bcd3def0ee9f27486338178cfba');
+  await verifiedWinnerV2(a);
+  // Issue an old-format SQLite room using the frozen generator, then route its
+  // real guest ballot through the current API, which issues newer games today.
+  await pressRequest(new Request('http://field.local/api/press/results/'+a.record.id),db);
+  let b;
+  for(let seed=1;seed<=50;seed++){
+    const room=originalGameRound(2,{brief:originalBriefs[1],seed});
+    const id=crypto.randomUUID(),key=crypto.randomUUID();
+    sql.prepare('INSERT INTO press_games(seq,id,capability,opened,round) VALUES(?,?,?,?,?)')
+      .run(a.record.fieldRound+seed,id,encode(key),Date.now(),JSON.stringify(room));
+    const result=await post('vote',{id,key,picks:['B','C','A']});
+    assert.equal(result.record.schema,'trenches/press-result/2');
+    if(result.record.winners.length===1){b=result;break;}
+    await assert.rejects(verifiedWinnerV2(result),/Joint/);
   }
-  const a=await settle(originalBriefs[0]),b=await settle(originalBriefs[1]);
+  assert.ok(b,'one unique winner within fifty legacy rooms');
   const archivedV1=JSON.parse(readFileSync(new URL('fixtures/field-round-1.json',import.meta.url)));
   assert.throws(()=>verifiedWinner(a)); await assert.rejects(verifiedWinnerV2(archivedV1));
   const changed=structuredClone(a);
@@ -68,6 +75,7 @@ test('a v2 blind ballot becomes a replayable stratum, with distinct witnesses, m
   const press=await deploy('RecipePressV2',[]);
   const pair=await deploy('StrataPair',[...deployArguments(),await press.getAddress(),await council.getAddress()]);
   await (await pair.openCut()).wait();
+  assert.equal(await pair.supportsInterface(id('instructionsOf(uint256,uint256)').slice(0,10)),false);
   const holder=await owner.getAddress(),payer=await runner.getAddress(),newHolder=await buyer.getAddress();
   const first=await prepareStrataWinner(pair,a),{winner:w,recipe,domain}=first;
   assert.equal(w.briefHash,encode(a.record.brief));assert.equal(w.sponsorHash,ZeroHash);

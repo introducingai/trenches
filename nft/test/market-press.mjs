@@ -9,13 +9,15 @@ import ganache from 'ganache';
 import {compile} from '../scripts/compile.mjs';
 import {cuts} from '../../field/web/original-kit-v2.mjs';
 import {decodeRecipe,encodeRecipe,renderStudyPrint} from '../../field/web/original-press-v2.mjs';
-import {originalRound,originalGameRound,originalBriefs,originalRules,originalRoles,originalResult,renderRecipe} from '../../field/web/press-versions.mjs';
+import {originalGameRound,originalBriefs,originalRules,originalRoles,originalResult,renderRecipe} from '../../field/web/press-versions.mjs';
 import {edition} from '../../field/web/edition.mjs';
 
 const path=s=>fileURLToPath(new URL(s,import.meta.url));
 const hexDigest=s=>'0x'+createHash('sha256').update(s).digest('hex');
 const options=i=>({seed:i,brief:originalBriefs[i%6],rule:originalRules[Math.floor(i/6)%4],
   motif:['bowl','radio','chair','banner',null][Math.floor(i/24)%5],editionIds:[1,2,3,4].map(n=>((i*137+n*563)%1000)*4+n)});
+// Keep this v2 baseline pinned when the current public game advances.
+const originalRound=options=>originalGameRound(2,options);
 const fixture=JSON.parse(readFileSync(path('fixtures/field-round-1.json'),'utf8')).record;
 
 test('archived v1 prints and still-open old ballots replay without new rules or art',()=>{
@@ -113,6 +115,13 @@ test('deployed v2 press rebuilds all 64 blocks and twelve actual originals from 
     assert.equal(toUtf8String(await press.render(e.recipe)),renderRecipe(e.recipe));
     gas.push(Number(await press.render.estimateGas(e.recipe)));
   }
+  const previousLocal=JSON.parse(readFileSync(path('fixtures/field-round-v2.json'),'utf8')).record;
+  const third=originalGameRound(3,previousLocal);
+  for(const entry of third.entries){
+    assert.ok(entry.recipe.startsWith('0x02'));
+    assert.equal(toUtf8String(await press.render(entry.recipe)),renderRecipe(entry.recipe));
+  }
+  t.diagnostic('All four v3 same-seed revisions matched the unchanged RecipePressV2 on the local EVM');
   for(let i=1;i<=64;i+=8){
     const layers=Array.from({length:8},(_,j)=>({kind:'cut',asset:i+j,ink:j%5,flip:j%2===0,
       x:5+j*27,y:30,width:24,height:60,crop:[undefined,'left','right'][j%3]}));

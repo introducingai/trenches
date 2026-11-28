@@ -1,4 +1,4 @@
-import {edition} from './edition.mjs';
+import {archivedEdition} from './edition.mjs';
 import {printSite} from './print-room.mjs';
 import {encodeRecipe,decodeRecipe} from './original-press.mjs';
 
@@ -145,7 +145,7 @@ export function originalRound({seed=1,brief=originalBriefs[0],rule=originalRules
     [seats[i],seats[j]]=[seats[j],seats[i]];
   }
   const entries=originalRoles.map((role,i)=>{
-    const room=printSite(edition(editionIds[i]));
+    const room=printSite(archivedEdition(editionIds[i]));
     const pair=[0,1].map(lane=>candidate(role,i,room,theme,motif,salt,lane));
     const candidates=pair.map(encodeRecipe),scores=candidates.map(d=>reading(role,d,theme[1],motif));
     const selected=scores[0]===scores[1]?number(salt,role+'/tie',2):Number(scores[1]>scores[0]);

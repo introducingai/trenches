@@ -1,0 +1,57 @@
+{
+  "catalogue": {
+    "version": 2,
+    "status": "prospective founding study",
+    "trenches": 4000,
+    "residents": 4000,
+    "families": [
+      1000,
+      1000,
+      1000,
+      1000
+    ],
+    "exceptions": 84
+  },
+  "sample": {
+    "version": 1,
+    "kind": 0,
+    "id": 3,
+    "family": 2,
+    "shapeSeed": 3,
+    "stone": 2,
+    "fitting": 2,
+    "pieces": 3,
+    "bend0": 0,
+    "bend1": 2,
+    "bend2": 7,
+    "bend3": 4,
+    "widthQ": 1099,
+    "depthQ": 1540,
+    "reliefQ": 3227,
+    "sourceStart": 0,
+    "sourceCount": 0,
+    "group": 0,
+    "openings": 2,
+    "slots": 1
+  },
+  "pages": [
+    {
+      "length": 21742,
+      "sha256": "fbd6acf3706a6bb09beed6672e5a422a4f30e7f733384b08ef7ef4afa96ec2a7"
+    },
+    {
+      "length": 22007,
+      "sha256": "50ebc8ad7090248437a53e6e0d0e0f45a89ee1e515fd5e02ad88321dfaa3e233"
+    }
+  ],
+  "pageRuntime": 43751,
+  "manifestRuntime": 115,
+  "remainingForExecutableRuntime": 56134,
+  "archived": {
+    "version": 1,
+    "exceptions": 30,
+    "corpusSha256": "1d67f02e6a0b3d71b778af76490f62bd74019e77e284cf721cffb325f05bf46d"
+  },
+  "changedPlans": 56,
+  "corpusSha256": "3057d6ecaa392cc68e4794c69b88878081621effeb86198a7c274be89c0f1dc0"
+}

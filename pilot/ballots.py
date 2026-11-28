@@ -120,7 +120,7 @@ def main():
     if not 4 <= args.cohort_offset <= 3996 or args.cohort_offset % 4:
         parser.error('--cohort-offset must be a multiple of four in the range 4–3996')
     def cohort(count, offset):
-        plans = [json.dumps({'plan': commission(frame), 'motif': (frame.get('inherited') or {}).get('motif')})
+        plans = [json.dumps({'plan': dict(commission(frame), catalogueVersion=1), 'motif': (frame.get('inherited') or {}).get('motif')})
                  for frame in sample('field', count, offset=offset)]
         return [ballot(room) for room in sample('scenes', count, '\n'.join(plans))]
     rooms = cohort(2 * args.rounds, 0)

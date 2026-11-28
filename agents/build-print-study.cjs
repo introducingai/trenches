@@ -28,6 +28,7 @@ async function runPress(dir, editionId, prompt, captions, makers) {
     parent: {assetUrl: '/assets/memes/meme-trollface.png'}
   }));
   const commission = {
+    catalogueVersion: 1,
     prompt, seats, decisionSeed: 19, fieldRound: 3, studioKit: 'goblin',
     history: {}, inherited: {motif: 'chair'}
   };
@@ -46,12 +47,12 @@ async function runPress(dir, editionId, prompt, captions, makers) {
 }
 
 async function main() {
-  const {edition, planSvg} = await import('../field/web/edition.mjs');
+  const {archivedEdition, planSvg} = await import('../field/web/edition.mjs');
   const scratch = await fs.mkdtemp(path.join(os.tmpdir(), 'print-study-'));
   try {
     const rooms = [];
     for (const id of [3, 3003]) {
-      const model = edition(id);
+      const model = archivedEdition(id);
       const [result] = await runPress(path.join(scratch, 'room-' + id), id, roomBrief, ['HOLD', 'THIS SEAT'], ['Billposter']);
       rooms.push({form: model.form, plan: await saveImage(Buffer.from(planSvg(model)), 540), print: result.print});
     }

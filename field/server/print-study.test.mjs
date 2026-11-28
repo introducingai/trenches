@@ -169,3 +169,109 @@ test('the court study uses distinct neutral plans and both views of each frozen 
     assert.equal(renderStudyPrint(r.recipe,{guides:false}),renderRecipe(encodeRecipe({...page,layers})));
   }
 });
+
+test('production study serves the same three pairs, rotates order and sides, keeps both old cohorts live, and withholds all cue credit',async t=>{
+  const {recognitionMaterials:m}=await import('./recognition-materials.mjs');
+  for(const adapter of ['sqlite','d1']){
+    const db=new DatabaseSync(':memory:');t.after(()=>db.close());
+    const store=adapter==='sqlite'?localStudy(db):d1Study(memoryD1(db));
+    const v1=client(store),v2=client(store,path+'/courts'),live=client(store,path+'/rooms');
+    const old1=await v1('/start','',{}),old2=await v2('/start','',{});
+    assert.equal((await live('',old1.token)).status,401);assert.equal((await live('',old2.token)).status,401);
+    const sessions=await Promise.all(Array.from({length:5},()=>live('/start','',{})));
+    assert(sessions.every(s=>s.status===200));
+    assert.equal((await live('/start','',{})).status,409);
+    const expected=[...m.pairs.flatMap(p=>p.rooms.flatMap(r=>[r.plan,r.print])),...m.makers.map(r=>r.print)].sort();
+    const positions=m.pairs.map(()=>[0,0,0]),sides=m.pairs.map(()=>[0,0]),plans=m.pairs.map(()=>[0,0]);
+    const makerPositions=m.makers.map(()=>[0,0,0,0]);
+    for(const s of sessions){
+      const q=s.questions;
+      assert.deepEqual(q,(await live('/start',s.token,{})).questions);
+      assert.deepEqual(Object.keys(q).sort(),['makerBrief','makerPrints','midpoint','names','trials']);
+      assert.deepEqual([...q.trials.flatMap(p=>[...p.plans,...p.prints]),...q.makerPrints].sort(),expected);
+      const entries=q.trials.map((p,i)=>{
+        assert.deepEqual(Object.keys(p).sort(),['brief','plans','prints']);
+        const j=m.pairs.findIndex(pair=>pair.rooms.some(r=>r.plan===p.plans[0]));
+        const target=m.pairs[j].rooms.findIndex(r=>r.plan===p.plans[0]);
+        const choice=p.prints.indexOf(m.pairs[j].rooms[target].print);
+        assert.notEqual(choice,-1);positions[j][i]++;sides[j][choice]++;plans[j][target]++;
+        return {choice,guessed:i===1,cue:i===1?'':'The subject sits beside the bend.'};
+      });
+      assert.equal(new Set(entries.map(e=>e.choice)).size,2);
+      const guesses=q.makerPrints.map((p,i)=>{const j=m.makers.findIndex(x=>x.print===p);makerPositions[j][i]++;return m.makers[j].role;});
+      const wrong=[...entries];wrong[0]={choice:0,cue:'',guessed:false};
+      assert.equal((await live('/submit',s.token,{trials:wrong,guesses})).status,422);
+      const result=await live('/submit',s.token,{trials:entries,guesses});
+      assert.equal(result.submitted,true);if(!result.closed)assert(!('report' in result));
+    }
+    assert(positions.every(counts=>counts.every(n=>n===1||n===2)));
+    assert([...sides,...plans].every(counts=>counts.every(n=>n===2||n===3)));
+    assert(makerPositions.every(counts=>counts.every(n=>n===1||n===2)));
+    const {report}=await live();
+    assert.equal(report.choices.length,15);assert.equal(report.cueReview.length,15);assert.equal(report.guesses.length,5);
+    assert.equal(report.makerTrials,20);assert.equal(report.makerMatches,20);
+    assert.deepEqual(report.families.map(x=>x.rawMatches),[5,5,5]);
+    assert(!report.cueReview.some(c=>'match' in c||'qualified' in c));
+    assert(!('thresholdMet' in report));
+    assert(report.cueReview.filter(c=>c.guessed).every(c=>!c.cue));
+    assert.equal((await v1('/start',old1.token,{})).questions.plans.length,2);
+    assert.deepEqual((await v2('/start',old2.token,{})).questions,old2.questions);
+    assert.equal((await v1()).completed,0);assert.equal((await v2()).completed,0);
+  }
+});
+
+test('all production questions replay from the correct edition, story and recipe version',async()=>{
+  const {recognitionMaterials:m}=await import('./recognition-materials.mjs');
+  const {edition,planSvg}=await import('../web/edition.mjs');
+  const {renderRecipe}=await import('../web/original-press-v2.mjs');
+  const hash=svg=>createHash('sha256').update(svg).digest('hex');
+  const {originalRound,originalStudyEntry}=await import('../web/original-game-v3.mjs');
+  const options={seed:m.seed,rule:m.rule,motif:m.motif};
+  const files=[];
+  assert.equal(new Set(m.pairs.map(p=>p.family)).size,3);
+  for(const pair of m.pairs){
+    assert.equal(pair.rooms.length,2);
+    for(const r of pair.rooms){
+      assert.equal(edition(r.editionId,2).form,pair.family);
+      const round=originalRound({...options,brief:pair.brief,editionIds:[1,2,r.editionId,4]});
+      assert.equal(round.entries.find(e=>e.role==='billposter').recipe,r.recipe);
+      assert.equal(hash(renderRecipe(r.recipe)),r.svgHash);
+      assert.equal(hash(planSvg({...edition(r.editionId,2),color:[.66,.64,.59]})),r.planHash);
+      files.push(r.plan,r.print);
+    }
+  }
+  for(const maker of m.makers){
+    const entry=originalStudyEntry({...options,brief:m.makerBrief},{role:maker.role.toLowerCase(),roomId:m.roomId,storyIndex:m.storyIndex});
+    assert.equal(entry.recipe,maker.recipe);assert.equal(hash(renderRecipe(entry.recipe)),maker.svgHash);files.push(maker.print);
+    assert(!materials.makers.some(x=>x.print===maker.print));
+  }
+  assert.equal(new Set(files).size,16);
+  for(const path of files){
+    const bytes=await readFile(new URL('../web'+path,import.meta.url));
+    assert.equal(path,'/study-'+createHash('sha256').update(bytes).digest('hex').slice(0,20)+'.webp');
+  }
+});
+
+test('returning default-page browsers resume their earlier protocol before any new study starts',async()=>{
+  const {runInNewContext}=await import('node:vm');
+  const js=await readFile(new URL('../web/recognition-study.mjs',import.meta.url),'utf8');
+  const routes=await import('./assets.mjs');
+  assert.equal(routes.pages['/print-study'],'/recognition-study.html');
+  assert.equal(routes.pages['/print-study/v1'],'/print-study.html');assert.equal(routes.pages['/print-study/v2'],'/print-study.html');
+  for(const [key,api,target] of [
+    ['trenches/room-and-maker-1','/api/print-study','/print-study/v1'],
+    ['trenches/same-court-and-maker-2','/api/print-study/courts','/print-study/v2']
+  ]){
+    const requests=[],redirects=[];
+    const localStorage={getItem:k=>k===key?'existing-token':null};
+    const nodes=new Map();
+    function element(){return {replaceChildren(){},prepend(){}};}
+    const document={createElement:element,getElementById:id=>{if(!nodes.has(id))nodes.set(id,element());return nodes.get(id);}};
+    await runInNewContext(js,{document,window:{localStorage},location:{replace:url=>redirects.push(url)},fetch:async(url,opts)=>{
+      requests.push({url,opts});return {ok:true,json:async()=>({closed:false,submitted:false,completed:0,target:5})};
+    }});
+    assert.deepEqual(redirects,[target]);assert.equal(requests.length,1);
+    assert.equal(requests[0].url,api);assert.equal(requests[0].opts.method,'GET');
+    assert.equal(requests[0].opts.headers.authorization,'Bearer existing-token');
+  }
+});

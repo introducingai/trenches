@@ -10,6 +10,7 @@ import ganache from 'ganache';
 import solc from 'solc';
 import {BrowserProvider,ContractFactory,keccak256,TypedDataEncoder,Wallet,recoverAddress,ZeroHash} from 'ethers';
 import {supplyWitness} from '../supply-witness.mjs';
+import {supplyWeek} from '../supply-week.mjs';
 import {verifySponsoredResult} from '../sponsored-result.mjs';
 import {localSponsors} from '../../server/sponsor.mjs';
 import {originalResult} from '../../web/press-versions.mjs';
@@ -96,18 +97,19 @@ test('two actual settled auctions sponsor one played and one abandoned round, ex
   assert.ok(picks);
   const ballot={id:first.id,key:first.key,picks};
   const final=await (await post('vote',ballot)).json();
-  assert.equal(final.record.schema,'trenches/press-result/2');assert.deepEqual(final.record.sponsorship,first.sponsorship);
+  assert.equal(final.record.schema,'trenches/press-result/3');assert.deepEqual(final.record.sponsorship,first.sponsorship);
   assert.equal(final.receiptSha256,'0x'+createHash('sha256').update(JSON.stringify(final.record)).digest('hex'));
   assert.equal((await (await post('vote',ballot)).json()).receiptSha256,final.receiptSha256);
   assert.deepEqual({...await supplyWitness(provider,pins,played.transactionHash),pressRoundId:first.id},final.record.sponsorship);
   assert.deepEqual(await verifySponsoredResult(provider,pins,db,final),played);
   if(process.env.TRENCHES_NFT_WITNESS_MODULE){
-    const {verifiedWinnerV2,sponsorshipVerifier,strataTypes}=await import(pathToFileURL(process.env.TRENCHES_NFT_WITNESS_MODULE));
-    const {winner}=await verifiedWinnerV2(final,sponsorshipVerifier(provider,pins,final));
+    const {verifiedWinnerV3,sponsorshipVerifier,textWinnerTypes}=await import(pathToFileURL(process.env.TRENCHES_NFT_WITNESS_MODULE));
+    const {winner}=await verifiedWinnerV3(final,sponsorshipVerifier(provider,pins,final));
     const expectedHash='0x'+createHash('sha256').update(JSON.stringify(final.record.sponsorship)).digest('hex');
     assert.equal(winner.sponsorHash,expectedHash);assert.equal(winner.receiptHash,final.receiptSha256);
     const message={...winner,epoch:1,nonce:1,previous:ZeroHash};
-    const typedHash=w=>TypedDataEncoder.hashStruct('StrataWinner',strataTypes,w);
+    const ruleHash='0x'+createHash('sha256').update(final.record.rule).digest('hex');
+    const typedHash=w=>TypedDataEncoder.hashStruct('StrataTextWinner',textWinnerTypes,{result:w,ruleHash});
     const signer=Wallet.createRandom(),signed=signer.signingKey.sign(typedHash(message));
     assert.equal(recoverAddress(typedHash(message),signed),signer.address);
     assert.notEqual(recoverAddress(typedHash({...message,sponsorHash:ZeroHash}),signed),signer.address);
@@ -128,4 +130,16 @@ test('two actual settled auctions sponsor one played and one abandoned round, ex
   assert.equal(queue.enqueue(abandoned).pressRoundId,second.id);
   assert.equal(db.prepare('SELECT result FROM press_games WHERE id=?').get(second.id),undefined);
   assert.equal(db.prepare('SELECT COUNT(*) AS n FROM press_games WHERE result IS NOT NULL').get().n,1);
+  const cohort={firstSlot:Number(played.auctionRound),fromBlock:0,wallets:[await patron.getAddress()]};
+  const report=await supplyWeek(provider,pins,db,cohort);
+  assert.deepEqual([report.rosterWallets,report.activeRosterWallets,report.rosterBids,
+    report.slotsSettled,report.verifiedPlayed,report.openedWithoutVerifiedResult],[1,1,2,2,1,1]);
+  assert.equal(report.lastSlot-report.firstSlot+1,672);
+  assert.equal(report.biddingWindow,'open');
+  assert.equal(report.rosterWalletsBiddingOnMultipleDays,0);
+  const outside=await supplyWeek(provider,pins,db,{...cohort,wallets:[await (await provider.getSigner(2)).getAddress()]});
+  assert.deepEqual([outside.rosterBids,outside.otherBids,outside.rosterSettlements],[0,2,0]);
+  await assert.rejects(supplyWeek(provider,pins,db,{...cohort,wallets:[...cohort.wallets,...cohort.wallets]}),/Duplicate/);
+  await advance(7*86400);await advance(1);
+  assert.equal((await supplyWeek(provider,pins,db,cohort)).biddingWindow,'closed');
 });

@@ -100,7 +100,7 @@ test('the Billposter rumor uses an echo behind the corner and a second witness a
 test('256 revised prints clear every caption and printed slip in both drafts and the submission',async()=>{
   const {chooseRevision}=await import('../web/cut-room-tools.mjs');
   const {inkBounds,printedSlip}=await import('../web/print-legibility.mjs');
-  const {edition}=await import('../web/edition.mjs');
+  const {edition,archivedEdition}=await import('../web/edition.mjs');
   const rules={
     goblin:['Use at least one face organ.','Use exactly two chain organs.','Invert one object.','Add a censor bar.',
       'Make the image look like a medical warning.','Add one caption graft.','Flip one face horizontally.','Make the chart the villain.'],
@@ -189,13 +189,14 @@ test('the House printer gets two distinct arrangements on its open sheet',()=>{
 
 test('native stage follows the edition trace, measured court openings and slot endpoints',async()=>{
   const {printSite,siteInk,courtPanels}=await import('../web/print-room.mjs');
-  const {edition}=await import('../web/edition.mjs');
+  const {edition,archivedEdition}=await import('../web/edition.mjs');
   const {createHash}=await import('node:crypto');
   const digest=createHash('sha256');
   for(let i=1;i<=4000;i++){
     const e=edition(i);
-    const {kind,label,split,reverse,tilt,geometry}=printSite(e);
-    digest.update(JSON.stringify([i,kind,label,split,reverse,tilt])+'\n');
+    const {geometry}=printSite(e);
+    const archived=printSite(archivedEdition(i));
+    digest.update(JSON.stringify([i,archived.kind,archived.label,archived.split,archived.reverse,archived.tilt])+'\n');
     assert.deepEqual(geometry.route[0],[.5+e.path[0].x*.137,.5+e.path[0].z*.137]);
     assert.equal(geometry.openings.length,e.windows.length);
     assert.equal(geometry.slots.length,e.slots.length);

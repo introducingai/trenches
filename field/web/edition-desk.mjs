@@ -48,6 +48,7 @@ function residentRecord(e){
   download($('resident-record'),data,'resident-'+e.id);
 }
 const params=new URLSearchParams(location.search);
+const catalogueVersion=params.get('catalogue')==='1'?1:2;
 if(/^[0-2]$/.test(params.get('brief')??''))$('brief-choice').value=params.get('brief');
 const guestId=Number(params.get('resident'));
 const guest=Number.isInteger(guestId)&&guestId>=1&&guestId<=4000?residentBirth(guestId):null;
@@ -91,7 +92,7 @@ function prepare(control=null){
     button.setAttribute('aria-expanded',String(cover.hidden));
     button.textContent=cover.hidden?'Fold the print':'Turn the corner';
   };
-  const plan={stageRumor,prompt:brief,fieldRound:round,decisionSeed,inherited,history:{[role]:history},seats:[{character:role,editionId:e.id,parent,preferredMethod:maker.preferredMethod}]};
+  const plan={catalogueVersion,stageRumor,prompt:brief,fieldRound:round,decisionSeed,inherited,history:{[role]:history},seats:[{character:role,editionId:e.id,parent,preferredMethod:maker.preferredMethod}]};
   $('brief').textContent=brief;
   const recipe={[role]:[a,b]};
   scene=composeScene(role,recipe,plan);
@@ -135,6 +136,9 @@ async function paint(count){
   Array.from($('layers').children).forEach((li,i)=>{li.classList.toggle('current',i===count-1);li.style.opacity=i<count?'1':'.5';});
 }
 function reflect(){
+  if(catalogueVersion===1){
+    $('post').hidden=true;$('posting').textContent='Archived catalogue 1 · studio rehearsal';return;
+  }
   const slot=remote?.roster?.find(s=>s.id===current.resident.slot);
   if(guest&&guest.id!==current.id){$('post').hidden=true;$('posting').textContent='Guest rehearsal · '+guest.craft.name+' #'+guest.id;return;}
   $('post').hidden=!slot;$('post').disabled=posting;
@@ -180,9 +184,9 @@ async function refresh(v){
   }catch{if(v===version){remote=null;reflect();showWorks([]);}}
 }
 function open(id){
-  const e=edition(id),v=++version;const held=comparison;comparison=null;current=e;$('works').textContent='Reading this edition’s archive…';turn=0;rehearsalHistory=[];clearInterval(timer);remote=null;reflect();
+  const e=edition(id,catalogueVersion),v=++version;const held=comparison;comparison=null;current=e;$('works').textContent='Reading this edition’s archive…';turn=0;rehearsalHistory=[];clearInterval(timer);remote=null;reflect();
   $('serial').textContent=String(id).padStart(4,'0');$('number').value=id;
-  $('stone').textContent=e.stone+' / Cast relief';$('module').textContent=e.module+' · '+e.pieces+' units';$('material').textContent=e.stone;$('tool').textContent=e.resident.tool;
+  $('stone').textContent=e.stone+(catalogueVersion===1?' / Archived catalogue 1':' / Founding study 2');$('module').textContent=e.module+' · '+e.pieces+' units';$('material').textContent=e.stone;$('tool').textContent=e.resident.tool;
   $('chamber').textContent=['Dr. Graft','Lobo','Avózinha','Console'][(id-1)%4];
   $('name').textContent=e.resident.name;$('face').src=file(e.resident.image);$('face').alt=e.resident.name;
   [$('specialty').textContent,$('voice').textContent]=voices[(id-1)%4];

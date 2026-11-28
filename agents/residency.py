@@ -46,7 +46,7 @@ def commission(state):
         if seat["slot"] is None:
             headline = ("PROOF", "COPY")
         recipe[key] = list(headline)
-    return dict(fieldRound=number, prompt=state["prompt"], seats=seats, recipe=recipe, inherited=state.get("inherited"))
+    return dict(catalogueVersion=2, fieldRound=number, prompt=state["prompt"], seats=seats, recipe=recipe, inherited=state.get("inherited"))
 
 
 def recent_choices(root, seats):

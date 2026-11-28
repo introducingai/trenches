@@ -69,10 +69,14 @@ export async function buildAtlas(web) {
     marks.forEach((mark,i)=>records.push(makeRecord(4,familyIndex*32+i+1,mark.d)));
   }
   let edition=await moduleText('edition.mjs');
-  const declaration=/const alternateShapeSeeds=new Map\((\[[\s\S]*?\])\);/;
-  const match=edition.match(declaration);if(!match)throw Error('edition overrides changed');
-  const overrides=JSON.parse(match[1]);records.push(makeRecord(5,0,Buffer.concat(overrides.flatMap(([id,seed])=>[u16(id),u16(seed)]))));
-  edition=edition.replace(declaration,"import {alternateShapeSeeds} from './overrides.mjs';");
+  for(const [key,name] of ['alternateShapeSeeds','foundingShapeSeeds'].entries()){
+    const declaration=new RegExp('const '+name+'=new Map\\((\\[[\\s\\S]*?\\])\\);');
+    const match=edition.match(declaration);
+    if(!match)throw Error('Missing catalogue seed table '+name);
+    const overrides=JSON.parse(match[1]);
+    records.push(makeRecord(5,key,Buffer.concat(overrides.flatMap(([id,seed])=>[u16(id),u16(seed)]))));
+    edition=edition.replace(declaration,"import {"+name+"} from './overrides.mjs';");
+  }
   // Executable offchain expression references are inside the measured envelope.
   records.push(makeRecord(6,0,edition),makeRecord(6,1,await moduleText('resident-plates.mjs')),
     makeRecord(6,2,await readFile(new URL('./press-codec.mjs',import.meta.url))),
@@ -87,7 +91,12 @@ export async function resolveReference(pages) {
   const meta=JSON.parse(get(2,1)),units={},data=get(2,0),groups=get(2,2);let position=0;
   meta.labels.forEach((key,i)=>{const p=6*i;units[key]={x:data.readUInt16BE(p)/500,z:data.readUInt16BE(p+2)/500,sizeM:[data[p+4],data[p+5]]};});
   const kenanGroups=meta.groups.map(g=>{const count=groups[position++];const keys=Array.from(groups.subarray(position,position+count),n=>meta.labels[n]);position+=count;return {...g,units:keys};});
-  const alts=get(5,0),overrides=[];for(let i=0;i<alts.length;i+=4)overrides.push([alts.readUInt16BE(i),alts.readUInt16BE(i+2)]);
+  const editionSource=get(6,0).toString();
+  function overrides(key){
+    const data=get(5,key),pairs=[];
+    for(let i=0;i<data.length;i+=4)pairs.push([data.readUInt16BE(i),data.readUInt16BE(i+2)]);
+    return JSON.stringify(pairs);
+  }
   const studies=[0,3].map(i=>{
     const m=JSON.parse(get(3,i));
     return {id:m.id,fit:m.fit,record:{birthRecipeSha256:m.hash,rig:{outline:get(4,i*32).toString()},
@@ -95,7 +104,8 @@ export async function resolveReference(pages) {
   });
   const moduleSources={
     'source.mjs':'export const sourceTrace='+JSON.stringify(src),
-    'overrides.mjs':'export const alternateShapeSeeds=new Map('+JSON.stringify(overrides)+')',
+    'overrides.mjs':'export const alternateShapeSeeds=new Map('+overrides(0)+')'+
+      (editionSource.includes('{foundingShapeSeeds}')?',foundingShapeSeeds=new Map('+overrides(1)+')':''),
     'kenan-study.mjs':'export const kenanSource='+JSON.stringify(meta.source)+',kenanGroups='+JSON.stringify(kenanGroups)+',kenanUnits='+JSON.stringify(units),
     'characters-studies.mjs':'export const studies='+JSON.stringify(studies)
   };
@@ -106,6 +116,6 @@ export async function resolveReference(pages) {
   }
   // Only run source records built from the trusted repository. Verify immutable
   // package hashes against the birth before executing a user-supplied carrier.
-  const [trench,resident]=await Promise.all([import(moduleURL(bind(get(6,0).toString()))),import(moduleURL(bind(get(6,1).toString())))]);
+  const [trench,resident]=await Promise.all([import(moduleURL(bind(editionSource))),import(moduleURL(bind(get(6,1).toString())))]);
   return {trench,resident};
 }

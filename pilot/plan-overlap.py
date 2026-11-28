@@ -25,17 +25,17 @@ class Plan:
     area: int
 
 
-def read_plans(candidates=None):
+def read_plans(candidates=None, version=2):
     program = """import {edition,candidateEdition,planSvg} from './web/edition.mjs';
       import {readFileSync} from 'node:fs';
-      const selected=JSON.parse(readFileSync(0,'utf8'));
+      const {selected,version}=JSON.parse(readFileSync(0,'utf8'));
       const ids=selected??Array.from({length:4000},(_,i)=>[i+1]);
       for(const [id,seed] of ids){
-        const e=seed===undefined?edition(id):candidateEdition(id,seed);
+        const e=seed===undefined?edition(id,version):candidateEdition(id,seed);
         console.log(JSON.stringify({id,seed:e.shapeSeed,family:e.form,svg:planSvg(e)}));
       }"""
     result = subprocess.run(["node", "--input-type=module", "-e", program], cwd=FIELD,
-                            input=json.dumps(candidates), check=True, capture_output=True, text=True)
+                            input=json.dumps({"selected":candidates,"version":version}), check=True, capture_output=True, text=True)
     for line in result.stdout.splitlines():
         record = json.loads(line)
         ink = re.sub(r'rgb\([^)]*\)', '#ffffff', record["svg"]).replace('#e3d8bf', '#ffffff').replace('#b9a992', '#382f29')
@@ -63,18 +63,28 @@ def audit(families):
     for name, group in families.items():
         aligned = [0.] * len(group)
         mirrored = [0.] * len(group)
+        aligned_pairs=0
+        top_base, top_score = (-1., None), (-1., None)
         for i,a in enumerate(group):
             for j in range(i):
                 b=group[j]
                 base, score, transform = compare(a,b)
                 aligned[i],aligned[j]=max(aligned[i],base),max(aligned[j],base)
                 mirrored[i],mirrored[j]=max(mirrored[i],score),max(mirrored[j],score)
+                if base>THRESHOLD:aligned_pairs+=1
+                if base>top_base[0]:
+                    top_base=(base,[b.id,a.id])
+                if score>top_score[0]:
+                    top_score=(score,([b.id,a.id],TRANSFORMS[transform]))
                 if score>THRESHOLD:
                     pairs.append({'editions':[b.id,a.id], 'family':name,'transform':TRANSFORMS[transform],
                                   'iou':round(score,6),'alignedIoU':round(base,6)})
         stats[name] = {}
         for label,values in [('aligned',aligned),('mirrorAware',mirrored)]:
             stats[name][label]={'above':sum(n>THRESHOLD for n in values),'median':round(statistics.median(values),6),'maximum':round(max(values),6)}
+        stats[name]['aligned']['pairsAbove']=aligned_pairs
+        stats[name]['aligned']['nearestPair']=top_base[1]
+        stats[name]['mirrorAware']['nearestPair'],stats[name]['mirrorAware']['transform']=top_score[1]
         print(name, json.dumps(stats[name]), flush=True)
     return pairs,stats
 
@@ -128,13 +138,18 @@ if __name__=='__main__':
     args=argparse.ArgumentParser(description=__doc__)
     args.add_argument('--report',type=Path,help='write the full list of same-family pairs above the threshold')
     args.add_argument('--candidates',action='store_true',help='audit proposed seeds in memory, preserving the frozen catalogue')
-    args.add_argument('--strict',action='store_true',help='exit nonzero when any frozen plan has a mirror-aware twin over the threshold')
+    args.add_argument('--strict',action='store_true',help='exit nonzero when any selected plan has a mirror-aware twin over the threshold')
+    args.add_argument('--catalogue',type=int,choices=[1,2],default=2,help='1 for the archived cabinet or 2 for the current founding candidate (default)')
     options=args.parse_args()
     families=defaultdict(list)
-    for item in read_plans():families[item.family].append(item)
+    for item in read_plans(version=options.catalogue):families[item.family].append(item)
     pairs,stats=audit(families)
-    report={'schema':'trenches/plan-audit/2','catalogue':'v1','raster':[240,170],'threshold':THRESHOLD,
+    report={'schema':'trenches/plan-audit/2','catalogue':'v'+str(options.catalogue),'raster':[240,170],'threshold':THRESHOLD,
             'transforms':TRANSFORMS,'families':stats,'pairs':pairs}
+    report['comparisons']=sum(len(group)*(len(group)-1)//2 for group in families.values())
+    report['countsAbove']={'alignedPairs':sum(s['aligned']['pairsAbove'] for s in stats.values()),
+                           'mirrorAwarePairs':len(pairs),
+                           'mirrorAwareEditions':sum(s['mirrorAware']['above'] for s in stats.values())}
     if options.candidates:
         report['candidates']=replacements(families,pairs)
         print('Proposed catalogue, in memory only',flush=True)

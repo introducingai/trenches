@@ -1,18 +1,30 @@
 import * as first from './original-game.mjs';
 import * as second from './original-game-v2.mjs';
+import * as third from './original-game-v3.mjs';
 import {renderRecipe as printFirst} from './original-press.mjs';
 import {renderRecipe as printSecond} from './original-press-v2.mjs';
-export const {originalRound,originalBriefs,originalRoles,originalRules}=second;
+export const {originalRound,originalBriefs,originalRoles,originalRules}=third;
 function game(version){
   if(version===1 || version===undefined)return first;
   if(version===2)return second;
+  if(version===3)return third;
   throw Error('Unknown original press round version');
 }
 export const originalGameRound=(version,options)=>game(version).originalRound(options);
+const resultSchemas = new Map([
+  ['trenches/press-result/1', 1],
+  ['trenches/press-result/2', 2],
+  ['trenches/press-result/3', 3]
+]);
+export function resultVersion(schema){
+  const version=resultSchemas.get(schema);
+  if(!version)throw Error('Unknown press result schema');
+  return version;
+}
 export function originalResult(round,picks){
-  const schema=round.schema;
-  const stored=schema===undefined?undefined:schema==='trenches/press-result/1'?1:schema==='trenches/press-result/2'?2:0;
-  if(stored===0 || (stored!==undefined && round.version!==undefined && round.version!==stored))throw Error('Unknown or inconsistent press result schema');
+  const stored=round.schema===undefined ? undefined : resultVersion(round.schema);
+  if(stored!==undefined && round.version!==undefined && round.version!==stored)
+    throw Error('Inconsistent press result schema');
   return game(round.version??stored).originalResult(round,picks);
 }
 export function renderRecipe(hex){

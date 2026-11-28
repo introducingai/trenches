@@ -1,4 +1,5 @@
 {
+  "catalogueVersion": 2,
   "editions": 4000,
   "form": {
     "Evaluation comb": 1000,
@@ -42,30 +43,30 @@
     "Upper": 1239
   },
   "courtCluster": {
-    "area-c": 243,
-    "area-f": 252,
-    "mound-transect": 269,
-    "western-sounding": 236
+    "area-c": 242,
+    "area-f": 254,
+    "mound-transect": 266,
+    "western-sounding": 238
   },
   "soundingUnitAppearances": {
-    "C1": 512,
-    "C2": 243,
-    "C3": 512,
-    "C4": 243,
-    "D4": 269,
-    "D5": 269,
-    "F1": 252,
-    "F10": 236,
-    "F2": 488,
-    "F4": 252,
-    "F7": 488,
-    "F8": 488
+    "C1": 508,
+    "C2": 242,
+    "C3": 508,
+    "C4": 242,
+    "D4": 266,
+    "D5": 266,
+    "F1": 254,
+    "F10": 238,
+    "F2": 492,
+    "F4": 254,
+    "F7": 492,
+    "F8": 492
   },
   "enclosureWindows": {
-    "0": 240,
-    "1": 263,
-    "2": 258,
-    "3": 239
+    "0": 233,
+    "1": 255,
+    "2": 264,
+    "3": 248
   },
   "combSlots": {
     "3": 205,
@@ -74,8 +75,8 @@
     "6": 200,
     "7": 208
   },
-  "distinctTraverseCrops": 845,
-  "alternateShapeSeeds": 30,
+  "distinctTraverseCrops": 846,
+  "alternateShapeSeeds": 84,
   "sameIdBenchPairing": {
     "Evaluation comb / Billposter": 248,
     "Evaluation comb / Captionist": 248,

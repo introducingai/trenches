@@ -1,0 +1,112 @@
+{
+  "schema": "trenches/plan-audit/2",
+  "catalogue": "v2",
+  "raster": [
+    240,
+    170
+  ],
+  "threshold": 0.8,
+  "transforms": [
+    "aligned",
+    "left-right",
+    "top-bottom",
+    "half-turn"
+  ],
+  "families": {
+    "Sounding court": {
+      "aligned": {
+        "above": 0,
+        "median": 0.62196,
+        "maximum": 0.795142,
+        "pairsAbove": 0,
+        "nearestPair": [
+          1556,
+          2408
+        ]
+      },
+      "mirrorAware": {
+        "above": 0,
+        "median": 0.678777,
+        "maximum": 0.79588,
+        "nearestPair": [
+          750,
+          3147
+        ],
+        "transform": "left-right"
+      }
+    },
+    "Evaluation comb": {
+      "aligned": {
+        "above": 0,
+        "median": 0.52771,
+        "maximum": 0.694048,
+        "pairsAbove": 0,
+        "nearestPair": [
+          396,
+          3844
+        ]
+      },
+      "mirrorAware": {
+        "above": 0,
+        "median": 0.571848,
+        "maximum": 0.729024,
+        "nearestPair": [
+          1893,
+          2224
+        ],
+        "transform": "half-turn"
+      }
+    },
+    "Returned enclosure": {
+      "aligned": {
+        "above": 0,
+        "median": 0.702321,
+        "maximum": 0.794872,
+        "pairsAbove": 0,
+        "nearestPair": [
+          562,
+          1174
+        ]
+      },
+      "mirrorAware": {
+        "above": 0,
+        "median": 0.741994,
+        "maximum": 0.799398,
+        "nearestPair": [
+          1762,
+          1774
+        ],
+        "transform": "top-bottom"
+      }
+    },
+    "Folded traverse": {
+      "aligned": {
+        "above": 0,
+        "median": 0.555085,
+        "maximum": 0.789609,
+        "pairsAbove": 0,
+        "nearestPair": [
+          2797,
+          3810
+        ]
+      },
+      "mirrorAware": {
+        "above": 0,
+        "median": 0.64018,
+        "maximum": 0.79875,
+        "nearestPair": [
+          1957,
+          2005
+        ],
+        "transform": "half-turn"
+      }
+    }
+  },
+  "pairs": [],
+  "comparisons": 1998000,
+  "countsAbove": {
+    "alignedPairs": 0,
+    "mirrorAwarePairs": 0,
+    "mirrorAwareEditions": 0
+  }
+}

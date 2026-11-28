@@ -40,3 +40,15 @@ node evm/import-supply.mjs verify DEPLOYMENT.json RESULT.json
 ```
 
 Verification re-reads the chain, proves which stored game consumed the auction, checks the complete field receipt SHA-256, regenerates the four prints, and replays the vote. A queued auction or an opened, abandoned ballot has no played result. This release has no hosted importer. To run the two-auction integration fixture and the existing pair and auction suite, run `npm test` inside `evm/`.
+
+## Observe one free-credit week
+
+The seven-day report reads the same auction contract and the same field database. An operator and independently recruited readers need access to a privately operated test chain and its field. Give each person a separate study wallet with test gas. Keep the operator and all automated QA outside the participant roster. Obtain consent to count the wallet and keep the identities and roster private. The established public press has no auction importer.
+
+Before bidding starts, freeze a cohort JSON file containing the integer `firstSlot`, `fromBlock` (the deployment block), and `wallets` (one distinct address per participant). The cohort spans 672 consecutive 15-minute slots. With the field using its ordinary verified import/settle workflow, run the following from the field directory.
+
+```sh
+node evm/supply-week.mjs DEPLOYMENT.json COHORT.json
+```
+
+The read-only report gives bidding activity, wallets returning on another study day, settlements, queued and abandoned/open games, and played games whose receipt and artwork independently verify. It includes separately counted outside bids and prints aggregate counts without wallet addresses. The confirmed block and hash pin the chain observations. Field completion comes from the operator’s database at reporting time. A late settlement or late ballot can update the delivery count after the bidding window closes. Preserve the dated output and frozen roster. Free credit measures a willingness to participate under these terms. Any proposal about a paid token needs separate evidence.

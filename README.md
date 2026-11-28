@@ -12,4 +12,6 @@ For the private Linux MVP, follow [the self-hosted pilot guide](pilot/README.md)
 
 The [paired NFT proof](nft/README.md) follows a trench-bound resident across a transfer and two signed prints. Compare it with the [wallet-bound Pair Press study](field/PAIR-PROFILE.md) and inspect the [two-cabinet trait sheet](nft/traits/README.md).
 
-The [working bible](docs/TRENCHES-BIBLE-v0.2.md) collects the source record, press and protocol evidence, human-study gates, and economic decisions for review. Genesis development follows the trench-bound CSC profile in [nft/](nft/). The wallet-bound catalogue and Supply studies under [field/evm/](field/evm/) remain comparative experiments.
+The [working bible](docs/TRENCHES-BIBLE-v0.3.md) collects the source record, press and protocol evidence, human-study gates, and economic decisions for review. Genesis development follows the trench-bound CSC profile in [nft/](nft/). The wallet-bound catalogue and Supply studies under [field/evm/](field/evm/) remain comparative experiments.
+
+The [family voting audit](pilot/press-jury-protocol.md) compares resident wins per appearance across all four plan families. The [reader protocol](agents/recognition-study.md) and [readable onchain instructions](nft/STRATA-TEXT.md) cover the human and collector checks.

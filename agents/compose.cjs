@@ -10,7 +10,7 @@ const recipe=process.argv[3]?JSON.parse(fs.readFileSync(process.argv[3],'utf8'))
 async function render(key){
  const {composeScene,remember,chooseRevision,kitForBrief}=await import('../field/web/cut-room-tools.mjs');
  const source=path.join(out,'commission.json');
- const commission=fs.existsSync(source)?JSON.parse(fs.readFileSync(source,'utf8')):null;
+ const commission=fs.existsSync(source)?{catalogueVersion:1,...JSON.parse(fs.readFileSync(source,'utf8'))}:null;
  const revision=process.argv[4]==='--revise';
  const draftFile=path.join(out,key+'-draft.json');
  let scene,decision;

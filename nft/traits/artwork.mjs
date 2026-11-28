@@ -5,10 +5,10 @@ import { composePlate } from '../../field/web/resident-plates.mjs';
 // Recreate the fixed November 27 bench specimen, including its original attribute
 // order. The independent Pair Press catalogue uses residentBirth(3).seed instead.
 export function pilotArtwork() {
-  const trench = edition(3);
+  const trench = edition(3,1);
   const resident = composePlate('billposter', 3);
   return {
-    plan: trenchPlate(3).svg,
+    plan: trenchPlate(3,1).svg,
     resident: resident.svg,
     trenchAttributes: [
       ['Form',trench.form], ['Study',trench.evidence.site], ['Stone',trench.stone],

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict';
 import { createHash } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import test from 'node:test';
+import { currentCatalogueVersion } from '../../field/web/edition.mjs';
 import { residentBirth, residentPlate, trenchPlate } from '../../field/web/pair-profile.mjs';
 import { census } from '../../field/web/pair-census.mjs';
 import { pilotArtwork } from './artwork.mjs';
@@ -17,14 +18,21 @@ test('the proof keeps the four v11 specimen inputs byte-for-byte',()=>{
     '9a2c0c2c4778219e6aee5ceda9eb4af01cfebac75c1e72feac7a9da31b26c372',
     'b18ca075cb47d9af822e02f23afbb10e73dcf6d0823139144c4b1c36ad26385f',
   ]);
-  assert.equal(art.plan,trenchPlate(3).svg);
+  assert.equal(art.plan,trenchPlate(3,1).svg);
+  assert.equal(art.plan,trenchPlate(3,currentCatalogueVersion).svg);
   assert.notEqual(art.resident,residentPlate(3).svg);
 });
 
 test('the extended census reproduces the four real plate families and the published totals',()=>{
+  const oldRows=Array.from({length:4000},(_,i)=>fieldBirth(i+1,1));
+  const old=fieldCensus(oldRows);
+  assert.deepEqual(old,JSON.parse(readFileSync(new URL('./field-census-v1.json',import.meta.url),'utf8')));
+  assert.equal(old.alternateShapeSeeds,30);assert.equal(old.distinctTraverseCrops,845);
   const rows=Array.from({length:4000},(_,i)=>fieldBirth(i+1));
+  assert.throws(()=>fieldCensus([oldRows[0],rows[1]]),/catalogue version/);
   const report=fieldCensus(rows);
   assert.deepEqual(report,JSON.parse(readFileSync(new URL('./field-census.json',import.meta.url),'utf8')));
+  assert.equal(report.catalogueVersion,currentCatalogueVersion);assert.equal(report.alternateShapeSeeds,84);assert.equal(report.distinctTraverseCrops,846);
   assert.deepEqual(report.form,census.trench['Plan family']);
   for(const [role,counts] of Object.entries(report.characters)) {
     assert.equal(counts.count,census.resident.Role[role]);

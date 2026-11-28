@@ -52,6 +52,24 @@ const alternateShapeSeeds=new Map([
   [3710,7806], [3734,7830], [3763,7859], [3890,7986], [3967,8063]
 ]);
 
+// Adopted from the exhaustive reflected-footprint audit for the prospective
+// founding cabinet. Two entries replace an earlier v1 override.
+const foundingShapeSeeds=new Map([
+  [298,4084], [416,11487], [524,10811], [958,9929], [960,11751],
+  [1307,5910], [1348,6112], [1357,14311], [1505,12926], [1518,12386],
+  [1522,16030], [1561,14410], [1666,11001], [1726,4777], [1775,11236],
+  [2007,12077], [2144,13054], [2228,15280], [2273,6743], [2447,4278],
+  [2455,11566], [2530,5593], [2547,8697], [2551,12341], [2585,7197],
+  [2587,7988], [2789,6265], [2801,4814], [2902,10144], [2928,9064],
+  [3024,9839], [3091,8961], [3103,7510], [3127,4608], [3139,15540],
+  [3146,9534], [3199,10347], [3206,14662], [3230,12791], [3305,6818],
+  [3392,10746], [3415,6933], [3420,11488], [3474,11150], [3480,4233],
+  [3487,10610], [3631,6612], [3653,13240], [3658,5412], [3679,12160],
+  [3715,8838], [3737,15466], [3783,7840], [3816,14168], [3823,7131],
+  [3850,6962]
+]);
+export const currentCatalogueVersion=2;
+
 function stream(id, salt) {
   let state = (id ^ salt) >>> 0;
   return () => {
@@ -190,17 +208,22 @@ function evaluation(random) {
   return {route,silhouette:slab(3.12,2.17,.29+random()*.43),slots,windows:[],relief:.55+random()*.32};
 }
 
-export function edition(id){
+export function edition(id,catalogueVersion=currentCatalogueVersion){
   if(!Number.isInteger(id)||id<1||id>4000)throw RangeError('Choose an edition from 1 to 4000.');
-  return generateEdition(id,alternateShapeSeeds.get(id)??id);
+  const oldSeed=alternateShapeSeeds.get(id)??id;
+  if(catalogueVersion===1)return generateEdition(id,oldSeed);
+  if(catalogueVersion!==2)throw RangeError('Unknown edition catalogue version.');
+  return {...generateEdition(id,foundingShapeSeeds.get(id)??oldSeed),catalogueVersion:2};
 }
 
-// Audit-only preview of a proposed shape. All catalogue reads, exports, press
-// DNA and historical records continue through edition(id) and its frozen seeds.
+// Historic press v1/v2 and frozen studies bind the 30-override catalogue.
+export function archivedEdition(id){return edition(id,1);}
+
+// Audit a shape before assigning it to a catalogue.
 export function candidateEdition(id,shapeSeed){
   if(!Number.isInteger(id)||id<1||id>4000||!Number.isInteger(shapeSeed)||shapeSeed<1||shapeSeed>16383)
     throw RangeError('Invalid candidate edition or shape seed.');
-  return generateEdition(id,shapeSeed);
+  return {...generateEdition(id,shapeSeed),catalogueVersion:null};
 }
 
 function generateEdition(id,shapeSeed){
@@ -235,6 +258,6 @@ export function planSvg(e){
 export function metadata(e){
   return {name:'The Trenches / '+String(e.id).padStart(4,'0'),image:'data:image/svg+xml;base64,'+btoa(planSvg(e)),
     attributes:[['Form',e.form],['Study',e.evidence.site],['Stone',e.stone],['Studio fitting',e.module],['Fitting units',e.pieces],['Cut width',e.width],['Cut depth below datum',e.depth]].map(([trait_type,value])=>({trait_type,value})),
-    properties:{schema:'trenches/sculpture-study/3',shapeSeed:e.shapeSeed,sourceSelection:e.sourceSelection,edition:e.id,collectionSize:4000,bends:e.bends,centerline:e.path,source:e.evidence.site,
+    properties:{schema:'trenches/sculpture-study/3',...(e.catalogueVersion===undefined?{}:{catalogueVersion:e.catalogueVersion}),shapeSeed:e.shapeSeed,sourceSelection:e.sourceSelection,edition:e.id,collectionSize:4000,bends:e.bends,centerline:e.path,source:e.evidence.site,
       evidence:e.evidence,silhouette:e.silhouette,windows:e.windows,slots:e.slots,relief:e.relief,inventory:['carved slab','sediment floor','entry steps','four recessed benches','caged lamps','picture board','resident figure',e.resident.tool,e.module]}};
 }

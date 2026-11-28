@@ -177,7 +177,7 @@ export function composeScene(role,recipe={},commission=null){
     if(seed%2===0)nodes.push(type(emoji,240,316,87));
     for(let j=0;j<5;j++)strokes.push(stroke(accent,6,120+j*9,749+j*8,946-j*21,726+j*13));
   }
-  const site=printSite(Number.isInteger(serial)&&serial>=1&&serial<=4000?edition(serial):null);
+  const site=printSite(Number.isInteger(serial)&&serial>=1&&serial<=4000?edition(serial,commission?.catalogueVersion):null);
   const alternate=commission?.candidate==='reply';
   const headlines={
     court:[[240,185],[795,766]],return:[[355,227],[778,767]],

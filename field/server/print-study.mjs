@@ -1,10 +1,12 @@
 import {materials} from './study-materials.mjs';
 import {courtMaterials} from './court-study-materials.mjs';
+import {recognitionOrder,recognitionQuestions,scoreRecognition,recognitionReport} from './recognition-study.mjs';
 
 // Assignment, treatment and scoring stay server-side.
 const target = 5;
 const legacy = 'room-and-maker-1';
 const courts = 'same-court-and-maker-2';
+const current = 'production-rooms-3';
 const players = ['Billposter','Captionist','Splicer','Vandal'];
 const table = 'print_blind_study';
 const create = 'CREATE TABLE IF NOT EXISTS '+table+' (cohort TEXT NOT NULL, id TEXT NOT NULL, value TEXT NOT NULL, PRIMARY KEY(cohort,id))';
@@ -53,7 +55,7 @@ function studyStore(db,cohort=legacy) {
     },
     async finish(id,record){
       const args=[cohort,id,JSON.stringify(record),cohort,target];
-      const stillOwned=cohort===courts?' AND EXISTS ('+owned+')':'';
+      const stillOwned=cohort!==legacy?' AND EXISTS ('+owned+')':'';
       if(stillOwned)args.push(cohort,id);
       await db.run('INSERT OR IGNORE INTO '+table+' (cohort,id,value) SELECT ?,?,? WHERE '+count+' < ?'+stillOwned,args);
     }
@@ -143,14 +145,15 @@ function report(rows,cohort){
 }
 function snapshot(rows,id,cohort){
   const closed=rows.length>=target;
-  return {completed:rows.length,target,closed,submitted:Boolean(id&&rows.some(r=>r.id===id)),...(closed?{report:report(rows,cohort)}:{})};
+  return {completed:rows.length,target,closed,submitted:Boolean(id&&rows.some(r=>r.id===id)),...(closed?{report:cohort===current?recognitionReport(rows):report(rows,cohort)}:{})};
 }
 export async function studyRequest(request,store,now=Date.now){
   const url=new URL(request.url),path=url.pathname;
   const modern=path==='/api/print-study/courts'||path.startsWith('/api/print-study/courts/');
-  const cohort=modern?courts:legacy,base=modern?'/api/print-study/courts':'/api/print-study';
+  const production=path==='/api/print-study/rooms'||path.startsWith('/api/print-study/rooms/');
+  const cohort=production?current:modern?courts:legacy,base='/api/print-study'+(production?'/rooms':modern?'/courts':'');
   const read=path===base,start=path===base+'/start',finish=path===base+'/submit';
-  if(modern)store=store.forCohort(cohort);
+  if(cohort!==legacy)store=store.forCohort(cohort);
   if(!read&&!start&&!finish)return response({error:'Unknown study route.'},404);
   if(request.method!==(read?'GET':'POST'))return response({error:'Unsupported study method.'},405);
   if(!read){
@@ -170,9 +173,10 @@ export async function studyRequest(request,store,now=Date.now){
     const token=returning?bearer:await startSession(key,cohort);
     id=token.split('.')[0];
     let arm;
-    if(modern){
+    if(cohort!==legacy){
       const seat=returning?await store.slot(id):await store.reserve(id,now());
       if(!seat)return response({error:returning?'Your reservation expired.':'Five readers currently hold the places. Check back in 30 minutes.'},409);
+      if(production)return response({...state,token,questions:recognitionQuestions(await recognitionOrder(key,seat.slot))});
       arm=await condition(key,seat.slot);
     }
     const order=await assignment(key,id,modern?courtMaterials.rooms:materials.rooms);
@@ -183,6 +187,15 @@ export async function studyRequest(request,store,now=Date.now){
   if(encoder.encode(raw).length>2048)return response({error:'Response is too long.'},413);
   let input;
   try{input=JSON.parse(raw);}catch{return response({error:'Unreadable answers.'},400);}
+  if(production){
+    const seat=await store.slot(id);
+    if(!seat)return response({error:'Your reservation expired.'},409);
+    const record=scoreRecognition(await recognitionOrder(key,seat.slot),input);
+    if(!record)return response({error:'Complete all three room matches, their cues or guess declarations, and all four maker guesses.'},422);
+    await store.finish(id,record);
+    const state=snapshot(await store.entries(),id,cohort);
+    return state.submitted||state.closed?response(state):response({error:'Your reservation expired.'},409);
+  }
   const cue=typeof input?.cue==='string'?input.cue.trim():'';
   if(![0,1].includes(input?.printChoice)||!cue||cue.length>180||!Array.isArray(input?.guesses)||input.guesses.length!==4||
      !input.guesses.every(role=>players.includes(role)))return response({error:'Choose a print, describe one cue and identify all four makers.'},422);

@@ -1,0 +1,298 @@
+{
+  "schema": "trenches/one-each-jury-sensitivity/1",
+  "rooms": 2400,
+  "domain": "trenches/press-jury/one-each/2026-11-28/1",
+  "sampling": "24 lexicographic permutations of four family codes in role order, each repeated 100 times. Uniform draws with replacement within compatible edition pools. One guest-free native jury per room; unresolved ties split evenly.",
+  "familyOrder": [
+    "Folded traverse",
+    "Sounding court",
+    "Returned enclosure",
+    "Evaluation comb"
+  ],
+  "roleOrder": [
+    "vandal",
+    "splicer",
+    "billposter",
+    "captionist"
+  ],
+  "inputSha256": "66ddfe8cc9e95fe2019c363562e3cff0858336acf6b5a2b42e806a089b6b1255",
+  "sources": {
+    "edition.mjs": "9c3de2a1d1d3679503d91cacfeab52867e306b79bfc2e8e2a075499ab32221c8",
+    "original-game-v2.mjs": "2bfb8b9942ccd0bbb47dc91f9244e2e79cc4f011dbe1d07b34be985eeb6f4655",
+    "original-game-v3.mjs": "fc79edaf4e16e5e4da0a33ec0b62529c9f4356be63c4f31b7e1b346e196bbba5",
+    "press-jury-v3.mjs": "8d311e01b4b486062ea04e150b0d59e54c15bcc16ed5a41f39c92ff1b7294ec3",
+    "print-room.mjs": "39965a323bf736030270c4f43f67dde37256cec96877c5832d1b93105f8222e3",
+    "original-playbills.mjs": "7702b02fce2acfdf833ee049c8282537c01750939f06b1117e9fc962e8c1af09",
+    "original-press-v2.mjs": "c88e8f2dc880a15c7457b473c2c8d38fa0e2b3ea50d6e1686cd403109e18105b"
+  },
+  "v2": {
+    "tiedRooms": 299,
+    "byFamily": {
+      "Folded traverse": {
+        "appearances": 2400,
+        "winTwelfths": 4245,
+        "fractionalWins": 353.75,
+        "winsPerAppearance": 0.14739583333333334
+      },
+      "Sounding court": {
+        "appearances": 2400,
+        "winTwelfths": 5955,
+        "fractionalWins": 496.25,
+        "winsPerAppearance": 0.20677083333333332
+      },
+      "Returned enclosure": {
+        "appearances": 2400,
+        "winTwelfths": 2901,
+        "fractionalWins": 241.75,
+        "winsPerAppearance": 0.10072916666666666
+      },
+      "Evaluation comb": {
+        "appearances": 2400,
+        "winTwelfths": 15699,
+        "fractionalWins": 1308.25,
+        "winsPerAppearance": 0.5451041666666666
+      }
+    },
+    "byRoleFamily": {
+      "vandal": {
+        "Folded traverse": {
+          "appearances": 600,
+          "winTwelfths": 762,
+          "fractionalWins": 63.5,
+          "winsPerAppearance": 0.10583333333333333
+        },
+        "Sounding court": {
+          "appearances": 600,
+          "winTwelfths": 1596,
+          "fractionalWins": 133,
+          "winsPerAppearance": 0.22166666666666668
+        },
+        "Returned enclosure": {
+          "appearances": 600,
+          "winTwelfths": 483,
+          "fractionalWins": 40.25,
+          "winsPerAppearance": 0.06708333333333333
+        },
+        "Evaluation comb": {
+          "appearances": 600,
+          "winTwelfths": 5118,
+          "fractionalWins": 426.5,
+          "winsPerAppearance": 0.7108333333333333
+        }
+      },
+      "splicer": {
+        "Folded traverse": {
+          "appearances": 600,
+          "winTwelfths": 1548,
+          "fractionalWins": 129,
+          "winsPerAppearance": 0.215
+        },
+        "Sounding court": {
+          "appearances": 600,
+          "winTwelfths": 1584,
+          "fractionalWins": 132,
+          "winsPerAppearance": 0.22
+        },
+        "Returned enclosure": {
+          "appearances": 600,
+          "winTwelfths": 1152,
+          "fractionalWins": 96,
+          "winsPerAppearance": 0.16
+        },
+        "Evaluation comb": {
+          "appearances": 600,
+          "winTwelfths": 2583,
+          "fractionalWins": 215.25,
+          "winsPerAppearance": 0.35875
+        }
+      },
+      "billposter": {
+        "Folded traverse": {
+          "appearances": 600,
+          "winTwelfths": 1206,
+          "fractionalWins": 100.5,
+          "winsPerAppearance": 0.1675
+        },
+        "Sounding court": {
+          "appearances": 600,
+          "winTwelfths": 1281,
+          "fractionalWins": 106.75,
+          "winsPerAppearance": 0.17791666666666667
+        },
+        "Returned enclosure": {
+          "appearances": 600,
+          "winTwelfths": 630,
+          "fractionalWins": 52.5,
+          "winsPerAppearance": 0.0875
+        },
+        "Evaluation comb": {
+          "appearances": 600,
+          "winTwelfths": 3546,
+          "fractionalWins": 295.5,
+          "winsPerAppearance": 0.4925
+        }
+      },
+      "captionist": {
+        "Folded traverse": {
+          "appearances": 600,
+          "winTwelfths": 729,
+          "fractionalWins": 60.75,
+          "winsPerAppearance": 0.10125
+        },
+        "Sounding court": {
+          "appearances": 600,
+          "winTwelfths": 1494,
+          "fractionalWins": 124.5,
+          "winsPerAppearance": 0.2075
+        },
+        "Returned enclosure": {
+          "appearances": 600,
+          "winTwelfths": 636,
+          "fractionalWins": 53,
+          "winsPerAppearance": 0.08833333333333333
+        },
+        "Evaluation comb": {
+          "appearances": 600,
+          "winTwelfths": 4452,
+          "fractionalWins": 371,
+          "winsPerAppearance": 0.6183333333333333
+        }
+      }
+    }
+  },
+  "v3": {
+    "tiedRooms": 248,
+    "byFamily": {
+      "Folded traverse": {
+        "appearances": 2400,
+        "winTwelfths": 7002,
+        "fractionalWins": 583.5,
+        "winsPerAppearance": 0.243125
+      },
+      "Sounding court": {
+        "appearances": 2400,
+        "winTwelfths": 7254,
+        "fractionalWins": 604.5,
+        "winsPerAppearance": 0.251875
+      },
+      "Returned enclosure": {
+        "appearances": 2400,
+        "winTwelfths": 6954,
+        "fractionalWins": 579.5,
+        "winsPerAppearance": 0.24145833333333333
+      },
+      "Evaluation comb": {
+        "appearances": 2400,
+        "winTwelfths": 7590,
+        "fractionalWins": 632.5,
+        "winsPerAppearance": 0.2635416666666667
+      }
+    },
+    "byRoleFamily": {
+      "vandal": {
+        "Folded traverse": {
+          "appearances": 600,
+          "winTwelfths": 1848,
+          "fractionalWins": 154,
+          "winsPerAppearance": 0.25666666666666665
+        },
+        "Sounding court": {
+          "appearances": 600,
+          "winTwelfths": 1824,
+          "fractionalWins": 152,
+          "winsPerAppearance": 0.25333333333333335
+        },
+        "Returned enclosure": {
+          "appearances": 600,
+          "winTwelfths": 1752,
+          "fractionalWins": 146,
+          "winsPerAppearance": 0.24333333333333335
+        },
+        "Evaluation comb": {
+          "appearances": 600,
+          "winTwelfths": 1806,
+          "fractionalWins": 150.5,
+          "winsPerAppearance": 0.25083333333333335
+        }
+      },
+      "splicer": {
+        "Folded traverse": {
+          "appearances": 600,
+          "winTwelfths": 1698,
+          "fractionalWins": 141.5,
+          "winsPerAppearance": 0.23583333333333334
+        },
+        "Sounding court": {
+          "appearances": 600,
+          "winTwelfths": 1977,
+          "fractionalWins": 164.75,
+          "winsPerAppearance": 0.27458333333333335
+        },
+        "Returned enclosure": {
+          "appearances": 600,
+          "winTwelfths": 1968,
+          "fractionalWins": 164,
+          "winsPerAppearance": 0.2733333333333333
+        },
+        "Evaluation comb": {
+          "appearances": 600,
+          "winTwelfths": 1929,
+          "fractionalWins": 160.75,
+          "winsPerAppearance": 0.2679166666666667
+        }
+      },
+      "billposter": {
+        "Folded traverse": {
+          "appearances": 600,
+          "winTwelfths": 1644,
+          "fractionalWins": 137,
+          "winsPerAppearance": 0.22833333333333333
+        },
+        "Sounding court": {
+          "appearances": 600,
+          "winTwelfths": 1773,
+          "fractionalWins": 147.75,
+          "winsPerAppearance": 0.24625
+        },
+        "Returned enclosure": {
+          "appearances": 600,
+          "winTwelfths": 1668,
+          "fractionalWins": 139,
+          "winsPerAppearance": 0.23166666666666666
+        },
+        "Evaluation comb": {
+          "appearances": 600,
+          "winTwelfths": 1737,
+          "fractionalWins": 144.75,
+          "winsPerAppearance": 0.24125
+        }
+      },
+      "captionist": {
+        "Folded traverse": {
+          "appearances": 600,
+          "winTwelfths": 1812,
+          "fractionalWins": 151,
+          "winsPerAppearance": 0.25166666666666665
+        },
+        "Sounding court": {
+          "appearances": 600,
+          "winTwelfths": 1680,
+          "fractionalWins": 140,
+          "winsPerAppearance": 0.23333333333333334
+        },
+        "Returned enclosure": {
+          "appearances": 600,
+          "winTwelfths": 1566,
+          "fractionalWins": 130.5,
+          "winsPerAppearance": 0.2175
+        },
+        "Evaluation comb": {
+          "appearances": 600,
+          "winTwelfths": 2118,
+          "fractionalWins": 176.5,
+          "winsPerAppearance": 0.2941666666666667
+        }
+      }
+    }
+  }
+}

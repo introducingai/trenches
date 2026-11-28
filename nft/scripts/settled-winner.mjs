@@ -1,4 +1,4 @@
-import {sha256,toUtf8Bytes,verifyTypedData} from 'ethers';
+import {hexlify,sha256,toUtf8Bytes,verifyTypedData} from 'ethers';
 import {originalRound,originalRoles,originalResult} from '../../field/web/original-game.mjs';
 import {renderRecipe} from '../../field/web/original-press.mjs';
 
@@ -40,11 +40,17 @@ export const strataTypes={StrataWinner:[
 ].map(([name,type])=>({name,type}))};
 export const creditTypes={MakerCredit:[{name:'winnerDigest',type:'bytes32'}]};
 
-export async function verifiedWinnerV2(envelope,verifySponsorship){
+export const textWinnerTypes={
+  StrataTextWinner:[{name:'result',type:'StrataWinner'},{name:'ruleHash',type:'bytes32'}],
+  ...strataTypes
+};
+export const MAX_INSTRUCTION_BYTES=192;
+
+async function replayMarketWinner(version,envelope,verifySponsorship){
   const {record:r,receiptSha256}=envelope;
-  if(!r || r.schema!=='trenches/press-result/2' || r.hostEdition!==3 || !Number.isSafeInteger(r.fieldRound) || r.fieldRound<1 ||
+  if(!r || r.schema!=='trenches/press-result/'+version || r.hostEdition!==3 || !Number.isSafeInteger(r.fieldRound) || r.fieldRound<1 ||
     !/^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/.test(r.id) ||
-    typeof r.brief!=='string' || !r.brief || receiptSha256!==digest(JSON.stringify(r)))throw Error('Invalid v2 archived receipt');
+    typeof r.brief!=='string' || !r.brief || receiptSha256!==digest(JSON.stringify(r)))throw Error('Invalid v'+version+' archived receipt');
   const fields=['schema','id','fieldRound','hostEdition','seed','editionIds','brief','rule','motif','entries','votes','ranking','winners'];
   if(Object.hasOwn(r,'sponsorship'))fields.push('sponsorship');
   let sponsorHash='0x'+'00'.repeat(32);
@@ -55,19 +61,20 @@ export async function verifiedWinnerV2(envelope,verifySponsorship){
     if(!await verifySponsorship(s))throw Error('Invalid sponsor settlement');
     sponsorHash=digest(JSON.stringify(s));
   }
-  if(Object.keys(r).length!==fields.length || !fields.every(key=>Object.hasOwn(r,key)))throw Error('Unexpected v2 record fields or authorship claim');
+  if(Object.keys(r).length!==fields.length || !fields.every(key=>Object.hasOwn(r,key)))throw Error('Unexpected record fields or authorship claim');
   if(!Array.isArray(r.editionIds) || r.editionIds.length!==4 || r.editionIds[2]!==r.hostEdition ||
     r.editionIds.some((id,role)=>!Number.isInteger(id)||id<1||id>4000||(id-1)%4!==role))throw Error('Invalid field resident identity');
-  const v2=await import('../../field/web/press-versions.mjs');
-  if(!Number.isSafeInteger(r.seed)||r.seed<0||r.seed>=2**52||!v2.originalBriefs.includes(r.brief)||
-    !v2.originalRules.includes(r.rule)||!['bowl','chair','radio','banner'].includes(r.motif))throw Error('Invalid field brief, rule, seed or inherited motif');
-  const game=v2.originalGameRound(2,{editionIds:r.editionIds,seed:r.seed,brief:r.brief,rule:r.rule,motif:r.motif});
-  const expected=game.entries.map(e=>({...e,roleIndex:v2.originalRoles.indexOf(e.role),svgSha256:digest(v2.renderRecipe(e.recipe))}));
+  const press=await import('../../field/web/press-versions.mjs');
+  const catalog=version===2?await import('../../field/web/original-game-v2.mjs'):press;
+  if(!Number.isSafeInteger(r.seed)||r.seed<0||r.seed>=2**52||!catalog.originalBriefs.includes(r.brief)||
+    !catalog.originalRules.includes(r.rule)||!['bowl','chair','radio','banner'].includes(r.motif))throw Error('Invalid field brief, rule, seed or inherited motif');
+  const game=press.originalGameRound(version,{editionIds:r.editionIds,seed:r.seed,brief:r.brief,rule:r.rule,motif:r.motif});
+  const expected=game.entries.map(e=>({...e,roleIndex:press.originalRoles.indexOf(e.role),svgSha256:digest(press.renderRecipe(e.recipe))}));
   const guest=r.votes?.at(-1);
   if(!equal(r.entries,expected) || guest?.seat!=='guest' || !Array.isArray(guest.picks) || guest.picks.length!==3 ||
-    new Set(guest.picks).size!==3 || !guest.picks.every(seat=>expected.some(e=>e.seat===seat)))throw Error('Invalid v2 artwork or guest ballot');
-  const ballot=v2.originalResult(game,guest.picks);
-  if(!equal(ballot,{votes:r.votes,ranking:r.ranking,winners:r.winners}))throw Error('Vote replay disagrees with v2 result');
+    new Set(guest.picks).size!==3 || !guest.picks.every(seat=>expected.some(e=>e.seat===seat)))throw Error('Invalid field artwork or guest ballot');
+  const ballot=press.originalResult(game,guest.picks);
+  if(!equal(ballot,{votes:r.votes,ranking:r.ranking,winners:r.winners}))throw Error('Vote replay disagrees with field result');
   if(ballot.winners.length!==1)throw Error('Joint winners stay in the field archive');
   const e=expected.find(entry=>entry.seat===ballot.winners[0]);
   return {recipe:e.recipe,winner:{fieldRound:r.fieldRound,hostEdition:r.hostEdition,originEdition:e.editionId,role:e.roleIndex,
@@ -75,12 +82,33 @@ export async function verifiedWinnerV2(envelope,verifySponsorship){
     briefHash:digest(r.brief),receiptHash:receiptSha256,recipeHash:sha256(e.recipe),sponsorHash}};
 }
 
+export const verifiedWinnerV2=(envelope,verifySponsorship)=>replayMarketWinner(2,envelope,verifySponsorship);
+
+export async function verifiedWinnerV3(envelope,verifySponsorship){
+  const replay=await replayMarketWinner(3,envelope,verifySponsorship);
+  const {brief,rule}=envelope.record;
+  const encode=text=>{
+    const bytes=toUtf8Bytes(text);
+    if(bytes.length<1||bytes.length>MAX_INSTRUCTION_BYTES)throw Error('Instruction length is outside the onchain byte limit');
+    return hexlify(bytes);
+  };
+  return {...replay,brief:encode(brief),rule:encode(rule),ruleHash:digest(rule)};
+}
+
 export async function prepareStrataWinner(pair,envelope,verifySponsorship){
-  const {winner,recipe}=await verifiedWinnerV2(envelope,verifySponsorship);
+  return prepareWinner(pair,await verifiedWinnerV2(envelope,verifySponsorship));
+}
+
+export async function prepareTextWinner(pair,envelope,verifySponsorship){
+  return prepareWinner(pair,await verifiedWinnerV3(envelope,verifySponsorship));
+}
+
+async function prepareWinner(pair,replay){
+  const {winner,...print}=replay;
   const {chainId}=await pair.runner.provider.getNetwork();
   const domain={name:'CSC Trench Wall',version:'1',chainId,verifyingContract:await pair.getAddress()};
   const [epoch,nonce,previous]=await pair.checkpointContext();
-  return {winner:{...winner,epoch,nonce,previous},recipe,domain};
+  return {...print,winner:{...winner,epoch,nonce,previous},domain};
 }
 
 // Pins and provider are local witness configuration. A receipt only supplies its

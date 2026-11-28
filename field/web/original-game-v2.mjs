@@ -1,4 +1,4 @@
-import {edition} from './edition.mjs';
+import {archivedEdition} from './edition.mjs';
 import {printSite} from './print-room.mjs';
 import {encodeRecipe,decodeRecipe} from './original-press-v2.mjs';
 import {originalRoles,originalRules,originalBriefs} from './original-game.mjs';
@@ -190,7 +190,7 @@ export function originalRound({seed=1,brief=originalBriefs[0],rule=originalRules
   for(let i=3;i>0;i--){const j=roll(salt,'seat/'+i,i+1);[seats[i],seats[j]]=[seats[j],seats[i]];}
   const offset=roll(salt,'scenes',4);
   const entries=originalRoles.map((role,i)=>{
-    const story=playbills[bi][(i+offset)%4],site=printSite(edition(editionIds[i]));
+    const story=playbills[bi][(i+offset)%4],site=printSite(archivedEdition(editionIds[i]));
     const carried=motif!==null&&roll(salt,role+'/inherit',100)<(carryAffinity[role]===motif?69:24);
     const pair=[0,1].map(lane=>makeCandidate({story,site,lane,seed:salt,carried,motif,role}));
     const encoded=pair.map(encodeRecipe),taste=encoded.map(hex=>scores(role,hex));

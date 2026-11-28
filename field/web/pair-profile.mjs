@@ -27,10 +27,10 @@ export function trenchTraits(e) {
 export function residentTraits(r,plate) {
   return [...plate.attributes.filter(a=>!['Impression','Chamber'].includes(a.trait_type)),trait('Working habit',r.habit)];
 }
-export function trenchPlate(id) {
-  const e=edition(id);
+export function trenchPlate(id,catalogueVersion) {
+  const e=edition(id,catalogueVersion);
   return {name:'The Trenches / '+serial(id),svg:planSvg(e),attributes:trenchTraits(e),
-    properties:{profile,kind:'trench',edition:id,shapeSeed:e.shapeSeed,evidence:e.evidence,
+    properties:{profile,kind:'trench',edition:id,...(e.catalogueVersion===undefined?{}:{catalogueVersion:e.catalogueVersion}),shapeSeed:e.shapeSeed,evidence:e.evidence,
       sourceSelection:e.sourceSelection??null,centerline:e.path.map(p=>[p.x,p.z]),silhouette:e.silhouette,
       windows:e.windows,slots:e.slots,relief:e.relief,cutWidth:e.width,cutDepth:e.depth}};
 }

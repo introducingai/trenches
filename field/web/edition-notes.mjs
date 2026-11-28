@@ -4,6 +4,7 @@ const byId = id => document.getElementById(id);
 const compareInput = byId('compare-number');
 let compared = 3003;
 let selected = 3;
+const catalogueVersion=new URLSearchParams(location.search).get('catalogue')==='1'?1:2;
 
 function drawPlate(side, model) {
   const cell = part => byId('plate-' + side + '-' + part);
@@ -22,12 +23,19 @@ function render() {
   const id = Number(/^#edition-(\d{1,4})$/.exec(location.hash)?.[1] || 3);
   selected = id >= 1 && id <= 4000 ? id : 3;
   if (compared === selected) compared = selected === 3 ? 3003 : 3;
-  const model = edition(selected);
+  const model = edition(selected,catalogueVersion);
   byId('edition-form').textContent = model.form;
+  const switcher=byId('catalogue-switch');
+  switcher.hidden=catalogueVersion===2 && model.shapeSeed===edition(selected,1).shapeSeed;
+  const alternate=new URL(location.href);
+  if(catalogueVersion===1)alternate.searchParams.delete('catalogue');
+  else alternate.searchParams.set('catalogue','1');
+  switcher.href=alternate.href;
+  switcher.textContent=catalogueVersion===1?'View founding study':'View archived shape';
   byId('plate-left-id').textContent = String(selected).padStart(4,'0');
   drawPlate('left', model);
   compareInput.value = compared;
-  drawPlate('right', edition(compared));
+  drawPlate('right', edition(compared,catalogueVersion));
   byId('open-comparison').href = '#edition-' + compared;
 }
 

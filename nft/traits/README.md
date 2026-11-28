@@ -4,14 +4,14 @@ Pair Press publishes two independent cabinets of 4,000 designs. A trench card de
 
 ## What the field actually generates
 
-Counts cover the full range of trench card IDs, 1–4,000. The four forms each have 1,000 editions. A conditional count uses only the relevant family. The band names below are catalogue conventions; width and depth in the existing metadata remain continuous measurements in sculpture units.
+Counts below cover all 4,000 trench card IDs in founding catalogue 2. It uses 84 alternate shape seeds. Archived catalogue 1 used 30. Both snapshots can be regenerated independently. The four forms each have 1,000 editions. A conditional count uses only the relevant family. The band names below are catalogue conventions; width and depth in the existing metadata remain continuous measurements in sculpture units.
 
 | Birth field | Values and measured supply | What a viewer can see |
 | --- | --- | --- |
 | Form and study | Folded traverse / Dun-sur-Meuse 1,000; Sounding court / Kenan Tepe 1,000; Returned enclosure / Greater Cursus 1,000; Evaluation comb / Bursledon 1,000 | Cropped mapped line, excavated chambers, returning ditch or parallel trial cuts |
-| Kenan unit cluster | Area C 243; Area F 252; mound transect 269; western sounding 236 | Named units, their estimated centers and reported side proportions. #3003 comes from Area C. These four selections are authored |
-| Traverse crop | 845 distinct start/end pairs across 1,000 traverses from one 168-point trace | Crops can repeat at different orientations and scales. Preserve each pair of vertex indices in source metadata |
-| Enclosure section windows | Zero 240; one 263; two 258; three 239 | Transverse openings along the returning walk |
+| Kenan unit cluster | Area C 242; Area F 254; mound transect 266; western sounding 238 | Named units, their estimated centers and reported side proportions. #3003 comes from Area C. These four selections are authored |
+| Traverse crop | 846 distinct start/end pairs across 1,000 traverses from one 168-point trace | Crops can repeat at different orientations and scales. Preserve each pair of vertex indices in source metadata |
+| Enclosure section windows | Zero 233; one 255; two 264; three 248 | Transverse openings along the returning walk |
 | Comb slots | Three 205; four 197; five 190; six 200; seven 208 | The repeated narrow cuts and their arrangement |
 | Stone | Chalk 1,030; grey marl 987; ironstone 990; ochre shale 993 | Colour of the cast slab |
 | Width bands | Below 0.22: 1,266; 0.22 to below 0.27: 1,393; 0.27 and above: 1,341 | Width of the cut |
@@ -19,7 +19,7 @@ Counts cover the full range of trench card IDs, 1–4,000. The four forms each h
 | Studio fitting | Inking table, film rack, drying rack, type case, 1,000 each | Furniture stays with the architecture in the proposed draw |
 | Fitting units | Two 850; three 805; four 807; five 755; six 783 | Number of studio fittings in the existing record |
 
-The relative frequency of the western sounding is 236/1,000 courts or 236/4,000 catalogue editions. Both denominators are useful. Historical scarcity, rarity in this collection and a player's accomplishments describe different things. The source family and form describe the same assignment and should contribute once to any rarity display. The same applies to role, default tool and signature gesture. A shape seed is a reproduction input, so eighteen digits of precision in a depth or a unique seed need no rarity tier.
+The relative frequency of the western sounding is 238/1,000 courts or 238/4,000 catalogue editions. Both denominators are useful. Historical scarcity, rarity in this collection and a player's accomplishments describe different things. The source family and form describe the same assignment and should contribute once to any rarity display. The same applies to role, default tool and signature gesture. A shape seed is a reproduction input, so eighteen digits of precision in a depth or a unique seed need no rarity tier.
 
 ## What the resident cabinet actually renders
 
@@ -68,7 +68,8 @@ Run from the repository root with Node 22 or later.
 ```sh
 node nft/traits/census.mjs --summary
 node nft/traits/census.mjs --records > field-births.ndjson
+node nft/traits/census.mjs --summary --catalogue=1
 node --test nft/traits/traits.test.mjs
 ```
 
-`field-census.json` is the checked-in summary. `--records` streams one JSON row per shared catalogue index, including applicable source indices or unit labels. Optional keys cover their relevant art families. The three tests check input artwork parity, all measured counts, unique deck allocation against the published cabinet births. Use `pilotArtwork()` in `artwork.mjs` for the two fixed v11 SVGs and their original attribute arrays. Use `previewPairs(entropyHex)` in `pairing.mjs` for a public, reproducible design rehearsal.
+The default CLI emits the [founding catalogue 2 summary](field-census.json). The [archived catalogue 1 summary](field-census-v1.json) retains its original serialized bytes and its 845 distinct traverse crops. `--catalogue=1` selects those exact historic records and `--catalogue=2` selects the founding issue. `--records` streams one JSON row per shared catalogue index, including applicable source indices or unit labels. Optional keys cover their relevant art families. The three tests check input artwork parity, all measured counts, unique deck allocation against the published cabinet births. Use `pilotArtwork()` in `artwork.mjs` for the two fixed v11 SVGs and their original attribute arrays. Use `previewPairs(entropyHex)` in `pairing.mjs` for a public, reproducible design rehearsal.

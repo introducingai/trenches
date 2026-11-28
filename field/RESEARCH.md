@@ -36,7 +36,14 @@ The Trenches is a collection of 4,000 digital sculptures inhabited by characters
 
 ## How similar can two editions be?
 
-We compare the excavated area of every plan with each of the other 999 in its family, at the published scale and orientation. An 80% overlap means four fifths of the combined footprint is shared. During selection, thirty editions received alternate shape seeds to bring their closest matches below that threshold. This affects the cut and the position of its stations. Each edition retains its original family and resident. The metadata includes the selected shape seed so another renderer can reproduce it.
+We compare cut-pixel intersection over union for all 1,998,000 same-family pairs at a fixed scale in a 240 × 170 frame. The audit tries the published orientation, each single-axis reflection and a half-turn. An 80% overlap means four fifths of the combined cut area is shared.
+
+| Version | Largest aligned overlap | Largest overlap allowing reflections | Pairs above 80% allowing reflections |
+| --- | ---: | ---: | ---: |
+| 1 · archived | 79.5142% | 89.7535% | 64 (116 editions) |
+| 2 · prospective founding study | 79.5142% | 79.9398% | 0 |
+
+Catalogue 2 adopts 56 reviewed seed changes across seven traverses, 16 courts and 33 enclosures. Two replace earlier substitutions, leaving 84 non-default seeds. The sources, family assignments, resident identities and fittings stay attached to their IDs. The founding study is the default in the edition navigator, new print rounds and downloads. The archival reader regenerates earlier rounds with their original 30 substitutions. A paid mint would require its own explicit freeze. Compare the former closest pair in catalogue 1 and catalogue 2 by opening #1357 in each version. [Archived #1357](/editions?catalogue=1#edition-1357) · [Founding study #1357](/editions#edition-1357).
 
 ## Working from a measured seat
 

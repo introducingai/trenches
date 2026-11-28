@@ -39,7 +39,7 @@ contract StrataPair is TrenchPair, IStrata {
     mapping(bytes16=>address) public pageForRound;
     // Immutable page: commitment32 | maker20 | holder20 | fieldRound8 | origin4 |
     // role1 | makerKind1 | receipt32 | attestedDigest32 | nonce8 | recipe.
-    uint256 private constant HEADER=158;
+    uint256 internal constant HEADER=158;
     event RunnerPermission(address indexed holder,address indexed runner,uint64 expires,uint64 firstRound,uint64 lastRound,uint16 remaining);
     event Stratum(uint256 indexed tokenId,uint256 indexed version,bytes16 indexed roundId,Winner winner,address authorizedBy,address postedBy,bytes32 commitment,address page);
 
@@ -48,8 +48,9 @@ contract StrataPair is TrenchPair, IStrata {
         require(address(press_).code.length>0 && council_.threshold()>=2,"configuration");
         press=press_; council=council_; pressHash=address(press_).codehash;
     }
+    function profile() public pure virtual returns(string memory){return "csc-trenches/strata/2";}
     function birthCommitment() internal view override returns(bytes32){
-        return keccak256(abi.encode("csc-trenches/strata/2",super.birthCommitment(),pressHash,address(council)));
+        return keccak256(abi.encode(profile(),super.birthCommitment(),pressHash,address(council)));
     }
     function permitRunner(Grant calldata g) external {
         require(msg.sender==ownerOf(1) && g.runner!=address(0),"holder");
@@ -66,7 +67,11 @@ contract StrataPair is TrenchPair, IStrata {
     function creditDigest(bytes32 witnessDigest) public view returns(bytes32){
         return _hashTypedDataV4(keccak256(abi.encode(CREDIT_TYPEHASH,witnessDigest)));
     }
-    function checkpoint(Winner calldata w,bytes calldata recipe,FieldWitnesses.Approval[] calldata approvals,bytes calldata makerSig) external nonReentrant {
+    function checkpoint(Winner calldata w,bytes calldata recipe,FieldWitnesses.Approval[] calldata approvals,bytes calldata makerSig) external virtual nonReentrant {
+        _checkpoint(w,recipe,approvals,makerSig,winnerDigest(w),"");
+    }
+    function _checkpoint(Winner calldata w,bytes calldata recipe,FieldWitnesses.Approval[] calldata approvals,
+        bytes calldata makerSig,bytes32 digest,bytes memory instructions) internal {
         address holder=ownerOf(1);
         if(msg.sender!=holder){
             Grant storage g=grant;
@@ -81,7 +86,6 @@ contract StrataPair is TrenchPair, IStrata {
             address last=pageForRound[ids[ids.length-1]];
             require(w.fieldRound>uint64(uint256(word(last,72))>>192) && sha256(recipeAt(last))!=w.recipeHash,"round order or repeated recipe");
         }
-        bytes32 digest=winnerDigest(w);
         council.verify(digest,w.epoch,approvals);
         if(w.makerKind==AGENT){
             require(w.originEdition>0 && w.originEdition<=4000 && w.role==(w.originEdition-1)%4 && w.maker==address(0) && makerSig.length==0,"agent credit");
@@ -93,7 +97,7 @@ contract StrataPair is TrenchPair, IStrata {
         uint256 version=ids.length+1;
         bytes32 commitment=keccak256(abi.encode(w.previous,version,digest,holder,msg.sender,pressHash,rightsHash));
         address page=address(new ArtworkBytes(abi.encodePacked(commitment,w.maker,holder,w.fieldRound,w.originEdition,
-            w.role,w.makerKind,w.receiptHash,digest,uint64(w.nonce),recipe)));
+            w.role,w.makerKind,w.receiptHash,digest,uint64(w.nonce),instructions,recipe)));
         pageForRound[w.roundId]=page;ids.push(w.roundId);++nonce;
         emit Stratum(1,version,w.roundId,w,holder,msg.sender,commitment,page);
         emit MetadataUpdate(1);
@@ -103,15 +107,18 @@ contract StrataPair is TrenchPair, IStrata {
     function strataCount(uint256 id) external view returns(uint256){return stateCount(id);}
     function matrixHead(uint256 id) external view returns(bytes32){_requireOwned(id);return head();}
     function head() public view override returns(bytes32){return ids.length==0?birth:word(pageForRound[ids[ids.length-1]],0);}
-    function word(address page,uint256 offset) private view returns(bytes32 result){
+    function word(address page,uint256 offset) internal view returns(bytes32 result){
         assembly ("memory-safe") {extcodecopy(page,0,add(offset,1),32) result:=mload(0)}
     }
-    function at(uint256 id,uint256 version) private view returns(address){
+    function at(uint256 id,uint256 version) internal view returns(address){
         require(version>0 && version<stateCount(id),"stratum version");return pageForRound[ids[version-1]];
     }
-    function recipeAt(address page) private view returns(bytes memory data){
-        data=new bytes(page.code.length-1-HEADER);
-        assembly ("memory-safe") {extcodecopy(page,add(data,32),159,mload(data))}
+    function readPage(address page,uint256 offset,uint256 length) internal view returns(bytes memory data){
+        data=new bytes(length);
+        assembly ("memory-safe") {extcodecopy(page,add(data,32),add(offset,1),length)}
+    }
+    function recipeAt(address page) internal view virtual returns(bytes memory){
+        return readPage(page,HEADER,page.code.length-1-HEADER);
     }
     function recipeOf(uint256 id,uint256 version) external view returns(bytes memory){return recipeAt(at(id,version));}
     function roundIdAt(uint256 id,uint256 version) external view returns(bytes16){at(id,version);return ids[version-1];}
@@ -139,7 +146,7 @@ contract StrataPair is TrenchPair, IStrata {
     function tokenURI(uint256 id) public view override returns(string memory){
         uint256 version=stateCount(id)-1;
         bytes memory metadata=abi.encodePacked('{"name":"Trench 0003 / Returned Enclosure","image":"',renderer.imageURI(section(id,version)),
-            '","attributes":',renderer.read(renderer.trenchTraits()),',"properties":{"profile":"csc-trenches/strata/2","wall_version":',version.toString(),
+            '","attributes":',renderer.read(renderer.trenchTraits()),',"properties":{"profile":"',profile(),'","wall_version":',version.toString(),
             ',"study_edition":3,"resident_collection":"',Strings.toHexString(address(resident)),'","resident_token_id":"1","resident_account":"',Strings.toHexString(desk),'"}}');
         return string.concat("data:application/json;base64,",Base64.encode(metadata));
     }
@@ -147,5 +154,5 @@ contract StrataPair is TrenchPair, IStrata {
         from=super._update(to,id,auth);
         if(from!=address(0) && grant.runner!=address(0))clearGrant(from);
     }
-    function supportsInterface(bytes4 id) public view override returns(bool){return id==type(IStrata).interfaceId || super.supportsInterface(id);}
+    function supportsInterface(bytes4 id) public view virtual override returns(bool){return id==type(IStrata).interfaceId || super.supportsInterface(id);}
 }
