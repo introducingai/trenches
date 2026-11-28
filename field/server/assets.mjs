@@ -23,6 +23,7 @@ export const pages = Object.freeze({
   '/': '/index.html',
   '/perham-study': '/perham-study.html',
   '/press': '/press.html',
+  '/press-proof': '/press.html',
   '/impressions': '/impressions.html',
   '/print-study': '/recognition-study.html',
   '/print-study/v1': '/print-study.html',

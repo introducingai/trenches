@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
+import {createHash} from 'node:crypto';
+import {originalGameRound,originalResult,originalRoles,renderRecipe,resultVersion} from '../web/press-versions.mjs';
 import { readFile } from 'node:fs/promises';
 import worker from '../dist/server/index.js';
 import { atlas } from '../web/atlas-records.mjs';
@@ -67,15 +69,41 @@ for (const name of ['stone-study.jpeg','stone-color.jpg','stone-normal.jpg']) {
   assert.deepEqual(Buffer.from(await response.arrayBuffer()),await readFile('web/'+name));
 }
 const config=await (await get('/api/press')).json();
-const fresh=await (await get('/api/press/start',{brief:config.briefs[0]})).json();
+const fresh=await (await get('/api/press/start',{brief:config.briefs[0],staged:true})).json();
 assert.equal(fresh.entries.length,4);
-assert.ok(fresh.entries.every(e=>e.recipe.startsWith('0x02')),'Worker issued the current print kit');
-assert.ok(fresh.entries.every(entry=>!('role' in entry)));
-const frozen=await (await get('/api/press/vote',{id:fresh.id,key:fresh.key,picks:['D','B','A']})).json();
+assert.equal(fresh.phase,'draft');
+assert.equal(fresh.rule,undefined);
+for(const entry of fresh.entries)assert.deepEqual(Object.keys(entry).sort(),['draft','seat']);
+const ballot={id:fresh.id,key:fresh.key,picks:['D','B','A']};
+assert.equal((await get('/api/press/vote',ballot)).status,409);
+const revealed=await (await get('/api/press/revise',{id:fresh.id,key:fresh.key})).json();
+assert.equal(revealed.phase,'revised');
+assert.deepEqual(revealed.entries.map(({seat,draft})=>({seat,draft})),fresh.entries);
+for(const entry of revealed.entries){
+  assert.deepEqual(Object.keys(entry).sort(),['draft','recipe','seat']);
+  assert.ok(entry.recipe.startsWith('0x02'),'Worker issued the current print kit');
+}
+const frozen=await (await get('/api/press/vote',ballot)).json();
 assert.deepEqual(frozen,await (await get('/api/press/results/'+fresh.id)).json());
-assert.equal(frozen.record.schema,'trenches/press-result/3');
+assert.equal(frozen.record.schema,'trenches/press-result/4');
+for(const entry of frozen.record.entries){
+  assert.ok(entry.halfway.alternatives.length>=3);
+  assert.equal(entry.halfway.alternatives[entry.halfway.selected].recipe,entry.recipe);
+}
 assert.ok(frozen.record.winners.length && frozen.receiptSha256.length===66);
-for(const path of ['/press','/impressions','/impressions.mjs','/print-study'])assert.equal((await get(path)).status,200);
+// Worker inlining must use the exact same policy as the offline witness and browser.
+const proofResponse=await get('/press-proof-v4.json');assert.equal(proofResponse.status,200);
+const proof=await proofResponse.json();
+const sha256=text=>'0x'+createHash('sha256').update(text).digest('hex');
+for(const envelope of [proof,frozen]){
+  const r=envelope.record,actual=originalGameRound(resultVersion(r.schema),r);
+  assert.equal(sha256(JSON.stringify(r)),envelope.receiptSha256);
+  assert.deepEqual(r.entries,actual.entries.map(e=>({...e,roleIndex:originalRoles.indexOf(e.role),
+    svgSha256:sha256(renderRecipe(e.recipe))})));
+  const verdict=originalResult(actual,r.votes.at(-1).picks);
+  for(const key of ['votes','ranking','winners'])assert.deepEqual(verdict[key],r[key]);
+}
+for(const path of ['/press','/press-proof','/impressions','/impressions.mjs','/print-study'])assert.equal((await get(path)).status,200);
 const first=await (await get('/api/state')).json();
 assert.equal(first.roster.length,4);
 const played=await (await get('/api/play',{round:1,role:'cook',motif:'chair',move:'place'})).json();

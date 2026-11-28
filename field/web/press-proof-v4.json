@@ -1,0 +1,315 @@
+{
+  "record": {
+    "schema": "trenches/press-result/4",
+    "id": "20ae9104-1313-4d99-a7a4-284d056a1d0c",
+    "fieldRound": 1,
+    "hostEdition": 3,
+    "seed": 2086303456731718,
+    "editionIds": [
+      697,
+      3106,
+      3,
+      852
+    ],
+    "brief": "Leave a place at the table for a missing regular.",
+    "rule": "Every print must show a visible seam.",
+    "motif": "bowl",
+    "entries": [
+      {
+        "seat": "A",
+        "role": "billposter",
+        "editionId": 3,
+        "draft": "0x020206010d03603d4e4e011202603d4e4e023a00398f3c3c010300256526260314003a22ae0e4c4f535420414e4420464f554e44030d0227cfc1184449414d4f4e442048414e44532e204f4e4520504149522e",
+        "otherDraft": "0x020106010d033b3849490112023b384949023a005e854444010300116d26260314003a1dae0e4c4f535420414e4420464f554e44030d0227cdc1184449414d4f4e442048414e44532e204f4e4520504149522e",
+        "recipe": "0x020208010d03603d4e4e011202603d4e4e023a00398f3c3c0103002565262601070370542424010602614e46270314003a22ae0e4c4f535420414e4420464f554e44030f021bcfcd16474c4f564553204f55544c4153544544204f574e4552",
+        "selected": 0,
+        "scores": [
+          0.704797581898428,
+          0.6709501971818062
+        ],
+        "method": "Read around the return",
+        "carried": true,
+        "revision": "Post the correction on the speaker",
+        "storyIndex": 2,
+        "halfway": {
+          "selected": 0,
+          "alternatives": [
+            {
+              "id": "post-notice",
+              "label": "Post the correction on the speaker",
+              "closing": "GLOVES OUTLASTED OWNER",
+              "recipe": "0x020208010d03603d4e4e011202603d4e4e023a00398f3c3c0103002565262601070370542424010602614e46270314003a22ae0e4c4f535420414e4420464f554e44030f021bcfcd16474c4f564553204f55544c4153544544204f574e4552",
+              "grade": 136,
+              "preference": 105,
+              "score": 241,
+              "reason": "Use the broad face, then follow the turn of the signs. Target 36%, intervention 0% along the figure-to-object span."
+            },
+            {
+              "id": "paste-label",
+              "label": "Relabel the object as evidence",
+              "closing": "THE GLOVES FILED A CLAIM",
+              "recipe": "0x020208010d03603d4e4e011202603d4e4e023a00398f3c3c0103002565262601070345a01c1c0206023eaf36150314003a22ae0e4c4f535420414e4420464f554e44030d0227cfc11854484520474c4f5645532046494c4544204120434c41494d",
+              "grade": -172,
+              "preference": 60,
+              "score": -112,
+              "reason": "Use the broad face, then follow the turn of the signs. Target 36%, intervention 100% along the figure-to-object span."
+            },
+            {
+              "id": "split-bill",
+              "label": "Divide the notice between both parties",
+              "closing": "FOUND: TWO EMPTY HANDS",
+              "recipe": "0x020209010d03603d4e4e011202603d4e4e023a00398f3c3c0103002565262601070370542424010602634e33270206033baa28160314003a22ae0e4c4f535420414e4420464f554e44030f021bcfcd16464f554e443a2054574f20454d5054592048414e4453",
+              "grade": -3,
+              "preference": 139,
+              "score": 136,
+              "reason": "Use the broad face, then follow the turn of the signs. Target 36%, intervention 52% along the figure-to-object span."
+            }
+          ]
+        },
+        "roleIndex": 2,
+        "svgSha256": "0x0aaa8a4935b940b8a3e2a2be0a5048cb49cb7137bd0b76f0c383abec8359c396"
+      },
+      {
+        "seat": "B",
+        "role": "splicer",
+        "editionId": 3106,
+        "draft": "0x020105010e034f2f49490116034f2f49490225005b7e44440314002a14950c53415645204d592053504f54030e0318c6c817544845205748414c4520544f4f4b2054484520504f4f4c",
+        "otherDraft": "0x020205010e034d2d4e4e0116024d2d4e4e0225005f813c3c0314002a12950c53415645204d592053504f54030e0218c1c817544845205748414c4520544f4f4b2054484520504f4f4c",
+        "recipe": "0x020107010e034f2f49490416034f2f23490525005b7e2144051604733025480425037d7f22430314002a15950c53415645204d592053504f5403110318c6c8135448452053504f5420574153204c4951554944",
+        "selected": 1,
+        "scores": [
+          0.7667218272979589,
+          0.863311585605596
+        ],
+        "method": "Reply across two openings",
+        "carried": false,
+        "revision": "Run a mismatched cut through both figures",
+        "storyIndex": 1,
+        "halfway": {
+          "selected": 2,
+          "alternatives": [
+            {
+              "id": "reverse-panel",
+              "label": "Reverse the speaker’s last panel",
+              "closing": "JUST A WET OUTLINE",
+              "recipe": "0x020106010e034f2f49490416034f2f24490225005b7e4444051603732f25490314002a14950c53415645204d592053504f540311031dc6be124a555354204120574554204f55544c494e45",
+              "grade": -10,
+              "preference": 5,
+              "score": -5,
+              "reason": "Cut at the change of gaze and visual weight. Target 100%, intervention 3% along the figure-to-object span."
+            },
+            {
+              "id": "swap-halves",
+              "label": "Trade places between the object’s halves",
+              "closing": "THE POOL SAVED A RING",
+              "recipe": "0x020106010e034f2f49490116034f2f49490725005b7e22440525007d7e22440314002a14950c53415645204d592053504f54030f031bc6c31554484520504f4f4c20534156454420412052494e47",
+              "grade": -132,
+              "preference": 165,
+              "score": 33,
+              "reason": "Cut at the change of gaze and visual weight. Target 100%, intervention 100% along the figure-to-object span."
+            },
+            {
+              "id": "broken-match",
+              "label": "Run a mismatched cut through both figures",
+              "closing": "THE SPOT WAS LIQUID",
+              "recipe": "0x020107010e034f2f49490416034f2f23490525005b7e2144051604733025480425037d7f22430314002a15950c53415645204d592053504f5403110318c6c8135448452053504f5420574153204c4951554944",
+              "grade": 118,
+              "preference": 85,
+              "score": 203,
+              "reason": "Cut at the change of gaze and visual weight. Target 100%, intervention 52% along the figure-to-object span."
+            }
+          ]
+        },
+        "roleIndex": 1,
+        "svgSha256": "0xaebfa886a7b22b728088b2835bb236f9c7ca4508642c3cf1e5ed9d38fe13a73b"
+      },
+      {
+        "seat": "C",
+        "role": "vandal",
+        "editionId": 697,
+        "draft": "0x020206010e034e2d4e4e0115014e2d4e4e02340068803c3c0103003e7f26260314002612a10d5441424c4520464f522054574f0311012bcbb3114d5920424944204e455645522043414d45",
+        "otherDraft": "0x020106010e03512e4949011504512e4949023400647d44440103003a7b26260314002613a10d5441424c4520464f522054574f0311042bcbb3114d5920424944204e455645522043414d45",
+        "recipe": "0x020208010e034e2d4e4e0115014e2d4e4e02340068803c3c0103003e7f26260107025e442424010801512f3c340314002612a10d5441424c4520464f522054574f0311012bcbb3115448452041534b2041544520414c4f4e45",
+        "selected": 0,
+        "scores": [
+          1.0382489273796036,
+          0.7783687938787492
+        ],
+        "method": "Reply across two openings",
+        "carried": true,
+        "revision": "Scrawl across the speaker",
+        "storyIndex": 0,
+        "halfway": {
+          "selected": 0,
+          "alternatives": [
+            {
+              "id": "scar-face",
+              "label": "Scrawl across the speaker",
+              "closing": "THE ASK ATE ALONE",
+              "recipe": "0x020208010e034e2d4e4e0115014e2d4e4e02340068803c3c0103003e7f26260107025e442424010801512f3c340314002612a10d5441424c4520464f522054574f0311012bcbb3115448452041534b2041544520414c4f4e45",
+              "grade": 157,
+              "preference": 134,
+              "score": 291,
+              "reason": "Mark the face that dominates or looks away. Target 19%, intervention 0% along the figure-to-object span."
+            },
+            {
+              "id": "spoil-sign",
+              "label": "Spoil the object’s clean face",
+              "closing": "THE BOOK KEPT THE TABLE",
+              "recipe": "0x020208010e034e2d4e4e0115014e2d4e4e02340068803c3c0103003e7f262601070274911c1c02080173892e2b0314002612a10d5441424c4520464f522054574f030e0120ccc81754484520424f4f4b204b45505420544845205441424c45",
+              "grade": -91,
+              "preference": 31,
+              "score": -60,
+              "reason": "Mark the face that dominates or looks away. Target 19%, intervention 100% along the figure-to-object span."
+            },
+            {
+              "id": "double-cross",
+              "label": "Cross both ends in opposing inks",
+              "closing": "BID AND ASK SPLIT THE BILL",
+              "recipe": "0x020209010e034e2d4e4e0115014e2d4e4e02340068803c3c0103003e7f26260107025e442424010801542f2d340208027a98231b0314002612a10d5441424c4520464f522054574f030c0124cdc11a42494420414e442041534b2053504c4954205448452042494c4c",
+              "grade": 25,
+              "preference": 114,
+              "score": 139,
+              "reason": "Mark the face that dominates or looks away. Target 19%, intervention 50% along the figure-to-object span."
+            }
+          ]
+        },
+        "roleIndex": 0,
+        "svgSha256": "0xfe9542bceb1660a5651aa8a1529eb4827c4ddc43f15b1b6e9380828bfa48cdf8"
+      },
+      {
+        "seat": "D",
+        "role": "captionist",
+        "editionId": 852,
+        "draft": "0x020105020d036c2849490120036c284949022900468a4444031400080da10d4f4e452053454154204c45465403110308d2b3114954204f50454e5320444f574e57415244",
+        "otherDraft": "0x020205020d0345274e4e01200445274e4e0229006f8f3c3c031400080ca10d4f4e452053454154204c45465403110408cfb3114954204f50454e5320444f574e57415244",
+        "recipe": "0x020108020d036c2849490120036c284949022900468a4444010704549e1f1f0109038fa41010031400080da10d4f4e452053454154204c454654030e0308d2c8175448452048494e474520484153204120424f4f4b494e47030d03a3a4300622444f574e22",
+        "selected": 1,
+        "scores": [
+          0.360691470856217,
+          0.36692897573781846
+        ],
+        "method": "Read around the return",
+        "carried": false,
+        "revision": "Let the object answer back",
+        "storyIndex": 3,
+        "halfway": {
+          "selected": 1,
+          "alternatives": [
+            {
+              "id": "first-person",
+              "label": "Let the speaker claim the line",
+              "closing": "THE EXIT SAT HERE",
+              "voice": "\"AFTER YOU.\"",
+              "recipe": "0x020108020d036c2849490120036c284949022900468a44440107047b3d222201090356761010031400080da10d4f4e452053454154204c45465403110308d2b3115448452045584954205341542048455245030d036a76610c22414654455220594f552e22",
+              "grade": 17,
+              "preference": 149,
+              "score": 166,
+              "reason": "Give the reply to the side the opening leaves unheard. Target 53%, intervention 63% along the figure-to-object span."
+            },
+            {
+              "id": "object-reply",
+              "label": "Let the object answer back",
+              "closing": "THE HINGE HAS A BOOKING",
+              "voice": "\"DOWN\"",
+              "recipe": "0x020108020d036c2849490120036c284949022900468a4444010704549e1f1f0109038fa41010031400080da10d4f4e452053454154204c454654030e0308d2c8175448452048494e474520484153204120424f4f4b494e47030d03a3a4300622444f574e22",
+              "grade": 125,
+              "preference": 117,
+              "score": 242,
+              "reason": "Give the reply to the side the opening leaves unheard. Target 53%, intervention 82% along the figure-to-object span."
+            },
+            {
+              "id": "cross-question",
+              "label": "Set an interruption between the two",
+              "closing": "LAST CALL TAKES THE FLOOR",
+              "voice": "\"NEXT?\"",
+              "recipe": "0x020108020d036c2849490120036c284949022900468a44440107047b3d222201090487741010031400080da10d4f4e452053454154204c454654030d0308d2ca194c4153542043414c4c2054414b45532054484520464c4f4f52030d049b743807224e4558543f22",
+              "grade": 14,
+              "preference": 148,
+              "score": 162,
+              "reason": "Give the reply to the side the opening leaves unheard. Target 53%, intervention 43% along the figure-to-object span."
+            }
+          ]
+        },
+        "roleIndex": 3,
+        "svgSha256": "0xdb27c8dc9b043ef13b7b6784389ce56baa2e642b3e619b4f47abb3ced7d43df4"
+      }
+    ],
+    "votes": [
+      {
+        "seat": "A",
+        "picks": [
+          "B",
+          "D",
+          "C"
+        ]
+      },
+      {
+        "seat": "B",
+        "picks": [
+          "A",
+          "C",
+          "D"
+        ]
+      },
+      {
+        "seat": "C",
+        "picks": [
+          "A",
+          "B",
+          "D"
+        ]
+      },
+      {
+        "seat": "D",
+        "picks": [
+          "B",
+          "A",
+          "C"
+        ]
+      },
+      {
+        "seat": "guest",
+        "picks": [
+          "B",
+          "C",
+          "A"
+        ]
+      }
+    ],
+    "ranking": [
+      {
+        "seat": "B",
+        "points": 11,
+        "gold": 3,
+        "silver": 1,
+        "bronze": 0
+      },
+      {
+        "seat": "A",
+        "points": 9,
+        "gold": 2,
+        "silver": 1,
+        "bronze": 1
+      },
+      {
+        "seat": "C",
+        "points": 6,
+        "gold": 0,
+        "silver": 2,
+        "bronze": 2
+      },
+      {
+        "seat": "D",
+        "points": 4,
+        "gold": 0,
+        "silver": 1,
+        "bronze": 2
+      }
+    ],
+    "winners": [
+      "B"
+    ]
+  },
+  "receiptSha256": "0x5142ba9214fdefd492d7fe21388047ca1c779d3fab56b708ee140fef18414701"
+}

@@ -1,0 +1,225 @@
+{
+  "schema": "trenches/nft-audit-target/1",
+  "contractProfile": 3,
+  "compactRecipeVersion": 2,
+  "textReceiptVersions": [
+    3,
+    4
+  ],
+  "deployment": [
+    "FieldWitnesses",
+    "RecipePressV2",
+    "StrataTextPair"
+  ],
+  "inheritedPairSources": [
+    "StrataPair.sol",
+    "TrenchPair.sol"
+  ],
+  "internallyCreated": [
+    "BoundResident",
+    "CutAccount",
+    "PrintRenderer",
+    "ArtworkBytes",
+    "CutPageV2"
+  ],
+  "inlinedArtLibraries": [
+    "OriginalCuts",
+    "MarketPageV2"
+  ],
+  "historicalStandalone": [
+    "TrenchPair",
+    "PressPair",
+    "RecipePress",
+    "StrataPair"
+  ],
+  "constructorInitBytes": {
+    "FieldWitnesses": 6747,
+    "RecipePressV2": 37715,
+    "StrataTextPair": 48441
+  },
+  "compiler": "0.8.30+commit.73712a01.Emscripten.clang",
+  "settings": {
+    "viaIR": true,
+    "optimizer": {
+      "enabled": true,
+      "runs": 200
+    },
+    "evmVersion": "shanghai",
+    "metadata": {
+      "bytecodeHash": "none"
+    }
+  },
+  "packages": {
+    "@openzeppelin/contracts": "5.0.2",
+    "ethers": "6.15.0",
+    "ganache": "7.9.2",
+    "solc": "0.8.30",
+    "acorn": "8.8.1",
+    "acorn-walk": "8.2.0"
+  },
+  "lockfileSha256": {
+    "field/evm/package-lock.json": "0cd0adc0a90b9ddae7137c64afff460e2a5c2bec253aab0a86bdc366b5a997be",
+    "nft/package-lock.json": "1120fc248653827cd5d70a2f93314861f377a01b04ca994790a2e9605b1dd7ba"
+  },
+  "externalRegistry": {
+    "address": "0x000000006551c19487814612e58FE06813775758",
+    "runtimeBytes": 571,
+    "runtimeKeccak256": "0xda1d5b06e579f9e42e59b00fbc22939896ecb38dc8830d40de0a2508fecd6735"
+  },
+  "fixedBirth": [
+    {
+      "field": "plan",
+      "bytes": 5626,
+      "sha256": "6824ba87c47615e0db1532cf92b9c2e92108cb0809155cda736a90317a3d9db2"
+    },
+    {
+      "field": "portrait",
+      "bytes": 3439,
+      "sha256": "48d23b5946a3cb9faee4763d21c9bad3dfaaa8b63dcb7546f3d7de6f80bd1a4c"
+    },
+    {
+      "field": "trenchAttributes",
+      "bytes": 465,
+      "sha256": "9a2c0c2c4778219e6aee5ceda9eb4af01cfebac75c1e72feac7a9da31b26c372"
+    },
+    {
+      "field": "residentAttributes",
+      "bytes": 433,
+      "sha256": "b18ca075cb47d9af822e02f23afbb10e73dcf6d0823139144c4b1c36ad26385f"
+    }
+  ],
+  "sourceSha256": {
+    "@openzeppelin/contracts/interfaces/IERC1271.sol": "c222d6d35af16214627df99796551f94497c74662e94aa1e80ca5e211a751f61",
+    "@openzeppelin/contracts/interfaces/IERC5267.sol": "efd1ebd1e04b6ef9c3b8781a097588f83da954323f438d54a71dc06508e6c7b8",
+    "@openzeppelin/contracts/interfaces/draft-IERC6093.sol": "4aea87243e6de38804bf8737bf86f750443d3b5e63dd0fd0b7ad92f77cdbd3e3",
+    "@openzeppelin/contracts/token/ERC721/ERC721.sol": "94f07f843e2f541a5a000a6375a41345412c6d6da9316c547f39e0fe1f2447f7",
+    "@openzeppelin/contracts/token/ERC721/IERC721.sol": "8239cba58986af2deb65af8092d5abcd4ffe60a38dee00cb2e8c6465f945c2d0",
+    "@openzeppelin/contracts/token/ERC721/IERC721Receiver.sol": "ad84633afd30a71a888403875e2ca7db9e97499d258ccdd98f48dd7cea8229f5",
+    "@openzeppelin/contracts/token/ERC721/extensions/IERC721Metadata.sol": "63d104c065c281e8d8e1fabe0eda19ff83d4660ce1378f9dad2471226d2bf34f",
+    "@openzeppelin/contracts/utils/Base64.sol": "1503845f01cfbaca2453e4fb5203f25057e65143762127517b02c3ce912c50e1",
+    "@openzeppelin/contracts/utils/Context.sol": "847fda5460fee70f56f4200f59b82ae622bb03c79c77e67af010e31b7e2cc5b6",
+    "@openzeppelin/contracts/utils/ReentrancyGuard.sol": "8d0bac508a25133c9ff80206f65164cef959ec084645d1e7b06050c2971ae0fc",
+    "@openzeppelin/contracts/utils/ShortStrings.sol": "ddd52921d2996abf2e3d9c1c4f6d00194a3e3b278a164948f995862371444a55",
+    "@openzeppelin/contracts/utils/StorageSlot.sol": "b4a5fb7ab93bfeda06509eafbd5f71fde0e0de84b6d9129553bd535a42166c15",
+    "@openzeppelin/contracts/utils/Strings.sol": "0519199dbc635f98ce2e4537986604ee618bca665c65e9a1738702dfacf72010",
+    "@openzeppelin/contracts/utils/cryptography/ECDSA.sol": "37828cb50b47bcc51c7b770bde15d5885d871ef1e67028057a0b788c3568726e",
+    "@openzeppelin/contracts/utils/cryptography/EIP712.sol": "27dac0732a0154f432c0a7a1d1f067ab51116105e157d0e5d68d040fd83954d5",
+    "@openzeppelin/contracts/utils/cryptography/MessageHashUtils.sol": "2fd5c641cf452efd15f784827cb2835664970d7fbc166bf80824ed27011cc374",
+    "@openzeppelin/contracts/utils/cryptography/SignatureChecker.sol": "bd1ed34d265d1bc68b59727e7a9abd2b6aef171f04239a119450dbb20d3d5334",
+    "@openzeppelin/contracts/utils/introspection/ERC165.sol": "99348354365cbdeb90157e2903334b861a00d69faab7720ae542d911d5c70d87",
+    "@openzeppelin/contracts/utils/introspection/IERC165.sol": "07ae1ac964ab74dedada999e2dfc642031a6495469cffc0bf715daa4f1e4f904",
+    "@openzeppelin/contracts/utils/math/Math.sol": "a6ee779fc42e6bf01b5e6a963065706e882b016affbedfd8be19a71ea48e6e15",
+    "@openzeppelin/contracts/utils/math/SignedMath.sol": "768c28e3a33c3312e57ae8a1caaec2893bc89ac6e386621de018f85e9a2d6e99",
+    "nft/contracts/CutAccount.sol": "8193bffe46840c68b176d66a3000c0566af67359c70f8082efeecfa8a409fd4f",
+    "nft/contracts/FieldWitnesses.sol": "cd4dd0d478a6befc59e634d97bba5af7e46ea7d383aae43c503b89014ccd76a2",
+    "nft/contracts/MarketPageV2.sol": "6bcb517bee1e6e332af0da61cafd000b15b90e345aa5f8a4f1e7c11bef90e115",
+    "nft/contracts/OriginalCuts.sol": "4a4a7e35cd9b7cb213ce8043d41587aa429517ea5105ebb3ad4cc2fa222b9652",
+    "nft/contracts/PrintRenderer.sol": "6b3bf018a4da65a194eeb39751fb17d250dbfc141b888a7834840bab6b98046b",
+    "nft/contracts/RecipePressV2.sol": "135967426beda530647c1a0141a4989aa38d0a53940545201e92041d09bdbcb5",
+    "nft/contracts/StrataPair.sol": "cc42344b2036cd3bee3e64312c39c47ad371cf6806ecce1d754fba0a45b9812f",
+    "nft/contracts/StrataTextPair.sol": "bc4cf9a8f65db548c4778db627eceefaa6912198434079c9f5d96b516be9dc0e",
+    "nft/contracts/TrenchPair.sol": "e67574f81a666c8bc2bc8f8faf248d3bb8eee26f2d20c481a8ee1286540a8421"
+  },
+  "javascriptSha256": {
+    "field/evm/sponsored-result.mjs": "7b489cf9766670aca40974f302dde3e703fbf04a39f5503474054ea245f976cb",
+    "field/evm/supply-witness.mjs": "53465882ef97c7f19b0ba4beedb290c03287ba915aa209e546978a054030f747",
+    "field/server/press.mjs": "2b1583acc1268a6f692059fbc9ac32e4f272f3d1f475544cda4f35af3210ca06",
+    "field/server/sponsor.mjs": "5e99e990859a9a4873763c2d4107b277fd1e2202fbcc3c4f28a96c2ae14fc724",
+    "field/web/characters-studies.mjs": "606fc619ffda73d32f83a5cc40fc8b74839db530437d39871a8173653646ea8b",
+    "field/web/commission-briefs.mjs": "b07bf89e34e4b0a383390ba286241ef219898a6bc7d18108763ef65735b8d54e",
+    "field/web/edition.mjs": "9c3de2a1d1d3679503d91cacfeab52867e306b79bfc2e8e2a075499ab32221c8",
+    "field/web/kenan-study.mjs": "944b1b46da73e1d3fa06a0b8b1ecbec6e9a7d68f94a12948566ff70e09fa7313",
+    "field/web/original-game-v2.mjs": "2bfb8b9942ccd0bbb47dc91f9244e2e79cc4f011dbe1d07b34be985eeb6f4655",
+    "field/web/original-game-v3.mjs": "24b93f7920a9ed4333a4f607617cab223f343801b905da89b4cfae9d1bb53f5c",
+    "field/web/original-game-v4.mjs": "6084b54fcc207bb228a3be7a98972334f2a9d54547535b3cbbe79353223baf54",
+    "field/web/original-game.mjs": "32feaa8b7dc84825cb27f307274d44a8a0066d77166b250684c61d86cad8340a",
+    "field/web/original-kit-v2.mjs": "34b585e8c072bf374de8d487cf6f5974cd813197c144a0ef23052fc3dfad78df",
+    "field/web/original-kit.mjs": "86231f68d3d8b21bc65715e696134660908ce8fd34ce18a79de53edc0dd8749d",
+    "field/web/original-playbills.mjs": "7702b02fce2acfdf833ee049c8282537c01750939f06b1117e9fc962e8c1af09",
+    "field/web/original-press-v2.mjs": "c88e8f2dc880a15c7457b473c2c8d38fa0e2b3ea50d6e1686cd403109e18105b",
+    "field/web/original-press.mjs": "9cb7f26c0cb76ddab0a955e095bad1e372b39521f7416dc1fa3d96007f985cc1",
+    "field/web/original-revision-copy-v4.mjs": "a50249305cbf1d5c9ce694c07d64d49b82e4724b6cfa619d2b5583f7469f4d22",
+    "field/web/pair-profile.mjs": "e26313fdbc97fd6091679ebb75042e3158d64cad5e97e590c077bfa0d6199fa1",
+    "field/web/press-jury-v3.mjs": "8d311e01b4b486062ea04e150b0d59e54c15bcc16ed5a41f39c92ff1b7294ec3",
+    "field/web/press-jury-v4.mjs": "a0d886306053dcb179e4621826bfceec49f254ec658796b1ae8ff2f9ea8f49f2",
+    "field/web/press-versions.mjs": "d3ad18142e1b0000fb773c73acc48bec363cdb589f01aa04deb48b0910ea1e2c",
+    "field/web/print-room.mjs": "39965a323bf736030270c4f43f67dde37256cec96877c5832d1b93105f8222e3",
+    "field/web/resident-plates.mjs": "a597457e3d0d7ac5e2f011367fa697d8b6379858d0fdd822bbd83cc74e615090",
+    "field/web/source.mjs": "743914c032ce377d841134b2db3871c98fcdb9d3b8f90c2ac5434dfd7137bf4e",
+    "nft/scripts/audit-target.mjs": "26eae047b5b8ca4fe4c6dfc3fdd1e7f7a487faf4f70f98f78c254afe09a78a89",
+    "nft/scripts/check.mjs": "f4c3ecdee11237edc9b85709e0f6488c13fa4c2276a6cdd686a38e6f9e2cd98e",
+    "nft/scripts/compile.mjs": "f83fd93debf3772ae4f81b4f677203bef9d7b5080fb459bcca9f37fa19ded344",
+    "nft/scripts/deploy-strata.mjs": "6e1f76cd09566d04244903bf98700c207ddf155e2f34d151631fc3362f19dde3",
+    "nft/scripts/registry.mjs": "e2c1ea11842d9f1838d9853696a669a833b3ec6a594fba0fd6887802c0f93b67",
+    "nft/scripts/settled-winner.mjs": "da796623e9ba6196a70bd899c42a40b4375a7390895153b5095a047dc1e6bc07",
+    "nft/scripts/specimen.mjs": "66470b7f0d036b8cbbeaaa66207ae09427f616fec7eb827b3456d0fcb22a9377",
+    "nft/scripts/strata-relay.mjs": "33d5ca2a069b0bcd8efe36ddeb4037715650840f19f88529389867162b78462a",
+    "nft/traits/artwork.mjs": "298cd1f17b11f792c80d7203a3e97da0d30d59b317dc5262364aae4a6e05e95a"
+  },
+  "artifacts": {
+    "FieldWitnesses": {
+      "source": "FieldWitnesses.sol",
+      "creationBytes": 6395,
+      "creationSha256": "c1cb9c36ccda89260234774257e41eb72f9505ee511240b32c3018815b4f4175",
+      "runtimeTemplateBytes": 4220,
+      "runtimeTemplateSha256": "31e641af4191e8b0480d6ceaa35ee496123339a9ce6dcc99736d12e16355adbd",
+      "abiSha256": "ec9533e8d52eea4712fcd0a8543b66d73f586ff511e529ba770c24a5a4fc4e0c"
+    },
+    "RecipePressV2": {
+      "source": "RecipePressV2.sol",
+      "creationBytes": 37715,
+      "creationSha256": "0f5b0bb694c337ca287d24a40ba0d4193b3335d6cefa6afaeb5d6f8170d3f575",
+      "runtimeTemplateBytes": 14059,
+      "runtimeTemplateSha256": "43ed2097c49c77db5e2b09d297462e9e5da071c74d2aa62a37cf32290c166569",
+      "abiSha256": "ec549ca9ad9f2722b42ff661a5d04fea78dd05647f8168678032402c65bb194d"
+    },
+    "StrataTextPair": {
+      "source": "StrataTextPair.sol",
+      "creationBytes": 38105,
+      "creationSha256": "7cc1aad6c84687ced266e361387df647fb33a67417f1c5e3d3fdf69440d53efa",
+      "runtimeTemplateBytes": 20002,
+      "runtimeTemplateSha256": "81651ced0388fd20396689bb88f97806603e6185ec7b07d1a5b3e642074b254b",
+      "abiSha256": "13cc0aca3db16f7cb22cc99038f5fbbab6551b741c8ced6dc5b6af346699aa29"
+    },
+    "BoundResident": {
+      "source": "TrenchPair.sol",
+      "creationBytes": 4680,
+      "creationSha256": "38b0bd8f41e6633bfc4a3438a531801c756483faa7f933f05142e8a04352982d",
+      "runtimeTemplateBytes": 3767,
+      "runtimeTemplateSha256": "858351b1498807c68fd0aa9154617a57a143eff71ecc470b88564083b7c3a489",
+      "abiSha256": "7ba70a19d258f50ebb004d79cca9ac9118ee037aec95735c5e53531c61e9816c"
+    },
+    "CutAccount": {
+      "source": "CutAccount.sol",
+      "creationBytes": 1939,
+      "creationSha256": "e8d1c28a114c1eed495a4cf4bb58f281bc6de7cb43a7e2f80453456ad3e012fa",
+      "runtimeTemplateBytes": 1913,
+      "runtimeTemplateSha256": "d92ca58578037ca13a650768b2e270d2f5315dbd6101f92dee9d846952fc6d61",
+      "abiSha256": "f04c27ce546ce78ae74c0f62e8d4619bea7d1943eec4cdbd348ea8cbae9ed0a5"
+    },
+    "PrintRenderer": {
+      "source": "PrintRenderer.sol",
+      "creationBytes": 8019,
+      "creationSha256": "6fc0cbcfba865ff52a2f3bf0dadabb1916d226749eca5a8b7a3fd61c2cdafd08",
+      "runtimeTemplateBytes": 6584,
+      "runtimeTemplateSha256": "f2af0f8316b82853351c2b0625e6719ae85340ada1e9370fdaa9d042d1f33ffd",
+      "abiSha256": "3264f1cbce85b4642fa23c4a05875f2bd650a99d7af58a55d381212411d1292e"
+    },
+    "ArtworkBytes": {
+      "source": "PrintRenderer.sol",
+      "creationBytes": 373,
+      "creationSha256": "de02d4a00393a2e3a348672fbfa277c44099acc9775cea8be4480e6e5dda3473",
+      "runtimeTemplateBytes": 16,
+      "runtimeTemplateSha256": "345b74e1ab52569fc4493c92760d268d3a3bae46a7547e20565e7f366f00a2ca",
+      "abiSha256": "961b2fd3fc5216757968d2660cb65655afaeb4ca5a2a39c4f54cab53ee7143f2"
+    },
+    "CutPageV2": {
+      "source": "RecipePressV2.sol",
+      "creationBytes": 293,
+      "creationSha256": "f39a71a5ed70131a1c749d02d603ed631d1819af370d1cd990d99a3bf443b15f",
+      "runtimeTemplateBytes": 16,
+      "runtimeTemplateSha256": "345b74e1ab52569fc4493c92760d268d3a3bae46a7547e20565e7f366f00a2ca",
+      "abiSha256": "3c24d16365ff0c92f071c97b4ae2efcd476165e86a518a3e0ca33bd88dc76711"
+    }
+  }
+}

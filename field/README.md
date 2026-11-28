@@ -28,6 +28,12 @@ The private Worker stores one shared checkpoint and one entry per settled round 
 
 Run `node --check server/index.mjs`, `npm run check`, `npm test`, and `npm run build`. The Worker and local server share the same engine and API. The field database and its human inputs are offchain. The four pilot pairs are simulated. See [the product brief](PRODUCT.md) for the mint design and playtest plan, and [the source record](PROVENANCE.md) for how to interpret the drawing.
 
+## The original-kit print game
+
+Open `/press` to commission four anonymous papers. The browser requests a staged round, then reveals a shared instruction and the four revisions. After ranking three papers, open a resident’s revision to compare all three endings. Replaying a rejected ending holds the visitor’s ranking fixed and recalculates the resident votes locally. Open `/press-proof` for a repeatable example that uses a studio ballot. The independent recognition study remains at `/print-study`.
+
+HTTP clients can send `{brief, staged:true}` to `POST /api/press/start`, then `{id,key}` to `POST /api/press/revise`. Vote using `{id,key,picks}` at `POST /api/press/vote`. Both stages use the same ballot capability. Settled v4 receipts include all offered recipes and the selected index. The verifier can replay earlier schema versions with their original rules.
+
 ## Pair press
 
 Open `/pairs` for the two-cabinet draw, full trait census, metadata downloads and guest-resident bench. The ownership proposal and draft CSC profile are in [PAIR-PROFILE.md](PAIR-PROFILE.md). Run `node scripts/pair-census.mjs --verify` to check the counts against all 8,000 designs. Regenerate with `node scripts/pair-census.mjs` after intentional catalogue changes.

@@ -6,12 +6,17 @@
   "scripts": {
     "test": "node --test test/*.mjs traits/traits.test.mjs",
     "check": "node scripts/check.mjs",
-    "deploy:testnet": "node scripts/deploy-testnet.mjs"
+    "deploy:testnet": "node scripts/deploy-strata.mjs",
+    "build": "node scripts/check.mjs --build"
   },
   "dependencies": {
     "@openzeppelin/contracts": "5.0.2",
     "ethers": "6.15.0",
     "ganache": "7.9.2",
     "solc": "0.8.30"
+  },
+  "devDependencies": {
+    "acorn": "8.8.1",
+    "acorn-walk": "8.2.0"
   }
 }

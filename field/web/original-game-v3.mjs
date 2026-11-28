@@ -273,3 +273,6 @@ export function originalStudyEntry(options,{role,roomId,storyIndex}){
   if(!Number.isInteger(index)||index<0||index>=4)throw Error('Unknown study scene');
   return impression(c,role,roomId,index);
 }
+
+// Later game versions may use the same collision and reading-order rules with their own copy.
+export {dialogue,composition,speech};

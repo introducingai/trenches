@@ -10,10 +10,10 @@ import {DatabaseSync} from 'node:sqlite';
 import {promisify} from 'node:util';
 import {ContractFactory,JsonRpcProvider,TypedDataEncoder,Wallet,hexlify,id,sha256,toUtf8Bytes,toUtf8String} from 'ethers';
 import ganache from 'ganache';
-import {compile} from '../scripts/compile.mjs';
+import {verifyTarget} from '../scripts/audit-target.mjs';
 import {deployArguments} from '../scripts/specimen.mjs';
 import {registry,registryCode} from '../scripts/registry.mjs';
-import {creditTypes,prepareTextWinner,textWinnerTypes,verifiedWinnerV2,verifiedWinnerV3} from '../scripts/settled-winner.mjs';
+import {creditTypes,prepareTextWinner,textWinnerTypes,verifiedWinnerV2,verifiedWinnerV3,verifiedWinnerV4,verifiedTextWinner} from '../scripts/settled-winner.mjs';
 import {localPress,pressRequest} from '../../field/server/press.mjs';
 import {originalBriefs,originalRules,renderRecipe} from '../../field/web/press-versions.mjs';
 
@@ -22,7 +22,7 @@ const bytes=s=>hexlify(toUtf8Bytes(s));
 const size=hex=>(hex.length-2)/2;
 const nftRoot=fileURLToPath(new URL('../',import.meta.url));
 
-test('v3 field, witness CLI and sold NFT preserve the exact brief, halfway rule and original print',async t=>{
+test('v4 field, witness CLI and sold NFT preserve the exact brief, halfway rule and original print',async t=>{
   const db=new DatabaseSync(':memory:');t.after(()=>db.close());
   const store=localPress(db);
   const uri='https://field.local/api/press';
@@ -32,22 +32,44 @@ test('v3 field, witness CLI and sold NFT preserve the exact brief, halfway rule 
   }
   let final;
   for(let i=0;i<50;i++){
-    const room=await post('/start',{brief:originalBriefs[i%originalBriefs.length]});
+    const room=await post('/start',{brief:originalBriefs[i%originalBriefs.length],staged:true});
+    assert.equal(room.phase,'draft');assert.equal(room.rule,undefined);
+    const revised=await post('/revise',{id:room.id,key:room.key});
+    assert.equal(revised.phase,'revised');assert.ok(revised.rule);
     const played=await post('/vote',{id:room.id,key:room.key,picks:['C','A','B']});
     if(played.record.winners.length===1){final=played;break;}
-    await assert.rejects(verifiedWinnerV3(played),/Joint/);
+    await assert.rejects(verifiedWinnerV4(played),/Joint/);
   }
   assert.ok(final,'a unique winner within fifty commissions');
   const {record}=final;
-  assert.equal(record.schema,'trenches/press-result/3');
+  assert.equal(record.schema,'trenches/press-result/4');
   const archived=JSON.parse(await readFile(new URL('fixtures/field-round-v2.json',import.meta.url)));
   await verifiedWinnerV2(archived);
-  await assert.rejects(verifiedWinnerV3(archived));
+  await assert.rejects(verifiedTextWinner(archived));
+  const historic=JSON.parse(await readFile(new URL('fixtures/field-round-v3.json',import.meta.url)));
+  assert.equal(historic.receiptSha256,'0x28455c4d375c5508dff604e0385a26a4214db1ed4700236a59539ec42db9dfed');
+  assert.deepEqual(await verifiedTextWinner(historic),await verifiedWinnerV3(historic));
+  await assert.rejects(verifiedWinnerV4(historic));
+  await assert.rejects(verifiedWinnerV3(final));
+  const relabeled=structuredClone(historic);relabeled.record.schema=record.schema;
+  relabeled.receiptSha256=sha256(bytes(JSON.stringify(relabeled.record)));
+  await assert.rejects(verifiedTextWinner(relabeled),/artwork/);
+  assert.ok(record.entries.every(e=>e.halfway.alternatives.length===3));
+  for(const edit of [
+    entry=>{entry.halfway.selected=(entry.halfway.selected+1)%3;},
+    entry=>{entry.halfway.alternatives[(entry.halfway.selected+1)%3].score++;},
+    entry=>{entry.halfway.alternatives.reverse();}
+  ]){
+    const tampered=structuredClone(final);
+    edit(tampered.record.entries[0]);
+    tampered.receiptSha256=sha256(bytes(JSON.stringify(tampered.record)));
+    await assert.rejects(verifiedTextWinner(tampered),/artwork/);
+  }
   await assert.rejects(verifiedWinnerV2(final));
   for(const [key,catalog] of [['brief',originalBriefs],['rule',originalRules]]){
     const fake=structuredClone(final);fake.record[key]=catalog.find(text=>text!==record[key]);
     fake.receiptSha256=sha256(bytes(JSON.stringify(fake.record)));
-    await assert.rejects(verifiedWinnerV3(fake),/artwork|result/);
+    await assert.rejects(verifiedWinnerV4(fake),/artwork|result/);
   }
 
   const chain=ganache.server({logging:{quiet:true},chain:{chainId:46630},wallet:{deterministic:true},miner:{timestampIncrement:1}});
@@ -60,7 +82,13 @@ test('v3 field, witness CLI and sold NFT preserve the exact brief, halfway rule 
   const owner=await rpc.getSigner(0),holder=await owner.getAddress();
   const buyer=await rpc.getSigner(1),buyerAddress=await buyer.getAddress();
   const witnesses=[Wallet.createRandom(),Wallet.createRandom()].sort((a,b)=>a.address.toLowerCase().localeCompare(b.address.toLowerCase()));
-  const arts=compile();
+  const {artifacts:arts,manifest}=verifyTarget();
+  assert.deepEqual(manifest.deployment,['FieldWitnesses','RecipePressV2','StrataTextPair']);
+  for(const name of ['StrataPair','TrenchPair','OriginalCuts','MarketPageV2'])
+    assert.ok(manifest.sourceSha256['nft/contracts/'+name+'.sol']);
+  assert.equal(manifest.sourceSha256['nft/contracts/PressPair.sol'],undefined);
+  assert.equal(manifest.sourceSha256['nft/contracts/RecipePress.sol'],undefined);
+  assert.ok(manifest.javascriptSha256['field/web/original-game-v4.mjs']);
   async function deploy(name,args=[]){
     const artifact=arts[name],factory=new ContractFactory(artifact.abi,artifact.evm.bytecode.object,owner);
     const initBytes=size((await factory.getDeployTransaction(...args)).data);
@@ -75,6 +103,10 @@ test('v3 field, witness CLI and sold NFT preserve the exact brief, halfway rule 
   const {c:press}=await deploy('RecipePressV2');
   const {c:pair,...deployment}=await deploy('StrataTextPair',[...deployArguments(),await press.getAddress(),await council.getAddress()]);
   await (await pair.openCut()).wait();
+  const prior=await prepareTextWinner(pair,historic);
+  const oldSigs=await Promise.all(witnesses.map(async wallet=>({signer:wallet.address,
+    signature:await wallet.signTypedData(prior.domain,textWinnerTypes,{result:prior.winner,ruleHash:prior.ruleHash})})));
+  await pair.checkpointText.staticCall(prior.winner,prior.recipe,{brief:prior.brief,rule:prior.rule},oldSigs,'0x');
   const first=await prepareTextWinner(pair,final);
   const {winner,recipe,brief,rule,ruleHash,domain}=first;
   assert.equal(sha256(brief),winner.briefHash);assert.equal(sha256(rule),ruleHash);

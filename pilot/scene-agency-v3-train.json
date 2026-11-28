@@ -1,0 +1,1159 @@
+{
+  "schema": "trenches/scene-agency/1",
+  "version": 3,
+  "stage": "train",
+  "sources": {
+    "original-game-v3.mjs": "24b93f7920a9ed4333a4f607617cab223f343801b905da89b4cfae9d1bb53f5c",
+    "edition.mjs": "9c3de2a1d1d3679503d91cacfeab52867e306b79bfc2e8e2a075499ab32221c8",
+    "kenan-study.mjs": "944b1b46da73e1d3fa06a0b8b1ecbec6e9a7d68f94a12948566ff70e09fa7313",
+    "source.mjs": "743914c032ce377d841134b2db3871c98fcdb9d3b8f90c2ac5434dfd7137bf4e",
+    "print-room.mjs": "39965a323bf736030270c4f43f67dde37256cec96877c5832d1b93105f8222e3",
+    "original-press-v2.mjs": "c88e8f2dc880a15c7457b473c2c8d38fa0e2b3ea50d6e1686cd403109e18105b",
+    "original-kit-v2.mjs": "34b585e8c072bf374de8d487cf6f5974cd813197c144a0ef23052fc3dfad78df",
+    "original-kit.mjs": "86231f68d3d8b21bc65715e696134660908ce8fd34ce18a79de53edc0dd8749d",
+    "original-game.mjs": "32feaa8b7dc84825cb27f307274d44a8a0066d77166b250684c61d86cad8340a",
+    "original-press.mjs": "9cb7f26c0cb76ddab0a955e095bad1e372b39521f7416dc1fa3d96007f985cc1",
+    "original-playbills.mjs": "7702b02fce2acfdf833ee049c8282537c01750939f06b1117e9fc962e8c1af09",
+    "press-jury-v3.mjs": "8d311e01b4b486062ea04e150b0d59e54c15bcc16ed5a41f39c92ff1b7294ec3"
+  },
+  "sceneNames": {
+    "brief1/scene1": {
+      "brief": "Give a rumor somewhere to sleep.",
+      "actor": 19,
+      "object": 47,
+      "setup": "I HEARD IT LIVE"
+    },
+    "brief1/scene2": {
+      "brief": "Give a rumor somewhere to sleep.",
+      "actor": 28,
+      "object": 50,
+      "setup": "FORECAST: MOON"
+    },
+    "brief1/scene3": {
+      "brief": "Give a rumor somewhere to sleep.",
+      "actor": 31,
+      "object": 38,
+      "setup": "KEEP THIS QUIET"
+    },
+    "brief1/scene4": {
+      "brief": "Give a rumor somewhere to sleep.",
+      "actor": 54,
+      "object": 63,
+      "setup": "DEAD CAT BOUNCE?"
+    },
+    "brief2/scene1": {
+      "brief": "Leave a place at the table for a missing regular.",
+      "actor": 21,
+      "object": 52,
+      "setup": "TABLE FOR TWO"
+    },
+    "brief2/scene2": {
+      "brief": "Leave a place at the table for a missing regular.",
+      "actor": 22,
+      "object": 37,
+      "setup": "SAVE MY SPOT"
+    },
+    "brief2/scene3": {
+      "brief": "Leave a place at the table for a missing regular.",
+      "actor": 18,
+      "object": 58,
+      "setup": "LOST AND FOUND"
+    },
+    "brief2/scene4": {
+      "brief": "Leave a place at the table for a missing regular.",
+      "actor": 32,
+      "object": 41,
+      "setup": "ONE SEAT LEFT"
+    },
+    "brief3/scene1": {
+      "brief": "Broadcast an apology to the empty seats.",
+      "actor": 24,
+      "object": 43,
+      "setup": "SORRY ABOUT THE PING"
+    },
+    "brief3/scene2": {
+      "brief": "Broadcast an apology to the empty seats.",
+      "actor": 30,
+      "object": 51,
+      "setup": "QUORUM REACHED"
+    },
+    "brief3/scene3": {
+      "brief": "Broadcast an apology to the empty seats.",
+      "actor": 59,
+      "object": 62,
+      "setup": "CAN YOU HEAR US?"
+    },
+    "brief3/scene4": {
+      "brief": "Broadcast an apology to the empty seats.",
+      "actor": 44,
+      "object": 49,
+      "setup": "APOLOGY QUEUED"
+    },
+    "brief4/scene1": {
+      "brief": "Repair an object so its last owner would recognize it.",
+      "actor": 17,
+      "object": 57,
+      "setup": "SHIPPED A SPEED FIX"
+    },
+    "brief4/scene2": {
+      "brief": "Repair an object so its last owner would recognize it.",
+      "actor": 25,
+      "object": 35,
+      "setup": "NO MORE LEAKS"
+    },
+    "brief4/scene3": {
+      "brief": "Repair an object so its last owner would recognize it.",
+      "actor": 26,
+      "object": 42,
+      "setup": "BRIDGE RESTORED"
+    },
+    "brief4/scene4": {
+      "brief": "Repair an object so its last owner would recognize it.",
+      "actor": 46,
+      "object": 48,
+      "setup": "MOON PATCH 2.0"
+    },
+    "brief5/scene1": {
+      "brief": "Correct the official version with one small edit.",
+      "actor": 29,
+      "object": 34,
+      "setup": "GREEN CLOSE"
+    },
+    "brief5/scene2": {
+      "brief": "Correct the official version with one small edit.",
+      "actor": 45,
+      "object": 39,
+      "setup": "TRUST THE DOCS"
+    },
+    "brief5/scene3": {
+      "brief": "Correct the official version with one small edit.",
+      "actor": 60,
+      "object": 55,
+      "setup": "ZERO FEES"
+    },
+    "brief5/scene4": {
+      "brief": "Correct the official version with one small edit.",
+      "actor": 64,
+      "object": 36,
+      "setup": "SMOOTH UNLOCK"
+    },
+    "brief6/scene1": {
+      "brief": "Turn a hand-me-down into a public notice.",
+      "actor": 23,
+      "object": 33,
+      "setup": "FREE FLOOR RUG"
+    },
+    "brief6/scene2": {
+      "brief": "Turn a hand-me-down into a public notice.",
+      "actor": 27,
+      "object": 56,
+      "setup": "FREE DROP"
+    },
+    "brief6/scene3": {
+      "brief": "Turn a hand-me-down into a public notice.",
+      "actor": 20,
+      "object": 53,
+      "setup": "ONE CAREFUL OWNER"
+    },
+    "brief6/scene4": {
+      "brief": "Turn a hand-me-down into a public notice.",
+      "actor": 61,
+      "object": 40,
+      "setup": "GENUINE OG TOKEN"
+    }
+  },
+  "trainingSha256": null,
+  "panels": {
+    "balanced": {
+      "rooms": 1536,
+      "inputSha256": "dec0dc685800d729b1e4b1a96a522ca43f50516329b00053ceae11ed03657db8",
+      "openingDraftsSha256": "692bc76f5850eb95f95619c499958678c396d6873f2ed9cf203179100283ba77",
+      "jointWins": 176,
+      "cells": {
+        "brief1/scene1": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 74.75,
+          "perAppearance": 0.291992,
+          "clustered95": [
+            0.236507,
+            0.347478
+          ]
+        },
+        "brief1/scene2": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 1.75,
+          "perAppearance": 0.006836,
+          "clustered95": [
+            0,
+            0.01557
+          ]
+        },
+        "brief1/scene3": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 153.75,
+          "perAppearance": 0.600586,
+          "clustered95": [
+            0.541523,
+            0.659649
+          ]
+        },
+        "brief1/scene4": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 25.75,
+          "perAppearance": 0.100586,
+          "clustered95": [
+            0.065304,
+            0.135868
+          ]
+        },
+        "brief2/scene1": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 3,
+          "perAppearance": 0.011719,
+          "clustered95": [
+            0,
+            0.024906
+          ]
+        },
+        "brief2/scene2": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 7,
+          "perAppearance": 0.027344,
+          "clustered95": [
+            0.009698,
+            0.04499
+          ]
+        },
+        "brief2/scene3": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 171,
+          "perAppearance": 0.667969,
+          "clustered95": [
+            0.612594,
+            0.723344
+          ]
+        },
+        "brief2/scene4": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 75,
+          "perAppearance": 0.292969,
+          "clustered95": [
+            0.238798,
+            0.347139
+          ]
+        },
+        "brief3/scene1": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 75.5,
+          "perAppearance": 0.294922,
+          "clustered95": [
+            0.247721,
+            0.342123
+          ]
+        },
+        "brief3/scene2": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 1,
+          "perAppearance": 0.003906,
+          "clustered95": [
+            0,
+            0.01155
+          ]
+        },
+        "brief3/scene3": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 178.5,
+          "perAppearance": 0.697266,
+          "clustered95": [
+            0.649567,
+            0.744964
+          ]
+        },
+        "brief3/scene4": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 1,
+          "perAppearance": 0.003906,
+          "clustered95": [
+            0,
+            0.01155
+          ]
+        },
+        "brief4/scene1": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 191,
+          "perAppearance": 0.746094,
+          "clustered95": [
+            0.697056,
+            0.795131
+          ]
+        },
+        "brief4/scene2": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 48,
+          "perAppearance": 0.1875,
+          "clustered95": [
+            0.144176,
+            0.230824
+          ]
+        },
+        "brief4/scene3": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 17,
+          "perAppearance": 0.066406,
+          "clustered95": [
+            0.036379,
+            0.096433
+          ]
+        },
+        "brief4/scene4": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 0,
+          "perAppearance": 0,
+          "clustered95": [
+            0,
+            0
+          ]
+        },
+        "brief5/scene1": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 19.25,
+          "perAppearance": 0.075195,
+          "clustered95": [
+            0.043627,
+            0.106764
+          ]
+        },
+        "brief5/scene2": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 66.25,
+          "perAppearance": 0.258789,
+          "clustered95": [
+            0.20612,
+            0.311458
+          ]
+        },
+        "brief5/scene3": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 27.75,
+          "perAppearance": 0.108398,
+          "clustered95": [
+            0.073994,
+            0.142803
+          ]
+        },
+        "brief5/scene4": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 142.75,
+          "perAppearance": 0.557617,
+          "clustered95": [
+            0.499498,
+            0.615737
+          ]
+        },
+        "brief6/scene1": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 215,
+          "perAppearance": 0.839844,
+          "clustered95": [
+            0.800654,
+            0.879033
+          ]
+        },
+        "brief6/scene2": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 1,
+          "perAppearance": 0.003906,
+          "clustered95": [
+            0.000107,
+            0.007706
+          ]
+        },
+        "brief6/scene3": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 31.5,
+          "perAppearance": 0.123047,
+          "clustered95": [
+            0.087023,
+            0.159071
+          ]
+        },
+        "brief6/scene4": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 8.5,
+          "perAppearance": 0.033203,
+          "clustered95": [
+            0.016568,
+            0.049838
+          ]
+        },
+        "traverse": {
+          "appearances": 1536,
+          "rooms": 1050,
+          "credit": 387.25,
+          "perAppearance": 0.252116,
+          "clustered95": [
+            0.233993,
+            0.270239
+          ]
+        },
+        "court": {
+          "appearances": 1536,
+          "rooms": 1050,
+          "credit": 390.25,
+          "perAppearance": 0.254069,
+          "clustered95": [
+            0.235743,
+            0.272395
+          ]
+        },
+        "return": {
+          "appearances": 1536,
+          "rooms": 1050,
+          "credit": 354.75,
+          "perAppearance": 0.230957,
+          "clustered95": [
+            0.213156,
+            0.248758
+          ]
+        },
+        "comb": {
+          "appearances": 1536,
+          "rooms": 1050,
+          "credit": 403.75,
+          "perAppearance": 0.262858,
+          "clustered95": [
+            0.24455,
+            0.281166
+          ]
+        },
+        "vandal": {
+          "appearances": 1536,
+          "rooms": 1536,
+          "credit": 424,
+          "perAppearance": 0.276042,
+          "clustered95": [
+            0.254231,
+            0.297852
+          ]
+        },
+        "splicer": {
+          "appearances": 1536,
+          "rooms": 1536,
+          "credit": 344,
+          "perAppearance": 0.223958,
+          "clustered95": [
+            0.204042,
+            0.243875
+          ]
+        },
+        "billposter": {
+          "appearances": 1536,
+          "rooms": 1536,
+          "credit": 393,
+          "perAppearance": 0.255859,
+          "clustered95": [
+            0.235043,
+            0.276676
+          ]
+        },
+        "captionist": {
+          "appearances": 1536,
+          "rooms": 1536,
+          "credit": 375,
+          "perAppearance": 0.244141,
+          "clustered95": [
+            0.22362,
+            0.264661
+          ]
+        },
+        "vandal/traverse": {
+          "appearances": 384,
+          "rooms": 384,
+          "credit": 107.75,
+          "perAppearance": 0.280599,
+          "clustered95": [
+            0.236654,
+            0.324544
+          ]
+        },
+        "vandal/court": {
+          "appearances": 384,
+          "rooms": 384,
+          "credit": 118.75,
+          "perAppearance": 0.309245,
+          "clustered95": [
+            0.264306,
+            0.354183
+          ]
+        },
+        "vandal/return": {
+          "appearances": 384,
+          "rooms": 384,
+          "credit": 95,
+          "perAppearance": 0.247396,
+          "clustered95": [
+            0.205448,
+            0.289344
+          ]
+        },
+        "vandal/comb": {
+          "appearances": 384,
+          "rooms": 384,
+          "credit": 102.5,
+          "perAppearance": 0.266927,
+          "clustered95": [
+            0.223561,
+            0.310294
+          ]
+        },
+        "splicer/traverse": {
+          "appearances": 384,
+          "rooms": 384,
+          "credit": 82.75,
+          "perAppearance": 0.215495,
+          "clustered95": [
+            0.175828,
+            0.255161
+          ]
+        },
+        "splicer/court": {
+          "appearances": 384,
+          "rooms": 384,
+          "credit": 85.25,
+          "perAppearance": 0.222005,
+          "clustered95": [
+            0.182452,
+            0.261559
+          ]
+        },
+        "splicer/return": {
+          "appearances": 384,
+          "rooms": 384,
+          "credit": 90.5,
+          "perAppearance": 0.235677,
+          "clustered95": [
+            0.195176,
+            0.276178
+          ]
+        },
+        "splicer/comb": {
+          "appearances": 384,
+          "rooms": 384,
+          "credit": 85.5,
+          "perAppearance": 0.222656,
+          "clustered95": [
+            0.183078,
+            0.262235
+          ]
+        },
+        "billposter/traverse": {
+          "appearances": 384,
+          "rooms": 384,
+          "credit": 103.5,
+          "perAppearance": 0.269531,
+          "clustered95": [
+            0.227512,
+            0.311551
+          ]
+        },
+        "billposter/court": {
+          "appearances": 384,
+          "rooms": 384,
+          "credit": 97,
+          "perAppearance": 0.252604,
+          "clustered95": [
+            0.211007,
+            0.294201
+          ]
+        },
+        "billposter/return": {
+          "appearances": 384,
+          "rooms": 384,
+          "credit": 87.25,
+          "perAppearance": 0.227214,
+          "clustered95": [
+            0.186974,
+            0.267454
+          ]
+        },
+        "billposter/comb": {
+          "appearances": 384,
+          "rooms": 384,
+          "credit": 105.25,
+          "perAppearance": 0.274089,
+          "clustered95": [
+            0.23161,
+            0.316567
+          ]
+        },
+        "captionist/traverse": {
+          "appearances": 384,
+          "rooms": 384,
+          "credit": 93.25,
+          "perAppearance": 0.242839,
+          "clustered95": [
+            0.201859,
+            0.283818
+          ]
+        },
+        "captionist/court": {
+          "appearances": 384,
+          "rooms": 384,
+          "credit": 89.25,
+          "perAppearance": 0.232422,
+          "clustered95": [
+            0.192318,
+            0.272526
+          ]
+        },
+        "captionist/return": {
+          "appearances": 384,
+          "rooms": 384,
+          "credit": 82,
+          "perAppearance": 0.213542,
+          "clustered95": [
+            0.174327,
+            0.252757
+          ]
+        },
+        "captionist/comb": {
+          "appearances": 384,
+          "rooms": 384,
+          "credit": 110.5,
+          "perAppearance": 0.28776,
+          "clustered95": [
+            0.244375,
+            0.331146
+          ]
+        },
+        "host3": {
+          "appearances": 1,
+          "rooms": 1,
+          "credit": 0,
+          "perAppearance": 0,
+          "clustered95": [
+            0,
+            0
+          ]
+        }
+      },
+      "prediction": {},
+      "agency": {}
+    },
+    "live": {
+      "rooms": 1536,
+      "inputSha256": "f1deea30ecdab6796dfba5feb86f5b90d6d8a45e0b32a66711b10719979c8672",
+      "openingDraftsSha256": "6aad3d026ed8523bd2a7a164b2c3e66c7375a421b3f783c46471c562dc3bb08e",
+      "jointWins": 173,
+      "cells": {
+        "brief1/scene1": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 72,
+          "perAppearance": 0.28125,
+          "clustered95": [
+            0.226155,
+            0.336345
+          ]
+        },
+        "brief1/scene2": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 4,
+          "perAppearance": 0.015625,
+          "clustered95": [
+            0.001425,
+            0.029825
+          ]
+        },
+        "brief1/scene3": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 163,
+          "perAppearance": 0.636719,
+          "clustered95": [
+            0.579041,
+            0.694396
+          ]
+        },
+        "brief1/scene4": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 17,
+          "perAppearance": 0.066406,
+          "clustered95": [
+            0.037882,
+            0.09493
+          ]
+        },
+        "brief2/scene1": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 2.5,
+          "perAppearance": 0.009766,
+          "clustered95": [
+            0,
+            0.019826
+          ]
+        },
+        "brief2/scene2": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 1.5,
+          "perAppearance": 0.005859,
+          "clustered95": [
+            0,
+            0.012453
+          ]
+        },
+        "brief2/scene3": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 184.5,
+          "perAppearance": 0.720703,
+          "clustered95": [
+            0.667487,
+            0.773919
+          ]
+        },
+        "brief2/scene4": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 67.5,
+          "perAppearance": 0.263672,
+          "clustered95": [
+            0.211473,
+            0.315871
+          ]
+        },
+        "brief3/scene1": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 78.5,
+          "perAppearance": 0.306641,
+          "clustered95": [
+            0.258397,
+            0.354884
+          ]
+        },
+        "brief3/scene2": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 1,
+          "perAppearance": 0.003906,
+          "clustered95": [
+            0,
+            0.01155
+          ]
+        },
+        "brief3/scene3": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 176,
+          "perAppearance": 0.6875,
+          "clustered95": [
+            0.639062,
+            0.735938
+          ]
+        },
+        "brief3/scene4": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 0.5,
+          "perAppearance": 0.001953,
+          "clustered95": [
+            0,
+            0.005775
+          ]
+        },
+        "brief4/scene1": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 203,
+          "perAppearance": 0.792969,
+          "clustered95": [
+            0.748622,
+            0.837315
+          ]
+        },
+        "brief4/scene2": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 49.5,
+          "perAppearance": 0.193359,
+          "clustered95": [
+            0.150253,
+            0.236466
+          ]
+        },
+        "brief4/scene3": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 3.5,
+          "perAppearance": 0.013672,
+          "clustered95": [
+            0,
+            0.027377
+          ]
+        },
+        "brief4/scene4": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 0,
+          "perAppearance": 0,
+          "clustered95": [
+            0,
+            0
+          ]
+        },
+        "brief5/scene1": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 19.5,
+          "perAppearance": 0.076172,
+          "clustered95": [
+            0.044931,
+            0.107413
+          ]
+        },
+        "brief5/scene2": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 79.5,
+          "perAppearance": 0.310547,
+          "clustered95": [
+            0.255088,
+            0.366006
+          ]
+        },
+        "brief5/scene3": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 31.5,
+          "perAppearance": 0.123047,
+          "clustered95": [
+            0.086119,
+            0.159975
+          ]
+        },
+        "brief5/scene4": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 125.5,
+          "perAppearance": 0.490234,
+          "clustered95": [
+            0.431356,
+            0.549112
+          ]
+        },
+        "brief6/scene1": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 208.75,
+          "perAppearance": 0.81543,
+          "clustered95": [
+            0.772213,
+            0.858647
+          ]
+        },
+        "brief6/scene2": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 1.25,
+          "perAppearance": 0.004883,
+          "clustered95": [
+            0.000643,
+            0.009122
+          ]
+        },
+        "brief6/scene3": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 36.75,
+          "perAppearance": 0.143555,
+          "clustered95": [
+            0.103548,
+            0.183562
+          ]
+        },
+        "brief6/scene4": {
+          "appearances": 256,
+          "rooms": 256,
+          "credit": 9.25,
+          "perAppearance": 0.036133,
+          "clustered95": [
+            0.018207,
+            0.054059
+          ]
+        },
+        "traverse": {
+          "appearances": 1192,
+          "rooms": 919,
+          "credit": 298,
+          "perAppearance": 0.25,
+          "clustered95": [
+            0.228546,
+            0.271454
+          ]
+        },
+        "court": {
+          "appearances": 1115,
+          "rooms": 875,
+          "credit": 264.25,
+          "perAppearance": 0.236996,
+          "clustered95": [
+            0.214837,
+            0.259154
+          ]
+        },
+        "return": {
+          "appearances": 2740,
+          "rooms": 1536,
+          "credit": 690.75,
+          "perAppearance": 0.252099,
+          "clustered95": [
+            0.239803,
+            0.264394
+          ]
+        },
+        "comb": {
+          "appearances": 1097,
+          "rooms": 859,
+          "credit": 283,
+          "perAppearance": 0.257976,
+          "clustered95": [
+            0.234898,
+            0.281055
+          ]
+        },
+        "vandal": {
+          "appearances": 1536,
+          "rooms": 1536,
+          "credit": 431.25,
+          "perAppearance": 0.280762,
+          "clustered95": [
+            0.258834,
+            0.30269
+          ]
+        },
+        "splicer": {
+          "appearances": 1536,
+          "rooms": 1536,
+          "credit": 376.75,
+          "perAppearance": 0.24528,
+          "clustered95": [
+            0.224657,
+            0.265903
+          ]
+        },
+        "billposter": {
+          "appearances": 1536,
+          "rooms": 1536,
+          "credit": 380.25,
+          "perAppearance": 0.247559,
+          "clustered95": [
+            0.226954,
+            0.268163
+          ]
+        },
+        "captionist": {
+          "appearances": 1536,
+          "rooms": 1536,
+          "credit": 347.75,
+          "perAppearance": 0.2264,
+          "clustered95": [
+            0.206432,
+            0.246368
+          ]
+        },
+        "vandal/traverse": {
+          "appearances": 397,
+          "rooms": 397,
+          "credit": 107.5,
+          "perAppearance": 0.270781,
+          "clustered95": [
+            0.228185,
+            0.313377
+          ]
+        },
+        "vandal/court": {
+          "appearances": 382,
+          "rooms": 382,
+          "credit": 99.5,
+          "perAppearance": 0.260471,
+          "clustered95": [
+            0.21758,
+            0.303362
+          ]
+        },
+        "vandal/return": {
+          "appearances": 391,
+          "rooms": 391,
+          "credit": 116.75,
+          "perAppearance": 0.298593,
+          "clustered95": [
+            0.254321,
+            0.342866
+          ]
+        },
+        "vandal/comb": {
+          "appearances": 366,
+          "rooms": 366,
+          "credit": 107.5,
+          "perAppearance": 0.293716,
+          "clustered95": [
+            0.248087,
+            0.339344
+          ]
+        },
+        "splicer/traverse": {
+          "appearances": 399,
+          "rooms": 399,
+          "credit": 94.5,
+          "perAppearance": 0.236842,
+          "clustered95": [
+            0.197189,
+            0.276495
+          ]
+        },
+        "splicer/court": {
+          "appearances": 382,
+          "rooms": 382,
+          "credit": 98.25,
+          "perAppearance": 0.257199,
+          "clustered95": [
+            0.214939,
+            0.299459
+          ]
+        },
+        "splicer/return": {
+          "appearances": 401,
+          "rooms": 401,
+          "credit": 110.75,
+          "perAppearance": 0.276185,
+          "clustered95": [
+            0.234203,
+            0.318166
+          ]
+        },
+        "splicer/comb": {
+          "appearances": 354,
+          "rooms": 354,
+          "credit": 73.25,
+          "perAppearance": 0.206921,
+          "clustered95": [
+            0.166446,
+            0.247396
+          ]
+        },
+        "billposter/traverse": {
+          "appearances": 0,
+          "rooms": 0,
+          "credit": 0,
+          "perAppearance": null,
+          "clustered95": null
+        },
+        "billposter/court": {
+          "appearances": 0,
+          "rooms": 0,
+          "credit": 0,
+          "perAppearance": null,
+          "clustered95": null
+        },
+        "billposter/return": {
+          "appearances": 1536,
+          "rooms": 1536,
+          "credit": 380.25,
+          "perAppearance": 0.247559,
+          "clustered95": [
+            0.226954,
+            0.268163
+          ]
+        },
+        "billposter/comb": {
+          "appearances": 0,
+          "rooms": 0,
+          "credit": 0,
+          "perAppearance": null,
+          "clustered95": null
+        },
+        "captionist/traverse": {
+          "appearances": 396,
+          "rooms": 396,
+          "credit": 96,
+          "perAppearance": 0.242424,
+          "clustered95": [
+            0.20198,
+            0.282868
+          ]
+        },
+        "captionist/court": {
+          "appearances": 351,
+          "rooms": 351,
+          "credit": 66.5,
+          "perAppearance": 0.189459,
+          "clustered95": [
+            0.150698,
+            0.22822
+          ]
+        },
+        "captionist/return": {
+          "appearances": 412,
+          "rooms": 412,
+          "credit": 83,
+          "perAppearance": 0.201456,
+          "clustered95": [
+            0.164394,
+            0.238518
+          ]
+        },
+        "captionist/comb": {
+          "appearances": 377,
+          "rooms": 377,
+          "credit": 102.25,
+          "perAppearance": 0.27122,
+          "clustered95": [
+            0.228467,
+            0.313973
+          ]
+        },
+        "host3": {
+          "appearances": 1536,
+          "rooms": 1536,
+          "credit": 380.25,
+          "perAppearance": 0.247559,
+          "clustered95": [
+            0.226954,
+            0.268163
+          ]
+        }
+      },
+      "prediction": {},
+      "agency": {}
+    }
+  }
+}

@@ -1,0 +1,168 @@
+{
+  "record": {
+    "schema": "trenches/press-result/3",
+    "id": "c04c985f-0b45-498f-8975-7a12d7425929",
+    "fieldRound": 1,
+    "hostEdition": 3,
+    "seed": 2086303456731718,
+    "editionIds": [
+      697,
+      3106,
+      3,
+      852
+    ],
+    "brief": "Leave a place at the table for a missing regular.",
+    "rule": "Every print must show a visible seam.",
+    "motif": "bowl",
+    "entries": [
+      {
+        "seat": "A",
+        "role": "billposter",
+        "editionId": 3,
+        "draft": "0x020206010d03603d4e4e011202603d4e4e023a00398f3c3c010300256526260314003a22ae0e4c4f535420414e4420464f554e44030d0227cfc1184449414d4f4e442048414e44532e204f4e4520504149522e",
+        "otherDraft": "0x020106010d033b3849490112023b384949023a005e854444010300116d26260314003a1dae0e4c4f535420414e4420464f554e44030d0227cdc1184449414d4f4e442048414e44532e204f4e4520504149522e",
+        "recipe": "0x020208010d03603d4e4e011202603d4e4e023a00398f3c3c0103002565262601070272532121010602624443240314003a22ae0e4c4f535420414e4420464f554e44030f021bcfcd16474c4f564553204f55544c4153544544204f574e4552",
+        "selected": 0,
+        "scores": [
+          0.704797581898428,
+          0.6709501971818062
+        ],
+        "method": "Read around the return",
+        "carried": true,
+        "revision": "Overpasted a torn correction",
+        "roleIndex": 2,
+        "svgSha256": "0x002b612965999f489bd5f0653bcffd35edf2ba1c125aeb8c677b2ff529765cfe"
+      },
+      {
+        "seat": "B",
+        "role": "splicer",
+        "editionId": 3106,
+        "draft": "0x020105010e034f2f49490116034f2f49490225005b7e44440314002a14950c53415645204d592053504f54030e0318c6c817544845205748414c4520544f4f4b2054484520504f4f4c",
+        "otherDraft": "0x020205010e034d2d4e4e0116024d2d4e4e0225005f813c3c0314002a12950c53415645204d592053504f54030e0218c1c817544845205748414c4520544f4f4b2054484520504f4f4c",
+        "recipe": "0x020106010e034f2f49490416034f2f24490225005b7e4444051603733025480314002a15950c53415645204d592053504f540311031dc6be124a555354204120574554204f55544c494e45",
+        "selected": 1,
+        "scores": [
+          0.7667218272979589,
+          0.863311585605596
+        ],
+        "method": "Reply across two openings",
+        "carried": false,
+        "revision": "Cut and reversed the second half",
+        "roleIndex": 1,
+        "svgSha256": "0xcd94ec34d837b38edb3a80da5085d96851b5b00165d463888d7e5305abb6eec5"
+      },
+      {
+        "seat": "C",
+        "role": "vandal",
+        "editionId": 697,
+        "draft": "0x020206010e034e2d4e4e0115014e2d4e4e02340068803c3c0103003e7f26260314002612a10d5441424c4520464f522054574f0311012bcbb3114d5920424944204e455645522043414d45",
+        "otherDraft": "0x020106010e03512e4949011504512e4949023400647d44440103003a7b26260314002613a10d5441424c4520464f522054574f0311042bcbb3114d5920424944204e455645522043414d45",
+        "recipe": "0x020208010e034e2d4e4e0115014e2d4e4e02340068803c3c0103003e7f262601070160432121010801562d3c3c0314002612a10d5441424c4520464f522054574f0311012bcbb3115448452041534b2041544520414c4f4e45",
+        "selected": 0,
+        "scores": [
+          1.0382489273796036,
+          0.7783687938787492
+        ],
+        "method": "Reply across two openings",
+        "carried": true,
+        "revision": "Scrawled across the face",
+        "roleIndex": 0,
+        "svgSha256": "0xfe54e0d9b78bbf6f6e9c6502da0b39b6e681118cbd42d9156080b04c5ff5a5fe"
+      },
+      {
+        "seat": "D",
+        "role": "captionist",
+        "editionId": 852,
+        "draft": "0x020105020d036c2849490120036c284949022900468a4444031400080da10d4f4e452053454154204c45465403110308d2b3114954204f50454e5320444f574e57415244",
+        "otherDraft": "0x020205020d0345274e4e01200445274e4e0229006f8f3c3c031400080ca10d4f4e452053454154204c45465403110408cfb3114954204f50454e5320444f574e57415244",
+        "recipe": "0x020108020d036c2849490120036c284949022900468a44440107037c3d1f1f01090356761010031400080da10d4f4e452053454154204c45465403110308d2b3115448452045584954205341542048455245030d036a76610c22414654455220594f552e22",
+        "selected": 1,
+        "scores": [
+          0.360691470856217,
+          0.36692897573781846
+        ],
+        "method": "Read around the return",
+        "carried": false,
+        "revision": "Printed \"AFTER YOU.\" beside the speaker",
+        "roleIndex": 3,
+        "svgSha256": "0x8f67adb6031833af258be58be6321b14d36a07b753bdb310218fccf530deb5b6"
+      }
+    ],
+    "votes": [
+      {
+        "seat": "A",
+        "picks": [
+          "B",
+          "D",
+          "C"
+        ]
+      },
+      {
+        "seat": "B",
+        "picks": [
+          "A",
+          "D",
+          "C"
+        ]
+      },
+      {
+        "seat": "C",
+        "picks": [
+          "B",
+          "D",
+          "A"
+        ]
+      },
+      {
+        "seat": "D",
+        "picks": [
+          "A",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "seat": "guest",
+        "picks": [
+          "B",
+          "C",
+          "A"
+        ]
+      }
+    ],
+    "ranking": [
+      {
+        "seat": "B",
+        "points": 11,
+        "gold": 3,
+        "silver": 1,
+        "bronze": 0
+      },
+      {
+        "seat": "A",
+        "points": 8,
+        "gold": 2,
+        "silver": 0,
+        "bronze": 2
+      },
+      {
+        "seat": "D",
+        "points": 6,
+        "gold": 0,
+        "silver": 3,
+        "bronze": 0
+      },
+      {
+        "seat": "C",
+        "points": 5,
+        "gold": 0,
+        "silver": 1,
+        "bronze": 3
+      }
+    ],
+    "winners": [
+      "B"
+    ]
+  },
+  "receiptSha256": "0x28455c4d375c5508dff604e0385a26a4214db1ed4700236a59539ec42db9dfed"
+}

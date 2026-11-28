@@ -72,7 +72,7 @@ test('two actual settled auctions sponsor one played and one abandoned round, ex
       method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)
     }),Object.assign(localPress(db),attached?{sponsor:queue}:{}));
   }
-  const request={brief:prompts[0],sponsorship:{...played,patron:'0x'+'01'.repeat(20)}};
+  const request={brief:prompts[0],staged:true,sponsorship:{...played,patron:'0x'+'01'.repeat(20)}};
   const ordinary=await (await post('start',request,false)).json();
   assert.equal(ordinary.brief,prompts[0]);assert.equal(ordinary.sponsorship,undefined);
   const rejected={id:ordinary.id,capability:'unused',opened:Date.now(),round:JSON.stringify({
@@ -89,6 +89,10 @@ test('two actual settled auctions sponsor one played and one abandoned round, ex
   assert.equal(queue.enqueue(played).pressRoundId,first.id);
   // The cross-package signer accepts a sole winner. Exercise that path even if
   // the four randomly selected prints tie under a particular guest ranking.
+  assert.equal(first.phase,'draft');
+  const revised=await (await post('revise',{id:first.id,key:first.key})).json();
+  assert.equal(revised.phase,'revised');
+  assert.deepEqual(revised.sponsorship,first.sponsorship);
   const stage=JSON.parse(db.prepare('SELECT round FROM press_games WHERE id=?').get(first.id).round);
   const seats=first.entries.map(e=>e.seat);
   const rankings=seats.flatMap(a=>seats.filter(b=>a!==b).flatMap(b=>
@@ -97,14 +101,14 @@ test('two actual settled auctions sponsor one played and one abandoned round, ex
   assert.ok(picks);
   const ballot={id:first.id,key:first.key,picks};
   const final=await (await post('vote',ballot)).json();
-  assert.equal(final.record.schema,'trenches/press-result/3');assert.deepEqual(final.record.sponsorship,first.sponsorship);
+  assert.equal(final.record.schema,'trenches/press-result/4');assert.deepEqual(final.record.sponsorship,first.sponsorship);
   assert.equal(final.receiptSha256,'0x'+createHash('sha256').update(JSON.stringify(final.record)).digest('hex'));
   assert.equal((await (await post('vote',ballot)).json()).receiptSha256,final.receiptSha256);
   assert.deepEqual({...await supplyWitness(provider,pins,played.transactionHash),pressRoundId:first.id},final.record.sponsorship);
   assert.deepEqual(await verifySponsoredResult(provider,pins,db,final),played);
   if(process.env.TRENCHES_NFT_WITNESS_MODULE){
-    const {verifiedWinnerV3,sponsorshipVerifier,textWinnerTypes}=await import(pathToFileURL(process.env.TRENCHES_NFT_WITNESS_MODULE));
-    const {winner}=await verifiedWinnerV3(final,sponsorshipVerifier(provider,pins,final));
+    const {verifiedTextWinner,sponsorshipVerifier,textWinnerTypes}=await import(pathToFileURL(process.env.TRENCHES_NFT_WITNESS_MODULE));
+    const {winner}=await verifiedTextWinner(final,sponsorshipVerifier(provider,pins,final));
     const expectedHash='0x'+createHash('sha256').update(JSON.stringify(final.record.sponsorship)).digest('hex');
     assert.equal(winner.sponsorHash,expectedHash);assert.equal(winner.receiptHash,final.receiptSha256);
     const message={...winner,epoch:1,nonce:1,previous:ZeroHash};

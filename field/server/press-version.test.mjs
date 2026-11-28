@@ -7,8 +7,7 @@ import {localPress, pressRequest} from './press.mjs';
 
 const sha256 = text => '0x' + createHash('sha256').update(text).digest('hex');
 
-// The first public v1 receipt and the v2 review-pack receipt pin the raw HTTP response
-// as well as the underlying record. Both games were settled before v3 existed.
+// Historical fixtures pin both the raw HTTP response and the underlying game record.
 const archives = [
   {
     version: 1, id: 'fa0eb92a-b051-4104-b3aa-3ae9fe8a6c63', seed: 2813732683599844,
@@ -25,6 +24,14 @@ const archives = [
     picks: ['B','C','A'], winner: 'B',
     receiptHash: '0xde1e721ff05ba1911ace96672fce0b3c39663bcd3def0ee9f27486338178cfba',
     envelopeHash: '0x33ad69744f21089eebe461aff6284f7ece204d1702e725eee5fb944b0b850a7e'
+  },
+  {
+    version: 3, id: 'c04c985f-0b45-498f-8975-7a12d7425929', seed: 2086303456731718,
+    editionIds: [697,3106,3,852], motif: 'bowl',
+    brief: 'Leave a place at the table for a missing regular.', rule: 'Every print must show a visible seam.',
+    picks: ['B','C','A'], winner: 'B',
+    receiptHash: '0x28455c4d375c5508dff604e0385a26a4214db1ed4700236a59539ec42db9dfed',
+    envelopeHash: '0x4acdbb78b328749ea2c26e18e08d3d983f56a6852d06a70ecb544da921e91eda'
   }
 ];
 
@@ -60,4 +67,11 @@ for (const archive of archives) test('pending v'+archive.version+' room settles 
   assert.equal(db.prepare('SELECT result FROM press_games WHERE id=?').get(id).result, bytes);
   assert.equal(await (await result()).text(), bytes);
   assert.equal(await (await vote()).text(), bytes);
+});
+
+test('a v4 replay represents zero grades exactly as they appear in a JSON receipt',()=>{
+  const replay=originalGameRound(4,{seed:0});
+  const alternative=replay.entries.find(e=>e.seat==='B').halfway.alternatives[2];
+  assert.equal(alternative.grade,0);
+  assert.deepEqual(replay,JSON.parse(JSON.stringify(replay)));
 });

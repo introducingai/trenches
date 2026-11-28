@@ -4,3 +4,25 @@
 
 .impressions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,40px);max-width:980px}
 @media(max-width:530px){.impressions{grid-template-columns:1fr}}
+
+.inspect-decision{margin:0 0 12px;min-height:44px}.inspect-decision[aria-pressed=true]{background:#7c382a}
+#decision{max-width:960px;margin-bottom:2rem;border-top:3px solid #39382e;scroll-margin-top:1rem}
+#decision .decision-source{font:700 .8rem/1.4 monospace;letter-spacing:.05em;text-transform:uppercase;color:#665c49;margin:0 0 .5rem}
+#decision h3{font:normal clamp(1.45rem,2.8vw,2.4rem)/1.2 Georgia,serif;margin:2rem 0 1rem}
+#decision .decision-action{margin:.65rem 0 1.2rem}
+.decision-comparison,.decision-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(.8rem,3vw,2.4rem)}
+.decision-comparison img,.decision-options img{aspect-ratio:1;width:100%;height:auto}
+#decision figcaption{font-size:.8rem;margin:.5rem 0}
+.decision-notes{max-width:70ch;margin:1.2rem 0}.decision-notes p,.decision-options p{line-height:1.5;margin:.5rem 0}
+.decision-score{font-weight:bold}.decision-options article{min-width:0;padding-top:.9rem;border-top:1px solid #a49b85}
+.decision-options h4{font:700 1.15rem/1.35 Georgia,serif;margin:0 0 1rem}
+#decision summary{cursor:pointer;text-decoration:underline;text-underline-offset:.18em}
+#decision dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:.3rem 1.2rem;max-width:24rem;margin:.7rem 0 1rem}
+#decision dd{margin:0;font-variant-numeric:tabular-nums}.decision-footnote{margin:1.5rem 0 0;color:#574d3d;font-size:.93rem;line-height:1.45}
+#decision h2:focus{outline:0}#decision h2:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+@media(max-width:600px){.decision-options{grid-template-columns:1fr}.decision-comparison{gap:.5rem}.decision-options article{display:flow-root}.decision-options article>figure{max-width:25rem}.inspect-decision{line-height:1.25}}
+@media(max-width:440px){.decision-comparison{grid-template-columns:1fr;gap:1rem}}
+.ending-replay{padding:.8rem 0;margin-top:.7rem;border-top:1px solid #b0a58e}.ending-replay summary{font-weight:650}
+.ending-replay table{width:100%;max-width:30rem;border-collapse:collapse;font-variant-numeric:tabular-nums;margin:.8rem 0}
+.ending-replay caption{text-align:left;font-weight:bold;margin-bottom:.4rem}.ending-replay th,.ending-replay td{text-align:right;border-bottom:1px solid #c2b9a4;padding:.35rem .3rem}
+.ending-replay th:first-child{text-align:left}

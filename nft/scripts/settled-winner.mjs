@@ -65,7 +65,8 @@ async function replayMarketWinner(version,envelope,verifySponsorship){
   if(!Array.isArray(r.editionIds) || r.editionIds.length!==4 || r.editionIds[2]!==r.hostEdition ||
     r.editionIds.some((id,role)=>!Number.isInteger(id)||id<1||id>4000||(id-1)%4!==role))throw Error('Invalid field resident identity');
   const press=await import('../../field/web/press-versions.mjs');
-  const catalog=version===2?await import('../../field/web/original-game-v2.mjs'):press;
+  const catalog=version===2?await import('../../field/web/original-game-v2.mjs'):
+    version===3?await import('../../field/web/original-game-v3.mjs'):press;
   if(!Number.isSafeInteger(r.seed)||r.seed<0||r.seed>=2**52||!catalog.originalBriefs.includes(r.brief)||
     !catalog.originalRules.includes(r.rule)||!['bowl','chair','radio','banner'].includes(r.motif))throw Error('Invalid field brief, rule, seed or inherited motif');
   const game=press.originalGameRound(version,{editionIds:r.editionIds,seed:r.seed,brief:r.brief,rule:r.rule,motif:r.motif});
@@ -84,8 +85,18 @@ async function replayMarketWinner(version,envelope,verifySponsorship){
 
 export const verifiedWinnerV2=(envelope,verifySponsorship)=>replayMarketWinner(2,envelope,verifySponsorship);
 
-export async function verifiedWinnerV3(envelope,verifySponsorship){
-  const replay=await replayMarketWinner(3,envelope,verifySponsorship);
+export const verifiedWinnerV3=(envelope,verifySponsorship)=>replayTextWinner(3,envelope,verifySponsorship);
+export const verifiedWinnerV4=(envelope,verifySponsorship)=>replayTextWinner(4,envelope,verifySponsorship);
+
+export async function verifiedTextWinner(envelope,verifySponsorship){
+  const schema=envelope?.record?.schema;
+  if(schema==='trenches/press-result/3')return verifiedWinnerV3(envelope,verifySponsorship);
+  if(schema==='trenches/press-result/4')return verifiedWinnerV4(envelope,verifySponsorship);
+  throw Error('Text checkpoints require an archived v3 or v4 field receipt');
+}
+
+async function replayTextWinner(version,envelope,verifySponsorship){
+  const replay=await replayMarketWinner(version,envelope,verifySponsorship);
   const {brief,rule}=envelope.record;
   const encode=text=>{
     const bytes=toUtf8Bytes(text);
@@ -100,7 +111,7 @@ export async function prepareStrataWinner(pair,envelope,verifySponsorship){
 }
 
 export async function prepareTextWinner(pair,envelope,verifySponsorship){
-  return prepareWinner(pair,await verifiedWinnerV3(envelope,verifySponsorship));
+  return prepareWinner(pair,await verifiedTextWinner(envelope,verifySponsorship));
 }
 
 async function prepareWinner(pair,replay){

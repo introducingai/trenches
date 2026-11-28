@@ -122,6 +122,11 @@ test('deployed v2 press rebuilds all 64 blocks and twelve actual originals from 
     assert.equal(toUtf8String(await press.render(entry.recipe)),renderRecipe(entry.recipe));
   }
   t.diagnostic('All four v3 same-seed revisions matched the unchanged RecipePressV2 on the local EVM');
+  const fourth=originalGameRound(4,previousLocal);
+  for(const entry of fourth.entries)for(const offer of entry.halfway.alternatives){
+    assert.equal(toUtf8String(await press.render(offer.recipe)),renderRecipe(offer.recipe));
+  }
+  t.diagnostic('All twelve v4 halfway choices for that commission matched RecipePressV2 on the local EVM');
   for(let i=1;i<=64;i+=8){
     const layers=Array.from({length:8},(_,j)=>({kind:'cut',asset:i+j,ink:j%5,flip:j%2===0,
       x:5+j*27,y:30,width:24,height:60,crop:[undefined,'left','right'][j%3]}));
