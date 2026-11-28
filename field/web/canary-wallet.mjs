@@ -55,7 +55,7 @@ async function inspect(hash){
   $('receipt').textContent='Pair issued in block '+Number(BigInt(receipt.blockNumber))+'.';
   $('items').replaceChildren();link('Deployment receipt',explorer+'/tx/'+hash);
   for(const [i,name] of ['Trench','Resident'].entries()){
-    link(name+' on OpenSea','https://opensea.io/assets/robinhood/'+addresses[i]+'/1');
+    link(name+' on OpenSea','https://opensea.io/item/robinhood/'+addresses[i]+'/1');
     link(name+' contract',explorer+'/address/'+addresses[i]);
   }
   if(account===tx.from.toLowerCase()){save(account,hash);$('estimate').disabled=true;}
