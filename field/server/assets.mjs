@@ -24,6 +24,8 @@ export const pages = Object.freeze({
   '/perham-study': '/perham-study.html',
   '/canary': '/canary.html',
   '/press': '/press.html',
+  '/theme-press': '/theme-press.html',
+  '/theme-workshop': '/theme-workshop.html',
   '/press-proof': '/press.html',
   '/impressions': '/impressions.html',
   '/print-study': '/recognition-study.html',

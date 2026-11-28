@@ -1,0 +1,618 @@
+{
+  "record": {
+    "schema": "trenches/theme-trial/1",
+    "engine": "trenches/theme-engine/1",
+    "runtimeSha256": "88a85728a525321812dd251226092a9f6237cee09e02d3462eec078c6e36697a",
+    "id": "3f8d6b8a-05ac-46d5-8e98-9618068498ef",
+    "trialRound": 1,
+    "theme": {
+      "id": "after-the-last-ferry",
+      "ref": "after-the-last-ferry",
+      "version": 1,
+      "title": "After the Last Ferry",
+      "author": "Codex, guest trial",
+      "description": "At a fictional lost-property window on Guanabara Bay, a senha is your queue number and a cafezinho can outlast the last boat. From Arariboia to Praca XV, a cancelled crossing leaves the night staff holding the tickets, the change and everybody else's excuses.",
+      "origin": "ai",
+      "stage": "trial"
+    },
+    "inputs": {
+      "seed": 12944670744,
+      "briefId": "unclaimed-window",
+      "editionIds": [
+        697,
+        3106,
+        3,
+        852
+      ],
+      "templateId": "strip",
+      "loadoutIds": [
+        "vandal",
+        "splicer",
+        "billposter",
+        "night-clerk"
+      ],
+      "ruleId": "late-stamp"
+    },
+    "halfwayChoice": {
+      "mode": "visitor-choice",
+      "offers": [
+        {
+          "id": "late-stamp",
+          "text": "Stamp the paper after the last crossing."
+        },
+        {
+          "id": "radio-remains",
+          "text": "Leave the old pier radio beside the announcement."
+        }
+      ],
+      "chosen": "late-stamp"
+    },
+    "bundleSha256": "a34207833cc6dc1e7b2687ce4a6c9f850848bd3b3126cec09a5928ecb611c10d",
+    "pins": [
+      {
+        "kind": "juror",
+        "id": "billposter-eye",
+        "version": 1,
+        "sha256": "926797296872ccb1285be24a253849515cf7b2e0727edd37404ec39f5da51534"
+      },
+      {
+        "kind": "juror",
+        "id": "captionist-eye",
+        "version": 1,
+        "sha256": "0097207040e17ee24e4f471409e98dc1406aa49d35b4e2fac311208123f820f1"
+      },
+      {
+        "kind": "juror",
+        "id": "splicer-eye",
+        "version": 1,
+        "sha256": "2c455288f04d93519ac3d8de47833a3f8d9f2ffd30737e4f718a6d6cf23690c0"
+      },
+      {
+        "kind": "juror",
+        "id": "vandal-eye",
+        "version": 1,
+        "sha256": "86d87d9502c9af57c215c1d4236b326120b16b8134a41d4a3609d61e4703907e"
+      },
+      {
+        "kind": "kit",
+        "id": "market-64",
+        "version": 1,
+        "sha256": "0a58c93e0e0aa8bd38198878ccfde5153ed5d318734f0eace4773e759a4c33a9"
+      },
+      {
+        "kind": "loadout",
+        "id": "billposter",
+        "version": 1,
+        "sha256": "7208c85a0f194361b4e739ef3fe418da9df4f92b7408bf961e153fd0fb875bff"
+      },
+      {
+        "kind": "loadout",
+        "id": "captionist",
+        "version": 1,
+        "sha256": "0be478858722b7829d1121bec748f2f33afe5f725532646c6534d111ed803e51"
+      },
+      {
+        "kind": "loadout",
+        "id": "night-clerk",
+        "version": 1,
+        "sha256": "4932cb2c71f51baf88a6a778ac67375b20141ddf2b732b5f476f2039734776fe"
+      },
+      {
+        "kind": "loadout",
+        "id": "splicer",
+        "version": 1,
+        "sha256": "a0ead6b1b6b46629de598486e0f3335b9b021333314ee3aded47ca3032676f63"
+      },
+      {
+        "kind": "loadout",
+        "id": "vandal",
+        "version": 1,
+        "sha256": "600823a21dd260a0e6744867fd8f4cba97504915fdf72129564c97692a8c2222"
+      },
+      {
+        "kind": "template",
+        "id": "exchange",
+        "version": 1,
+        "sha256": "4fdddefe66c0cfa457701fd08bd1ad655996ca1c6a9ca3a295231c2b4183c2e7"
+      },
+      {
+        "kind": "template",
+        "id": "notice",
+        "version": 1,
+        "sha256": "cb98fdce9129a73da9d7935ab573e33231ef34d6d837945c5d9168f4280657fb"
+      },
+      {
+        "kind": "template",
+        "id": "strip",
+        "version": 1,
+        "sha256": "6683fc41dffaa5a35ec36054ed872fb097332ec985fc83ab9783357306aaea6d"
+      },
+      {
+        "kind": "theme",
+        "id": "after-the-last-ferry",
+        "version": 1,
+        "sha256": "c80eba2591a6505f12ca364ccab74dc5400adf3a4c811f21b1b1cd9fadd38c44"
+      },
+      {
+        "kind": "tool",
+        "id": "broken-match",
+        "version": 1,
+        "sha256": "efadfecc431925d4b1eab502062415b3697ab40f94efceeee345535e554f1317"
+      },
+      {
+        "kind": "tool",
+        "id": "cross-question",
+        "version": 1,
+        "sha256": "beece696a298f3c0552f98d1bf62388ee94f927ea94c59a8a9a1a332661e311c"
+      },
+      {
+        "kind": "tool",
+        "id": "double-cross",
+        "version": 1,
+        "sha256": "9a5b97a94b4f771f75b089c22397caff91ee48eb991e03a03aa882ddfdf8f1a3"
+      },
+      {
+        "kind": "tool",
+        "id": "first-person",
+        "version": 1,
+        "sha256": "c2adbfd1d5bf3ab2f1eb822bebaf3526635fa46f8d46d402b3dcb5c5b0300727"
+      },
+      {
+        "kind": "tool",
+        "id": "object-reply",
+        "version": 1,
+        "sha256": "7b424308adf06e12461cf998a1bfcf2d7c167665fce74849394b665aa899977c"
+      },
+      {
+        "kind": "tool",
+        "id": "paste-label",
+        "version": 1,
+        "sha256": "14bdd412878bef67532e35373d5019d5cee3f88b23a44e536369afbe9f2487b4"
+      },
+      {
+        "kind": "tool",
+        "id": "post-notice",
+        "version": 1,
+        "sha256": "cf2f5d6ce9aa13d05eb36a0701414e0430bff6fb8fa4a89aed33279401910627"
+      },
+      {
+        "kind": "tool",
+        "id": "reverse-panel",
+        "version": 1,
+        "sha256": "e80f0d21fd0af51cfe5d7faf435d74b4e2de4979bdbddae955e22ec17c402f6c"
+      },
+      {
+        "kind": "tool",
+        "id": "scar-face",
+        "version": 1,
+        "sha256": "80e6bea27324aabef01d017db2b25c9ebe40bd18b5a790b00efb80738f2b7e30"
+      },
+      {
+        "kind": "tool",
+        "id": "split-bill",
+        "version": 1,
+        "sha256": "ac16e65a55811cff9a5ce00a69b1ac4354d23709ea180ce6663de3e83f06ebbb"
+      },
+      {
+        "kind": "tool",
+        "id": "spoil-sign",
+        "version": 1,
+        "sha256": "8b1225b572f48986819257e31b4956a4a54fb66a7f6cb27a465471839e906195"
+      },
+      {
+        "kind": "tool",
+        "id": "swap-halves",
+        "version": 1,
+        "sha256": "7f620d1b9cad9136972ca073610a6f09c29da698954d29ac62951551632459eb"
+      }
+    ],
+    "briefId": "unclaimed-window",
+    "brief": "Write a claim ticket for something the last ferry left behind.",
+    "ruleId": "late-stamp",
+    "rule": "Stamp the paper after the last crossing.",
+    "entries": [
+      {
+        "seat": "A",
+        "editionId": 3,
+        "role": "billposter",
+        "loadoutId": "billposter",
+        "voice": "Make the correction read like a public announcement.",
+        "templateId": "strip",
+        "family": "Returned enclosure",
+        "storyIndex": 0,
+        "sceneId": "borrowed-keys",
+        "draft": "0x020307021a029f353535012d000e4e3636010500d1d21515051a026341142d062d007943142d0311000908c91457484f204c4f5354205448455345204b4559533f0312021daaca1354484520424f4f5448204953204c4f434b4544",
+        "otherDraft": "0x020307011a020f353535022d009e4e3636010500d1d21515041a026341142d072d007943142d0311000908c91457484f204c4f5354205448455345204b4559533f0312021daaca1354484520424f4f5448204953204c4f434b4544",
+        "credit": {
+          "theme": "Codex, guest trial",
+          "scene": "Codex, guest trial"
+        },
+        "recipe": "0x020309021a029f353535012d000e4e3636010500d1d21515051a026341142d062d007943142d0106031d64261c0311000908c91457484f204c4f5354205448455345204b4559533f030e0221aac618544845204b45595320434c41494d2054484520424f4f5448030d0040d2540b414654455220484f555253",
+        "revision": "Relabel the object as evidence",
+        "toolId": "paste-label",
+        "halfway": {
+          "selected": 1,
+          "alternatives": [
+            {
+              "id": "post-notice",
+              "label": "Post the correction on the speaker",
+              "closing": "CLAIM THROUGH WINDOW",
+              "recipe": "0x020309021a029f353535012d000e4e3636010500d1d21515051a026341142d062d007943142d0206039f45251c0311000908c91457484f204c4f5354205448455345204b4559533f0311021eaac914434c41494d205448524f5547482057494e444f57030d0040d2540b414654455220484f555253",
+              "grade": -0.05,
+              "preference": 0,
+              "score": -0.05,
+              "reason": "Make the correction read like a public announcement. Post the correction on the speaker addresses actor.",
+              "reads": {
+                "resident": -47,
+                "peers": 18
+              }
+            },
+            {
+              "id": "paste-label",
+              "label": "Relabel the object as evidence",
+              "closing": "THE KEYS CLAIM THE BOOTH",
+              "recipe": "0x020309021a029f353535012d000e4e3636010500d1d21515051a026341142d062d007943142d0106031d64261c0311000908c91457484f204c4f5354205448455345204b4559533f030e0221aac618544845204b45595320434c41494d2054484520424f4f5448030d0040d2540b414654455220484f555253",
+              "grade": 49.5,
+              "preference": 10,
+              "score": 59.5,
+              "reason": "Make the correction read like a public announcement. Relabel the object as evidence addresses prop.",
+              "reads": {
+                "resident": 55,
+                "peers": 55
+              }
+            },
+            {
+              "id": "split-bill",
+              "label": "Divide the notice between both parties",
+              "closing": "OWNER LOCKED IN PROOF",
+              "recipe": "0x02030a021a029f353535012d000e4e3636010500d1d21515051a026341142d062d007943142d020603a345251c0106031f64261c0311000908c91457484f204c4f5354205448455345204b4559533f03100221aac6154f574e4552204c4f434b454420494e2050524f4f46030d0040d2540b414654455220484f555253",
+              "grade": -34.87,
+              "preference": 5,
+              "score": -29.87,
+              "reason": "Make the correction read like a public announcement. Divide the notice between both parties addresses both.",
+              "reads": {
+                "resident": -32,
+                "peers": -41.33
+              }
+            }
+          ]
+        },
+        "credits": {
+          "theme": "Codex, guest trial",
+          "scene": "Codex, guest trial",
+          "loadout": "The Trenches studio"
+        }
+      },
+      {
+        "seat": "B",
+        "editionId": 697,
+        "role": "vandal",
+        "loadoutId": "vandal",
+        "voice": "Accuse the loudest figure and leave the grease mark visible.",
+        "templateId": "strip",
+        "family": "Sounding court",
+        "storyIndex": 1,
+        "sceneId": "missing-deck",
+        "draft": "0x02010701200216363535022900a64f3636010500d1d215150420026348142d072900794a142d0310000908c615464f554e443a204f4e45204c4f574552204445434b03170229aabe0e4d494e44205448452048494e4745",
+        "otherDraft": "0x020107022002a6363535012900164f3636010500d1d215150520026348142d062900794a142d0310000908c615464f554e443a204f4e45204c4f574552204445434b03170229aabe0e4d494e44205448452048494e4745",
+        "credit": {
+          "theme": "Codex, guest trial",
+          "scene": "Codex, guest trial"
+        },
+        "recipe": "0x02010901200216363535022900a64f3636010500d1d215150420026348142d072900794a142d0108031c3a241b0310000908c615464f554e443a204f4e45204c4f574552204445434b03100221aac615492043414e205349474e2046524f4d2042454c4f57030d0040d2540b414654455220484f555253",
+        "revision": "Scrawl across the speaker",
+        "toolId": "scar-face",
+        "halfway": {
+          "selected": 0,
+          "alternatives": [
+            {
+              "id": "scar-face",
+              "label": "Scrawl across the speaker",
+              "closing": "I CAN SIGN FROM BELOW",
+              "recipe": "0x02010901200216363535022900a64f3636010500d1d215150420026348142d072900794a142d0108031c3a241b0310000908c615464f554e443a204f4e45204c4f574552204445434b03100221aac615492043414e205349474e2046524f4d2042454c4f57030d0040d2540b414654455220484f555253",
+              "grade": 49.5,
+              "preference": 10,
+              "score": 59.5,
+              "reason": "Accuse the loudest figure and leave the grease mark visible. Scrawl across the speaker addresses actor.",
+              "reads": {
+                "resident": 55,
+                "peers": 55
+              }
+            },
+            {
+              "id": "spoil-sign",
+              "label": "Spoil the object’s clean face",
+              "closing": "THE HINGE WILL VOUCH FOR ME",
+              "recipe": "0x02010901200216363535022900a64f3636010500d1d215150420026348142d072900794a142d020803b756251c0310000908c615464f554e443a204f4e45204c4f574552204445434b030d021caacb1b5448452048494e47452057494c4c20564f55434820464f52204d45030d0040d2540b414654455220484f555253",
+              "grade": -42.3,
+              "preference": 0,
+              "score": -42.3,
+              "reason": "Accuse the loudest figure and leave the grease mark visible. Spoil the object’s clean face addresses prop.",
+              "reads": {
+                "resident": -47,
+                "peers": -47
+              }
+            },
+            {
+              "id": "double-cross",
+              "label": "Cross both ends in opposing inks",
+              "closing": "FLOOR FILED UNDER LOST",
+              "recipe": "0x02010a01200216363535022900a64f3636010500d1d215150420026348142d072900794a142d010803203a241b020803b956251c0310000908c615464f554e443a204f4e45204c4f574552204445434b0310021caacb16464c4f4f522046494c454420554e444552204c4f5354030d0040d2540b414654455220484f555253",
+              "grade": -1.22,
+              "preference": 5,
+              "score": 3.78,
+              "reason": "Accuse the loudest figure and leave the grease mark visible. Cross both ends in opposing inks addresses both.",
+              "reads": {
+                "resident": 9,
+                "peers": -5.33
+              }
+            }
+          ]
+        },
+        "credits": {
+          "theme": "Codex, guest trial",
+          "scene": "Codex, guest trial",
+          "loadout": "The Trenches studio"
+        }
+      },
+      {
+        "seat": "C",
+        "editionId": 852,
+        "role": "night-clerk",
+        "loadoutId": "night-clerk",
+        "voice": "Log the discrepancy. Let the item in lost property testify.",
+        "templateId": "strip",
+        "family": "Returned enclosure",
+        "storyIndex": 2,
+        "sceneId": "turn-number",
+        "draft": "0x020007021804ad3435350127001c4e3636010500d1d215150518046341142d0627007943142d03130009085a0853454e48412035310311041eaac9145448452057494e444f572043414c4c4544203530",
+        "otherDraft": "0x0200070118041d343535022700ac4e3636010500d1d215150418046341142d0727007943142d03130009085a0853454e48412035310311041eaac9145448452057494e444f572043414c4c4544203530",
+        "credit": {
+          "theme": "Codex, guest trial",
+          "scene": "Codex, guest trial"
+        },
+        "recipe": "0x02000a021804ad3435350127001c4e3636010500d1d215150518046341142d0627007943142d0109013b53191303130009085a0853454e4841203531030e0421aac61854484520494e4b204a554d50454420544845205155455545030f0118943e0722464946545922030d0040d2540b414654455220484f555253",
+        "revision": "Let the object answer back",
+        "toolId": "object-reply",
+        "halfway": {
+          "selected": 1,
+          "alternatives": [
+            {
+              "id": "post-notice",
+              "label": "Post the correction on the speaker",
+              "closing": "I WAITED TILL TOMORROW",
+              "recipe": "0x020009021804ad3435350127001c4e3636010500d1d215150518046341142d0627007943142d020601bf4e251c03130009085a0853454e48412035310310041caacb1649205741495445442054494c4c20544f4d4f52524f57030d0040d2540b414654455220484f555253",
+              "grade": 40.8,
+              "preference": 0,
+              "score": 40.8,
+              "reason": "Log the discrepancy. Let the item in lost property testify. Post the correction on the speaker addresses actor.",
+              "reads": {
+                "resident": 54,
+                "peers": 42
+              }
+            },
+            {
+              "id": "object-reply",
+              "label": "Let the object answer back",
+              "closing": "THE INK JUMPED THE QUEUE",
+              "recipe": "0x02000a021804ad3435350127001c4e3636010500d1d215150518046341142d0627007943142d0109013b53191303130009085a0853454e4841203531030e0421aac61854484520494e4b204a554d50454420544845205155455545030f0118943e0722464946545922030d0040d2540b414654455220484f555253",
+              "grade": 33.1,
+              "preference": 10,
+              "score": 43.1,
+              "reason": "Log the discrepancy. Let the item in lost property testify. Let the object answer back addresses prop.",
+              "reads": {
+                "resident": 31,
+                "peers": 39
+              }
+            },
+            {
+              "id": "broken-match",
+              "label": "Run a mismatched cut through both figures",
+              "closing": "NOW SERVING YESTERDAY",
+              "recipe": "0x02000a051804ad341a350427001c4e1b36010500d1d215150518046341142d0627007943142d061801c8341a35072701384e1a3603130009085a0853454e484120353103100421aac6154e4f572053455256494e4720594553544552444159030d0040d2540b414654455220484f555253",
+              "grade": -42.52,
+              "preference": 5,
+              "score": -37.52,
+              "reason": "Log the discrepancy. Let the item in lost property testify. Run a mismatched cut through both figures addresses both.",
+              "reads": {
+                "resident": -47,
+                "peers": -47.33
+              }
+            }
+          ]
+        },
+        "credits": {
+          "theme": "Codex, guest trial",
+          "scene": "Codex, guest trial",
+          "loadout": "The Trenches studio"
+        }
+      },
+      {
+        "seat": "D",
+        "editionId": 3106,
+        "role": "splicer",
+        "loadoutId": "splicer",
+        "voice": "Let the cut between the two frames make the correction.",
+        "templateId": "strip",
+        "family": "Sounding court",
+        "storyIndex": 3,
+        "sceneId": "glove-pair",
+        "draft": "0x020207021404a6373535013a0015503636010500d1d215150514046348142d063a00794a142d0313000908c9124f4e4520474c4f56452052455455524e45440316041caacb1054574f2048414e4453205349474e4544",
+        "otherDraft": "0x02020701140416373535023a00a5503636010500d1d215150414046348142d073a00794a142d0313000908c9124f4e4520474c4f56452052455455524e45440316041caacb1054574f2048414e4453205349474e4544",
+        "credit": {
+          "theme": "Codex, guest trial",
+          "scene": "Codex, guest trial"
+        },
+        "recipe": "0x020209021404a6373535043a0015501b36010500d1d215150514046348142d063a00794a142d073a0131501a360313000908c9124f4e4520474c4f56452052455455524e45440313041daaca1254484520474c4f56452057414e5453204944030d0040d2540b414654455220484f555253",
+        "revision": "Trade places between the object’s halves",
+        "toolId": "swap-halves",
+        "halfway": {
+          "selected": 1,
+          "alternatives": [
+            {
+              "id": "reverse-panel",
+              "label": "Reverse the speaker’s last panel",
+              "closing": "OTHER HAND ON STRIKE",
+              "recipe": "0x020209051404a6371a35013a0015503636010500d1d215150514046348142d063a00794a142d061401c1371a350313000908c9124f4e4520474c4f56452052455455524e45440311041eaac9144f544845522048414e44204f4e20535452494b45030d0040d2540b414654455220484f555253",
+              "grade": -42.55,
+              "preference": 5,
+              "score": -37.55,
+              "reason": "Let the cut between the two frames make the correction. Reverse the speaker’s last panel addresses actor.",
+              "reads": {
+                "resident": -48,
+                "peers": -47
+              }
+            },
+            {
+              "id": "swap-halves",
+              "label": "Trade places between the object’s halves",
+              "closing": "THE GLOVE WANTS ID",
+              "recipe": "0x020209021404a6373535043a0015501b36010500d1d215150514046348142d063a00794a142d073a0131501a360313000908c9124f4e4520474c4f56452052455455524e45440313041daaca1254484520474c4f56452057414e5453204944030d0040d2540b414654455220484f555253",
+              "grade": 48.6,
+              "preference": 5,
+              "score": 53.6,
+              "reason": "Let the cut between the two frames make the correction. Trade places between the object’s halves addresses prop.",
+              "reads": {
+                "resident": 54,
+                "peers": 54
+              }
+            },
+            {
+              "id": "broken-match",
+              "label": "Run a mismatched cut through both figures",
+              "closing": "ONE HAND OWES A SIGNATURE",
+              "recipe": "0x02020a051404a6371a35043a0015501b36010500d1d215150514046348142d063a00794a142d061401c1371a35073a0131501a360313000908c9124f4e4520474c4f56452052455455524e4544030e041caacb194f4e452048414e44204f5745532041205349474e4154555245030d0040d2540b414654455220484f555253",
+              "grade": 23.25,
+              "preference": 10,
+              "score": 33.25,
+              "reason": "Let the cut between the two frames make the correction. Run a mismatched cut through both figures addresses both.",
+              "reads": {
+                "resident": 28,
+                "peers": 25
+              }
+            }
+          ]
+        },
+        "credits": {
+          "theme": "Codex, guest trial",
+          "scene": "Codex, guest trial",
+          "loadout": "The Trenches studio"
+        }
+      }
+    ],
+    "votes": [
+      {
+        "seat": "A",
+        "picks": [
+          "B",
+          "D",
+          "C"
+        ],
+        "groups": [
+          [
+            "B"
+          ],
+          [
+            "D"
+          ],
+          [
+            "C"
+          ]
+        ]
+      },
+      {
+        "seat": "B",
+        "picks": [
+          "A",
+          "C",
+          "D"
+        ],
+        "groups": [
+          [
+            "A",
+            "C"
+          ],
+          [
+            "D"
+          ]
+        ]
+      },
+      {
+        "seat": "C",
+        "picks": [
+          "A",
+          "B",
+          "D"
+        ],
+        "groups": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "D"
+          ]
+        ]
+      },
+      {
+        "seat": "D",
+        "picks": [
+          "A",
+          "B",
+          "C"
+        ],
+        "groups": [
+          [
+            "A",
+            "B"
+          ],
+          [
+            "C"
+          ]
+        ]
+      },
+      {
+        "seat": "guest",
+        "picks": [
+          "B",
+          "C",
+          "A"
+        ]
+      }
+    ],
+    "ranking": [
+      {
+        "seat": "B",
+        "points": 11,
+        "gold": 3,
+        "silver": 1,
+        "bronze": 0
+      },
+      {
+        "seat": "A",
+        "points": 8.5,
+        "gold": 1.5,
+        "silver": 1.5,
+        "bronze": 1
+      },
+      {
+        "seat": "C",
+        "points": 6.5,
+        "gold": 0.5,
+        "silver": 1.5,
+        "bronze": 2
+      },
+      {
+        "seat": "D",
+        "points": 4,
+        "gold": 0,
+        "silver": 1,
+        "bronze": 2
+      }
+    ],
+    "winners": [
+      "B"
+    ]
+  },
+  "receiptSha256": "0x07e61484e17698e0f719d019be89d9ebd6c47156e862e327b17971676275aa2a"
+}

@@ -1,0 +1,21 @@
+{
+  "objects": [],
+  "releases": [
+    {
+      "kind": "theme",
+      "id": "founding-season",
+      "version": 1,
+      "sha256": "3d2a0b0475d255d670705a41c5c2dfc50c69e91189b33b795f4e31bc7172dbcb",
+      "stage": "trial",
+      "bundleSha256": "2bfb5ec210e1e03f182af26ebd8b1470a9964585aba2f21f937c5cadeb1fd613"
+    },
+    {
+      "kind": "theme",
+      "id": "after-the-last-ferry",
+      "version": 1,
+      "sha256": "c80eba2591a6505f12ca364ccab74dc5400adf3a4c811f21b1b1cd9fadd38c44",
+      "stage": "trial",
+      "bundleSha256": "a34207833cc6dc1e7b2687ce4a6c9f850848bd3b3126cec09a5928ecb611c10d"
+    }
+  ]
+}

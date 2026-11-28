@@ -28,6 +28,12 @@ The private Worker stores one shared checkpoint and one entry per settled round 
 
 Run `node --check server/index.mjs`, `npm run check`, `npm test`, and `npm run build`. The Worker and local server share the same engine and API. The field database and its human inputs are offchain. The four pilot pairs are simulated. See [the product brief](PRODUCT.md) for the mint design and playtest plan, and [the source record](PROVENANCE.md) for how to interpret the drawing.
 
+## The theme press and author workshop
+
+Open `/theme-press` to commission a pack and `/theme-workshop` to change a scene, a format or a tool and print the result locally. The workshop exports the same JSON that `node scripts/theme-author.mjs check ./proposal.json` validates. The original press keeps its existing receipts and NFT witness path. New theme receipts and their immutable component snapshots live on the field trial wall.
+
+For the hosted Worker build, install the pinned build dependency with `npm ci` before `npm run build`. The standalone theme authoring and replay commands use Node 22.13+ with no installation. See the [authoring guide](../docs/TRENCHES-THEME-SYSTEM.md).
+
 ## The original-kit print game
 
 Open `/press` to commission four anonymous papers. The browser requests a staged round, then reveals a shared instruction and the four revisions. After ranking three papers, open a resident’s revision to compare all three endings. Replaying a rejected ending holds the visitor’s ranking fixed and recalculates the resident votes locally. Open `/press-proof` for a repeatable example that uses a studio ballot. The independent recognition study remains at `/print-study`.

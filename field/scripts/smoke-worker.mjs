@@ -4,6 +4,7 @@ import {createHash} from 'node:crypto';
 import {originalGameRound,originalResult,originalRoles,renderRecipe,resultVersion} from '../web/press-versions.mjs';
 import { readFile } from 'node:fs/promises';
 import worker from '../dist/server/index.js';
+import {verifyThemeReceipt} from '../web/theme-replay-v1.mjs';
 import { atlas } from '../web/atlas-records.mjs';
 import { studies } from '../web/characters-studies.mjs';
 
@@ -124,5 +125,29 @@ const played=await (await get('/api/play',{round:1,role:'cook',motif:'chair',mov
 assert.equal(played.human.role,'cook');
 assert.ok(played.workbench.some(entry=>entry.authorId==='guest'));
 assert.equal((await get('/not-a-route')).status,404);
+// Exercise the bundled Worker graph against the independently loaded Node
+// verifier. Receipt data travels as JSON across the same boundaries as production.
+for(const page of ['/theme-press','/theme-workshop','/theme-core.json','/theme-ferry.json','/theme-workshop.mjs']){
+  assert.equal((await get(page)).status,200,page);
+}
+const catalogue=await (await get('/api/themes')).json();
+assert.deepEqual(catalogue.themes.map(t=>t.id).sort(),['after-the-last-ferry','founding-season']);
+for(const theme of catalogue.themes){
+  const start=await get('/api/themes/start',{themeId:theme.id,briefId:theme.briefs[0].id});
+  assert.equal(start.status,201);
+  const open=await start.json(),auth={id:open.id,key:open.key};
+  for(const e of open.entries)assert.deepEqual(Object.keys(e).sort(),['draft','seat']);
+  const rule=open.ruleOptions?.[0]?.id;
+  if(theme.id==='after-the-last-ferry')assert.equal(open.ruleOptions?.length,2);
+  const revise=await get('/api/themes/revise',{...auth,...(rule?{ruleId:rule}:{})});assert.equal(revise.status,200);
+  const revised=await revise.json();
+  for(const e of revised.entries)assert.deepEqual(Object.keys(e).sort(),['draft','recipe','seat']);
+  const voted=await get('/api/themes/vote',{...auth,picks:['A','C','D']});assert.equal(voted.status,200);
+  const receipt=await voted.json(),key=receipt.record.bundleSha256;
+  const snapshot=await (await get('/api/themes/bundles/'+key)).json();
+  assert.equal(await verifyThemeReceipt(receipt,snapshot),true);
+  const proof=await (await get('/api/themes/replay/'+open.id)).json();assert.equal(proof.verified,true);
+}
+assert.equal((await (await get('/api/themes/archive')).json()).items.length,2);
 sqlite.close();
 console.log('Packaged Worker verified: sculpture, six character studies, atlas plates, original-game routes, chamber wall and guest entry.');

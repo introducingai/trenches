@@ -1,0 +1,2300 @@
+{
+  "schema": "trenches/theme-bundle/1",
+  "pins": [
+    {
+      "kind": "juror",
+      "id": "billposter-eye",
+      "version": 1,
+      "sha256": "926797296872ccb1285be24a253849515cf7b2e0727edd37404ec39f5da51534"
+    },
+    {
+      "kind": "juror",
+      "id": "captionist-eye",
+      "version": 1,
+      "sha256": "0097207040e17ee24e4f471409e98dc1406aa49d35b4e2fac311208123f820f1"
+    },
+    {
+      "kind": "juror",
+      "id": "splicer-eye",
+      "version": 1,
+      "sha256": "2c455288f04d93519ac3d8de47833a3f8d9f2ffd30737e4f718a6d6cf23690c0"
+    },
+    {
+      "kind": "juror",
+      "id": "vandal-eye",
+      "version": 1,
+      "sha256": "86d87d9502c9af57c215c1d4236b326120b16b8134a41d4a3609d61e4703907e"
+    },
+    {
+      "kind": "kit",
+      "id": "market-64",
+      "version": 1,
+      "sha256": "0a58c93e0e0aa8bd38198878ccfde5153ed5d318734f0eace4773e759a4c33a9"
+    },
+    {
+      "kind": "loadout",
+      "id": "billposter",
+      "version": 1,
+      "sha256": "7208c85a0f194361b4e739ef3fe418da9df4f92b7408bf961e153fd0fb875bff"
+    },
+    {
+      "kind": "loadout",
+      "id": "captionist",
+      "version": 1,
+      "sha256": "0be478858722b7829d1121bec748f2f33afe5f725532646c6534d111ed803e51"
+    },
+    {
+      "kind": "loadout",
+      "id": "night-clerk",
+      "version": 1,
+      "sha256": "4932cb2c71f51baf88a6a778ac67375b20141ddf2b732b5f476f2039734776fe"
+    },
+    {
+      "kind": "loadout",
+      "id": "splicer",
+      "version": 1,
+      "sha256": "a0ead6b1b6b46629de598486e0f3335b9b021333314ee3aded47ca3032676f63"
+    },
+    {
+      "kind": "loadout",
+      "id": "vandal",
+      "version": 1,
+      "sha256": "600823a21dd260a0e6744867fd8f4cba97504915fdf72129564c97692a8c2222"
+    },
+    {
+      "kind": "template",
+      "id": "exchange",
+      "version": 1,
+      "sha256": "4fdddefe66c0cfa457701fd08bd1ad655996ca1c6a9ca3a295231c2b4183c2e7"
+    },
+    {
+      "kind": "template",
+      "id": "notice",
+      "version": 1,
+      "sha256": "cb98fdce9129a73da9d7935ab573e33231ef34d6d837945c5d9168f4280657fb"
+    },
+    {
+      "kind": "template",
+      "id": "strip",
+      "version": 1,
+      "sha256": "6683fc41dffaa5a35ec36054ed872fb097332ec985fc83ab9783357306aaea6d"
+    },
+    {
+      "kind": "theme",
+      "id": "after-the-last-ferry",
+      "version": 1,
+      "sha256": "c80eba2591a6505f12ca364ccab74dc5400adf3a4c811f21b1b1cd9fadd38c44"
+    },
+    {
+      "kind": "tool",
+      "id": "broken-match",
+      "version": 1,
+      "sha256": "efadfecc431925d4b1eab502062415b3697ab40f94efceeee345535e554f1317"
+    },
+    {
+      "kind": "tool",
+      "id": "cross-question",
+      "version": 1,
+      "sha256": "beece696a298f3c0552f98d1bf62388ee94f927ea94c59a8a9a1a332661e311c"
+    },
+    {
+      "kind": "tool",
+      "id": "double-cross",
+      "version": 1,
+      "sha256": "9a5b97a94b4f771f75b089c22397caff91ee48eb991e03a03aa882ddfdf8f1a3"
+    },
+    {
+      "kind": "tool",
+      "id": "first-person",
+      "version": 1,
+      "sha256": "c2adbfd1d5bf3ab2f1eb822bebaf3526635fa46f8d46d402b3dcb5c5b0300727"
+    },
+    {
+      "kind": "tool",
+      "id": "object-reply",
+      "version": 1,
+      "sha256": "7b424308adf06e12461cf998a1bfcf2d7c167665fce74849394b665aa899977c"
+    },
+    {
+      "kind": "tool",
+      "id": "paste-label",
+      "version": 1,
+      "sha256": "14bdd412878bef67532e35373d5019d5cee3f88b23a44e536369afbe9f2487b4"
+    },
+    {
+      "kind": "tool",
+      "id": "post-notice",
+      "version": 1,
+      "sha256": "cf2f5d6ce9aa13d05eb36a0701414e0430bff6fb8fa4a89aed33279401910627"
+    },
+    {
+      "kind": "tool",
+      "id": "reverse-panel",
+      "version": 1,
+      "sha256": "e80f0d21fd0af51cfe5d7faf435d74b4e2de4979bdbddae955e22ec17c402f6c"
+    },
+    {
+      "kind": "tool",
+      "id": "scar-face",
+      "version": 1,
+      "sha256": "80e6bea27324aabef01d017db2b25c9ebe40bd18b5a790b00efb80738f2b7e30"
+    },
+    {
+      "kind": "tool",
+      "id": "split-bill",
+      "version": 1,
+      "sha256": "ac16e65a55811cff9a5ce00a69b1ac4354d23709ea180ce6663de3e83f06ebbb"
+    },
+    {
+      "kind": "tool",
+      "id": "spoil-sign",
+      "version": 1,
+      "sha256": "8b1225b572f48986819257e31b4956a4a54fb66a7f6cb27a465471839e906195"
+    },
+    {
+      "kind": "tool",
+      "id": "swap-halves",
+      "version": 1,
+      "sha256": "7f620d1b9cad9136972ca073610a6f09c29da698954d29ac62951551632459eb"
+    }
+  ],
+  "objects": [
+    {
+      "author": "The Trenches studio",
+      "id": "billposter-eye",
+      "kind": "juror",
+      "title": "Billposter’s reading",
+      "version": 1,
+      "weights": {
+        "answer": 5,
+        "material": 7,
+        "turn": 3,
+        "voice": 4
+      }
+    },
+    {
+      "author": "The Trenches studio",
+      "id": "captionist-eye",
+      "kind": "juror",
+      "title": "Captionist’s reading",
+      "version": 1,
+      "weights": {
+        "answer": 6,
+        "material": 1,
+        "turn": 5,
+        "voice": 7
+      }
+    },
+    {
+      "author": "The Trenches studio",
+      "id": "splicer-eye",
+      "kind": "juror",
+      "title": "Splicer’s reading",
+      "version": 1,
+      "weights": {
+        "answer": 3,
+        "material": 5,
+        "turn": 7,
+        "voice": 4
+      }
+    },
+    {
+      "author": "The Trenches studio",
+      "id": "vandal-eye",
+      "kind": "juror",
+      "title": "Vandal’s reading",
+      "version": 1,
+      "weights": {
+        "answer": 3,
+        "material": 6,
+        "turn": 6,
+        "voice": 2
+      }
+    },
+    {
+      "artSha256": "b4689ab0f5b82db1f4a640d375788ea4da362089eb4c6bd1c9dbf0b206353b45",
+      "author": "The Trenches studio",
+      "blocks": [
+        {
+          "anchors": {
+            "hand": [
+              61,
+              65
+            ],
+            "head": [
+              45,
+              36
+            ],
+            "speech": [
+              78,
+              38
+            ]
+          },
+          "id": 1,
+          "label": "Exchange clerk",
+          "tags": [
+            "fitting",
+            "chart"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              61,
+              65
+            ],
+            "head": [
+              45,
+              36
+            ],
+            "speech": [
+              78,
+              38
+            ]
+          },
+          "id": 2,
+          "label": "Reserved chair",
+          "tags": [
+            "fitting",
+            "chair"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              61,
+              65
+            ],
+            "head": [
+              45,
+              36
+            ],
+            "speech": [
+              78,
+              38
+            ]
+          },
+          "id": 3,
+          "label": "Soup with a coin",
+          "tags": [
+            "fitting",
+            "bowl"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              61,
+              65
+            ],
+            "head": [
+              45,
+              36
+            ],
+            "speech": [
+              78,
+              38
+            ]
+          },
+          "id": 4,
+          "label": "After-hours receiver",
+          "tags": [
+            "fitting",
+            "radio"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              61,
+              65
+            ],
+            "head": [
+              45,
+              36
+            ],
+            "speech": [
+              78,
+              38
+            ]
+          },
+          "id": 5,
+          "label": "Long receipt",
+          "tags": [
+            "fitting",
+            "receipt"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              61,
+              65
+            ],
+            "head": [
+              45,
+              36
+            ],
+            "speech": [
+              78,
+              38
+            ]
+          },
+          "id": 6,
+          "label": "Pasted correction",
+          "tags": [
+            "fitting",
+            "paste"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              61,
+              65
+            ],
+            "head": [
+              45,
+              36
+            ],
+            "speech": [
+              78,
+              38
+            ]
+          },
+          "id": 7,
+          "label": "Broken film gate",
+          "tags": [
+            "fitting",
+            "seam"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              61,
+              65
+            ],
+            "head": [
+              45,
+              36
+            ],
+            "speech": [
+              78,
+              38
+            ]
+          },
+          "id": 8,
+          "label": "Grease-pencil horns",
+          "tags": [
+            "fitting",
+            "mark"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              61,
+              65
+            ],
+            "head": [
+              45,
+              36
+            ],
+            "speech": [
+              78,
+              38
+            ]
+          },
+          "id": 9,
+          "label": "Printer speech slug",
+          "tags": [
+            "fitting",
+            "speech"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              61,
+              65
+            ],
+            "head": [
+              45,
+              36
+            ],
+            "speech": [
+              78,
+              38
+            ]
+          },
+          "id": 10,
+          "label": "Night bed",
+          "tags": [
+            "fitting",
+            "bed"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              61,
+              65
+            ],
+            "head": [
+              45,
+              36
+            ],
+            "speech": [
+              78,
+              38
+            ]
+          },
+          "id": 11,
+          "label": "Raised banner",
+          "tags": [
+            "fitting",
+            "banner"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              61,
+              65
+            ],
+            "head": [
+              45,
+              36
+            ],
+            "speech": [
+              78,
+              38
+            ]
+          },
+          "id": 12,
+          "label": "Shift whistle",
+          "tags": [
+            "fitting",
+            "whistle"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              61,
+              65
+            ],
+            "head": [
+              45,
+              36
+            ],
+            "speech": [
+              78,
+              38
+            ]
+          },
+          "id": 13,
+          "label": "Paper return",
+          "tags": [
+            "guide",
+            "frame"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              61,
+              65
+            ],
+            "head": [
+              45,
+              36
+            ],
+            "speech": [
+              78,
+              38
+            ]
+          },
+          "id": 14,
+          "label": "Two registration frames",
+          "tags": [
+            "guide",
+            "frame"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              61,
+              65
+            ],
+            "head": [
+              45,
+              36
+            ],
+            "speech": [
+              78,
+              38
+            ]
+          },
+          "id": 15,
+          "label": "Repeated slots",
+          "tags": [
+            "guide",
+            "frame"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              61,
+              65
+            ],
+            "head": [
+              45,
+              36
+            ],
+            "speech": [
+              78,
+              38
+            ]
+          },
+          "id": 16,
+          "label": "Traversed fold",
+          "tags": [
+            "guide",
+            "frame"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              67,
+              61
+            ],
+            "head": [
+              50,
+              36
+            ],
+            "speech": [
+              81,
+              42
+            ]
+          },
+          "id": 17,
+          "label": "Midnight dev",
+          "tags": [
+            "figure",
+            "speaker"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              39,
+              58
+            ],
+            "head": [
+              55,
+              30
+            ],
+            "speech": [
+              77,
+              34
+            ]
+          },
+          "id": 18,
+          "label": "Paper-hand sprinter",
+          "tags": [
+            "figure",
+            "speaker"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              23,
+              70
+            ],
+            "head": [
+              49,
+              30
+            ],
+            "speech": [
+              71,
+              32
+            ]
+          },
+          "id": 19,
+          "label": "Ring-light KOL",
+          "tags": [
+            "figure",
+            "speaker"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              53,
+              72
+            ],
+            "head": [
+              43,
+              33
+            ],
+            "speech": [
+              80,
+              39
+            ]
+          },
+          "id": 20,
+          "label": "Bundle courier",
+          "tags": [
+            "figure",
+            "speaker"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              48,
+              61
+            ],
+            "head": [
+              43,
+              35
+            ],
+            "speech": [
+              72,
+              33
+            ]
+          },
+          "id": 21,
+          "label": "Bagholder",
+          "tags": [
+            "figure",
+            "speaker"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              43,
+              62
+            ],
+            "head": [
+              27,
+              47
+            ],
+            "speech": [
+              67,
+              46
+            ]
+          },
+          "id": 22,
+          "label": "Order-book whale",
+          "tags": [
+            "figure",
+            "speaker",
+            "animal"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              61,
+              51
+            ],
+            "head": [
+              42,
+              34
+            ],
+            "speech": [
+              73,
+              35
+            ]
+          },
+          "id": 23,
+          "label": "Floor sweeper",
+          "tags": [
+            "figure",
+            "speaker"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              32,
+              75
+            ],
+            "head": [
+              57,
+              34
+            ],
+            "speech": [
+              83,
+              40
+            ]
+          },
+          "id": 24,
+          "label": "Reply parrot",
+          "tags": [
+            "figure",
+            "speaker",
+            "animal"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              69,
+              62
+            ],
+            "head": [
+              49,
+              34
+            ],
+            "speech": [
+              74,
+              42
+            ]
+          },
+          "id": 25,
+          "label": "Liquidity plumber",
+          "tags": [
+            "figure",
+            "speaker"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              66,
+              56
+            ],
+            "head": [
+              44,
+              31
+            ],
+            "speech": [
+              69,
+              36
+            ]
+          },
+          "id": 26,
+          "label": "Bridge keeper",
+          "tags": [
+            "figure",
+            "speaker"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              52,
+              66
+            ],
+            "head": [
+              56,
+              25
+            ],
+            "speech": [
+              80,
+              35
+            ]
+          },
+          "id": 27,
+          "label": "Airdrop hunter",
+          "tags": [
+            "figure",
+            "speaker"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              67,
+              54
+            ],
+            "head": [
+              46,
+              34
+            ],
+            "speech": [
+              75,
+              40
+            ]
+          },
+          "id": 28,
+          "label": "Chart prophet",
+          "tags": [
+            "figure",
+            "speaker"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              73,
+              60
+            ],
+            "head": [
+              46,
+              32
+            ],
+            "speech": [
+              70,
+              40
+            ]
+          },
+          "id": 29,
+          "label": "Candle farmer",
+          "tags": [
+            "figure",
+            "speaker"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              39,
+              65
+            ],
+            "head": [
+              60,
+              33
+            ],
+            "speech": [
+              83,
+              40
+            ]
+          },
+          "id": 30,
+          "label": "Governance pigeon",
+          "tags": [
+            "figure",
+            "speaker",
+            "animal"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              63,
+              66
+            ],
+            "head": [
+              47,
+              31
+            ],
+            "speech": [
+              70,
+              39
+            ]
+          },
+          "id": 31,
+          "label": "Cold-wallet monk",
+          "tags": [
+            "figure",
+            "speaker"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              68,
+              55
+            ],
+            "head": [
+              46,
+              33
+            ],
+            "speech": [
+              76,
+              41
+            ]
+          },
+          "id": 32,
+          "label": "Exit usher",
+          "tags": [
+            "figure",
+            "speaker"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              68,
+              69
+            ],
+            "head": [
+              32,
+              39
+            ],
+            "speech": [
+              76,
+              30
+            ]
+          },
+          "id": 33,
+          "label": "Pull rug",
+          "tags": [
+            "object",
+            "fabric"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              64,
+              72
+            ],
+            "head": [
+              33,
+              32
+            ],
+            "speech": [
+              80,
+              37
+            ]
+          },
+          "id": 34,
+          "label": "Falling candle",
+          "tags": [
+            "object",
+            "price"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              70,
+              65
+            ],
+            "head": [
+              51,
+              28
+            ],
+            "speech": [
+              75,
+              42
+            ]
+          },
+          "id": 35,
+          "label": "Liquidity lock",
+          "tags": [
+            "object",
+            "lock"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              63,
+              65
+            ],
+            "head": [
+              50,
+              22
+            ],
+            "speech": [
+              80,
+              29
+            ]
+          },
+          "id": 36,
+          "label": "Vesting calendar",
+          "tags": [
+            "object",
+            "calendar"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              62,
+              65
+            ],
+            "head": [
+              43,
+              38
+            ],
+            "speech": [
+              78,
+              26
+            ]
+          },
+          "id": 37,
+          "label": "Drained pool",
+          "tags": [
+            "object",
+            "pool"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              59,
+              64
+            ],
+            "head": [
+              49,
+              33
+            ],
+            "speech": [
+              77,
+              35
+            ]
+          },
+          "id": 38,
+          "label": "Genesis egg",
+          "tags": [
+            "object",
+            "egg"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              63,
+              72
+            ],
+            "head": [
+              31,
+              35
+            ],
+            "speech": [
+              76,
+              27
+            ]
+          },
+          "id": 39,
+          "label": "Redacted whitepaper",
+          "tags": [
+            "object",
+            "document"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              60,
+              64
+            ],
+            "head": [
+              48,
+              40
+            ],
+            "speech": [
+              74,
+              35
+            ]
+          },
+          "id": 40,
+          "label": "Burnt token toast",
+          "tags": [
+            "object",
+            "toast"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              61,
+              70
+            ],
+            "head": [
+              38,
+              39
+            ],
+            "speech": [
+              73,
+              30
+            ]
+          },
+          "id": 41,
+          "label": "Floor trapdoor",
+          "tags": [
+            "object",
+            "door"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              69,
+              62
+            ],
+            "head": [
+              39,
+              27
+            ],
+            "speech": [
+              77,
+              33
+            ]
+          },
+          "id": 42,
+          "label": "Bridge tollgate",
+          "tags": [
+            "object",
+            "gate"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              61,
+              65
+            ],
+            "head": [
+              47,
+              30
+            ],
+            "speech": [
+              78,
+              37
+            ]
+          },
+          "id": 43,
+          "label": "Panic bell",
+          "tags": [
+            "object",
+            "bell"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              33,
+              63
+            ],
+            "head": [
+              53,
+              30
+            ],
+            "speech": [
+              78,
+              35
+            ]
+          },
+          "id": 44,
+          "label": "Wind-up trading bot",
+          "tags": [
+            "object",
+            "bot"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              59,
+              66
+            ],
+            "head": [
+              46,
+              28
+            ],
+            "speech": [
+              76,
+              33
+            ]
+          },
+          "id": 45,
+          "label": "Multisig keyring",
+          "tags": [
+            "object",
+            "keys"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              63,
+              65
+            ],
+            "head": [
+              46,
+              36
+            ],
+            "speech": [
+              72,
+              34
+            ]
+          },
+          "id": 46,
+          "label": "Paper rocket",
+          "tags": [
+            "object",
+            "paper"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              65,
+              65
+            ],
+            "head": [
+              49,
+              34
+            ],
+            "speech": [
+              75,
+              35
+            ]
+          },
+          "id": 47,
+          "label": "Tinfoil receiver",
+          "tags": [
+            "object",
+            "radio"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              53,
+              69
+            ],
+            "head": [
+              47,
+              34
+            ],
+            "speech": [
+              77,
+              34
+            ]
+          },
+          "id": 48,
+          "label": "Inflatable moon",
+          "tags": [
+            "object",
+            "moon"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              61,
+              67
+            ],
+            "head": [
+              50,
+              32
+            ],
+            "speech": [
+              78,
+              38
+            ]
+          },
+          "id": 49,
+          "label": "Sandwich queue",
+          "tags": [
+            "object",
+            "queue"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              57,
+              68
+            ],
+            "head": [
+              45,
+              32
+            ],
+            "speech": [
+              79,
+              37
+            ]
+          },
+          "id": 50,
+          "label": "Oracle vane",
+          "tags": [
+            "object",
+            "weather"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              60,
+              58
+            ],
+            "head": [
+              45,
+              39
+            ],
+            "speech": [
+              78,
+              35
+            ]
+          },
+          "id": 51,
+          "label": "Sybil masks",
+          "tags": [
+            "object",
+            "masks"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              62,
+              72
+            ],
+            "head": [
+              43,
+              38
+            ],
+            "speech": [
+              75,
+              34
+            ]
+          },
+          "id": 52,
+          "label": "Empty order book",
+          "tags": [
+            "object",
+            "book"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              62,
+              70
+            ],
+            "head": [
+              46,
+              26
+            ],
+            "speech": [
+              78,
+              35
+            ]
+          },
+          "id": 53,
+          "label": "Liquidation cart",
+          "tags": [
+            "object",
+            "cart"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              61,
+              69
+            ],
+            "head": [
+              44,
+              31
+            ],
+            "speech": [
+              77,
+              35
+            ]
+          },
+          "id": 54,
+          "label": "Spring cat",
+          "tags": [
+            "object",
+            "animal"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              67,
+              67
+            ],
+            "head": [
+              42,
+              40
+            ],
+            "speech": [
+              79,
+              34
+            ]
+          },
+          "id": 55,
+          "label": "Fee bucket",
+          "tags": [
+            "object",
+            "bucket"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              62,
+              67
+            ],
+            "head": [
+              48,
+              37
+            ],
+            "speech": [
+              76,
+              32
+            ]
+          },
+          "id": 56,
+          "label": "Unclaimed crates",
+          "tags": [
+            "object",
+            "crates"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              62,
+              69
+            ],
+            "head": [
+              40,
+              40
+            ],
+            "speech": [
+              79,
+              37
+            ]
+          },
+          "id": 57,
+          "label": "Block-time snail",
+          "tags": [
+            "object",
+            "snail"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              62,
+              65
+            ],
+            "head": [
+              40,
+              37
+            ],
+            "speech": [
+              78,
+              35
+            ]
+          },
+          "id": 58,
+          "label": "Diamond glove",
+          "tags": [
+            "object",
+            "glove"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              58,
+              69
+            ],
+            "head": [
+              48,
+              26
+            ],
+            "speech": [
+              79,
+              32
+            ]
+          },
+          "id": 59,
+          "label": "Validator lighthouse",
+          "tags": [
+            "object",
+            "lighthouse"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              62,
+              64
+            ],
+            "head": [
+              39,
+              36
+            ],
+            "speech": [
+              75,
+              33
+            ]
+          },
+          "id": 60,
+          "label": "Gas desk",
+          "tags": [
+            "object",
+            "desk"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              61,
+              68
+            ],
+            "head": [
+              45,
+              36
+            ],
+            "speech": [
+              77,
+              36
+            ]
+          },
+          "id": 61,
+          "label": "Token pawnshop",
+          "tags": [
+            "object",
+            "shop"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              64,
+              63
+            ],
+            "head": [
+              44,
+              37
+            ],
+            "speech": [
+              80,
+              34
+            ]
+          },
+          "id": 62,
+          "label": "Liquidity lifeboat",
+          "tags": [
+            "object",
+            "boat"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              62,
+              64
+            ],
+            "head": [
+              45,
+              38
+            ],
+            "speech": [
+              75,
+              34
+            ]
+          },
+          "id": 63,
+          "label": "Daily close",
+          "tags": [
+            "object",
+            "clock"
+          ]
+        },
+        {
+          "anchors": {
+            "hand": [
+              63,
+              61
+            ],
+            "head": [
+              48,
+              36
+            ],
+            "speech": [
+              76,
+              34
+            ]
+          },
+          "id": 64,
+          "label": "Vesting cliff",
+          "tags": [
+            "object",
+            "cliff"
+          ]
+        }
+      ],
+      "codec": 2,
+      "id": "market-64",
+      "kind": "kit",
+      "title": "Market woodblocks",
+      "version": 1
+    },
+    {
+      "address": "prop",
+      "author": "The Trenches studio",
+      "id": "billposter",
+      "juror": "billposter-eye",
+      "kind": "loadout",
+      "role": "billposter",
+      "templates": [
+        "notice",
+        "exchange",
+        "strip"
+      ],
+      "title": "Billposter",
+      "tools": [
+        "post-notice",
+        "paste-label",
+        "split-bill"
+      ],
+      "version": 1,
+      "voice": "Make the correction read like a public announcement."
+    },
+    {
+      "address": "both",
+      "author": "The Trenches studio",
+      "id": "captionist",
+      "juror": "captionist-eye",
+      "kind": "loadout",
+      "role": "captionist",
+      "templates": [
+        "exchange",
+        "notice",
+        "strip"
+      ],
+      "title": "Captionist",
+      "tools": [
+        "first-person",
+        "object-reply",
+        "cross-question"
+      ],
+      "version": 1,
+      "voice": "Give the last word to someone the first draft ignored."
+    },
+    {
+      "address": "prop",
+      "author": "The Trenches studio",
+      "id": "night-clerk",
+      "juror": "billposter-eye",
+      "kind": "loadout",
+      "role": "night-clerk",
+      "templates": [
+        "notice",
+        "exchange",
+        "strip"
+      ],
+      "title": "Night Clerk",
+      "tools": [
+        "post-notice",
+        "object-reply",
+        "broken-match"
+      ],
+      "version": 1,
+      "voice": "Log the discrepancy. Let the item in lost property testify."
+    },
+    {
+      "address": "both",
+      "author": "The Trenches studio",
+      "id": "splicer",
+      "juror": "splicer-eye",
+      "kind": "loadout",
+      "role": "splicer",
+      "templates": [
+        "strip",
+        "exchange",
+        "notice"
+      ],
+      "title": "Splicer",
+      "tools": [
+        "reverse-panel",
+        "swap-halves",
+        "broken-match"
+      ],
+      "version": 1,
+      "voice": "Let the cut between the two frames make the correction."
+    },
+    {
+      "address": "actor",
+      "author": "The Trenches studio",
+      "id": "vandal",
+      "juror": "vandal-eye",
+      "kind": "loadout",
+      "role": "vandal",
+      "templates": [
+        "exchange",
+        "strip",
+        "notice"
+      ],
+      "title": "Vandal",
+      "tools": [
+        "scar-face",
+        "spoil-sign",
+        "double-cross"
+      ],
+      "version": 1,
+      "voice": "Accuse the loudest figure and leave the grease mark visible."
+    },
+    {
+      "author": "The Trenches studio",
+      "id": "exchange",
+      "kind": "template",
+      "layout": "exchange",
+      "rooms": {
+        "court": {
+          "drop": -3,
+          "spread": 12
+        },
+        "line": {
+          "drop": 2,
+          "spread": 6
+        },
+        "return": {
+          "drop": 8,
+          "spread": 0
+        },
+        "slots": {
+          "drop": -3,
+          "spread": -3
+        }
+      },
+      "title": "Exchange",
+      "version": 1
+    },
+    {
+      "author": "The Trenches studio",
+      "id": "notice",
+      "kind": "template",
+      "layout": "notice",
+      "rooms": {
+        "court": {
+          "drop": -6,
+          "spread": 5
+        },
+        "line": {
+          "drop": 3,
+          "spread": -8
+        },
+        "return": {
+          "drop": 9,
+          "spread": -6
+        },
+        "slots": {
+          "drop": 2,
+          "spread": 4
+        }
+      },
+      "title": "Public Notice",
+      "version": 1
+    },
+    {
+      "author": "The Trenches studio",
+      "id": "strip",
+      "kind": "template",
+      "layout": "strip",
+      "rooms": {
+        "court": {
+          "drop": 2,
+          "spread": 15
+        },
+        "line": {
+          "drop": -3,
+          "spread": 8
+        },
+        "return": {
+          "drop": 6,
+          "spread": 12
+        },
+        "slots": {
+          "drop": 3,
+          "spread": -2
+        }
+      },
+      "title": "Three-Beat Strip",
+      "version": 1
+    },
+    {
+      "author": "Codex, guest trial",
+      "briefs": [
+        {
+          "id": "unclaimed-window",
+          "scenes": [
+            {
+              "actor": 26,
+              "cues": [
+                "a night keeper asking for the owner",
+                "a keyring beside a locked booth",
+                "the proof of ownership locks the claimant out"
+              ],
+              "draft": "THE BOOTH IS LOCKED",
+              "endings": [
+                "CLAIM THROUGH WINDOW",
+                "THE KEYS CLAIM THE BOOTH",
+                "OWNER LOCKED IN PROOF"
+              ],
+              "id": "borrowed-keys",
+              "prop": 45,
+              "setup": "WHO LOST THESE KEYS?",
+              "voices": [
+                "\"NEXT!\"",
+                "\"TURN ME\"",
+                "\"INSIDE\""
+              ]
+            },
+            {
+              "actor": 32,
+              "cues": [
+                "an usher looking for a missing deck",
+                "a hinged opening instead of solid floor",
+                "a claimant can only sign after falling through"
+              ],
+              "draft": "MIND THE HINGE",
+              "endings": [
+                "I CAN SIGN FROM BELOW",
+                "THE HINGE WILL VOUCH FOR ME",
+                "FLOOR FILED UNDER LOST"
+              ],
+              "id": "missing-deck",
+              "prop": 41,
+              "setup": "FOUND: ONE LOWER DECK",
+              "voices": [
+                "\"BELOW\"",
+                "\"DROP?\"",
+                "\"LOST!\""
+              ]
+            },
+            {
+              "actor": 24,
+              "cues": [
+                "a parrot calls out queue numbers",
+                "a queue ticket with a blacked out number",
+                "a lost turn is filed under another day"
+              ],
+              "draft": "THE WINDOW CALLED 50",
+              "endings": [
+                "I WAITED TILL TOMORROW",
+                "THE INK JUMPED THE QUEUE",
+                "NOW SERVING YESTERDAY"
+              ],
+              "id": "turn-number",
+              "prop": 39,
+              "setup": "SENHA 51",
+              "voices": [
+                "\"NEXT?\"",
+                "\"FIFTY\"",
+                "\"STILL?\""
+              ]
+            },
+            {
+              "actor": 20,
+              "cues": [
+                "a courier delivers a lone glove",
+                "an empty glove needs a hand",
+                "the receipt requires more hands than the lost item"
+              ],
+              "draft": "TWO HANDS SIGNED",
+              "endings": [
+                "OTHER HAND ON STRIKE",
+                "THE GLOVE WANTS ID",
+                "ONE HAND OWES A SIGNATURE"
+              ],
+              "id": "glove-pair",
+              "prop": 58,
+              "setup": "ONE GLOVE RETURNED",
+              "voices": [
+                "\"PAIR?\"",
+                "\"ID?\"",
+                "\"SIGN!\""
+              ]
+            }
+          ],
+          "text": "Write a claim ticket for something the last ferry left behind."
+        },
+        {
+          "id": "cancelled-crossing",
+          "scenes": [
+            {
+              "actor": 59,
+              "cues": [
+                "a lighthouse stays on duty",
+                "a lifeboat in a bank of fog",
+                "the light makes a crossing that its crew cannot"
+              ],
+              "draft": "THE LIGHT KEPT WORKING",
+              "endings": [
+                "BEAM CLOCKED OVERTIME",
+                "THE BOAT SAILED IN FOG",
+                "ONLY THE LIGHT GOT HOME"
+              ],
+              "id": "light-crew",
+              "prop": 62,
+              "setup": "LAST BOAT CANCELLED",
+              "voices": [
+                "\"OVER\"",
+                "\"AHOY\"",
+                "\"HOME?\""
+              ]
+            },
+            {
+              "actor": 17,
+              "cues": [
+                "a tired night worker",
+                "a bell announcing an empty departure",
+                "the bell keeps working after the last shift ends"
+              ],
+              "draft": "BELL RANG AT ELEVEN",
+              "endings": [
+                "I CLOCKED IN THE BELL",
+                "THE BELL REQUESTS A BOAT",
+                "THE SHIFT WENT ROUND TRIP"
+              ],
+              "id": "bell-shift",
+              "prop": 43,
+              "setup": "NO BOATS AFTER TEN",
+              "voices": [
+                "\"TEN?\"",
+                "\"DING\"",
+                "\"AGAIN\""
+              ]
+            },
+            {
+              "actor": 29,
+              "cues": [
+                "a worker watches the sky over the pier",
+                "a vane busy in the night wind",
+                "the wind gets a crossing before the tide"
+              ],
+              "draft": "WIND ALREADY BOARDED",
+              "endings": [
+                "I HELD THE WIND A SEAT",
+                "THE VANE POINTS TO BED",
+                "BREEZE PAID EXACT CHANGE"
+              ],
+              "id": "dock-tide",
+              "prop": 50,
+              "setup": "TIDE RUNNING LATE",
+              "voices": [
+                "\"LATE!\"",
+                "\"SOUTH\"",
+                "\"PAID\""
+              ]
+            },
+            {
+              "actor": 32,
+              "cues": [
+                "an usher turning riders away",
+                "a toll arm over a closed gate",
+                "the passenger pays for no movement"
+              ],
+              "draft": "TOLL STILL TAKES CHANGE",
+              "endings": [
+                "I PAID TO STAY HERE",
+                "THE ARM WAVES ITSELF IN",
+                "RETURN FARE TO THIS SIDE"
+              ],
+              "id": "gate-ticket",
+              "prop": 42,
+              "setup": "GATE CLOSED AT TEN",
+              "voices": [
+                "\"PAID\"",
+                "\"NEXT\"",
+                "\"HERE?\""
+              ]
+            }
+          ],
+          "text": "Announce the cancellation so the empty pier can answer back."
+        },
+        {
+          "id": "night-counter",
+          "scenes": [
+            {
+              "actor": 60,
+              "cues": [
+                "a clerk serving coffee on credit",
+                "a bucket waiting for change",
+                "the coffee is gone when the deposit falls due"
+              ],
+              "draft": "CUP BACK. COIN MISSING.",
+              "endings": [
+                "I DRANK THE DEPOSIT",
+                "THE BUCKET WANTS A TIP",
+                "FOAM SIGNED THE RECEIPT"
+              ],
+              "id": "coffee-tab",
+              "prop": 55,
+              "setup": "CAFEZINHO ON CREDIT",
+              "voices": [
+                "\"FIADO\"",
+                "\"TIP?\"",
+                "\"FOAM\""
+              ]
+            },
+            {
+              "actor": 28,
+              "cues": [
+                "a forecaster checking departure time",
+                "a slow snail carrying the schedule",
+                "even the delay arrives before the passenger"
+              ],
+              "draft": "SNAIL HAS THE TIMETABLE",
+              "endings": [
+                "MY WATCH TOOK A BOAT",
+                "THE SHELL SLEPT AT WORK",
+                "DELAY ARRIVED ON TIME"
+              ],
+              "id": "snail-clock",
+              "prop": 57,
+              "setup": "FIRST BOAT AT SIX",
+              "voices": [
+                "\"WHEN?\"",
+                "\"SOON\"",
+                "\"SIX!\""
+              ]
+            },
+            {
+              "actor": 61,
+              "cues": [
+                "a pawnbroker claiming a breakfast tab",
+                "a scorched slice of toast",
+                "eating the receipt destroys the proof of breakfast"
+              ],
+              "draft": "SHOW PROOF OF TOAST",
+              "endings": [
+                "I ATE MY ONLY RECEIPT",
+                "THE CRUMB KEEPS THE TAB",
+                "BURNT SIDE COUNTS AS INK"
+              ],
+              "id": "dock-toast",
+              "prop": 40,
+              "setup": "BREAKFAST ON THE HOUSE",
+              "voices": [
+                "\"FIADO\"",
+                "\"PROOF\"",
+                "\"BURNT\""
+              ]
+            },
+            {
+              "actor": 23,
+              "cues": [
+                "the floor sweeper counts a night of storage",
+                "an unclaimed crate in the shed",
+                "an empty box owes the price of a bed"
+              ],
+              "draft": "THE CRATE SLEPT FREE",
+              "endings": [
+                "I BILLED THE EMPTY AIR",
+                "THE BOX CLAIMS A PILLOW",
+                "ONE NIGHT. FOUR CORNERS."
+              ],
+              "id": "sleeping-crate",
+              "prop": 56,
+              "setup": "STORAGE BY THE HOUR",
+              "voices": [
+                "\"DUE\"",
+                "\"ZZZ\"",
+                "\"BILL?\""
+              ]
+            }
+          ],
+          "text": "Leave the dawn shift a receipt for one unpaid night at the pier."
+        }
+      ],
+      "description": "At a fictional lost-property window on Guanabara Bay, a senha is your queue number and a cafezinho can outlast the last boat. From Arariboia to Praca XV, a cancelled crossing leaves the night staff holding the tickets, the change and everybody else's excuses.",
+      "id": "after-the-last-ferry",
+      "interaction": {
+        "halfway": "visitor-choice"
+      },
+      "kind": "theme",
+      "kit": "market-64",
+      "loadouts": [
+        "vandal",
+        "splicer",
+        "billposter",
+        "captionist",
+        "night-clerk"
+      ],
+      "origin": "ai",
+      "rules": [
+        {
+          "effects": [
+            {
+              "op": "add",
+              "target": "caption",
+              "value": "AFTER HOURS"
+            }
+          ],
+          "id": "late-stamp",
+          "text": "Stamp the paper after the last crossing."
+        },
+        {
+          "effects": [
+            {
+              "op": "require",
+              "target": "block",
+              "value": 4
+            }
+          ],
+          "id": "radio-remains",
+          "text": "Leave the old pier radio beside the announcement."
+        },
+        {
+          "effects": [
+            {
+              "op": "transform",
+              "target": "prop",
+              "value": "flip"
+            }
+          ],
+          "id": "face-the-water",
+          "text": "Turn the lost object around to face its claimant."
+        },
+        {
+          "effects": [
+            {
+              "op": "forbid",
+              "target": "block",
+              "value": 5
+            },
+            {
+              "op": "require",
+              "target": "caption",
+              "value": "LAST CALL"
+            }
+          ],
+          "id": "paperless-pier",
+          "text": "Tear up the numbered ticket. Write the last call by hand."
+        }
+      ],
+      "templates": [
+        "exchange",
+        "notice",
+        "strip"
+      ],
+      "title": "After the Last Ferry",
+      "version": 1
+    },
+    {
+      "author": "The Trenches studio",
+      "block": 7,
+      "id": "broken-match",
+      "kind": "tool",
+      "operation": "splice",
+      "target": "both",
+      "title": "Run a mismatched cut through both figures",
+      "version": 1
+    },
+    {
+      "author": "The Trenches studio",
+      "block": 9,
+      "id": "cross-question",
+      "kind": "tool",
+      "operation": "voice",
+      "target": "both",
+      "title": "Set an interruption between the two",
+      "version": 1
+    },
+    {
+      "author": "The Trenches studio",
+      "block": 8,
+      "id": "double-cross",
+      "kind": "tool",
+      "operation": "mark",
+      "target": "both",
+      "title": "Cross both ends in opposing inks",
+      "version": 1
+    },
+    {
+      "author": "The Trenches studio",
+      "block": 9,
+      "id": "first-person",
+      "kind": "tool",
+      "operation": "voice",
+      "target": "actor",
+      "title": "Let the speaker claim the line",
+      "version": 1
+    },
+    {
+      "author": "The Trenches studio",
+      "block": 9,
+      "id": "object-reply",
+      "kind": "tool",
+      "operation": "voice",
+      "target": "prop",
+      "title": "Let the object answer back",
+      "version": 1
+    },
+    {
+      "author": "The Trenches studio",
+      "block": 6,
+      "id": "paste-label",
+      "kind": "tool",
+      "operation": "paste",
+      "target": "prop",
+      "title": "Relabel the object as evidence",
+      "version": 1
+    },
+    {
+      "author": "The Trenches studio",
+      "block": 6,
+      "id": "post-notice",
+      "kind": "tool",
+      "operation": "paste",
+      "target": "actor",
+      "title": "Post the correction on the speaker",
+      "version": 1
+    },
+    {
+      "author": "The Trenches studio",
+      "block": 7,
+      "id": "reverse-panel",
+      "kind": "tool",
+      "operation": "splice",
+      "target": "actor",
+      "title": "Reverse the speaker’s last panel",
+      "version": 1
+    },
+    {
+      "author": "The Trenches studio",
+      "block": 8,
+      "id": "scar-face",
+      "kind": "tool",
+      "operation": "mark",
+      "target": "actor",
+      "title": "Scrawl across the speaker",
+      "version": 1
+    },
+    {
+      "author": "The Trenches studio",
+      "block": 6,
+      "id": "split-bill",
+      "kind": "tool",
+      "operation": "paste",
+      "target": "both",
+      "title": "Divide the notice between both parties",
+      "version": 1
+    },
+    {
+      "author": "The Trenches studio",
+      "block": 8,
+      "id": "spoil-sign",
+      "kind": "tool",
+      "operation": "mark",
+      "target": "prop",
+      "title": "Spoil the object’s clean face",
+      "version": 1
+    },
+    {
+      "author": "The Trenches studio",
+      "block": 7,
+      "id": "swap-halves",
+      "kind": "tool",
+      "operation": "splice",
+      "target": "prop",
+      "title": "Trade places between the object’s halves",
+      "version": 1
+    }
+  ]
+}

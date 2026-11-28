@@ -12,5 +12,8 @@
     "check": "node scripts/check.mjs",
     "test": "node --test engine.test.mjs server/*.test.mjs scripts/test-relief-mesh.mjs scripts/test-editions.mjs scripts/test-studio.mjs scripts/test-pair-profile.mjs scripts/test-perham.mjs",
     "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.0"
   }
 }

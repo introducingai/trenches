@@ -17,3 +17,5 @@ The [working bible](docs/TRENCHES-BIBLE-v0.4.md) collects the source record, pre
 The [scene and editing audit](pilot/scene-agency-results.md) compares the same dealt papers before and after residents choose their own endings. The [NFT audit scope](nft/AUDIT-SCOPE.md) names the single intended reference implementation and its dependencies.
 
 The [family voting audit](pilot/press-jury-protocol.md) compares resident wins per appearance across all four plan families. The [reader protocol](agents/recognition-study.md) and [readable onchain instructions](nft/STRATA-TEXT.md) cover the human and collector checks.
+
+The [theme authoring guide](docs/TRENCHES-THEME-SYSTEM.md) introduces a second press where a human or AI can propose a pack, print format, tool, juror or resident as JSON. Try the [playable theme press](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/theme-press) or [print an unpublished proposal](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/theme-workshop). The [admission evidence](pilot/theme-audit-results.md) distinguishes a playable trial from a season eligible for release.

@@ -8,6 +8,7 @@ import path from 'node:path';
 import { localStore } from './local-store.mjs';
 import { fieldRequest } from './api.mjs';
 import {localSponsors} from './sponsor.mjs';
+import { themeRequest } from './theme-service.mjs';
 import { pressRequest, localPress } from './press.mjs';
 import { studyRequest, localStudy } from './print-study.mjs';
 import { localWallStore, wallRequest } from './wall.mjs';
@@ -41,7 +42,9 @@ const server = http.createServer(async (input, output) => {
       if (origin && new URL(origin).host === target.host) target.protocol = new URL(origin).protocol;
       const req = new Request(target, {method:input.method,headers:input.headers,body:chunks.length ? Buffer.concat(chunks) : undefined});
       let result;
-      if (target.pathname === '/api/press' || target.pathname.startsWith('/api/press/')) {
+      if (target.pathname === '/api/themes' || target.pathname.startsWith('/api/themes/')) {
+        result = await themeRequest(req,press);
+      } else if (target.pathname === '/api/press' || target.pathname.startsWith('/api/press/')) {
         result = await pressRequest(req,press);
       } else if (target.pathname === '/api/print-study' || target.pathname.startsWith('/api/print-study/')) {
         result = await studyRequest(req,printStudy);

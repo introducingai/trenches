@@ -1,0 +1,633 @@
+{
+  "kind": "theme",
+  "id": "founding-season",
+  "version": 1,
+  "title": "Founding Season",
+  "author": "The Trenches studio, v20 playbills",
+  "origin": "mixed",
+  "description": "The four printmakers work the night shift on the market desk. A source needs a bed, a missing bidder leaves a place setting, and the official record is still wet enough to correct. This edition preserves the original six commissions and their 24 opening scenes.",
+  "kit": "market-64",
+  "templates": [
+    "exchange",
+    "notice",
+    "strip"
+  ],
+  "loadouts": [
+    "vandal",
+    "splicer",
+    "billposter",
+    "captionist"
+  ],
+  "briefs": [
+    {
+      "id": "rumor-bed",
+      "text": "Give a rumor somewhere to sleep.",
+      "scenes": [
+        {
+          "id": "feedback-loop",
+          "actor": 19,
+          "prop": 47,
+          "setup": "I HEARD IT LIVE",
+          "draft": "FROM MY OWN MIC",
+          "endings": [
+            "THE SOURCE WAS FEEDBACK",
+            "THE MIC NAMED ITS SOURCE",
+            "IT WAS A ONE-MOUTH PANEL"
+          ],
+          "voices": [
+            "\"AM I LIVE?\"",
+            "\"ECHO?\"",
+            "\"ON AIR\""
+          ],
+          "cues": [
+            "a person broadcasting alone",
+            "a microphone mistaken for a source",
+            "a rumor comes back in its own voice"
+          ]
+        },
+        {
+          "id": "moon-weather",
+          "actor": 28,
+          "prop": 50,
+          "setup": "FORECAST: MOON",
+          "draft": "WIND CHANGED AT BEDTIME",
+          "endings": [
+            "ASK THE ROOF AGAIN",
+            "THE VANE VOTED SOUTH",
+            "MOON CANCELLED BY WIND"
+          ],
+          "voices": [
+            "\"LOOK UP.\"",
+            "\"SOUTH\"",
+            "\"AGAIN?\""
+          ],
+          "cues": [
+            "a prophet reads a forecast",
+            "a vane turns on the roof",
+            "the weather changes its mind about the moon"
+          ]
+        },
+        {
+          "id": "hatching-leak",
+          "actor": 31,
+          "prop": 38,
+          "setup": "KEEP THIS QUIET",
+          "draft": "IT HATCHED OFFLINE",
+          "endings": [
+            "THE EGG HAS FOLLOWERS",
+            "THE SHELL HAS RECEIPTS",
+            "FIRST LEAK HAD A BEAK"
+          ],
+          "voices": [
+            "\"SHH!\"",
+            "\"PEEP\"",
+            "\"WHO?\""
+          ],
+          "cues": [
+            "a monk keeps a secret",
+            "an egg with a cracked shell",
+            "an audience gathers for a leak before it hatches"
+          ]
+        },
+        {
+          "id": "closing-cat",
+          "actor": 54,
+          "prop": 63,
+          "setup": "DEAD CAT BOUNCE?",
+          "draft": "ONLY IN ITS SLEEP",
+          "endings": [
+            "IT DREAMS IN CANDLES",
+            "CLOSING BELL WOKE IT",
+            "EVEN CATS CLOCK OUT"
+          ],
+          "voices": [
+            "\"FIVE MORE.\"",
+            "\"DING\"",
+            "\"NINE?\""
+          ],
+          "cues": [
+            "a sleeping spring cat",
+            "a bell marks the close",
+            "market time disturbs an animal dream"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "missing-regular",
+      "text": "Leave a place at the table for a missing regular.",
+      "scenes": [
+        {
+          "id": "empty-bid",
+          "actor": 21,
+          "prop": 52,
+          "setup": "TABLE FOR TWO",
+          "draft": "MY BID NEVER CAME",
+          "endings": [
+            "THE ASK ATE ALONE",
+            "THE BOOK KEPT THE TABLE",
+            "BID AND ASK SPLIT THE BILL"
+          ],
+          "voices": [
+            "\"MY BID?\"",
+            "\"BID?\"",
+            "\"SOLD\""
+          ],
+          "cues": [
+            "a diner waits for a missing bid",
+            "the order book has an empty side",
+            "the bill arrives for the absent half of a trade"
+          ]
+        },
+        {
+          "id": "whale-pool",
+          "actor": 22,
+          "prop": 37,
+          "setup": "SAVE MY SPOT",
+          "draft": "THE WHALE TOOK THE POOL",
+          "endings": [
+            "JUST A WET OUTLINE",
+            "THE POOL SAVED A RING",
+            "THE SPOT WAS LIQUID"
+          ],
+          "voices": [
+            "\"I SAVED IT.\"",
+            "\"DRY?\"",
+            "\"SPLASH\""
+          ],
+          "cues": [
+            "a whale asks to save its place",
+            "a drained pool with a wet rim",
+            "the guest removes the place it occupied"
+          ]
+        },
+        {
+          "id": "empty-gloves",
+          "actor": 18,
+          "prop": 58,
+          "setup": "LOST AND FOUND",
+          "draft": "DIAMOND HANDS. ONE PAIR.",
+          "endings": [
+            "GLOVES OUTLASTED OWNER",
+            "THE GLOVES FILED A CLAIM",
+            "FOUND: TWO EMPTY HANDS"
+          ],
+          "voices": [
+            "\"NOT MINE.\"",
+            "\"OURS\"",
+            "\"SOLD?\""
+          ],
+          "cues": [
+            "a sprinter has left her things",
+            "an intact pair of diamond gloves",
+            "possessions outlast the hands that could claim them"
+          ]
+        },
+        {
+          "id": "booked-hinge",
+          "actor": 32,
+          "prop": 41,
+          "setup": "ONE SEAT LEFT",
+          "draft": "IT OPENS DOWNWARD",
+          "endings": [
+            "THE EXIT SAT HERE",
+            "THE HINGE HAS A BOOKING",
+            "LAST CALL TAKES THE FLOOR"
+          ],
+          "voices": [
+            "\"AFTER YOU.\"",
+            "\"DOWN\"",
+            "\"NEXT?\""
+          ],
+          "cues": [
+            "an usher offers a seat",
+            "a hinge in the floor",
+            "the invitation turns into an exit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "empty-air",
+      "text": "Broadcast an apology to the empty seats.",
+      "scenes": [
+        {
+          "id": "parrot-ping",
+          "actor": 24,
+          "prop": 43,
+          "setup": "SORRY ABOUT THE PING",
+          "draft": "I REPLIED TO MYSELF",
+          "endings": [
+            "EVEN THE ECHO MUTED ME",
+            "THE BELL FILED A COMPLAINT",
+            "APOLOGY SENT TO ALL CAPS"
+          ],
+          "voices": [
+            "\"MY BAD.\"",
+            "\"PING\"",
+            "\"ME?\""
+          ],
+          "cues": [
+            "a parrot answers its own message",
+            "an alarm bell rings to an empty hall",
+            "a public apology makes its own echo"
+          ]
+        },
+        {
+          "id": "pigeon-quorum",
+          "actor": 30,
+          "prop": 51,
+          "setup": "QUORUM REACHED",
+          "draft": "ALL FOUR OF ME AGREE",
+          "endings": [
+            "NEXT TIME BRING PEOPLE",
+            "THE MASKS COUNTED TWICE",
+            "ONE BIRD. FOUR BALLOTS."
+          ],
+          "voices": [
+            "\"I SECOND!\"",
+            "\"AYE\"",
+            "\"ALSO ME\""
+          ],
+          "cues": [
+            "a pigeon calling a vote",
+            "four masks for one face",
+            "one listener produces an entire audience"
+          ]
+        },
+        {
+          "id": "fog-listener",
+          "actor": 59,
+          "prop": 62,
+          "setup": "CAN YOU HEAR US?",
+          "draft": "WE LIT THE EMPTY BOAT",
+          "endings": [
+            "THE FOG REACTED FIRST",
+            "THE BOAT SIGNALLED BACK",
+            "THE BEAM HAS ONE FAN"
+          ],
+          "voices": [
+            "\"OVER.\"",
+            "\"FOG\"",
+            "\"HERE\""
+          ],
+          "cues": [
+            "a lighthouse transmits through fog",
+            "an empty boat offshore",
+            "a signal reaches everything except its audience"
+          ]
+        },
+        {
+          "id": "sandwich-order",
+          "actor": 44,
+          "prop": 49,
+          "setup": "APOLOGY QUEUED",
+          "draft": "A BOT GOT THERE FIRST",
+          "endings": [
+            "YOUR TURN WAS THE FILLING",
+            "THE QUEUE ATE THE MIDDLE",
+            "SORRY FOR FRONT-RUNNING"
+          ],
+          "voices": [
+            "\"STILL HERE.\"",
+            "\"NEXT\"",
+            "\"BREAD\""
+          ],
+          "cues": [
+            "a bot runs ahead of the line",
+            "a queue squeezed into a sandwich",
+            "even an apology arrives out of order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "repair-desk",
+      "text": "Repair an object so its last owner would recognize it.",
+      "scenes": [
+        {
+          "id": "snail-patch",
+          "actor": 17,
+          "prop": 57,
+          "setup": "SHIPPED A SPEED FIX",
+          "draft": "SAME SNAIL. NEW SHELL.",
+          "endings": [
+            "BLOCK TIME: EVENTUALLY",
+            "THE SHELL SHIPPED FIRST",
+            "SPEED SOLD AS A PATCH"
+          ],
+          "voices": [
+            "\"IT RUNS.\"",
+            "\"SLOW\"",
+            "\"WHEN?\""
+          ],
+          "cues": [
+            "a developer announces a fix",
+            "a snail with a replacement shell",
+            "the packaging changes before the speed does"
+          ]
+        },
+        {
+          "id": "leaking-lock",
+          "actor": 25,
+          "prop": 35,
+          "setup": "NO MORE LEAKS",
+          "draft": "WE LOCKED THE PUDDLE",
+          "endings": [
+            "THE KEY STILL DRIPS",
+            "THE LOCK HELD. WATER LEFT.",
+            "PLEASE SIGN FOR THE LEAK"
+          ],
+          "voices": [
+            "\"GOT A CUP?\"",
+            "\"DRIP\"",
+            "\"OPEN?\""
+          ],
+          "cues": [
+            "a plumber fixes a leak",
+            "a lock that cannot fasten water",
+            "the repair protects the puddle and loses its contents"
+          ]
+        },
+        {
+          "id": "toll-memory",
+          "actor": 26,
+          "prop": 42,
+          "setup": "BRIDGE RESTORED",
+          "draft": "THE TOLL SURVIVED",
+          "endings": [
+            "EVEN THE DENT COSTS GAS",
+            "THE GATE REMEMBERS YOU",
+            "SAME DENT. TWO TOLLS."
+          ],
+          "voices": [
+            "\"PAY AGAIN.\"",
+            "\"COIN\"",
+            "\"TWICE?\""
+          ],
+          "cues": [
+            "the keeper repaired a bridge",
+            "a toll gate with a dent",
+            "the original damage costs another crossing"
+          ]
+        },
+        {
+          "id": "inflating-moon",
+          "actor": 46,
+          "prop": 48,
+          "setup": "MOON PATCH 2.0",
+          "draft": "PLEASE KEEP INFLATING",
+          "endings": [
+            "IT LANDS AS A BALLOON",
+            "THE MOON REQUESTS AIR",
+            "ROCKET RUNS ON BREATH"
+          ],
+          "voices": [
+            "\"BLOW HERE.\"",
+            "\"HISS\"",
+            "\"UP?\""
+          ],
+          "cues": [
+            "a paper rocket promises a launch",
+            "a moon that needs more air",
+            "the repair only works while someone keeps blowing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "official-version",
+      "text": "Correct the official version with one small edit.",
+      "scenes": [
+        {
+          "id": "green-close",
+          "actor": 29,
+          "prop": 34,
+          "setup": "GREEN CLOSE",
+          "draft": "THEY TURNED THE PAGE",
+          "endings": [
+            "RED ON THE REVERSE",
+            "THE CANDLE FILED AN APPEAL",
+            "GREEN WITH THE LIGHTS OFF"
+          ],
+          "voices": [
+            "\"TURN IT.\"",
+            "\"RED?\"",
+            "\"FLIP\""
+          ],
+          "cues": [
+            "a farmer presents a candle",
+            "a page with a red reverse",
+            "turning a report changes which result gets read"
+          ]
+        },
+        {
+          "id": "redacted-vote",
+          "actor": 45,
+          "prop": 39,
+          "setup": "TRUST THE DOCS",
+          "draft": "THREE KEYS. NO NOUNS.",
+          "endings": [
+            "TWO SIGNED THE BLACK BAR",
+            "THE PAGE DECLINES COMMENT",
+            "THE THIRD KEY READ IT"
+          ],
+          "voices": [
+            "\"I SIGNED.\"",
+            "\"SIGN\"",
+            "\"INK?\""
+          ],
+          "cues": [
+            "several keys claim authority",
+            "a document covered in black ink",
+            "the signatories approve what they cannot read"
+          ]
+        },
+        {
+          "id": "free-bucket",
+          "actor": 60,
+          "prop": 55,
+          "setup": "ZERO FEES",
+          "draft": "BUCKET SOLD SEPARATELY",
+          "endings": [
+            "THE RECEIPT COST EXTRA",
+            "THE BUCKET SENT A BILL",
+            "FREE BEFORE CHECKOUT"
+          ],
+          "voices": [
+            "\"PLUS GAS.\"",
+            "\"TIP?\"",
+            "\"FREE?\""
+          ],
+          "cues": [
+            "a clerk sells a service",
+            "a bucket with a fee attached",
+            "the charge moves from the offer onto the receipt"
+          ]
+        },
+        {
+          "id": "scheduled-cliff",
+          "actor": 64,
+          "prop": 36,
+          "setup": "SMOOTH UNLOCK",
+          "draft": "MIND THE LAST STEP",
+          "endings": [
+            "THE CLIFF IS ON SCHEDULE",
+            "THE DATE MOVED AN INCH",
+            "THE LANDING WAS OPTIONAL"
+          ],
+          "voices": [
+            "\"WATCH IT.\"",
+            "\"DUE\"",
+            "\"DROP?\""
+          ],
+          "cues": [
+            "a cliff with a last step",
+            "a date printed on a calendar",
+            "the schedule disguises the fall"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "public-notice",
+      "text": "Turn a hand-me-down into a public notice.",
+      "scenes": [
+        {
+          "id": "free-rug",
+          "actor": 23,
+          "prop": 33,
+          "setup": "FREE FLOOR RUG",
+          "draft": "PULL TO COLLECT",
+          "endings": [
+            "FLOOR SOLD SEPARATELY",
+            "THE RUG TOOK THE FLOOR",
+            "FREE UNTIL YOU STAND"
+          ],
+          "voices": [
+            "\"PULL HERE.\"",
+            "\"TUG\"",
+            "\"GONE?\""
+          ],
+          "cues": [
+            "a sweeper offering a bargain",
+            "a rug with a loose corner",
+            "taking possession removes the floor"
+          ]
+        },
+        {
+          "id": "empty-drop",
+          "actor": 27,
+          "prop": 56,
+          "setup": "FREE DROP",
+          "draft": "PREVIOUS OWNER: AIR",
+          "endings": [
+            "BOX CONTAINS A WAITLIST",
+            "THE CRATE IS STILL IN LINE",
+            "HANDLE WITH EMPTY HANDS"
+          ],
+          "voices": [
+            "\"DIBS.\"",
+            "\"AIR\"",
+            "\"MINE\""
+          ],
+          "cues": [
+            "a hunter waits for an airdrop",
+            "a crate with an empty interior",
+            "waiting is the only content being handed over"
+          ]
+        },
+        {
+          "id": "secondhand-cart",
+          "actor": 20,
+          "prop": 53,
+          "setup": "ONE CAREFUL OWNER",
+          "draft": "CART COMES WITH BAGS",
+          "endings": [
+            "RETURNS GO IN THE CART",
+            "THE CART KNOWS THE ROUTE",
+            "HAND ME DOWN THE BILL"
+          ],
+          "voices": [
+            "\"NO REFUNDS.\"",
+            "\"ROLL\"",
+            "\"YOURS?\""
+          ],
+          "cues": [
+            "a courier asks for a return",
+            "a loaded liquidation cart",
+            "the new owner inherits the bill"
+          ]
+        },
+        {
+          "id": "token-toast",
+          "actor": 61,
+          "prop": 40,
+          "setup": "GENUINE OG TOKEN",
+          "draft": "SMELLS LIKE TOAST",
+          "endings": [
+            "PROOF OF BREAKFAST",
+            "THE CRUMB HAS PROVENANCE",
+            "BREAKFAST IS THE RESERVE"
+          ],
+          "voices": [
+            "\"STILL WARM.\"",
+            "\"OG?\"",
+            "\"CRISP\""
+          ],
+          "cues": [
+            "a pawnshop authenticates a token",
+            "a slice of burnt toast",
+            "proof of ownership turns into proof of breakfast"
+          ]
+        }
+      ]
+    }
+  ],
+  "rules": [
+    {
+      "id": "blame-chart",
+      "text": "Make the chart the villain.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "block",
+          "value": 1
+        }
+      ]
+    },
+    {
+      "id": "show-seam",
+      "text": "Every print must show a visible seam.",
+      "effects": [
+        {
+          "op": "require",
+          "target": "block",
+          "value": 7
+        }
+      ]
+    },
+    {
+      "id": "reverse-face",
+      "text": "Flip one face horizontally.",
+      "effects": [
+        {
+          "op": "transform",
+          "target": "actor",
+          "value": "flip"
+        }
+      ]
+    },
+    {
+      "id": "graft-caption",
+      "text": "Add one caption graft.",
+      "effects": [
+        {
+          "op": "add",
+          "target": "caption",
+          "value": "RE:"
+        }
+      ]
+    }
+  ]
+}

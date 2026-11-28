@@ -1,0 +1,1169 @@
+{
+  "runtimeSha256": "88a85728a525321812dd251226092a9f6237cee09e02d3462eec078c6e36697a",
+  "engine": "trenches/theme-engine/1",
+  "schema": "trenches/theme-audit/1",
+  "theme": "after-the-last-ferry",
+  "pins": [
+    {
+      "kind": "juror",
+      "id": "billposter-eye",
+      "version": 1,
+      "sha256": "926797296872ccb1285be24a253849515cf7b2e0727edd37404ec39f5da51534"
+    },
+    {
+      "kind": "juror",
+      "id": "captionist-eye",
+      "version": 1,
+      "sha256": "0097207040e17ee24e4f471409e98dc1406aa49d35b4e2fac311208123f820f1"
+    },
+    {
+      "kind": "juror",
+      "id": "splicer-eye",
+      "version": 1,
+      "sha256": "2c455288f04d93519ac3d8de47833a3f8d9f2ffd30737e4f718a6d6cf23690c0"
+    },
+    {
+      "kind": "juror",
+      "id": "vandal-eye",
+      "version": 1,
+      "sha256": "86d87d9502c9af57c215c1d4236b326120b16b8134a41d4a3609d61e4703907e"
+    },
+    {
+      "kind": "kit",
+      "id": "market-64",
+      "version": 1,
+      "sha256": "0a58c93e0e0aa8bd38198878ccfde5153ed5d318734f0eace4773e759a4c33a9"
+    },
+    {
+      "kind": "loadout",
+      "id": "billposter",
+      "version": 1,
+      "sha256": "7208c85a0f194361b4e739ef3fe418da9df4f92b7408bf961e153fd0fb875bff"
+    },
+    {
+      "kind": "loadout",
+      "id": "captionist",
+      "version": 1,
+      "sha256": "0be478858722b7829d1121bec748f2f33afe5f725532646c6534d111ed803e51"
+    },
+    {
+      "kind": "loadout",
+      "id": "night-clerk",
+      "version": 1,
+      "sha256": "4932cb2c71f51baf88a6a778ac67375b20141ddf2b732b5f476f2039734776fe"
+    },
+    {
+      "kind": "loadout",
+      "id": "splicer",
+      "version": 1,
+      "sha256": "a0ead6b1b6b46629de598486e0f3335b9b021333314ee3aded47ca3032676f63"
+    },
+    {
+      "kind": "loadout",
+      "id": "vandal",
+      "version": 1,
+      "sha256": "600823a21dd260a0e6744867fd8f4cba97504915fdf72129564c97692a8c2222"
+    },
+    {
+      "kind": "template",
+      "id": "exchange",
+      "version": 1,
+      "sha256": "4fdddefe66c0cfa457701fd08bd1ad655996ca1c6a9ca3a295231c2b4183c2e7"
+    },
+    {
+      "kind": "template",
+      "id": "notice",
+      "version": 1,
+      "sha256": "cb98fdce9129a73da9d7935ab573e33231ef34d6d837945c5d9168f4280657fb"
+    },
+    {
+      "kind": "template",
+      "id": "strip",
+      "version": 1,
+      "sha256": "6683fc41dffaa5a35ec36054ed872fb097332ec985fc83ab9783357306aaea6d"
+    },
+    {
+      "kind": "theme",
+      "id": "after-the-last-ferry",
+      "version": 1,
+      "sha256": "c80eba2591a6505f12ca364ccab74dc5400adf3a4c811f21b1b1cd9fadd38c44"
+    },
+    {
+      "kind": "tool",
+      "id": "broken-match",
+      "version": 1,
+      "sha256": "efadfecc431925d4b1eab502062415b3697ab40f94efceeee345535e554f1317"
+    },
+    {
+      "kind": "tool",
+      "id": "cross-question",
+      "version": 1,
+      "sha256": "beece696a298f3c0552f98d1bf62388ee94f927ea94c59a8a9a1a332661e311c"
+    },
+    {
+      "kind": "tool",
+      "id": "double-cross",
+      "version": 1,
+      "sha256": "9a5b97a94b4f771f75b089c22397caff91ee48eb991e03a03aa882ddfdf8f1a3"
+    },
+    {
+      "kind": "tool",
+      "id": "first-person",
+      "version": 1,
+      "sha256": "c2adbfd1d5bf3ab2f1eb822bebaf3526635fa46f8d46d402b3dcb5c5b0300727"
+    },
+    {
+      "kind": "tool",
+      "id": "object-reply",
+      "version": 1,
+      "sha256": "7b424308adf06e12461cf998a1bfcf2d7c167665fce74849394b665aa899977c"
+    },
+    {
+      "kind": "tool",
+      "id": "paste-label",
+      "version": 1,
+      "sha256": "14bdd412878bef67532e35373d5019d5cee3f88b23a44e536369afbe9f2487b4"
+    },
+    {
+      "kind": "tool",
+      "id": "post-notice",
+      "version": 1,
+      "sha256": "cf2f5d6ce9aa13d05eb36a0701414e0430bff6fb8fa4a89aed33279401910627"
+    },
+    {
+      "kind": "tool",
+      "id": "reverse-panel",
+      "version": 1,
+      "sha256": "e80f0d21fd0af51cfe5d7faf435d74b4e2de4979bdbddae955e22ec17c402f6c"
+    },
+    {
+      "kind": "tool",
+      "id": "scar-face",
+      "version": 1,
+      "sha256": "80e6bea27324aabef01d017db2b25c9ebe40bd18b5a790b00efb80738f2b7e30"
+    },
+    {
+      "kind": "tool",
+      "id": "split-bill",
+      "version": 1,
+      "sha256": "ac16e65a55811cff9a5ce00a69b1ac4354d23709ea180ce6663de3e83f06ebbb"
+    },
+    {
+      "kind": "tool",
+      "id": "spoil-sign",
+      "version": 1,
+      "sha256": "8b1225b572f48986819257e31b4956a4a54fb66a7f6cb27a465471839e906195"
+    },
+    {
+      "kind": "tool",
+      "id": "swap-halves",
+      "version": 1,
+      "sha256": "7f620d1b9cad9136972ca073610a6f09c29da698954d29ac62951551632459eb"
+    }
+  ],
+  "bundleSha256": "a34207833cc6dc1e7b2687ce4a6c9f850848bd3b3126cec09a5928ecb611c10d",
+  "sources": {
+    "theme-game.mjs": "ccb5c975bc5a1b77e23c53597d0ba90ea46636c463c857757e34aa2633d48a5a",
+    "theme-print.mjs": "21280b6e8ddadc95b3bad8fca5fdd22e771d777412155b4c4bd3b913afe819f1",
+    "theme-jury.mjs": "dd72ce26d8aa7de8aab01bce260b57d465d5314d0a68fe21dfd41b6cad1aafc4",
+    "theme-registry.mjs": "e8f0fcdb7aac5ff543b480b281050aefe48ca06b758f72fa54792423823cdb0e",
+    "theme-catalogue.mjs": "c87db889d96cfbab6833d0e9f064126e135b2e180826a2561bf1471e5c2c3b52"
+  },
+  "auditSha256": "41dca2d84820b6dcfbc1a04e0ece0dbb7f5d0345dc0916439f1633cb66962f9a",
+  "projection": {
+    "rooms": 144,
+    "rendered": 25344,
+    "matrixRecipes": 23040,
+    "sceneLoadoutRuleTemplateFamilyCells": 2880,
+    "sceneRuleTemplateFamilyCells": 576,
+    "distinctRecipes": 20432,
+    "sha256": "50076e64c24c6ffa48950d701623951128d217da41c0cd535129726ea449f4bd"
+  },
+  "training": {
+    "balanced": {
+      "rooms": 768,
+      "ties": 214,
+      "inputSha256": "d59e28d8198bd20f80ef1e8446940e10de001da1889d438bf035c4a3acb7fa2f",
+      "scenes": {
+        "unclaimed-window/turn-number": {
+          "wins": 26.25,
+          "appearances": 256,
+          "rate": 0.102539
+        },
+        "unclaimed-window/missing-deck": {
+          "wins": 99.75,
+          "appearances": 256,
+          "rate": 0.389648
+        },
+        "unclaimed-window/glove-pair": {
+          "wins": 79.75,
+          "appearances": 256,
+          "rate": 0.311523
+        },
+        "unclaimed-window/borrowed-keys": {
+          "wins": 50.25,
+          "appearances": 256,
+          "rate": 0.196289
+        },
+        "cancelled-crossing/dock-tide": {
+          "wins": 78.25,
+          "appearances": 256,
+          "rate": 0.305664
+        },
+        "cancelled-crossing/bell-shift": {
+          "wins": 95.25,
+          "appearances": 256,
+          "rate": 0.37207
+        },
+        "cancelled-crossing/light-crew": {
+          "wins": 69.25,
+          "appearances": 256,
+          "rate": 0.270508
+        },
+        "cancelled-crossing/gate-ticket": {
+          "wins": 13.25,
+          "appearances": 256,
+          "rate": 0.051758
+        },
+        "night-counter/sleeping-crate": {
+          "wins": 55.5,
+          "appearances": 256,
+          "rate": 0.216797
+        },
+        "night-counter/snail-clock": {
+          "wins": 61.5,
+          "appearances": 256,
+          "rate": 0.240234
+        },
+        "night-counter/dock-toast": {
+          "wins": 73.5,
+          "appearances": 256,
+          "rate": 0.287109
+        },
+        "night-counter/coffee-tab": {
+          "wins": 65.5,
+          "appearances": 256,
+          "rate": 0.255859
+        }
+      },
+      "families": {
+        "Folded traverse": {
+          "wins": 196.75,
+          "appearances": 768,
+          "rate": 0.256185
+        },
+        "Sounding court": {
+          "wins": 180,
+          "appearances": 768,
+          "rate": 0.234375
+        },
+        "Returned enclosure": {
+          "wins": 200,
+          "appearances": 768,
+          "rate": 0.260417
+        },
+        "Evaluation comb": {
+          "wins": 191.25,
+          "appearances": 768,
+          "rate": 0.249023
+        }
+      },
+      "loadouts": {
+        "vandal": {
+          "wins": 66.5,
+          "appearances": 768,
+          "rate": 0.086589
+        },
+        "captionist": {
+          "wins": 487.5,
+          "appearances": 768,
+          "rate": 0.634766
+        },
+        "splicer": {
+          "wins": 45.5,
+          "appearances": 768,
+          "rate": 0.059245
+        },
+        "billposter": {
+          "wins": 168.5,
+          "appearances": 768,
+          "rate": 0.219401
+        }
+      },
+      "templates": {
+        "exchange": {
+          "wins": 377.75,
+          "appearances": 1529,
+          "rate": 0.247057
+        },
+        "strip": {
+          "wins": 52,
+          "appearances": 761,
+          "rate": 0.068331
+        },
+        "notice": {
+          "wins": 338.25,
+          "appearances": 782,
+          "rate": 0.432545
+        }
+      }
+    },
+    "live": {
+      "rooms": 768,
+      "ties": 206,
+      "inputSha256": "6d910f94767141c0affb497f506ebbea14cafb1c6d3e804159c1a5a6d0df77f9",
+      "scenes": {
+        "unclaimed-window/borrowed-keys": {
+          "wins": 59.5,
+          "appearances": 256,
+          "rate": 0.232422
+        },
+        "unclaimed-window/turn-number": {
+          "wins": 26,
+          "appearances": 256,
+          "rate": 0.101563
+        },
+        "unclaimed-window/missing-deck": {
+          "wins": 105,
+          "appearances": 256,
+          "rate": 0.410156
+        },
+        "unclaimed-window/glove-pair": {
+          "wins": 65.5,
+          "appearances": 256,
+          "rate": 0.255859
+        },
+        "cancelled-crossing/light-crew": {
+          "wins": 58.75,
+          "appearances": 256,
+          "rate": 0.229492
+        },
+        "cancelled-crossing/gate-ticket": {
+          "wins": 10.25,
+          "appearances": 256,
+          "rate": 0.040039
+        },
+        "cancelled-crossing/bell-shift": {
+          "wins": 100.75,
+          "appearances": 256,
+          "rate": 0.393555
+        },
+        "cancelled-crossing/dock-tide": {
+          "wins": 86.25,
+          "appearances": 256,
+          "rate": 0.336914
+        },
+        "night-counter/dock-toast": {
+          "wins": 51.75,
+          "appearances": 256,
+          "rate": 0.202148
+        },
+        "night-counter/sleeping-crate": {
+          "wins": 68.75,
+          "appearances": 256,
+          "rate": 0.268555
+        },
+        "night-counter/coffee-tab": {
+          "wins": 74.75,
+          "appearances": 256,
+          "rate": 0.291992
+        },
+        "night-counter/snail-clock": {
+          "wins": 60.75,
+          "appearances": 256,
+          "rate": 0.237305
+        }
+      },
+      "families": {
+        "Sounding court": {
+          "wins": 143.25,
+          "appearances": 561,
+          "rate": 0.255348
+        },
+        "Returned enclosure": {
+          "wins": 328.75,
+          "appearances": 1344,
+          "rate": 0.244606
+        },
+        "Evaluation comb": {
+          "wins": 149.5,
+          "appearances": 590,
+          "rate": 0.25339
+        },
+        "Folded traverse": {
+          "wins": 146.5,
+          "appearances": 577,
+          "rate": 0.253899
+        }
+      },
+      "loadouts": {
+        "vandal": {
+          "wins": 65.5,
+          "appearances": 768,
+          "rate": 0.085286
+        },
+        "splicer": {
+          "wins": 43,
+          "appearances": 768,
+          "rate": 0.05599
+        },
+        "billposter": {
+          "wins": 163,
+          "appearances": 768,
+          "rate": 0.21224
+        },
+        "captionist": {
+          "wins": 496.5,
+          "appearances": 768,
+          "rate": 0.646484
+        }
+      },
+      "templates": {
+        "strip": {
+          "wins": 51,
+          "appearances": 757,
+          "rate": 0.067371
+        },
+        "exchange": {
+          "wins": 459.5,
+          "appearances": 1930,
+          "rate": 0.238083
+        },
+        "notice": {
+          "wins": 257.5,
+          "appearances": 385,
+          "rate": 0.668831
+        }
+      }
+    }
+  },
+  "optionalRosters": {
+    "scope": "field-fourth-chair",
+    "expected": [
+      "night-clerk"
+    ],
+    "tested": [
+      "night-clerk"
+    ],
+    "panels": {
+      "night-clerk": {
+        "training": {
+          "rooms": 768,
+          "ties": 562,
+          "inputSha256": "490fc89a6d5cd65c05ce1649fcd2d3569394827ca238a8a38333de04cdc66a6b",
+          "scenes": {
+            "unclaimed-window/glove-pair": {
+              "wins": 72.083333,
+              "appearances": 256,
+              "rate": 0.281576
+            },
+            "unclaimed-window/missing-deck": {
+              "wins": 112.083333,
+              "appearances": 256,
+              "rate": 0.437826
+            },
+            "unclaimed-window/turn-number": {
+              "wins": 20.25,
+              "appearances": 256,
+              "rate": 0.079102
+            },
+            "unclaimed-window/borrowed-keys": {
+              "wins": 51.583333,
+              "appearances": 256,
+              "rate": 0.201497
+            },
+            "cancelled-crossing/bell-shift": {
+              "wins": 91.166667,
+              "appearances": 256,
+              "rate": 0.35612
+            },
+            "cancelled-crossing/dock-tide": {
+              "wins": 91.666667,
+              "appearances": 256,
+              "rate": 0.358073
+            },
+            "cancelled-crossing/gate-ticket": {
+              "wins": 11.5,
+              "appearances": 256,
+              "rate": 0.044922
+            },
+            "cancelled-crossing/light-crew": {
+              "wins": 61.666667,
+              "appearances": 256,
+              "rate": 0.240885
+            },
+            "night-counter/dock-toast": {
+              "wins": 63.083333,
+              "appearances": 256,
+              "rate": 0.246419
+            },
+            "night-counter/coffee-tab": {
+              "wins": 63.75,
+              "appearances": 256,
+              "rate": 0.249023
+            },
+            "night-counter/snail-clock": {
+              "wins": 64.083333,
+              "appearances": 256,
+              "rate": 0.250326
+            },
+            "night-counter/sleeping-crate": {
+              "wins": 65.083333,
+              "appearances": 256,
+              "rate": 0.254232
+            }
+          },
+          "families": {
+            "Evaluation comb": {
+              "wins": 126.75,
+              "appearances": 540,
+              "rate": 0.234722
+            },
+            "Folded traverse": {
+              "wins": 116.583333,
+              "appearances": 569,
+              "rate": 0.204892
+            },
+            "Returned enclosure": {
+              "wins": 386.666667,
+              "appearances": 1353,
+              "rate": 0.285785
+            },
+            "Sounding court": {
+              "wins": 138,
+              "appearances": 610,
+              "rate": 0.22623
+            }
+          },
+          "loadouts": {
+            "vandal": {
+              "wins": 197.833333,
+              "appearances": 768,
+              "rate": 0.257595
+            },
+            "splicer": {
+              "wins": 42.5,
+              "appearances": 768,
+              "rate": 0.055339
+            },
+            "billposter": {
+              "wins": 254.333333,
+              "appearances": 768,
+              "rate": 0.331163
+            },
+            "night-clerk": {
+              "wins": 273.333333,
+              "appearances": 768,
+              "rate": 0.355903
+            }
+          },
+          "templates": {
+            "exchange": {
+              "wins": 524,
+              "appearances": 1933,
+              "rate": 0.271081
+            },
+            "strip": {
+              "wins": 122.25,
+              "appearances": 780,
+              "rate": 0.156731
+            },
+            "notice": {
+              "wins": 121.75,
+              "appearances": 359,
+              "rate": 0.339136
+            }
+          }
+        },
+        "holdout": {
+          "rooms": 768,
+          "ties": 568,
+          "inputSha256": "9c2cd08756c2bd6fb0897e9233c115290b26246986df15c5400daa7c7a69d31b",
+          "scenes": {
+            "unclaimed-window/turn-number": {
+              "wins": 28,
+              "appearances": 256,
+              "rate": 0.109375
+            },
+            "unclaimed-window/glove-pair": {
+              "wins": 65.666667,
+              "appearances": 256,
+              "rate": 0.25651
+            },
+            "unclaimed-window/missing-deck": {
+              "wins": 106.666667,
+              "appearances": 256,
+              "rate": 0.416667
+            },
+            "unclaimed-window/borrowed-keys": {
+              "wins": 55.666667,
+              "appearances": 256,
+              "rate": 0.217448
+            },
+            "cancelled-crossing/bell-shift": {
+              "wins": 93.833333,
+              "appearances": 256,
+              "rate": 0.366536
+            },
+            "cancelled-crossing/light-crew": {
+              "wins": 67.333333,
+              "appearances": 256,
+              "rate": 0.263021
+            },
+            "cancelled-crossing/gate-ticket": {
+              "wins": 12,
+              "appearances": 256,
+              "rate": 0.046875
+            },
+            "cancelled-crossing/dock-tide": {
+              "wins": 82.833333,
+              "appearances": 256,
+              "rate": 0.323568
+            },
+            "night-counter/coffee-tab": {
+              "wins": 64.083333,
+              "appearances": 256,
+              "rate": 0.250326
+            },
+            "night-counter/dock-toast": {
+              "wins": 57.75,
+              "appearances": 256,
+              "rate": 0.225586
+            },
+            "night-counter/snail-clock": {
+              "wins": 67.083333,
+              "appearances": 256,
+              "rate": 0.262044
+            },
+            "night-counter/sleeping-crate": {
+              "wins": 67.083333,
+              "appearances": 256,
+              "rate": 0.262044
+            }
+          },
+          "families": {
+            "Folded traverse": {
+              "wins": 127.5,
+              "appearances": 565,
+              "rate": 0.225664
+            },
+            "Returned enclosure": {
+              "wins": 393,
+              "appearances": 1323,
+              "rate": 0.297052
+            },
+            "Evaluation comb": {
+              "wins": 123.416667,
+              "appearances": 611,
+              "rate": 0.201991
+            },
+            "Sounding court": {
+              "wins": 124.083333,
+              "appearances": 573,
+              "rate": 0.21655
+            }
+          },
+          "loadouts": {
+            "vandal": {
+              "wins": 193.916667,
+              "appearances": 768,
+              "rate": 0.252496
+            },
+            "splicer": {
+              "wins": 41.25,
+              "appearances": 768,
+              "rate": 0.053711
+            },
+            "night-clerk": {
+              "wins": 261.416667,
+              "appearances": 768,
+              "rate": 0.340386
+            },
+            "billposter": {
+              "wins": 271.416667,
+              "appearances": 768,
+              "rate": 0.353407
+            }
+          },
+          "templates": {
+            "strip": {
+              "wins": 114.25,
+              "appearances": 765,
+              "rate": 0.149346
+            },
+            "exchange": {
+              "wins": 527,
+              "appearances": 1920,
+              "rate": 0.274479
+            },
+            "notice": {
+              "wins": 126.75,
+              "appearances": 387,
+              "rate": 0.327519
+            }
+          },
+          "tieRate": 0.739583,
+          "controls": {
+            "sceneOnlyPrediction": 0.334093,
+            "maskBallotsChanged": 1,
+            "maskWinnersChanged": 0.858073,
+            "reverseWords": {
+              "n": 3072,
+              "gain": 71445.33333333414,
+              "preferOriginal": 3072,
+              "ties": 0,
+              "averageGain": 23.256944,
+              "originalPreference": 1,
+              "tieRate": 0
+            },
+            "offBrief": {
+              "n": 3072,
+              "gain": 184533.66666666837,
+              "preferOriginal": 3072,
+              "ties": 0,
+              "averageGain": 60.069553,
+              "originalPreference": 1,
+              "tieRate": 0
+            },
+            "otherEdit": {
+              "n": 6144,
+              "gain": 1519.9999999999222,
+              "preferOriginal": 3838,
+              "ties": 2290,
+              "averageGain": 0.247396,
+              "originalPreference": 0.624674,
+              "tieRate": 0.372721
+            },
+            "otherEditWinnersChanged": 0.683594,
+            "noEdit": {
+              "n": 3072,
+              "gain": 768.0000000000205,
+              "preferOriginal": 1919,
+              "ties": 1153,
+              "averageGain": 0.25,
+              "originalPreference": 0.624674,
+              "tieRate": 0.375326
+            }
+          },
+          "roleReviewMisses": [
+            "splicer"
+          ],
+          "gates": {
+            "sceneMisses": [
+              "unclaimed-window/turn-number",
+              "unclaimed-window/missing-deck",
+              "cancelled-crossing/bell-shift",
+              "cancelled-crossing/gate-ticket"
+            ],
+            "familyMisses": [
+              "Returned enclosure",
+              "Evaluation comb",
+              "Sounding court"
+            ],
+            "deal": true,
+            "roleConcentration": false,
+            "competition": false,
+            "mask": true,
+            "ordered": true,
+            "context": true,
+            "choice": true
+          },
+          "passes": false
+        }
+      }
+    },
+    "allPass": false
+  },
+  "eligibleForLive": false,
+  "holdout": {
+    "balanced": {
+      "rooms": 768,
+      "ties": 177,
+      "inputSha256": "18fd99ddaa9d86ef5457bc04ac4d95592b7e58015fe0ca745b14ab0484fc9e34",
+      "scenes": {
+        "unclaimed-window/turn-number": {
+          "wins": 20.5,
+          "appearances": 256,
+          "rate": 0.080078
+        },
+        "unclaimed-window/glove-pair": {
+          "wins": 53,
+          "appearances": 256,
+          "rate": 0.207031
+        },
+        "unclaimed-window/missing-deck": {
+          "wins": 120,
+          "appearances": 256,
+          "rate": 0.46875
+        },
+        "unclaimed-window/borrowed-keys": {
+          "wins": 62.5,
+          "appearances": 256,
+          "rate": 0.244141
+        },
+        "cancelled-crossing/dock-tide": {
+          "wins": 87.75,
+          "appearances": 256,
+          "rate": 0.342773
+        },
+        "cancelled-crossing/bell-shift": {
+          "wins": 93.25,
+          "appearances": 256,
+          "rate": 0.364258
+        },
+        "cancelled-crossing/gate-ticket": {
+          "wins": 11.25,
+          "appearances": 256,
+          "rate": 0.043945
+        },
+        "cancelled-crossing/light-crew": {
+          "wins": 63.75,
+          "appearances": 256,
+          "rate": 0.249023
+        },
+        "night-counter/snail-clock": {
+          "wins": 62.75,
+          "appearances": 256,
+          "rate": 0.245117
+        },
+        "night-counter/coffee-tab": {
+          "wins": 57.75,
+          "appearances": 256,
+          "rate": 0.225586
+        },
+        "night-counter/sleeping-crate": {
+          "wins": 64.75,
+          "appearances": 256,
+          "rate": 0.25293
+        },
+        "night-counter/dock-toast": {
+          "wins": 70.75,
+          "appearances": 256,
+          "rate": 0.276367
+        }
+      },
+      "families": {
+        "Folded traverse": {
+          "wins": 197,
+          "appearances": 768,
+          "rate": 0.25651
+        },
+        "Sounding court": {
+          "wins": 182.75,
+          "appearances": 768,
+          "rate": 0.237956
+        },
+        "Returned enclosure": {
+          "wins": 194,
+          "appearances": 768,
+          "rate": 0.252604
+        },
+        "Evaluation comb": {
+          "wins": 194.25,
+          "appearances": 768,
+          "rate": 0.25293
+        }
+      },
+      "loadouts": {
+        "billposter": {
+          "wins": 144,
+          "appearances": 768,
+          "rate": 0.1875
+        },
+        "vandal": {
+          "wins": 66,
+          "appearances": 768,
+          "rate": 0.085938
+        },
+        "captionist": {
+          "wins": 519,
+          "appearances": 768,
+          "rate": 0.675781
+        },
+        "splicer": {
+          "wins": 39,
+          "appearances": 768,
+          "rate": 0.050781
+        }
+      },
+      "templates": {
+        "notice": {
+          "wins": 325.5,
+          "appearances": 763,
+          "rate": 0.426606
+        },
+        "exchange": {
+          "wins": 382.5,
+          "appearances": 1548,
+          "rate": 0.247093
+        },
+        "strip": {
+          "wins": 60,
+          "appearances": 761,
+          "rate": 0.078844
+        }
+      },
+      "tieRate": 0.230469,
+      "controls": {
+        "sceneOnlyPrediction": 0.369792,
+        "maskBallotsChanged": 1,
+        "maskWinnersChanged": 0.80599,
+        "reverseWords": {
+          "n": 3072,
+          "gain": 79707.66666666657,
+          "preferOriginal": 3072,
+          "ties": 0,
+          "averageGain": 25.946506,
+          "originalPreference": 1,
+          "tieRate": 0
+        },
+        "offBrief": {
+          "n": 3072,
+          "gain": 207732.66666666753,
+          "preferOriginal": 3072,
+          "ties": 0,
+          "averageGain": 67.621311,
+          "originalPreference": 1,
+          "tieRate": 0
+        },
+        "otherEdit": {
+          "n": 6144,
+          "gain": 1528,
+          "preferOriginal": 2474,
+          "ties": 3662,
+          "averageGain": 0.248698,
+          "originalPreference": 0.402669,
+          "tieRate": 0.596029
+        },
+        "otherEditWinnersChanged": 0.530111,
+        "noEdit": {
+          "n": 3072,
+          "gain": 768,
+          "preferOriginal": 1237,
+          "ties": 1835,
+          "averageGain": 0.25,
+          "originalPreference": 0.402669,
+          "tieRate": 0.597331
+        }
+      },
+      "roleReviewMisses": [
+        "vandal",
+        "captionist",
+        "splicer"
+      ],
+      "gates": {
+        "sceneMisses": [
+          "unclaimed-window/turn-number",
+          "unclaimed-window/missing-deck",
+          "cancelled-crossing/bell-shift",
+          "cancelled-crossing/gate-ticket"
+        ],
+        "familyMisses": [],
+        "deal": false,
+        "roleConcentration": false,
+        "competition": true,
+        "mask": true,
+        "ordered": true,
+        "context": true,
+        "choice": true
+      },
+      "passes": false
+    },
+    "live": {
+      "rooms": 768,
+      "ties": 211,
+      "inputSha256": "429aaac6c93bb6cad63cfcc2d56b78d6645769e8305db76437616ff823d5325f",
+      "scenes": {
+        "unclaimed-window/turn-number": {
+          "wins": 27,
+          "appearances": 256,
+          "rate": 0.105469
+        },
+        "unclaimed-window/glove-pair": {
+          "wins": 71.5,
+          "appearances": 256,
+          "rate": 0.279297
+        },
+        "unclaimed-window/missing-deck": {
+          "wins": 101,
+          "appearances": 256,
+          "rate": 0.394531
+        },
+        "unclaimed-window/borrowed-keys": {
+          "wins": 56.5,
+          "appearances": 256,
+          "rate": 0.220703
+        },
+        "cancelled-crossing/gate-ticket": {
+          "wins": 15.75,
+          "appearances": 256,
+          "rate": 0.061523
+        },
+        "cancelled-crossing/light-crew": {
+          "wins": 64.75,
+          "appearances": 256,
+          "rate": 0.25293
+        },
+        "cancelled-crossing/dock-tide": {
+          "wins": 99.75,
+          "appearances": 256,
+          "rate": 0.389648
+        },
+        "cancelled-crossing/bell-shift": {
+          "wins": 75.75,
+          "appearances": 256,
+          "rate": 0.295898
+        },
+        "night-counter/snail-clock": {
+          "wins": 68.75,
+          "appearances": 256,
+          "rate": 0.268555
+        },
+        "night-counter/sleeping-crate": {
+          "wins": 59.75,
+          "appearances": 256,
+          "rate": 0.233398
+        },
+        "night-counter/coffee-tab": {
+          "wins": 62.75,
+          "appearances": 256,
+          "rate": 0.245117
+        },
+        "night-counter/dock-toast": {
+          "wins": 64.75,
+          "appearances": 256,
+          "rate": 0.25293
+        }
+      },
+      "families": {
+        "Returned enclosure": {
+          "wins": 301.25,
+          "appearances": 1349,
+          "rate": 0.223314
+        },
+        "Sounding court": {
+          "wins": 171.25,
+          "appearances": 598,
+          "rate": 0.286371
+        },
+        "Folded traverse": {
+          "wins": 145.75,
+          "appearances": 559,
+          "rate": 0.260733
+        },
+        "Evaluation comb": {
+          "wins": 149.75,
+          "appearances": 566,
+          "rate": 0.264576
+        }
+      },
+      "loadouts": {
+        "billposter": {
+          "wins": 155,
+          "appearances": 768,
+          "rate": 0.201823
+        },
+        "splicer": {
+          "wins": 42.5,
+          "appearances": 768,
+          "rate": 0.055339
+        },
+        "captionist": {
+          "wins": 509.5,
+          "appearances": 768,
+          "rate": 0.663411
+        },
+        "vandal": {
+          "wins": 61,
+          "appearances": 768,
+          "rate": 0.079427
+        }
+      },
+      "templates": {
+        "exchange": {
+          "wins": 448.75,
+          "appearances": 1911,
+          "rate": 0.234825
+        },
+        "strip": {
+          "wins": 51.75,
+          "appearances": 765,
+          "rate": 0.067647
+        },
+        "notice": {
+          "wins": 267.5,
+          "appearances": 396,
+          "rate": 0.675505
+        }
+      },
+      "tieRate": 0.27474,
+      "controls": {
+        "sceneOnlyPrediction": 0.311849,
+        "maskBallotsChanged": 1,
+        "maskWinnersChanged": 0.794271,
+        "reverseWords": {
+          "n": 3072,
+          "gain": 79763.66666666642,
+          "preferOriginal": 3072,
+          "ties": 0,
+          "averageGain": 25.964735,
+          "originalPreference": 1,
+          "tieRate": 0
+        },
+        "offBrief": {
+          "n": 3072,
+          "gain": 207875.33333333375,
+          "preferOriginal": 3072,
+          "ties": 0,
+          "averageGain": 67.667752,
+          "originalPreference": 1,
+          "tieRate": 0
+        },
+        "otherEdit": {
+          "n": 6144,
+          "gain": 1523,
+          "preferOriginal": 2622,
+          "ties": 3509,
+          "averageGain": 0.247884,
+          "originalPreference": 0.426758,
+          "tieRate": 0.571126
+        },
+        "otherEditWinnersChanged": 0.555339,
+        "noEdit": {
+          "n": 3072,
+          "gain": 768,
+          "preferOriginal": 1311,
+          "ties": 1761,
+          "averageGain": 0.25,
+          "originalPreference": 0.426758,
+          "tieRate": 0.573242
+        }
+      },
+      "roleReviewMisses": [
+        "splicer",
+        "captionist",
+        "vandal"
+      ],
+      "gates": {
+        "sceneMisses": [
+          "unclaimed-window/turn-number",
+          "unclaimed-window/missing-deck",
+          "cancelled-crossing/gate-ticket",
+          "cancelled-crossing/dock-tide"
+        ],
+        "familyMisses": [
+          "Sounding court"
+        ],
+        "deal": true,
+        "roleConcentration": false,
+        "competition": true,
+        "mask": true,
+        "ordered": true,
+        "context": true,
+        "choice": true
+      },
+      "passes": false
+    }
+  },
+  "allMeasuredGatesPass": false
+}

@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Theme press · The Trenches</title>
+<link rel="stylesheet" href="/universe.css"><link rel="stylesheet" href="/theme-press.css">
+</head><body>
+<header class="universe-bar"><div class="universe-inner">
+<a class="universe-brand" href="/"><span aria-hidden="true" class="universe-mark"></span>The Trenches</a>
+<nav class="universe-links" aria-label="Print studio"><a href="/theme-press" aria-current="page">Theme press</a><a href="/theme-workshop">Theme workshop</a><a href="/press">Original press</a><a href="#wall">Trial wall</a></nav>
+</div></header>
+<main>
+<div class="mast"><div><p class="eyebrow">Cut Room / Commissions</p><h1>Theme press</h1></div>
+<p>Choose a world for four resident printmakers. Read their opening papers, reveal the halfway rule, then rank the revisions.</p></div>
+<p id="message" role="status" aria-live="polite"></p>
+<section id="lobby" aria-label="Commission a round" hidden>
+<div class="desk">
+<figure class="proof-board"><div class="sample-frame" id="specimen"></div><figcaption><span>Sample impression</span><span id="sample-format"></span></figcaption></figure>
+<div class="commission"><h2>Commission a round</h2>
+<fieldset class="theme-picker"><legend>Theme pack</legend><div id="theme-options"></div></fieldset>
+<p class="pack-intro" id="description"></p><p class="pack-credit" id="credit"></p>
+<label for="brief">Brief</label><select id="brief"></select>
+<label for="format">Print format</label><select id="format"></select><p class="hint" id="format-note"></p>
+<div id="chair-field" hidden><label for="chair">Fourth chair</label><select id="chair"></select><p class="hint" id="chair-note"></p></div>
+<button type="button" id="start" class="primary">Commission four papers</button>
+</div></div>
+</section>
+<section id="game" aria-labelledby="commission-title" hidden>
+<div class="round-kicker"><p class="eyebrow" id="phase"></p><a id="leave" href="/theme-press">Return to commissions</a></div>
+<h2 id="commission-title" tabindex="-1"></h2><p class="round-instruction" id="instruction"></p>
+<div id="papers" class="papers"></div><div id="actions" class="actions"></div>
+<div id="decision" hidden></div>
+</section>
+<section id="wall" aria-labelledby="wall-title">
+<div class="section-head"><h2 id="wall-title">Trial wall</h2><a href="/theme-workshop">Build a theme or format ↗</a></div>
+<p class="hint">Completed theme rounds hang here with their maker and author credits.</p><div id="archive" class="archive"></div>
+</section></main><script type="module" src="/theme-press-view.mjs"></script></body></html>

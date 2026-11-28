@@ -1,0 +1,1082 @@
+{
+  "runtimeSha256": "88a85728a525321812dd251226092a9f6237cee09e02d3462eec078c6e36697a",
+  "engine": "trenches/theme-engine/1",
+  "schema": "trenches/theme-audit/1",
+  "theme": "founding-season",
+  "pins": [
+    {
+      "kind": "juror",
+      "id": "billposter-eye",
+      "version": 1,
+      "sha256": "926797296872ccb1285be24a253849515cf7b2e0727edd37404ec39f5da51534"
+    },
+    {
+      "kind": "juror",
+      "id": "captionist-eye",
+      "version": 1,
+      "sha256": "0097207040e17ee24e4f471409e98dc1406aa49d35b4e2fac311208123f820f1"
+    },
+    {
+      "kind": "juror",
+      "id": "splicer-eye",
+      "version": 1,
+      "sha256": "2c455288f04d93519ac3d8de47833a3f8d9f2ffd30737e4f718a6d6cf23690c0"
+    },
+    {
+      "kind": "juror",
+      "id": "vandal-eye",
+      "version": 1,
+      "sha256": "86d87d9502c9af57c215c1d4236b326120b16b8134a41d4a3609d61e4703907e"
+    },
+    {
+      "kind": "kit",
+      "id": "market-64",
+      "version": 1,
+      "sha256": "0a58c93e0e0aa8bd38198878ccfde5153ed5d318734f0eace4773e759a4c33a9"
+    },
+    {
+      "kind": "loadout",
+      "id": "billposter",
+      "version": 1,
+      "sha256": "7208c85a0f194361b4e739ef3fe418da9df4f92b7408bf961e153fd0fb875bff"
+    },
+    {
+      "kind": "loadout",
+      "id": "captionist",
+      "version": 1,
+      "sha256": "0be478858722b7829d1121bec748f2f33afe5f725532646c6534d111ed803e51"
+    },
+    {
+      "kind": "loadout",
+      "id": "splicer",
+      "version": 1,
+      "sha256": "a0ead6b1b6b46629de598486e0f3335b9b021333314ee3aded47ca3032676f63"
+    },
+    {
+      "kind": "loadout",
+      "id": "vandal",
+      "version": 1,
+      "sha256": "600823a21dd260a0e6744867fd8f4cba97504915fdf72129564c97692a8c2222"
+    },
+    {
+      "kind": "template",
+      "id": "exchange",
+      "version": 1,
+      "sha256": "4fdddefe66c0cfa457701fd08bd1ad655996ca1c6a9ca3a295231c2b4183c2e7"
+    },
+    {
+      "kind": "template",
+      "id": "notice",
+      "version": 1,
+      "sha256": "cb98fdce9129a73da9d7935ab573e33231ef34d6d837945c5d9168f4280657fb"
+    },
+    {
+      "kind": "template",
+      "id": "strip",
+      "version": 1,
+      "sha256": "6683fc41dffaa5a35ec36054ed872fb097332ec985fc83ab9783357306aaea6d"
+    },
+    {
+      "kind": "theme",
+      "id": "founding-season",
+      "version": 1,
+      "sha256": "3d2a0b0475d255d670705a41c5c2dfc50c69e91189b33b795f4e31bc7172dbcb"
+    },
+    {
+      "kind": "tool",
+      "id": "broken-match",
+      "version": 1,
+      "sha256": "efadfecc431925d4b1eab502062415b3697ab40f94efceeee345535e554f1317"
+    },
+    {
+      "kind": "tool",
+      "id": "cross-question",
+      "version": 1,
+      "sha256": "beece696a298f3c0552f98d1bf62388ee94f927ea94c59a8a9a1a332661e311c"
+    },
+    {
+      "kind": "tool",
+      "id": "double-cross",
+      "version": 1,
+      "sha256": "9a5b97a94b4f771f75b089c22397caff91ee48eb991e03a03aa882ddfdf8f1a3"
+    },
+    {
+      "kind": "tool",
+      "id": "first-person",
+      "version": 1,
+      "sha256": "c2adbfd1d5bf3ab2f1eb822bebaf3526635fa46f8d46d402b3dcb5c5b0300727"
+    },
+    {
+      "kind": "tool",
+      "id": "object-reply",
+      "version": 1,
+      "sha256": "7b424308adf06e12461cf998a1bfcf2d7c167665fce74849394b665aa899977c"
+    },
+    {
+      "kind": "tool",
+      "id": "paste-label",
+      "version": 1,
+      "sha256": "14bdd412878bef67532e35373d5019d5cee3f88b23a44e536369afbe9f2487b4"
+    },
+    {
+      "kind": "tool",
+      "id": "post-notice",
+      "version": 1,
+      "sha256": "cf2f5d6ce9aa13d05eb36a0701414e0430bff6fb8fa4a89aed33279401910627"
+    },
+    {
+      "kind": "tool",
+      "id": "reverse-panel",
+      "version": 1,
+      "sha256": "e80f0d21fd0af51cfe5d7faf435d74b4e2de4979bdbddae955e22ec17c402f6c"
+    },
+    {
+      "kind": "tool",
+      "id": "scar-face",
+      "version": 1,
+      "sha256": "80e6bea27324aabef01d017db2b25c9ebe40bd18b5a790b00efb80738f2b7e30"
+    },
+    {
+      "kind": "tool",
+      "id": "split-bill",
+      "version": 1,
+      "sha256": "ac16e65a55811cff9a5ce00a69b1ac4354d23709ea180ce6663de3e83f06ebbb"
+    },
+    {
+      "kind": "tool",
+      "id": "spoil-sign",
+      "version": 1,
+      "sha256": "8b1225b572f48986819257e31b4956a4a54fb66a7f6cb27a465471839e906195"
+    },
+    {
+      "kind": "tool",
+      "id": "swap-halves",
+      "version": 1,
+      "sha256": "7f620d1b9cad9136972ca073610a6f09c29da698954d29ac62951551632459eb"
+    }
+  ],
+  "bundleSha256": "2bfb5ec210e1e03f182af26ebd8b1470a9964585aba2f21f937c5cadeb1fd613",
+  "sources": {
+    "theme-game.mjs": "ccb5c975bc5a1b77e23c53597d0ba90ea46636c463c857757e34aa2633d48a5a",
+    "theme-print.mjs": "21280b6e8ddadc95b3bad8fca5fdd22e771d777412155b4c4bd3b913afe819f1",
+    "theme-jury.mjs": "dd72ce26d8aa7de8aab01bce260b57d465d5314d0a68fe21dfd41b6cad1aafc4",
+    "theme-registry.mjs": "e8f0fcdb7aac5ff543b480b281050aefe48ca06b758f72fa54792423823cdb0e",
+    "theme-catalogue.mjs": "c87db889d96cfbab6833d0e9f064126e135b2e180826a2561bf1471e5c2c3b52"
+  },
+  "auditSha256": "41dca2d84820b6dcfbc1a04e0ece0dbb7f5d0345dc0916439f1633cb66962f9a",
+  "projection": {
+    "rooms": 288,
+    "rendered": 41472,
+    "matrixRecipes": 36864,
+    "sceneLoadoutRuleTemplateFamilyCells": 4608,
+    "sceneRuleTemplateFamilyCells": 1152,
+    "distinctRecipes": 33947,
+    "sha256": "89b657ba28c6f9b5a0949ce0470913314a81a3a6ae32a7b6fad1eaba8f2d3bcf"
+  },
+  "training": {
+    "balanced": {
+      "rooms": 1536,
+      "ties": 427,
+      "inputSha256": "63de0fd5043f400c438c74f7e083e0979e80c7dd002581264a775b0b6717bfc7",
+      "scenes": {
+        "rumor-bed/feedback-loop": {
+          "wins": 73.5,
+          "appearances": 256,
+          "rate": 0.287109
+        },
+        "rumor-bed/hatching-leak": {
+          "wins": 77,
+          "appearances": 256,
+          "rate": 0.300781
+        },
+        "rumor-bed/closing-cat": {
+          "wins": 30,
+          "appearances": 256,
+          "rate": 0.117188
+        },
+        "rumor-bed/moon-weather": {
+          "wins": 75.5,
+          "appearances": 256,
+          "rate": 0.294922
+        },
+        "missing-regular/empty-gloves": {
+          "wins": 74,
+          "appearances": 256,
+          "rate": 0.289063
+        },
+        "missing-regular/booked-hinge": {
+          "wins": 82,
+          "appearances": 256,
+          "rate": 0.320313
+        },
+        "missing-regular/empty-bid": {
+          "wins": 33,
+          "appearances": 256,
+          "rate": 0.128906
+        },
+        "missing-regular/whale-pool": {
+          "wins": 67,
+          "appearances": 256,
+          "rate": 0.261719
+        },
+        "empty-air/pigeon-quorum": {
+          "wins": 120.666667,
+          "appearances": 256,
+          "rate": 0.471354
+        },
+        "empty-air/fog-listener": {
+          "wins": 93.666667,
+          "appearances": 256,
+          "rate": 0.365885
+        },
+        "empty-air/parrot-ping": {
+          "wins": 33,
+          "appearances": 256,
+          "rate": 0.128906
+        },
+        "empty-air/sandwich-order": {
+          "wins": 8.666667,
+          "appearances": 256,
+          "rate": 0.033854
+        },
+        "repair-desk/inflating-moon": {
+          "wins": 65.5,
+          "appearances": 256,
+          "rate": 0.255859
+        },
+        "repair-desk/toll-memory": {
+          "wins": 50.5,
+          "appearances": 256,
+          "rate": 0.197266
+        },
+        "repair-desk/snail-patch": {
+          "wins": 108,
+          "appearances": 256,
+          "rate": 0.421875
+        },
+        "repair-desk/leaking-lock": {
+          "wins": 32,
+          "appearances": 256,
+          "rate": 0.125
+        },
+        "official-version/green-close": {
+          "wins": 79,
+          "appearances": 256,
+          "rate": 0.308594
+        },
+        "official-version/redacted-vote": {
+          "wins": 86,
+          "appearances": 256,
+          "rate": 0.335937
+        },
+        "official-version/free-bucket": {
+          "wins": 11,
+          "appearances": 256,
+          "rate": 0.042969
+        },
+        "official-version/scheduled-cliff": {
+          "wins": 80,
+          "appearances": 256,
+          "rate": 0.3125
+        },
+        "public-notice/secondhand-cart": {
+          "wins": 87.5,
+          "appearances": 256,
+          "rate": 0.341797
+        },
+        "public-notice/empty-drop": {
+          "wins": 71.5,
+          "appearances": 256,
+          "rate": 0.279297
+        },
+        "public-notice/token-toast": {
+          "wins": 69.5,
+          "appearances": 256,
+          "rate": 0.271484
+        },
+        "public-notice/free-rug": {
+          "wins": 27.5,
+          "appearances": 256,
+          "rate": 0.107422
+        }
+      },
+      "families": {
+        "Folded traverse": {
+          "wins": 372.916667,
+          "appearances": 1536,
+          "rate": 0.242784
+        },
+        "Sounding court": {
+          "wins": 381.583333,
+          "appearances": 1536,
+          "rate": 0.248427
+        },
+        "Returned enclosure": {
+          "wins": 394.833333,
+          "appearances": 1536,
+          "rate": 0.257053
+        },
+        "Evaluation comb": {
+          "wins": 386.666667,
+          "appearances": 1536,
+          "rate": 0.251736
+        }
+      },
+      "loadouts": {
+        "vandal": {
+          "wins": 276.5,
+          "appearances": 1536,
+          "rate": 0.180013
+        },
+        "splicer": {
+          "wins": 97,
+          "appearances": 1536,
+          "rate": 0.063151
+        },
+        "captionist": {
+          "wins": 889.666667,
+          "appearances": 1536,
+          "rate": 0.57921
+        },
+        "billposter": {
+          "wins": 272.833333,
+          "appearances": 1536,
+          "rate": 0.177626
+        }
+      },
+      "templates": {
+        "strip": {
+          "wins": 191.333333,
+          "appearances": 1526,
+          "rate": 0.125382
+        },
+        "notice": {
+          "wins": 604.166667,
+          "appearances": 1476,
+          "rate": 0.409327
+        },
+        "exchange": {
+          "wins": 740.5,
+          "appearances": 3142,
+          "rate": 0.235678
+        }
+      }
+    },
+    "live": {
+      "rooms": 1536,
+      "ties": 504,
+      "inputSha256": "282f3588226b9e586e3bf612f18b9e3b9e8956aab3440f03b1b0cdc988dbaefc",
+      "scenes": {
+        "rumor-bed/feedback-loop": {
+          "wins": 75.75,
+          "appearances": 256,
+          "rate": 0.295898
+        },
+        "rumor-bed/closing-cat": {
+          "wins": 32.25,
+          "appearances": 256,
+          "rate": 0.125977
+        },
+        "rumor-bed/hatching-leak": {
+          "wins": 79.25,
+          "appearances": 256,
+          "rate": 0.30957
+        },
+        "rumor-bed/moon-weather": {
+          "wins": 68.75,
+          "appearances": 256,
+          "rate": 0.268555
+        },
+        "missing-regular/booked-hinge": {
+          "wins": 79,
+          "appearances": 256,
+          "rate": 0.308594
+        },
+        "missing-regular/whale-pool": {
+          "wins": 64,
+          "appearances": 256,
+          "rate": 0.25
+        },
+        "missing-regular/empty-gloves": {
+          "wins": 80.5,
+          "appearances": 256,
+          "rate": 0.314453
+        },
+        "missing-regular/empty-bid": {
+          "wins": 32.5,
+          "appearances": 256,
+          "rate": 0.126953
+        },
+        "empty-air/fog-listener": {
+          "wins": 94,
+          "appearances": 256,
+          "rate": 0.367187
+        },
+        "empty-air/parrot-ping": {
+          "wins": 33,
+          "appearances": 256,
+          "rate": 0.128906
+        },
+        "empty-air/pigeon-quorum": {
+          "wins": 120,
+          "appearances": 256,
+          "rate": 0.46875
+        },
+        "empty-air/sandwich-order": {
+          "wins": 9,
+          "appearances": 256,
+          "rate": 0.035156
+        },
+        "repair-desk/snail-patch": {
+          "wins": 99,
+          "appearances": 256,
+          "rate": 0.386719
+        },
+        "repair-desk/leaking-lock": {
+          "wins": 40,
+          "appearances": 256,
+          "rate": 0.15625
+        },
+        "repair-desk/inflating-moon": {
+          "wins": 61.5,
+          "appearances": 256,
+          "rate": 0.240234
+        },
+        "repair-desk/toll-memory": {
+          "wins": 55.5,
+          "appearances": 256,
+          "rate": 0.216797
+        },
+        "official-version/scheduled-cliff": {
+          "wins": 76.333333,
+          "appearances": 256,
+          "rate": 0.298177
+        },
+        "official-version/green-close": {
+          "wins": 86.833333,
+          "appearances": 256,
+          "rate": 0.339193
+        },
+        "official-version/redacted-vote": {
+          "wins": 80.833333,
+          "appearances": 256,
+          "rate": 0.315755
+        },
+        "official-version/free-bucket": {
+          "wins": 12,
+          "appearances": 256,
+          "rate": 0.046875
+        },
+        "public-notice/token-toast": {
+          "wins": 81.75,
+          "appearances": 256,
+          "rate": 0.319336
+        },
+        "public-notice/empty-drop": {
+          "wins": 70.25,
+          "appearances": 256,
+          "rate": 0.274414
+        },
+        "public-notice/free-rug": {
+          "wins": 31.75,
+          "appearances": 256,
+          "rate": 0.124023
+        },
+        "public-notice/secondhand-cart": {
+          "wins": 72.25,
+          "appearances": 256,
+          "rate": 0.282227
+        }
+      },
+      "families": {
+        "Returned enclosure": {
+          "wins": 562.083333,
+          "appearances": 2710,
+          "rate": 0.207411
+        },
+        "Evaluation comb": {
+          "wins": 324.583333,
+          "appearances": 1177,
+          "rate": 0.275772
+        },
+        "Sounding court": {
+          "wins": 331.333333,
+          "appearances": 1122,
+          "rate": 0.295306
+        },
+        "Folded traverse": {
+          "wins": 318,
+          "appearances": 1135,
+          "rate": 0.280176
+        }
+      },
+      "loadouts": {
+        "captionist": {
+          "wins": 889.833333,
+          "appearances": 1536,
+          "rate": 0.579319
+        },
+        "billposter": {
+          "wins": 228.833333,
+          "appearances": 1536,
+          "rate": 0.14898
+        },
+        "vandal": {
+          "wins": 303.666667,
+          "appearances": 1536,
+          "rate": 0.1977
+        },
+        "splicer": {
+          "wins": 113.666667,
+          "appearances": 1536,
+          "rate": 0.074002
+        }
+      },
+      "templates": {
+        "notice": {
+          "wins": 446.5,
+          "appearances": 766,
+          "rate": 0.582898
+        },
+        "exchange": {
+          "wins": 873.75,
+          "appearances": 3807,
+          "rate": 0.229511
+        },
+        "strip": {
+          "wins": 215.75,
+          "appearances": 1571,
+          "rate": 0.137333
+        }
+      }
+    }
+  },
+  "optionalRosters": {
+    "scope": "field-fourth-chair",
+    "expected": [],
+    "tested": [],
+    "panels": {},
+    "allPass": true
+  },
+  "eligibleForLive": false,
+  "holdout": {
+    "balanced": {
+      "rooms": 1536,
+      "ties": 430,
+      "inputSha256": "858178f668502ba3c97e641b631e7c32c4cc34d18272dac18dfe66ab10f4fa7d",
+      "scenes": {
+        "rumor-bed/feedback-loop": {
+          "wins": 63.25,
+          "appearances": 256,
+          "rate": 0.24707
+        },
+        "rumor-bed/closing-cat": {
+          "wins": 30.25,
+          "appearances": 256,
+          "rate": 0.118164
+        },
+        "rumor-bed/moon-weather": {
+          "wins": 92.75,
+          "appearances": 256,
+          "rate": 0.362305
+        },
+        "rumor-bed/hatching-leak": {
+          "wins": 69.75,
+          "appearances": 256,
+          "rate": 0.272461
+        },
+        "missing-regular/empty-gloves": {
+          "wins": 74.75,
+          "appearances": 256,
+          "rate": 0.291992
+        },
+        "missing-regular/whale-pool": {
+          "wins": 79.75,
+          "appearances": 256,
+          "rate": 0.311523
+        },
+        "missing-regular/empty-bid": {
+          "wins": 31.75,
+          "appearances": 256,
+          "rate": 0.124023
+        },
+        "missing-regular/booked-hinge": {
+          "wins": 69.75,
+          "appearances": 256,
+          "rate": 0.272461
+        },
+        "empty-air/pigeon-quorum": {
+          "wins": 129.666667,
+          "appearances": 256,
+          "rate": 0.50651
+        },
+        "empty-air/parrot-ping": {
+          "wins": 32,
+          "appearances": 256,
+          "rate": 0.125
+        },
+        "empty-air/sandwich-order": {
+          "wins": 8.166667,
+          "appearances": 256,
+          "rate": 0.031901
+        },
+        "empty-air/fog-listener": {
+          "wins": 86.166667,
+          "appearances": 256,
+          "rate": 0.336589
+        },
+        "repair-desk/inflating-moon": {
+          "wins": 50.5,
+          "appearances": 256,
+          "rate": 0.197266
+        },
+        "repair-desk/leaking-lock": {
+          "wins": 43.5,
+          "appearances": 256,
+          "rate": 0.169922
+        },
+        "repair-desk/toll-memory": {
+          "wins": 59,
+          "appearances": 256,
+          "rate": 0.230469
+        },
+        "repair-desk/snail-patch": {
+          "wins": 103,
+          "appearances": 256,
+          "rate": 0.402344
+        },
+        "official-version/free-bucket": {
+          "wins": 8,
+          "appearances": 256,
+          "rate": 0.03125
+        },
+        "official-version/redacted-vote": {
+          "wins": 79.833333,
+          "appearances": 256,
+          "rate": 0.311849
+        },
+        "official-version/scheduled-cliff": {
+          "wins": 88.333333,
+          "appearances": 256,
+          "rate": 0.345052
+        },
+        "official-version/green-close": {
+          "wins": 79.833333,
+          "appearances": 256,
+          "rate": 0.311849
+        },
+        "public-notice/empty-drop": {
+          "wins": 77.25,
+          "appearances": 256,
+          "rate": 0.301758
+        },
+        "public-notice/secondhand-cart": {
+          "wins": 72.25,
+          "appearances": 256,
+          "rate": 0.282227
+        },
+        "public-notice/free-rug": {
+          "wins": 27.75,
+          "appearances": 256,
+          "rate": 0.108398
+        },
+        "public-notice/token-toast": {
+          "wins": 78.75,
+          "appearances": 256,
+          "rate": 0.307617
+        }
+      },
+      "families": {
+        "Folded traverse": {
+          "wins": 386,
+          "appearances": 1536,
+          "rate": 0.251302
+        },
+        "Sounding court": {
+          "wins": 371.5,
+          "appearances": 1536,
+          "rate": 0.241862
+        },
+        "Returned enclosure": {
+          "wins": 372.916667,
+          "appearances": 1536,
+          "rate": 0.242784
+        },
+        "Evaluation comb": {
+          "wins": 405.583333,
+          "appearances": 1536,
+          "rate": 0.264052
+        }
+      },
+      "loadouts": {
+        "splicer": {
+          "wins": 105.083333,
+          "appearances": 1536,
+          "rate": 0.068414
+        },
+        "captionist": {
+          "wins": 871.25,
+          "appearances": 1536,
+          "rate": 0.56722
+        },
+        "vandal": {
+          "wins": 293.25,
+          "appearances": 1536,
+          "rate": 0.190918
+        },
+        "billposter": {
+          "wins": 266.416667,
+          "appearances": 1536,
+          "rate": 0.173448
+        }
+      },
+      "templates": {
+        "strip": {
+          "wins": 202.166667,
+          "appearances": 1533,
+          "rate": 0.131876
+        },
+        "notice": {
+          "wins": 578.833333,
+          "appearances": 1533,
+          "rate": 0.377582
+        },
+        "exchange": {
+          "wins": 755,
+          "appearances": 3078,
+          "rate": 0.245289
+        }
+      },
+      "tieRate": 0.279948,
+      "controls": {
+        "sceneOnlyPrediction": 0.341309,
+        "maskBallotsChanged": 1,
+        "maskWinnersChanged": 0.729167,
+        "reverseWords": {
+          "n": 6144,
+          "gain": 159252.66666666695,
+          "preferOriginal": 6144,
+          "ties": 0,
+          "averageGain": 25.92003,
+          "originalPreference": 1,
+          "tieRate": 0
+        },
+        "offBrief": {
+          "n": 6144,
+          "gain": 411296.66666667355,
+          "preferOriginal": 6144,
+          "ties": 0,
+          "averageGain": 66.942817,
+          "originalPreference": 1,
+          "tieRate": 0
+        },
+        "otherEdit": {
+          "n": 12288,
+          "gain": 2944.7500000000136,
+          "preferOriginal": 4327,
+          "ties": 7921,
+          "averageGain": 0.239644,
+          "originalPreference": 0.352132,
+          "tieRate": 0.644613
+        },
+        "otherEditWinnersChanged": 0.488281,
+        "noEdit": {
+          "n": 6144,
+          "gain": 1535.9999999999939,
+          "preferOriginal": 2247,
+          "ties": 3897,
+          "averageGain": 0.25,
+          "originalPreference": 0.365723,
+          "tieRate": 0.634277
+        }
+      },
+      "roleReviewMisses": [
+        "splicer",
+        "captionist"
+      ],
+      "gates": {
+        "sceneMisses": [
+          "rumor-bed/closing-cat",
+          "rumor-bed/moon-weather",
+          "missing-regular/empty-bid",
+          "empty-air/pigeon-quorum",
+          "empty-air/parrot-ping",
+          "empty-air/sandwich-order",
+          "repair-desk/snail-patch",
+          "official-version/free-bucket",
+          "public-notice/free-rug"
+        ],
+        "familyMisses": [],
+        "deal": true,
+        "roleConcentration": false,
+        "competition": true,
+        "mask": true,
+        "ordered": true,
+        "context": true,
+        "choice": true
+      },
+      "passes": false
+    },
+    "live": {
+      "rooms": 1536,
+      "ties": 510,
+      "inputSha256": "5127f8b196529b25ae3feb959cd554b900e8b47971adff67d843945b58466387",
+      "scenes": {
+        "rumor-bed/closing-cat": {
+          "wins": 30,
+          "appearances": 256,
+          "rate": 0.117188
+        },
+        "rumor-bed/hatching-leak": {
+          "wins": 73,
+          "appearances": 256,
+          "rate": 0.285156
+        },
+        "rumor-bed/feedback-loop": {
+          "wins": 77,
+          "appearances": 256,
+          "rate": 0.300781
+        },
+        "rumor-bed/moon-weather": {
+          "wins": 76,
+          "appearances": 256,
+          "rate": 0.296875
+        },
+        "missing-regular/booked-hinge": {
+          "wins": 76.5,
+          "appearances": 256,
+          "rate": 0.298828
+        },
+        "missing-regular/whale-pool": {
+          "wins": 68.5,
+          "appearances": 256,
+          "rate": 0.267578
+        },
+        "missing-regular/empty-bid": {
+          "wins": 32.5,
+          "appearances": 256,
+          "rate": 0.126953
+        },
+        "missing-regular/empty-gloves": {
+          "wins": 78.5,
+          "appearances": 256,
+          "rate": 0.306641
+        },
+        "empty-air/fog-listener": {
+          "wins": 96.833333,
+          "appearances": 256,
+          "rate": 0.378255
+        },
+        "empty-air/parrot-ping": {
+          "wins": 36,
+          "appearances": 256,
+          "rate": 0.140625
+        },
+        "empty-air/pigeon-quorum": {
+          "wins": 116.833333,
+          "appearances": 256,
+          "rate": 0.45638
+        },
+        "empty-air/sandwich-order": {
+          "wins": 6.333333,
+          "appearances": 256,
+          "rate": 0.02474
+        },
+        "repair-desk/snail-patch": {
+          "wins": 99,
+          "appearances": 256,
+          "rate": 0.386719
+        },
+        "repair-desk/inflating-moon": {
+          "wins": 58.5,
+          "appearances": 256,
+          "rate": 0.228516
+        },
+        "repair-desk/toll-memory": {
+          "wins": 50,
+          "appearances": 256,
+          "rate": 0.195313
+        },
+        "repair-desk/leaking-lock": {
+          "wins": 48.5,
+          "appearances": 256,
+          "rate": 0.189453
+        },
+        "official-version/free-bucket": {
+          "wins": 15,
+          "appearances": 256,
+          "rate": 0.058594
+        },
+        "official-version/green-close": {
+          "wins": 78,
+          "appearances": 256,
+          "rate": 0.304688
+        },
+        "official-version/scheduled-cliff": {
+          "wins": 83,
+          "appearances": 256,
+          "rate": 0.324219
+        },
+        "official-version/redacted-vote": {
+          "wins": 80,
+          "appearances": 256,
+          "rate": 0.3125
+        },
+        "public-notice/token-toast": {
+          "wins": 70.75,
+          "appearances": 256,
+          "rate": 0.276367
+        },
+        "public-notice/free-rug": {
+          "wins": 31.25,
+          "appearances": 256,
+          "rate": 0.12207
+        },
+        "public-notice/secondhand-cart": {
+          "wins": 75.25,
+          "appearances": 256,
+          "rate": 0.293945
+        },
+        "public-notice/empty-drop": {
+          "wins": 78.75,
+          "appearances": 256,
+          "rate": 0.307617
+        }
+      },
+      "families": {
+        "Returned enclosure": {
+          "wins": 559.25,
+          "appearances": 2656,
+          "rate": 0.210561
+        },
+        "Folded traverse": {
+          "wins": 324.916667,
+          "appearances": 1164,
+          "rate": 0.279138
+        },
+        "Evaluation comb": {
+          "wins": 333.75,
+          "appearances": 1195,
+          "rate": 0.279289
+        },
+        "Sounding court": {
+          "wins": 318.083333,
+          "appearances": 1129,
+          "rate": 0.281739
+        }
+      },
+      "loadouts": {
+        "captionist": {
+          "wins": 888.583333,
+          "appearances": 1536,
+          "rate": 0.578505
+        },
+        "billposter": {
+          "wins": 218.583333,
+          "appearances": 1536,
+          "rate": 0.142307
+        },
+        "splicer": {
+          "wins": 127.583333,
+          "appearances": 1536,
+          "rate": 0.083062
+        },
+        "vandal": {
+          "wins": 301.25,
+          "appearances": 1536,
+          "rate": 0.196126
+        }
+      },
+      "templates": {
+        "notice": {
+          "wins": 447.25,
+          "appearances": 767,
+          "rate": 0.583116
+        },
+        "exchange": {
+          "wins": 872.833333,
+          "appearances": 3845,
+          "rate": 0.227005
+        },
+        "strip": {
+          "wins": 215.916667,
+          "appearances": 1532,
+          "rate": 0.140938
+        }
+      },
+      "tieRate": 0.332031,
+      "controls": {
+        "sceneOnlyPrediction": 0.335992,
+        "maskBallotsChanged": 1,
+        "maskWinnersChanged": 0.742839,
+        "reverseWords": {
+          "n": 6144,
+          "gain": 159351.0000000004,
+          "preferOriginal": 6144,
+          "ties": 0,
+          "averageGain": 25.936035,
+          "originalPreference": 1,
+          "tieRate": 0
+        },
+        "offBrief": {
+          "n": 6144,
+          "gain": 411548.6666666739,
+          "preferOriginal": 6144,
+          "ties": 0,
+          "averageGain": 66.983832,
+          "originalPreference": 1,
+          "tieRate": 0
+        },
+        "otherEdit": {
+          "n": 12288,
+          "gain": 2940.7500000000273,
+          "preferOriginal": 4710,
+          "ties": 7563,
+          "averageGain": 0.239319,
+          "originalPreference": 0.383301,
+          "tieRate": 0.615479
+        },
+        "otherEditWinnersChanged": 0.518962,
+        "noEdit": {
+          "n": 6144,
+          "gain": 1535.9999999999902,
+          "preferOriginal": 2458,
+          "ties": 3686,
+          "averageGain": 0.25,
+          "originalPreference": 0.400065,
+          "tieRate": 0.599935
+        }
+      },
+      "roleReviewMisses": [
+        "captionist",
+        "splicer"
+      ],
+      "gates": {
+        "sceneMisses": [
+          "rumor-bed/closing-cat",
+          "missing-regular/empty-bid",
+          "empty-air/fog-listener",
+          "empty-air/parrot-ping",
+          "empty-air/pigeon-quorum",
+          "empty-air/sandwich-order",
+          "repair-desk/snail-patch",
+          "official-version/free-bucket",
+          "public-notice/free-rug"
+        ],
+        "familyMisses": [
+          "Returned enclosure",
+          "Sounding court"
+        ],
+        "deal": true,
+        "roleConcentration": false,
+        "competition": true,
+        "mask": true,
+        "ordered": true,
+        "context": true,
+        "choice": true
+      },
+      "passes": false
+    }
+  },
+  "allMeasuredGatesPass": false
+}
