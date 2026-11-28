@@ -9,6 +9,7 @@ import {createHash} from 'node:crypto';
 import ganache from 'ganache';
 import solc from 'solc';
 import {BrowserProvider,ContractFactory,keccak256,TypedDataEncoder,Wallet,recoverAddress,ZeroHash} from 'ethers';
+import {ingestPage} from '../watch-supply.mjs';
 import {supplyWitness} from '../supply-witness.mjs';
 import {supplyWeek} from '../supply-week.mjs';
 import {verifySponsoredResult} from '../sponsored-result.mjs';
@@ -29,7 +30,9 @@ function compile() {
   return output.contracts['SupplyStudy.sol'].SupplyStudy;
 }
 test('two actual settled auctions sponsor one played and one abandoned round, exactly once',async t=>{
-  const rpc=ganache.provider({logging:{quiet:true},wallet:{deterministic:true},chain:{chainId:31337,hardfork:'shanghai'}});
+  const exportDirectory=process.env.TRENCHES_EXPORT_SPONSORED_REPLAY;
+  const fixtureClock=exportDirectory?{time:new Date('2026-11-28T00:00:00Z')}:{};
+  const rpc=ganache.provider({...(exportDirectory?{miner:{timestampIncrement:1}}:{}),logging:{quiet:true},wallet:{deterministic:true},chain:{chainId:31337,hardfork:'shanghai',...fixtureClock}});
   const provider=new BrowserProvider(rpc,undefined,{cacheTimeout:-1});
   provider.pollingInterval=10;
   t.after(async()=>{provider.destroy();await rpc.disconnect();});
@@ -59,6 +62,20 @@ test('two actual settled auctions sponsor one played and one abandoned round, ex
   const played=await auction(2), abandoned=await auction(1);
   await assert.rejects(supplyWitness(provider,{...pins,chainId:'9'},played.transactionHash),/chain/);
   await assert.rejects(supplyWitness(provider,{...pins,codeHash:'0x'+'01'.repeat(32)},played.transactionHash),/code/);
+  const watcherDb=new DatabaseSync(':memory:');
+  try {
+    const manifest={...pins,deploymentBlock:1};
+    const first=await ingestPage(provider,watcherDb,manifest);
+    assert.equal(first.settlements,2);
+    assert.equal(first.caughtUp,true);
+    const retry=await ingestPage(provider,watcherDb,manifest);
+    assert.equal(retry.settlements,0);
+    assert.equal(retry.block,first.block);
+    assert.deepEqual(watcherDb.prepare('SELECT auction FROM supply_settlements ORDER BY seq').all().map(row=>row.auction),
+      [played.auctionRound,abandoned.auctionRound]);
+    watcherDb.exec("UPDATE supply_cursor SET hash='invalid'");
+    await assert.rejects(ingestPage(provider,watcherDb,manifest),/finalized block changed/);
+  } finally { watcherDb.close(); }
   const directory=mkdtempSync(join(tmpdir(),'trenches-supply-'));
   t.after(()=>rmSync(directory,{recursive:true,force:true}));
   const file=join(directory,'field.sqlite');
@@ -80,7 +97,17 @@ test('two actual settled auctions sponsor one played and one abandoned round, ex
   })};
   assert.throws(()=>queue.open(played,rejected),/UNIQUE/);
   assert.deepEqual(queue.next(),played);
+  if(exportDirectory){
+    // Pin the *public* inputs of this one in-process game for byte-for-byte replay.
+    // Preserve the real random capability. The store and chain are disposable.
+    const uuid=crypto.randomUUID.bind(crypto);let used=false;
+    t.mock.method(crypto,'randomUUID',()=>{if(used)return uuid();used=true;return '81aa7a72-0532-4fa7-a133-683e96a70f21';});
+    t.mock.method(crypto,'getRandomValues',view=>{
+      assert.equal(view.length,7);view.set([694012,2003<<12,1,2,174,776,212]);return view;
+    });
+  }
   const start=await post('start',request);
+  if(exportDirectory)t.mock.restoreAll();
   assert.equal(start.status,201);
   const first=await start.json();
   assert.equal(first.brief,played.brief);
@@ -118,6 +145,10 @@ test('two actual settled auctions sponsor one played and one abandoned round, ex
     assert.equal(recoverAddress(typedHash(message),signed),signer.address);
     assert.notEqual(recoverAddress(typedHash({...message,sponsorHash:ZeroHash}),signed),signer.address);
     t.diagnostic('Cross-package single winner and signed sponsorship digest replayed.');
+  }
+  if(exportDirectory){
+    const {exportSponsoredReplay}=await import('../fixtures/export-sponsored-replay.mjs');
+    await exportSponsoredReplay({directory:exportDirectory,rpc,provider,pins,final});
   }
   const invented=structuredClone(final);
   invented.record.votes.at(-1).picks.reverse();

@@ -1,0 +1,332 @@
+{
+  "record": {
+    "schema": "trenches/press-result/4",
+    "id": "81aa7a72-0532-4fa7-a133-683e96a70f21",
+    "fieldRound": 2,
+    "hostEdition": 3,
+    "seed": 727724328915,
+    "editionIds": [
+      697,
+      3106,
+      3,
+      852
+    ],
+    "brief": "Repair an object so its last owner would recognize it.",
+    "rule": "Every print must show a visible seam.",
+    "motif": "radio",
+    "sponsorship": {
+      "schema": "trenches/supply-settlement/1",
+      "chainId": "31337",
+      "contract": "0xd3aa556287afe63102e5797bfddd2a1e8dbb3ea5",
+      "codeHash": "0x0f591d401be32f86a606ddf94b6b693acdb47aba009c9c951d21e886e562befa",
+      "auctionRound": "1",
+      "patron": "0xffcf8fdee72ac11b5c542428b35eef5769c409f0",
+      "briefIndex": 2,
+      "brief": "Repair an object so its last owner would recognize it.",
+      "amountBurned": "1000000000000000000",
+      "transactionHash": "0x6aa95fb4a2bc2ff6deb4178b16b5ecb4360098d7805e98193b6d8af5d7cffb2f",
+      "logIndex": 1,
+      "blockNumber": 5,
+      "blockHash": "0xf2677aad3a3aad29773956515a175a1ba1a2824037d349fc2907d164a71ab226",
+      "confirmations": 2,
+      "pressRoundId": "81aa7a72-0532-4fa7-a133-683e96a70f21"
+    },
+    "entries": [
+      {
+        "seat": "A",
+        "role": "captionist",
+        "editionId": 852,
+        "draft": "0x020205020d03702c4141021a02702c4141022a00458945450314000811ba0f42524944474520524553544f52454403110208d2b31154484520544f4c4c205355525649564544",
+        "otherDraft": "0x020305020d0347294a4a011a0147294a4a022a0072913737031400080eba0f42524944474520524553544f52454403110108ccb31154484520544f4c4c205355525649564544",
+        "recipe": "0x020208020d03702c4141021a02702c4141022a00458945450107037d3f1e1e010902567210100314000811ba0f42524944474520524553544f524544030e0208d2c8174556454e205448452044454e5420434f53545320474153030d026a72610c2250415920414741494e2e22",
+        "selected": 1,
+        "scores": [
+          0.3134217249961433,
+          0.31976280708553373
+        ],
+        "method": "Read around the return",
+        "carried": false,
+        "revision": "Let the speaker claim the line",
+        "storyIndex": 2,
+        "halfway": {
+          "selected": 0,
+          "alternatives": [
+            {
+              "id": "first-person",
+              "label": "Let the speaker claim the line",
+              "closing": "EVEN THE DENT COSTS GAS",
+              "voice": "\"PAY AGAIN.\"",
+              "recipe": "0x020208020d03702c4141021a02702c4141022a00458945450107037d3f1e1e010902567210100314000811ba0f42524944474520524553544f524544030e0208d2c8174556454e205448452044454e5420434f53545320474153030d026a72610c2250415920414741494e2e22",
+              "grade": 119,
+              "preference": 99,
+              "score": 218,
+              "reason": "Give the reply to the side the opening leaves unheard. Target 100%, intervention 60% along the figure-to-object span."
+            },
+            {
+              "id": "object-reply",
+              "label": "Let the object answer back",
+              "closing": "THE GATE REMEMBERS YOU",
+              "voice": "\"COIN\"",
+              "recipe": "0x020208020d03702c4141021a02702c4141022a0045894545010703539d20200109028fa410100314000811ba0f42524944474520524553544f524544030f0208d2cd1654484520474154452052454d454d4245525320594f55030d02a3a4300622434f494e22",
+              "grade": -76,
+              "preference": 136,
+              "score": 60,
+              "reason": "Give the reply to the side the opening leaves unheard. Target 100%, intervention 82% along the figure-to-object span."
+            },
+            {
+              "id": "cross-question",
+              "label": "Set an interruption between the two",
+              "closing": "SAME DENT. TWO TOLLS.",
+              "voice": "\"TWICE?\"",
+              "recipe": "0x020208020d03702c4141021a02702c4141022a00458945450107037d3f1e1e010903877410100314000811ba0f42524944474520524553544f524544030f0208d2c31553414d452044454e542e2054574f20544f4c4c532e030d039b7440082254574943453f22",
+              "grade": 126,
+              "preference": 70,
+              "score": 196,
+              "reason": "Give the reply to the side the opening leaves unheard. Target 100%, intervention 43% along the figure-to-object span."
+            }
+          ]
+        },
+        "roleIndex": 3,
+        "svgSha256": "0xf7e0df99fd0605b57ea593a1b63e3c5ee561a28150259c60d892f9264cd03dab"
+      },
+      {
+        "seat": "B",
+        "role": "vandal",
+        "editionId": 697,
+        "draft": "0x020306010e0351314a4a012e0251314a4a0230006a803737010400407f26260314001f16ae0e4d4f4f4e20504154434820322e30030f0223ccc315504c45415345204b45455020494e464c4154494e47",
+        "otherDraft": "0x020206010e0355344141022e0255344141023000637a4545010400397926260314001f19ae0e4d4f4f4e20504154434820322e30030f0223ccc315504c45415345204b45455020494e464c4154494e47",
+        "recipe": "0x020308010e0351314a4a012e0251314a4a0230006a803737010400407f262601070360472222010802543339310314001f16ae0e4d4f4f4e20504154434820322e30030f0223ccc3154954204c414e445320415320412042414c4c4f4f4e",
+        "selected": 0,
+        "scores": [
+          0.4292665981500727,
+          0.334794140499511
+        ],
+        "method": "Reply across two openings",
+        "carried": true,
+        "revision": "Scrawl across the speaker",
+        "storyIndex": 3,
+        "halfway": {
+          "selected": 0,
+          "alternatives": [
+            {
+              "id": "scar-face",
+              "label": "Scrawl across the speaker",
+              "closing": "IT LANDS AS A BALLOON",
+              "recipe": "0x020308010e0351314a4a012e0251314a4a0230006a803737010400407f262601070360472222010802543339310314001f16ae0e4d4f4f4e20504154434820322e30030f0223ccc3154954204c414e445320415320412042414c4c4f4f4e",
+              "grade": 157,
+              "preference": 137,
+              "score": 294,
+              "reason": "Mark the face that dominates or looks away. Target 17%, intervention 0% along the figure-to-object span."
+            },
+            {
+              "id": "spoil-sign",
+              "label": "Spoil the object’s clean face",
+              "closing": "THE MOON REQUESTS AIR",
+              "recipe": "0x020308010e0351314a4a012e0251314a4a0230006a803737010400407f26260107037590191902080274892a270314001f16ae0e4d4f4f4e20504154434820322e30030f0223ccc315544845204d4f4f4e20524551554553545320414952",
+              "grade": -129,
+              "preference": 28,
+              "score": -101,
+              "reason": "Mark the face that dominates or looks away. Target 17%, intervention 100% along the figure-to-object span."
+            },
+            {
+              "id": "double-cross",
+              "label": "Cross both ends in opposing inks",
+              "closing": "ROCKET RUNS ON BREATH",
+              "recipe": "0x020309010e0351314a4a012e0251314a4a0230006a803737010400407f26260107036047222201080257332a310208037a9620190314001f16ae0e4d4f4f4e20504154434820322e30030f0223ccc315524f434b45542052554e53204f4e20425245415448",
+              "grade": 34,
+              "preference": 111,
+              "score": 145,
+              "reason": "Mark the face that dominates or looks away. Target 17%, intervention 50% along the figure-to-object span."
+            }
+          ]
+        },
+        "roleIndex": 0,
+        "svgSha256": "0xabc556b6766eec8910458b7dc7df5bb60b7c503c73f3954f477dd75656a0e87a"
+      },
+      {
+        "seat": "C",
+        "role": "billposter",
+        "editionId": 3,
+        "draft": "0x020306010d0360414a4a01190260414a4a0223003d8f3737010400256526260314004726a10d4e4f204d4f5245204c45414b5303100222cac6145745204c4f434b45442054484520505544444c45",
+        "otherDraft": "0x020206010d03403e4141021901403e41410223005d834545010400166d26260314004723a10d4e4f204d4f5245204c45414b5303100122ccc6145745204c4f434b45442054484520505544444c45",
+        "recipe": "0x020308010d0360414a4a01190260414a4a0223003d8f3737010400256526260107036f572222010602615142250314004726a10d4e4f204d4f5245204c45414b5303110220cac813544845204b4559205354494c4c204452495053",
+        "selected": 0,
+        "scores": [
+          0.7261580225206494,
+          0.6071245710432345
+        ],
+        "method": "Read around the return",
+        "carried": true,
+        "revision": "Post the correction on the speaker",
+        "storyIndex": 1,
+        "halfway": {
+          "selected": 0,
+          "alternatives": [
+            {
+              "id": "post-notice",
+              "label": "Post the correction on the speaker",
+              "closing": "THE KEY STILL DRIPS",
+              "recipe": "0x020308010d0360414a4a01190260414a4a0223003d8f3737010400256526260107036f572222010602615142250314004726a10d4e4f204d4f5245204c45414b5303110220cac813544845204b4559205354494c4c204452495053",
+              "grade": 129,
+              "preference": 107,
+              "score": 236,
+              "reason": "Use the broad face, then follow the turn of the signs. Target 35%, intervention 0% along the figure-to-object span."
+            },
+            {
+              "id": "paste-label",
+              "label": "Relabel the object as evidence",
+              "closing": "THE LOCK HELD. WATER LEFT.",
+              "recipe": "0x020308010d0360414a4a01190260414a4a0223003d8f373701040025652626010703489f191902060242ac31130314004726a10d4e4f204d4f5245204c45414b53030c0227cac11a544845204c4f434b2048454c442e205741544552204c4546542e",
+              "grade": -194,
+              "preference": 58,
+              "score": -136,
+              "reason": "Use the broad face, then follow the turn of the signs. Target 35%, intervention 100% along the figure-to-object span."
+            },
+            {
+              "id": "split-bill",
+              "label": "Divide the notice between both parties",
+              "closing": "PLEASE SIGN FOR THE LEAK",
+              "recipe": "0x020309010d0360414a4a01190260414a4a0223003d8f3737010400256526260107036f572222010602635130250206033fa824140314004726a10d4e4f204d4f5245204c45414b53030d0227cac118504c45415345205349474e20464f5220544845204c45414b",
+              "grade": 18,
+              "preference": 137,
+              "score": 155,
+              "reason": "Use the broad face, then follow the turn of the signs. Target 35%, intervention 52% along the figure-to-object span."
+            }
+          ]
+        },
+        "roleIndex": 2,
+        "svgSha256": "0x51febed47761e399aff5a82aa1e3504c63934bb0a2589c2a3d0c34bfa120568e"
+      },
+      {
+        "seat": "D",
+        "role": "splicer",
+        "editionId": 3106,
+        "draft": "0x020206010e0354344141021102543441410239005b7c454501040099522626030f001c1eb11353484950504544204120535045454420464958030f0216c5cd1653414d4520534e41494c2e204e4557205348454c4c2e",
+        "otherDraft": "0x020306010e034f314a4a0111024f314a4a02390061813737010400377f2626030f001c1bb11353484950504544204120535045454420464958030f0216c0cd1653414d4520534e41494c2e204e4557205348454c4c2e",
+        "recipe": "0x020207010e0354344141051102543420410239005b7c45450104009952262604110274342141030f001c1eb11353484950504544204120535045454420464958030f0216c5cd16424c4f434b2054494d453a204556454e5455414c4c59",
+        "selected": 1,
+        "scores": [
+          0.7530100648935205,
+          0.8702580070385049
+        ],
+        "method": "Reply across two openings",
+        "carried": true,
+        "revision": "Reverse the speaker’s last panel",
+        "storyIndex": 0,
+        "halfway": {
+          "selected": 0,
+          "alternatives": [
+            {
+              "id": "reverse-panel",
+              "label": "Reverse the speaker’s last panel",
+              "closing": "BLOCK TIME: EVENTUALLY",
+              "recipe": "0x020207010e0354344141051102543420410239005b7c45450104009952262604110274342141030f001c1eb11353484950504544204120535045454420464958030f0216c5cd16424c4f434b2054494d453a204556454e5455414c4c59",
+              "grade": 117,
+              "preference": 35,
+              "score": 152,
+              "reason": "Cut at the change of gaze and visual weight. Target 81%, intervention 3% along the figure-to-object span."
+            },
+            {
+              "id": "swap-halves",
+              "label": "Trade places between the object’s halves",
+              "closing": "THE SHELL SHIPPED FIRST",
+              "recipe": "0x020207010e0354344141021102543441410739005b7c2245010400995226260539007d7c2345030f001c1eb11353484950504544204120535045454420464958030e0218c5c817544845205348454c4c2053484950504544204649525354",
+              "grade": -131,
+              "preference": 134,
+              "score": 3,
+              "reason": "Cut at the change of gaze and visual weight. Target 81%, intervention 100% along the figure-to-object span."
+            },
+            {
+              "id": "broken-match",
+              "label": "Run a mismatched cut through both figures",
+              "closing": "SPEED SOLD AS A PATCH",
+              "recipe": "0x020208010e035434414105110254341f410539005b7c214501040099522626041103743521400439027d7d2344030f001c1fb11353484950504544204120535045454420464958030f021bc5c315535045454420534f4c442041532041205041544348",
+              "grade": -7,
+              "preference": 116,
+              "score": 109,
+              "reason": "Cut at the change of gaze and visual weight. Target 81%, intervention 52% along the figure-to-object span."
+            }
+          ]
+        },
+        "roleIndex": 1,
+        "svgSha256": "0x5912115a4ff83918f28d2742e1c3e9644f34403485e8e8a96b75f7eb86a865b4"
+      }
+    ],
+    "votes": [
+      {
+        "seat": "A",
+        "picks": [
+          "D",
+          "B",
+          "C"
+        ]
+      },
+      {
+        "seat": "B",
+        "picks": [
+          "C",
+          "A",
+          "D"
+        ]
+      },
+      {
+        "seat": "C",
+        "picks": [
+          "B",
+          "D",
+          "A"
+        ]
+      },
+      {
+        "seat": "D",
+        "picks": [
+          "A",
+          "C",
+          "B"
+        ]
+      },
+      {
+        "seat": "guest",
+        "picks": [
+          "A",
+          "B",
+          "C"
+        ]
+      }
+    ],
+    "ranking": [
+      {
+        "seat": "A",
+        "points": 9,
+        "gold": 2,
+        "silver": 1,
+        "bronze": 1
+      },
+      {
+        "seat": "B",
+        "points": 8,
+        "gold": 1,
+        "silver": 2,
+        "bronze": 1
+      },
+      {
+        "seat": "C",
+        "points": 7,
+        "gold": 1,
+        "silver": 1,
+        "bronze": 2
+      },
+      {
+        "seat": "D",
+        "points": 6,
+        "gold": 1,
+        "silver": 1,
+        "bronze": 1
+      }
+    ],
+    "winners": [
+      "A"
+    ]
+  },
+  "receiptSha256": "0x250156806b5518f5c08c4d2cb5beadbe7ce488fb418a113c6c641cc5959a852a"
+}

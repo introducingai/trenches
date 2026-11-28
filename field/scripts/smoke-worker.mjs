@@ -29,6 +29,20 @@ async function get(path,form) {
   return worker.fetch(new Request('https://stage.invalid'+path,form ? {method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(form)} : undefined),{DB:db});
 }
 for (const path of ['/','/pairs','/pair-profile','/pairs.mjs','/pair-profile.mjs','/pair-census.mjs','/commission-briefs.mjs','/app.mjs','/sculpture.mjs','/relief-geometry.mjs','/relief-render.mjs','/relief-software.mjs','/slate.mjs','/chamber.mjs','/field.mjs','/source.mjs','/style.css','/product','/provenance','/materials','/characters','/characters.mjs','/characters-studies.mjs','/atlas','/atlas.mjs','/atlas-records.mjs','/surgery','/surgery.mjs','/surgery.css','/wall-view.mjs','/wall-mount.mjs']) assert.equal((await get(path)).status,200,path);
+for(const route of ['/canary','/canary-wallet.mjs','/canary-package.json','/press?study=supply']) {
+  assert.equal((await get(route)).status,200,route);
+}
+const specimen=await (await get('/canary-package.json')).json();
+assert.equal(specimen.chainId,4663);
+assert.equal(specimen.bytes,(specimen.deploy.length-2)/2);
+const replay=await (await get('/sponsored-round-v4.json')).json();
+const archive=await (await get('/sponsored-checkpoint-v4.json')).json();
+const digest=bytes=>'0x'+createHash('sha256').update(bytes).digest('hex');
+assert.equal(digest(JSON.stringify(replay.record)),replay.receiptSha256);
+assert.equal(archive.checkpoint.message.result.receiptHash,replay.receiptSha256);
+assert.equal(archive.checkpoint.brief,replay.record.brief);
+const winner=replay.record.entries.find(entry=>entry.seat===replay.record.winners[0]);
+assert.equal(digest(renderRecipe(winner.recipe)),archive.checkpoint.svgSha256);
 for(const route of ['/print-study','/print-study/v1','/print-study/v2','/recognition-study.mjs','/print-study.mjs','/print-study.css']){
   assert.equal((await get(route)).status,200,route);
 }

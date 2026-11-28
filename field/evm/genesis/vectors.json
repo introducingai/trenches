@@ -1,0 +1,46 @@
+{
+  "fixture": {
+    "chainId": 46630,
+    "sale": "0x1111111111111111111111111111111111111111",
+    "catalogueRoot": "0xa5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5",
+    "sold": 4000,
+    "entropy": "0x3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c3c"
+  },
+  "encoding": "SHA-256 of 4000 uint16 big-endian catalogue IDs in ascending one-based seat order",
+  "cabinets": {
+    "trench": {
+      "key": "0x9d68dfbb374e615da24955bbc3c832a5c84dd8890b7cb701e526343861822f6a",
+      "allSeatsSha256": "1a44da53576ed85927832d3a0d0d13a20ca80a5bd9d95ced97a52144476e2c55",
+      "samples": {
+        "1": 1847,
+        "2": 1327,
+        "3": 97,
+        "63": 323,
+        "64": 2648,
+        "65": 1474,
+        "499": 3517,
+        "1000": 219,
+        "2048": 2270,
+        "3999": 607,
+        "4000": 2262
+      }
+    },
+    "resident": {
+      "key": "0x82dd19ab77738c0117fdf6cb47e8551e0934a47ff01ea2b6a6e283aff9e2b613",
+      "allSeatsSha256": "ac4bf4d535dfcb557562c3e459b00b24addb15739b38280a0c08d9013456bf98",
+      "samples": {
+        "1": 3230,
+        "2": 2566,
+        "3": 528,
+        "63": 2069,
+        "64": 3503,
+        "65": 2299,
+        "499": 589,
+        "1000": 116,
+        "2048": 1695,
+        "3999": 258,
+        "4000": 737
+      }
+    }
+  }
+}

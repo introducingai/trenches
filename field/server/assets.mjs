@@ -22,6 +22,7 @@ export const notes = Object.freeze({
 export const pages = Object.freeze({
   '/': '/index.html',
   '/perham-study': '/perham-study.html',
+  '/canary': '/canary.html',
   '/press': '/press.html',
   '/press-proof': '/press.html',
   '/impressions': '/impressions.html',

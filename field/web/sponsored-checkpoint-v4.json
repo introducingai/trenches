@@ -1,0 +1,154 @@
+{
+  "schema": "trenches/sponsored-checkpoint-replay/1",
+  "network": "Local Ganache",
+  "chainId": "31337",
+  "guestBallot": "Automated fixture using the same guest ballot endpoint as a visitor.",
+  "supply": {
+    "bidTransaction": "0x5d7d9b0597191e5b5d9a2c9eccf9f0f0d009d3d255780a523d3901a421bb93fe",
+    "settlementTransaction": "0x6aa95fb4a2bc2ff6deb4178b16b5ecb4360098d7805e98193b6d8af5d7cffb2f",
+    "blockNumber": 5,
+    "blockHash": "0xf2677aad3a3aad29773956515a175a1ba1a2824037d349fc2907d164a71ab226",
+    "logIndex": 1,
+    "codeHash": "0x0f591d401be32f86a606ddf94b6b693acdb47aba009c9c951d21e886e562befa",
+    "confirmations": 2
+  },
+  "field": {
+    "receiptSha256": "0x250156806b5518f5c08c4d2cb5beadbe7ce488fb418a113c6c641cc5959a852a",
+    "roundId": "81aa7a72-0532-4fa7-a133-683e96a70f21",
+    "fieldRound": 2,
+    "winningSeat": "A",
+    "role": "captionist",
+    "editionId": 852,
+    "svgSha256": "0xf7e0df99fd0605b57ea593a1b63e3c5ee561a28150259c60d892f9264cd03dab"
+  },
+  "checkpoint": {
+    "domain": {
+      "name": "CSC Trench Wall",
+      "version": "1",
+      "chainId": "31337",
+      "verifyingContract": "0xCfEB869F69431e42cdB54A4F4f105C19C080A601"
+    },
+    "types": {
+      "StrataTextWinner": [
+        {
+          "name": "result",
+          "type": "StrataWinner"
+        },
+        {
+          "name": "ruleHash",
+          "type": "bytes32"
+        }
+      ],
+      "StrataWinner": [
+        {
+          "name": "fieldRound",
+          "type": "uint64"
+        },
+        {
+          "name": "hostEdition",
+          "type": "uint32"
+        },
+        {
+          "name": "originEdition",
+          "type": "uint32"
+        },
+        {
+          "name": "role",
+          "type": "uint8"
+        },
+        {
+          "name": "makerKind",
+          "type": "uint8"
+        },
+        {
+          "name": "maker",
+          "type": "address"
+        },
+        {
+          "name": "roundId",
+          "type": "bytes16"
+        },
+        {
+          "name": "briefHash",
+          "type": "bytes32"
+        },
+        {
+          "name": "receiptHash",
+          "type": "bytes32"
+        },
+        {
+          "name": "recipeHash",
+          "type": "bytes32"
+        },
+        {
+          "name": "sponsorHash",
+          "type": "bytes32"
+        },
+        {
+          "name": "epoch",
+          "type": "uint64"
+        },
+        {
+          "name": "nonce",
+          "type": "uint256"
+        },
+        {
+          "name": "previous",
+          "type": "bytes32"
+        }
+      ]
+    },
+    "message": {
+      "result": {
+        "fieldRound": 2,
+        "hostEdition": 3,
+        "originEdition": 852,
+        "role": 3,
+        "makerKind": 0,
+        "maker": "0x0000000000000000000000000000000000000000",
+        "roundId": "0x81aa7a7205324fa7a133683e96a70f21",
+        "briefHash": "0xa561e835b1156bb32a07863a5fc891ae0cb579287868524bd95000757d466ccf",
+        "receiptHash": "0x250156806b5518f5c08c4d2cb5beadbe7ce488fb418a113c6c641cc5959a852a",
+        "recipeHash": "0xf9dbe39632c5b8928f05d372e2aa1ff423f8d73d56406ba00838faa9ae75519a",
+        "sponsorHash": "0xbee7fae0b4493ce8be46864982846621e018f3651b9b60519daf79d58979e422",
+        "epoch": "1",
+        "nonce": "0",
+        "previous": "0xcc1dcc039d54374b820a1a40b659d69a94b4e8f06581aacb0f0739c411342474"
+      },
+      "ruleHash": "0x572692601fecf096dc59a43fcc9abd818751fb021d60b053b4bf8c239956cc2c"
+    },
+    "digest": "0x08caf5f2c2c54ebcc3802e468e90953edeb6a84158bf196ba22bf148e5230216",
+    "threshold": 2,
+    "approvals": [
+      {
+        "signer": "0x22d491Bde2303f2f43325b2108D26f1eAbA1e32b",
+        "signature": "0xefc20b3ac74e96be887f7fc535572df02c8467e19f470be748cd3b84388dac163752af49a9e5d23f8f0de1ef96b7aff72da3a79a32bfae65b22d31c94318dce01b"
+      },
+      {
+        "signer": "0xE11BA2b4D45Eaed5996Cd0823791E0C93114882d",
+        "signature": "0x117b88d29f31178b89f220ec1e979215ff6d48342341686c4f4b9dfa3c0a25f46cc8536f68766e162a591a0a206d5692b1934efee91ea354dc779f7665c24adc1c"
+      }
+    ],
+    "council": "0xe78A0F7E598Cc8b0Bb87894B0F60dD2a88d6a8Ab",
+    "press": "0x5b1869D9A4C187F2EAa108f3062412ecf0526b24",
+    "pair": "0xCfEB869F69431e42cdB54A4F4f105C19C080A601",
+    "tokenId": 1,
+    "version": 1,
+    "submittedBy": "0x90F8bf6A479f320ead074411a4B0e7944Ea8c9C1",
+    "transactionHash": "0x86f98d5b2ec788842000d902087dcb4e9ebc5e3ce888df43f9b484e01769a5f6",
+    "blockNumber": 16,
+    "blockHash": "0x34806efac697c5e9d41879fdfd6ed1ea2acc72c085c5ba2fb70b2b6a7bf622ba",
+    "gasUsed": "475530",
+    "previous": "0xcc1dcc039d54374b820a1a40b659d69a94b4e8f06581aacb0f0739c411342474",
+    "commitment": "0xf7bd90d20efb291c7b62152330214ef144639a3ff1800a2e24b64688715445f9",
+    "page": "0xa255f99FC6de5cBe98dAd2673c11809C707F31f8",
+    "pageBytes": 361,
+    "pageCodeHash": "0x7cdb0927aa057f6ece2c1e4f204b8ecdbd1ba399ef97a64598126c5a73510086",
+    "recipe": "0x020208020d03702c4141021a02702c4141022a00458945450107037d3f1e1e010902567210100314000811ba0f42524944474520524553544f524544030e0208d2c8174556454e205448452044454e5420434f53545320474153030d026a72610c2250415920414741494e2e22",
+    "recipeHash": "0xf9dbe39632c5b8928f05d372e2aa1ff423f8d73d56406ba00838faa9ae75519a",
+    "brief": "Repair an object so its last owner would recognize it.",
+    "rule": "Every print must show a visible seam.",
+    "svgSha256": "0xf7e0df99fd0605b57ea593a1b63e3c5ee561a28150259c60d892f9264cd03dab",
+    "fieldAuditTarget": "0x90ff3743222a037d04d4bed1c31d990d014d1e2029d109587f550a2bcab5d8f1"
+  }
+}

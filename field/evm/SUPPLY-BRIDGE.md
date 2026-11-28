@@ -18,12 +18,21 @@ Use a trusted local deployment of the repository’s `evm/SupplyStudy.sol`. Keep
   "contract": "<local SupplyStudy address>",
   "codeHash": "<0x-prefixed Keccak-256 runtime hash>",
   "rpcUrl": "http://127.0.0.1:8545",
+  "deploymentBlock": 1,
   "confirmations": 2,
   "fieldDatabase": "/absolute/path/to/field-data/field.sqlite"
 }
 ```
 
-Run the existing local auction through settlement. The winning brief indices in contract order are the first three entries of `web/commission-briefs.mjs`. Once the settlement reaches the configured depth, the operator can queue the transaction using the EVM package’s installed dependencies. The importer uses read-only RPC calls. The two-confirmation minimum is a local rehearsal rule. The RPC and the field SQLite file are the operator’s trust boundary.
+Set `deploymentBlock` to the contract creation block. To deliver settlements automatically, run the watcher alongside the field with the same SQLite path. The RPC must support the finalized block tag. The watcher verifies each log against its receipt and historical slot state, then commits the queue entries and cursor together. It resumes from that cursor after restart. Use one settlement per transaction. The pinned witness verifier rejects ambiguous batch receipts. A verification failure stops the watcher before it advances the cursor and leaves the affected range available for inspection. Append `--once` to catch up through the current finalized block and exit.
+
+```sh
+node evm/watch-supply.mjs DEPLOYMENT.json
+```
+
+The published [sponsored replay](/press?study=supply) uses a local chain. Its [regeneration instructions](SPONSORED-REPLAY.md) also cover the two-witness Strata checkpoint.
+
+For a manual import, run the existing local auction through settlement. The winning brief indices in contract order are the first three entries of `web/commission-briefs.mjs`. Once the settlement reaches the configured depth, the operator can queue the transaction using the EVM package’s installed dependencies. The importer uses read-only RPC calls. The two-confirmation minimum is a local rehearsal rule. The RPC and the field SQLite file are the operator’s trust boundary.
 
 ```sh
 node evm/import-supply.mjs queue DEPLOYMENT.json SETTLEMENT_TX
