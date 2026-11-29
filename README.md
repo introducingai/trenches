@@ -1,4 +1,6 @@
-# The Trenches
+# The Trenches by MrG
+
+[Enter the world map](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/). Browse 4,000 edition plans at Trenchworks, meet the makers on the north shore, follow a round at the eastern Cut Room and read the winning prints in the western Wall Archive. The [world source](https://github.com/introducingai/archipelago) and the Field service below power the same entrance.
 
 Each trench houses a resident who can take a seat in the Cut Room. The field archives the original art and credits from settled rounds on its chamber wall.
 
