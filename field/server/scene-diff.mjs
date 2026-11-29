@@ -86,6 +86,11 @@ function pairLayers(left, right) {
   return {pairs,used};
 }
 
+function styleKey(style) {
+  if (!style) return '';
+  return JSON.stringify([style.id,style.version,style.seed,Object.entries(style.params ?? {}).sort(([a],[b])=>a.localeCompare(b))]);
+}
+
 function changedKinds(a,b) {
   const n=a.node, m=b.node, kinds=[];
   if (a.layer === 'stroke') {
@@ -104,7 +109,7 @@ function changedKinds(a,b) {
       Math.sign(n.scaleY ?? 1) !== Math.sign(m.scaleY ?? 1)) kinds.push('flipped');
   if ((n.rotation ?? 0) !== (m.rotation ?? 0)) kinds.push('rotated');
   if ((n.opacity ?? 1) !== (m.opacity ?? 1) || n.fontFamily !== m.fontFamily ||
-      Boolean(n.strokeEnabled) !== Boolean(m.strokeEnabled)) kinds.push('restyled');
+      Boolean(n.strokeEnabled) !== Boolean(m.strokeEnabled) || styleKey(n.style) !== styleKey(m.style)) kinds.push('restyled');
   if (a.key !== b.key) kinds.push(a.layer === 'lettering' ? 'rewritten' : 'replaced');
   return kinds;
 }
@@ -141,6 +146,10 @@ export function sceneDiff(opening,revision) {
   right.forEach((b,j) => {
     if (!used.has(j)) changes.push({layer:b.layer,kinds:['added'],before:null,after:b.box});
   });
+  if (styleKey(opening.style) !== styleKey(revision.style)) {
+    const box={x:0,y:0,w:1,h:1};
+    changes.push({layer:'paper',kinds:['restyled'],before:box,after:box});
+  }
   if (opening.background !== revision.background) {
     const box={x:0,y:0,w:1,h:1};
     changes.push({layer:'paper',kinds:['re-inked'],before:box,after:box});

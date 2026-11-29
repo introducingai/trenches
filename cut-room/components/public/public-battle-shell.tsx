@@ -34,6 +34,7 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
   const editorRef = useRef<CanvasEditorHandle>(null);
   const { applyBundle, bundle, user, loading, error, phase, now, refresh } = useBattle(battleId);
   const nodes = useEditorStore((state) => state.nodes);
+  const sheetStyle = useEditorStore((state) => state.style);
   const canvasBackground = useEditorStore((state) => state.background);
   const placedAssetIds = useEditorStore((state) => state.placedAssetIds);
   const reset = useEditorStore((state) => state.reset);
@@ -69,18 +70,21 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
     if (!bundle || !user || !["creating", "mutation_revealed"].includes(bundle.battle.status)) return;
     if (bundle.submissions.some((submission) => submission.userId === user.id)) return;
     if (!nodes.length && !strokeCount && canvasBackground === "#ffffff") return;
+    const room = bundle.battle.id;
     let cancelled = false;
 
     async function saveLatestDraft() {
       if (cancelled || draftSaving.current) return;
-      const scene = editorRef.current?.serializeScene();
-      const image = editorRef.current?.exportSubmissionImage() ?? editorRef.current?.exportPng();
-      if (!scene || !image) return;
+      const table = editorRef.current;
+      const scene = table?.serializeScene();
+      if (!table || !scene) return;
       const serialized = JSON.stringify(scene);
       if (serialized === lastDraftScene.current) return;
       draftSaving.current = true;
       try {
-        await saveBattleDraft(bundle.battle.id, scene, image);
+        const image = await table.exportSubmissionImage(scene);
+        if (!image || editorRef.current?.serializeScene() !== scene) return;
+        await saveBattleDraft(room, scene, image);
         lastDraftScene.current = serialized;
       } catch {
         // The round may close while a final background save is in flight.
@@ -96,7 +100,7 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
       window.clearTimeout(firstSave);
       window.clearInterval(interval);
     };
-  }, [bundle, canvasBackground, deepFryLevel, nodes, strokeCount, user]);
+  }, [bundle, canvasBackground, deepFryLevel, nodes, sheetStyle, strokeCount, user]);
 
   useEffect(() => {
     if (!bundle || !user || autoSubmitAttempted.current) return;
@@ -109,9 +113,10 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
     setSubmissionPending(true);
     void (async () => {
       const scene = editorRef.current?.serializeScene();
-      const image = editorRef.current?.exportSubmissionImage() ?? editorRef.current?.exportPng();
-      if (!scene || !image) return;
+      if (!scene) return;
       try {
+        const image = await editorRef.current?.exportSubmissionImage(scene);
+        if (!image) throw new Error("Canvas export is not ready.");
         await saveBattleDraft(bundle.battle.id, scene, image).catch(() => undefined);
         const next = await submitCanvas(bundle.battle, user, scene, image, placedAssetIds);
         if (next) applyBundle(next);
@@ -186,11 +191,6 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
       setActionError("Add an image, caption, brush stroke, fill, or background first.");
       return;
     }
-    const image = editorRef.current?.exportSubmissionImage() ?? editorRef.current?.exportPng();
-    if (!image) {
-      setActionError("Canvas export is not ready.");
-      return;
-    }
     setBusy(true);
     setSubmissionPending(true);
     setConfirmSubmit(false);
@@ -198,6 +198,8 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
     try {
       const scene = editorRef.current?.serializeScene();
       if (!scene) throw new Error("Canvas scene is not ready.");
+      const image = await editorRef.current?.exportSubmissionImage(scene);
+      if (!image) throw new Error("Canvas export is not ready.");
       const next = await submitCanvas(activeBundle.battle, user, scene, image, placedAssetIds);
       if (next) applyBundle(next);
       else await refresh();

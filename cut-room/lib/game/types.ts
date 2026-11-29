@@ -250,6 +250,14 @@ export type BattlePlayer = {
 
 export type TextFontFamily = "Impact" | "Arial" | "Courier New";
 
+export type PrintStyleId = "spot-ink" | "line-pull" | "stencil-spray" | "stitch" | "slogan-block" | "deep-fry";
+export type PrintStyle = {
+  id: PrintStyleId;
+  version: 1;
+  seed: number;
+  params: Record<string, number | string>;
+};
+
 export type CanvasNode =
   | {
       id: string;
@@ -267,6 +275,7 @@ export type CanvasNode =
       scaleY?: number;
       inverted?: boolean;
       grayscale?: boolean;
+      style?: PrintStyle;
     }
   | {
       id: string;
@@ -285,6 +294,7 @@ export type CanvasNode =
       scaleY?: number;
       inverted?: boolean;
       grayscale?: boolean;
+      style?: PrintStyle;
     };
 
 export type CanvasScene = {
@@ -295,6 +305,7 @@ export type CanvasScene = {
   nodes: CanvasNode[];
   strokes?: CanvasStroke[];
   deepFryLevel?: 0 | 1 | 2 | 3;
+  style?: PrintStyle;
 };
 
 export type SeriesScore = {

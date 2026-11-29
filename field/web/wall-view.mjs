@@ -163,10 +163,18 @@ export function createWallView({api,onMount}) {
         const details = document.createElement('details');
         const summary = document.createElement('summary');
         const digest = document.createElement('code');
-        summary.textContent = 'Verify the original PNG';
+        summary.textContent = entry.recipeSha256 ? 'Witnessed print · verify the file' : 'Verify the exhibited file';
         digest.textContent = 'SHA-256 ' + entry.imageSha256;
         details.className = 'wall-digest';
         details.append(summary,digest);
+        if (entry.recipeUrl && entry.recipeSha256) {
+          const recipe = document.createElement('a');
+          recipe.href = entry.recipeUrl;
+          recipe.textContent = 'View the layout recipe';
+          const recipeHash = document.createElement('code');
+          recipeHash.textContent = 'Recipe SHA-256 ' + entry.recipeSha256;
+          details.append(recipe,recipeHash);
+        }
         fig.append(details);
       }
       return fig;

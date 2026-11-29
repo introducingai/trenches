@@ -1,7 +1,7 @@
 "use client";
 
 import { create } from "zustand";
-import type { CanvasNode, CanvasScene, Kit, KitAsset, TextFontFamily } from "@/lib/game/types";
+import type { CanvasNode, CanvasScene, PrintStyle, Kit, KitAsset, TextFontFamily } from "@/lib/game/types";
 import { DEFAULT_TEXT_FONT } from "@/lib/game/text-fonts";
 
 export const CANVAS_WIDTH = 1080;
@@ -13,6 +13,8 @@ type AddTextOptions = { fontFamily?: TextFontFamily };
 type RandomOptions = { random?: () => number };
 
 type EditorState = {
+  style?: PrintStyle;
+  setSheetStyle: (style?: PrintStyle) => void;
   background: string;
   nodes: CanvasNode[];
   selectedId: string | null;
@@ -270,6 +272,7 @@ export const useEditorStore = create<EditorState>((set, get) => ({
         node.id === id && node.type === "text" ? { ...node, strokeEnabled: !node.strokeEnabled } : node,
       ),
     })),
+  setSheetStyle: (style) => set({ style }),
   select: (id) => set({ selectedId: id }),
   update: (id, changes) =>
     set((state) => ({
@@ -412,8 +415,9 @@ export const useEditorStore = create<EditorState>((set, get) => ({
       const nodes = [...backdrops, ...randomForeground(kit, random)];
       return { nodes, selectedId: nodes[nodes.length - 1]?.id ?? null, placedAssetIds: trackPlaced(state.placedAssetIds, nodes) };
     }),
-  reset: () => set({ background: "#ffffff", nodes: [], selectedId: null, placedAssetIds: [] }),
+  reset: () => set({ style: undefined, background: "#ffffff", nodes: [], selectedId: null, placedAssetIds: [] }),
   hydrate: (scene) => set({
+    style: scene.style,
     background: scene.background || "#ffffff",
     nodes: scene.nodes,
     selectedId: null,
@@ -424,6 +428,7 @@ export const useEditorStore = create<EditorState>((set, get) => ({
     width: CANVAS_WIDTH,
     height: CANVAS_HEIGHT,
     background: get().background,
+    ...(get().style && { style: get().style }),
     nodes: get().nodes,
   }),
 }));

@@ -1,0 +1,81 @@
+{
+  "schema": 1,
+  "input": "proof.mjs#calibrationCard",
+  "inputRgbaSha256": "97f79bcf35e4dfe140bed4ff54a6102bfd697c1539d14f03f9878e4e884ec66a",
+  "seed": 31337,
+  "text": "A EDIÇÃO MUDA",
+  "vectors": [
+    {
+      "id": "spot-ink",
+      "scope": "layer",
+      "rgbaSha256": "5d63c716e80dadc5168920ed9ba95e4cd11758cf9f599c33aee5dd422d9edec3",
+      "pngSha256": "566c5496d13d80d6ab8479f958742f1bf692643b2267667f3053db616e1a0c81"
+    },
+    {
+      "id": "spot-ink",
+      "scope": "sheet",
+      "rgbaSha256": "5d63c716e80dadc5168920ed9ba95e4cd11758cf9f599c33aee5dd422d9edec3",
+      "pngSha256": "566c5496d13d80d6ab8479f958742f1bf692643b2267667f3053db616e1a0c81"
+    },
+    {
+      "id": "line-pull",
+      "scope": "layer",
+      "rgbaSha256": "b86b09e4e7b2efc73a8aee4ef5c8b702add1a3b4cbac69a986948ea231152975",
+      "pngSha256": "372efbe6662c3e40bb94f3e8f88ed157f53f89a73ae011a10298f64511c606aa"
+    },
+    {
+      "id": "line-pull",
+      "scope": "sheet",
+      "rgbaSha256": "b86b09e4e7b2efc73a8aee4ef5c8b702add1a3b4cbac69a986948ea231152975",
+      "pngSha256": "372efbe6662c3e40bb94f3e8f88ed157f53f89a73ae011a10298f64511c606aa"
+    },
+    {
+      "id": "stencil-spray",
+      "scope": "layer",
+      "rgbaSha256": "c05f815ce4417d85d5f5387dffcf0992363f2e131f443eeeceac115e97356e9e",
+      "pngSha256": "ef45c1fd9ceeb5e6d554b56f1f2684d562269d13946b9f76d0c003f2cbee568a"
+    },
+    {
+      "id": "stencil-spray",
+      "scope": "sheet",
+      "rgbaSha256": "c05f815ce4417d85d5f5387dffcf0992363f2e131f443eeeceac115e97356e9e",
+      "pngSha256": "ef45c1fd9ceeb5e6d554b56f1f2684d562269d13946b9f76d0c003f2cbee568a"
+    },
+    {
+      "id": "stitch",
+      "scope": "layer",
+      "rgbaSha256": "0166ac14122182cb834ec25883ddb1e48a055b0f041e0b0d0fc94525f0fedbbb",
+      "pngSha256": "08aaaec718a631317531e9e352f5a3ec66a9dd2dd05892ad39413fb1b8b16bf0"
+    },
+    {
+      "id": "stitch",
+      "scope": "sheet",
+      "rgbaSha256": "0166ac14122182cb834ec25883ddb1e48a055b0f041e0b0d0fc94525f0fedbbb",
+      "pngSha256": "08aaaec718a631317531e9e352f5a3ec66a9dd2dd05892ad39413fb1b8b16bf0"
+    },
+    {
+      "id": "slogan-block",
+      "scope": "layer",
+      "rgbaSha256": "58d712270f70f18da5500a82e9355037d1af4c942fde605b3dc5995ce0c71354",
+      "pngSha256": "364aeabb432e8160c4cef09097531f68034514c56f5a252fd994607e5f4deba0"
+    },
+    {
+      "id": "slogan-block",
+      "scope": "sheet",
+      "rgbaSha256": "589014f4e873f0e47f8eae2a55a331e6d25ce048a510517be8de658271ae1de8",
+      "pngSha256": "2f448c412cd32410f5272773cb918f607029edafa1dca89fe8f0dee2ac16724f"
+    },
+    {
+      "id": "deep-fry",
+      "scope": "layer",
+      "rgbaSha256": "024b0035ba88bb157d3d4bb1ed9e2022d3983372a2b25f76fb13548b9e4beff7",
+      "pngSha256": "dc2570463ff373c63aa1191eb4959fc0ae02267ee8364db9f8ff23cf6a1a4377"
+    },
+    {
+      "id": "deep-fry",
+      "scope": "sheet",
+      "rgbaSha256": "024b0035ba88bb157d3d4bb1ed9e2022d3983372a2b25f76fb13548b9e4beff7",
+      "pngSha256": "dc2570463ff373c63aa1191eb4959fc0ae02267ee8364db9f8ff23cf6a1a4377"
+    }
+  ]
+}

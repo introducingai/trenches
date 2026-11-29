@@ -26,7 +26,6 @@ export function SurgeryClient({ code }: { code: string }) {
   const nodes = useEditorStore((state) => state.nodes);
   const placedAssetIds = useEditorStore((state) => state.placedAssetIds);
   const reset = useEditorStore((state) => state.reset);
-  const serialize = useEditorStore((state) => state.serialize);
   const [busy, setBusy] = useState(false);
   const [actionError, setActionError] = useState<string | null>(null);
   const [showMutationStrike, setShowMutationStrike] = useState(false);
@@ -82,15 +81,14 @@ export function SurgeryClient({ code }: { code: string }) {
       setActionError("Place at least one asset or caption before submission.");
       return;
     }
-    const png = editorRef.current?.exportPng();
-    if (!png) {
-      setActionError("Canvas export is not ready yet.");
-      return;
-    }
     setBusy(true);
     setActionError(null);
     try {
-      await submitCanvas(activeBattle, user, serialize(), png, placedAssetIds);
+      const scene = editorRef.current?.serializeScene();
+      if (!scene) throw new Error("Canvas scene is not ready.");
+      const png = await editorRef.current?.exportPng(scene);
+      if (!png) throw new Error("Canvas export is not ready.");
+      await submitCanvas(activeBattle, user, scene, png, placedAssetIds);
     } catch (cause) {
       setActionError(cause instanceof Error ? cause.message : "Submission failed.");
       setBusy(false);

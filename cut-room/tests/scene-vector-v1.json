@@ -1,0 +1,11 @@
+{
+  "version": 1, "width": 320, "height": 240, "background": "#c1d2cd",
+  "nodes": [
+    {"type":"asset","id":"back","name":"Beach","category":"backgrounds","assetUrl":"/assets/backgrounds/beach.webp","x":160,"y":120,"width":320,"height":240,"rotation":0},
+    {"type":"asset","id":"ape","name":"Sailor","category":"memes","assetUrl":"/assets/memes/meme-ape-sailor.png","x":81,"y":111,"width":128,"height":154,"rotation":13.5,"scaleX":-1,"scaleY":0.92,"opacity":0.87,"style":{"id":"stencil-spray","version":1,"seed":7124,"params":{}}},
+    {"type":"asset","id":"printer","name":"Printer","category":"props","assetUrl":"/assets/dead-internet-office/office/printer.svg","x":238,"y":115,"width":96,"height":124,"rotation":-17.3,"inverted":true,"grayscale":true,"style":{"id":"spot-ink","version":1,"seed":236575,"params":{}}},
+    {"type":"text","id":"letters","text":"RÉSUMÉ OF THE PRINT","fontFamily":"Impact","fontSize":23,"fill":"#ffedd0","strokeEnabled":true,"x":140,"y":205,"rotation":3,"scaleX":0.81,"scaleY":0.94}
+  ],
+  "strokes":[{"id":"brush","size":7,"color":"#d14732","points":[10,111,63,80,157,163,270,74,315,110]}],
+  "style":{"id":"line-pull","version":1,"seed":427409,"params":{}}
+}

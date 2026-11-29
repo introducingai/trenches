@@ -1,3 +1,4 @@
+import { normalizeStyle } from "../../public/print-styles/recipe.mjs";
 import { validResident } from "@/lib/game/resident";
 import { CHAIN_GOBLIN_KIT, LOCAL_DEMO_KITS } from "@/lib/game/demo";
 import { calculateRanking, hasScoredResult, medalPoints, resultPayload as buildResultPayload } from "@/lib/game/ranking";
@@ -289,6 +290,12 @@ function finite(value: unknown, minimum: number, maximum: number) {
 export function validateSharedScene(scene: CanvasScene, kit: Kit) {
   if (scene.version !== 1 || scene.width !== 1080 || scene.height !== 1080) return "Canvas dimensions are invalid.";
   if (!Array.isArray(scene.nodes) || scene.nodes.length > 80) return "Canvas has too many layers.";
+  try {
+    if (scene.style !== undefined) normalizeStyle(scene.style);
+    for (const node of scene.nodes) if (node?.style !== undefined) normalizeStyle(node.style);
+  } catch {
+    return "Print style is invalid.";
+  }
   const assets = new Map(kit.assets.map((asset) => [asset.id, asset]));
   for (const node of scene.nodes) {
     if (!node || typeof node.id !== "string" || !finite(node.x, -2160, 3240) || !finite(node.y, -2160, 3240)) {

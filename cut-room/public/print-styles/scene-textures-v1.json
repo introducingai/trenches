@@ -1,0 +1,620 @@
+{
+  "/assets/backgrounds/beach.webp": {
+    "sourceSha256": "363283ab796b205063e07c3e12efa7e0376265505f458319264520d1d03eeaed",
+    "pixelsSha256": "a307e3cbbe53c47b5ab49fdc434c36da44912d020e53898afd97a81ea5fd4b6c"
+  },
+  "/assets/backgrounds/casino.webp": {
+    "sourceSha256": "58b4de11051428d765e73c50194253ff2d6169a3a6f1a8b0b1453257f9e3a2cc",
+    "pixelsSha256": "a712f54102eb477ebcd6e4d006247576f210f815c103c2b9d584522656c292d0"
+  },
+  "/assets/backgrounds/four-panel-grid.png": {
+    "sourceSha256": "6b95dec240014ccecf3a22968b5d3a412069125f7c175e21f7a319ba1af6d9f0",
+    "pixelsSha256": "9b339600d6b22eb7367f9527b0f8b49d7e609f24b76e28b804b83d38963b0f59"
+  },
+  "/assets/backgrounds/heaven.webp": {
+    "sourceSha256": "1c8dfa1824232b080bae975364799405e251142972a16de9ce2a3ab728f1532a",
+    "pixelsSha256": "495d933f27887b25f8cc2e28f5d2cb3db12bf74ac4206e39a2af264d1cd90c96"
+  },
+  "/assets/backgrounds/hell.webp": {
+    "sourceSha256": "29c57edff63503c227f2b8e28b9d2597bbfff5a93acf50a5598c53de2f247c62",
+    "pixelsSha256": "7b6bed9bab852f26d101d4ae37a69afcc3fcb2a756d63d71bae6059c822681d1"
+  },
+  "/assets/backgrounds/horizontal-split-grid.png": {
+    "sourceSha256": "649f0bf78a73be3a062f8f848992767278891c5adc65fb66f23092d3cbe5ad78",
+    "pixelsSha256": "e30c437d4f4bc259cf0d0e21cc096f4c120d654cf45e6944d24438431b159ef9"
+  },
+  "/assets/backgrounds/ig-feed.webp": {
+    "sourceSha256": "1fee363cee2a3951e87a1c0aa3564bb6acd0dbafd77647bbc7344f94d85dba30",
+    "pixelsSha256": "819090ba8674856879f7b50af9828aac09cc4920a889c99ac06df6080fa40e49"
+  },
+  "/assets/backgrounds/jungle.webp": {
+    "sourceSha256": "2422ca4f49c4d6880a24aa32c0f9be7a613bb54bb9dee21547444412011a34e3",
+    "pixelsSha256": "ebdf15c0bf3016ccc72bf703a87874064f5e362109d432d8b418d2eb79925bcd"
+  },
+  "/assets/backgrounds/x-feed.webp": {
+    "sourceSha256": "a0255934990ccefca1e1aff9fbb3f31ae56cf53a23cba75b06771f4bd6204a4e",
+    "pixelsSha256": "ad235c3a47ce271dd5387f718a3ce3b9ec0c920d6bc716c11c3cf2b33e6551ef"
+  },
+  "/assets/chain-goblin-starter-pack/caption_grafts/approved_by_zero_humans.svg": {
+    "sourceSha256": "ce8d998b0eedc2fb3f36d57d6f1133514487461da6d4bf2140915f4861fe4051",
+    "pixelsSha256": "de7a544bcd4d98633cd04fed6df73b1e3c479105e3af8f9c19d2faeccd5886cc",
+    "svgOffset": 0,
+    "svgLength": 12105
+  },
+  "/assets/chain-goblin-starter-pack/caption_grafts/bag_surgery_failed.svg": {
+    "sourceSha256": "ca49ae28883dba7bb200acf24c5feb48450276456640bc10cfb3b9b48f8ac20b",
+    "pixelsSha256": "96065e32e51a5624ee98dc19755118da0d62654976f261827bf90b302e107119",
+    "svgOffset": 12105,
+    "svgLength": 6946
+  },
+  "/assets/chain-goblin-starter-pack/caption_grafts/chart_is_breathing.svg": {
+    "sourceSha256": "f672cfa54c877d8ceb308820d32e114a4d4119e2ddc9b1bf3e58739527227060",
+    "pixelsSha256": "f16dddd8842c26012f8f631b03714657ec580fd9c7c63ca5769505b92084c784",
+    "svgOffset": 19051,
+    "svgLength": 6713
+  },
+  "/assets/chain-goblin-starter-pack/caption_grafts/contact_dao_admin.svg": {
+    "sourceSha256": "580b439d0b5f8e11f1039248d542985420bbd160b7b8ca2175ac9881d9a8355d",
+    "pixelsSha256": "832172ec462fb0cd2ebb38358c2d314dc97a56681571e1a931cc0c98a3a47d43",
+    "svgOffset": 25764,
+    "svgLength": 7476
+  },
+  "/assets/chain-goblin-starter-pack/caption_grafts/culture_404.svg": {
+    "sourceSha256": "ccd7d2a3af2008d5482ced07f40bbfbd97b98d8d5ff583c431380a2852a6483f",
+    "pixelsSha256": "0a53d1521645125015f199fc9590e04dc9d8506753c4cab3833e07e79b26f48e",
+    "svgOffset": 33240,
+    "svgLength": 9159
+  },
+  "/assets/chain-goblin-starter-pack/caption_grafts/do_not_resuscitate.svg": {
+    "sourceSha256": "c0a14c331d3fe07a875b5c3ce4d87f25afc3af64e53f9bd074ec0e259ae3c59c",
+    "pixelsSha256": "65d9385b985330cabd9e91ad017e7bbd10d0fdc281bc7c95da750b453d357a48",
+    "svgOffset": 42399,
+    "svgLength": 7544
+  },
+  "/assets/chain-goblin-starter-pack/caption_grafts/insufficient_aura.svg": {
+    "sourceSha256": "b9aee309874752115f39759e7e76112caf6327f3d16829f7297b52565a3e9929",
+    "pixelsSha256": "060be44378eaaf2a060f061965575fc45d772bb4fffa1f86512bc0c7acad046e",
+    "svgOffset": 49943,
+    "svgLength": 6223
+  },
+  "/assets/chain-goblin-starter-pack/caption_grafts/liquidity_not_found.svg": {
+    "sourceSha256": "70f3873569b439ed4f41cca6986a470c8922064deceb7624b779486e90530487",
+    "pixelsSha256": "d8165f41aea9d83eb662fe02a5a964a2f869ceecf2cd3fad85b21ce7d2033d38",
+    "svgOffset": 56166,
+    "svgLength": 7118
+  },
+  "/assets/chain-goblin-starter-pack/caption_grafts/meme_stopped_responding.svg": {
+    "sourceSha256": "06054cc6ad46beb4d0675705acd2efba815f8f89d6caa51e59232afe4677aaf7",
+    "pixelsSha256": "17aa10a152dd168504339d1aeea20b94c07ea88bfc9cbee45006eb86c00d93ed",
+    "svgOffset": 63284,
+    "svgLength": 8048
+  },
+  "/assets/chain-goblin-starter-pack/caption_grafts/top_signal_detected.svg": {
+    "sourceSha256": "5119a1871ae58a70c4b1633bbd2e8a14ed6e7b1749792453e0a760a7bab88cd6",
+    "pixelsSha256": "b7457041dae19b7cbb92c7598e5e1a68958bafd76083d8b586af848658d4e1f0",
+    "svgOffset": 71332,
+    "svgLength": 6998
+  },
+  "/assets/chain-goblin-starter-pack/chain_organs/bnb_diamond_parody.svg": {
+    "sourceSha256": "ede48a3f0fd459a10d364b3da5f6f53e138a9e64d1eac122070d3dd82ab06365",
+    "pixelsSha256": "d30c6711aaa79f67bf2b2652a92831a75db1fa1ad09e356c614a3b3006e4d147",
+    "svgOffset": 78330,
+    "svgLength": 4075
+  },
+  "/assets/chain-goblin-starter-pack/chain_organs/bridge_portal.svg": {
+    "sourceSha256": "10e3c055b44fc50f45d3a193275d5eb3817382179b786e85e09f8a79e6df9231",
+    "pixelsSha256": "c506dfdb3c6be2266e7e67451d8fb288700d2aa96f51a35cb37f68a58e3fa13e",
+    "svgOffset": 82405,
+    "svgLength": 16829
+  },
+  "/assets/chain-goblin-starter-pack/chain_organs/btc_coin_parody.svg": {
+    "sourceSha256": "a8fd8dd720adc06b0adae6b9ff0f194c814d6f284a543f07d26ed756ddb7ee62",
+    "pixelsSha256": "bfe030f268d626967bfb62a0cc51938a411b034dc5b5b5c10a1b9230ac4033f5",
+    "svgOffset": 99234,
+    "svgLength": 26884
+  },
+  "/assets/chain-goblin-starter-pack/chain_organs/doge_coin_parody.svg": {
+    "sourceSha256": "84b08af3913ec9dd266882de7ad50095de66d95754d32ae6a302c56bcabcc42b",
+    "pixelsSha256": "43c57bf22ac00db3b05faa075d2489182e16189380afdcb061286735b7a619ed",
+    "svgOffset": 126118,
+    "svgLength": 19480
+  },
+  "/assets/chain-goblin-starter-pack/chain_organs/eth_diamond_parody.svg": {
+    "sourceSha256": "1e716f503f01b54387f83df15c85fdad35e14512e075c55ab899cd9e59d7fa77",
+    "pixelsSha256": "d9f09bb14f87e92d055f9f159d6c2b6a5f7fa6ab5c66c3e5486daa40539f35db",
+    "svgOffset": 145598,
+    "svgLength": 18892
+  },
+  "/assets/chain-goblin-starter-pack/chain_organs/gas_pump.svg": {
+    "sourceSha256": "5dd8a0eb7d7ca855fd2d3b8bc0d8827ce45bfc70d7acc9174352902683d021a2",
+    "pixelsSha256": "e7282b0c6d46890cb936a33646e75a6a73f698b2a0f6106e7cc20447e6aece1e",
+    "svgOffset": 164490,
+    "svgLength": 5982
+  },
+  "/assets/chain-goblin-starter-pack/chain_organs/green_candle.svg": {
+    "sourceSha256": "4bbc0e3c137902704261dc734bd1b449c9a20a2b39919c607b7c47436bd223db",
+    "pixelsSha256": "511484b6ca5f66aed6cceffa6de01ba1f9021252ca077a569fd808db59375c81",
+    "svgOffset": 170472,
+    "svgLength": 4008
+  },
+  "/assets/chain-goblin-starter-pack/chain_organs/liquidation_stamp.svg": {
+    "sourceSha256": "02762591dda60176134fed80cb25b81babd3ea020d4e036c2d14b484e3f75b4e",
+    "pixelsSha256": "5e6c49acdce7d072cc969575aefddaaeb07982003abcb067ff520a4b02d9cdbb",
+    "svgOffset": 174480,
+    "svgLength": 32016
+  },
+  "/assets/chain-goblin-starter-pack/chain_organs/lp_vault.svg": {
+    "sourceSha256": "47fb633fb0fee683e1b4e821a85671c3e25f2550086d8f02bb2a42c7f0390ac0",
+    "pixelsSha256": "2b8dc22262fbf66d4f79a051f17bbd856f9d1174d0dd90370886f609a25c5ba5",
+    "svgOffset": 206496,
+    "svgLength": 10371
+  },
+  "/assets/chain-goblin-starter-pack/chain_organs/red_candle.svg": {
+    "sourceSha256": "69f0751494834891204cec5cd574294167d86683df3138501177daef679bccce",
+    "pixelsSha256": "a83d5694e54da56724bf657b13efc49e8e0fc678eb3603f1d5318f397d873ed1",
+    "svgOffset": 216867,
+    "svgLength": 4073
+  },
+  "/assets/chain-goblin-starter-pack/chain_organs/sol_stripes_parody.svg": {
+    "sourceSha256": "a225ef2fe812f9ab79b0b13f656b506d73e2bfe3607e68130aa4984433871e96",
+    "pixelsSha256": "f5375b165e6d775dea9ef6d7df5b97746efa619f7fcdde8a5459a78e8d24947e",
+    "svgOffset": 220940,
+    "svgLength": 7938
+  },
+  "/assets/chain-goblin-starter-pack/chain_organs/uni_unicorn_parody.svg": {
+    "sourceSha256": "34fdfd06a0f02914dfe6cbcfbdbc670a55c7dd1e9f67b2acf1756d334e20c8fc",
+    "pixelsSha256": "122d7857bac4de24f53572029c4ed7d5549772c50781597f53381b52175a31e7",
+    "svgOffset": 228878,
+    "svgLength": 22282
+  },
+  "/assets/chain-goblin-starter-pack/chain_organs/usdc_dollar_parody.svg": {
+    "sourceSha256": "4b1840f6c7e24a734e61b4225ed96f9a336625df89e3cc49584812feccb2f8d7",
+    "pixelsSha256": "2b4b79f25adb9cae282e2997b2ba876102eed3667e4dd42b826e97d7ed752225",
+    "svgOffset": 251160,
+    "svgLength": 22064
+  },
+  "/assets/chain-goblin-starter-pack/chain_organs/usdt_stable_parody.svg": {
+    "sourceSha256": "703121b153bd757d60366d5a038ad9fd107ecea302d98a94a3fd0bb5378469d0",
+    "pixelsSha256": "576f8767eb532b15cdb93cf19ffe8f53784f48b247dbfe28e2caf11a1c7794fd",
+    "svgOffset": 273224,
+    "svgLength": 17566
+  },
+  "/assets/chain-goblin-starter-pack/chain_organs/zec_shield_parody.svg": {
+    "sourceSha256": "fc7489ef6b4454d6b0836f6d470625c66fd397dbe3e0723ca2d933a42be1c8df",
+    "pixelsSha256": "6674015cc1dc0f573c563696d5f658099b437e79bca6d631bae20043afa593c6",
+    "svgOffset": 290790,
+    "svgLength": 11003
+  },
+  "/assets/chain-goblin-starter-pack/contaminants/censor_bar.svg": {
+    "sourceSha256": "998b5f5bced5c05e71ffe434ae383c418e0ce29e2f5c874f8e15ad9efbfb5058",
+    "pixelsSha256": "e1e1afe76ac58d908465bc0d6bef0ccc1944502f3a5ecb2aae522bbfc037ffca",
+    "svgOffset": 301793,
+    "svgLength": 11025
+  },
+  "/assets/chain-goblin-starter-pack/contaminants/cracked_screen.svg": {
+    "sourceSha256": "dc57ff163c410598a65b16aa01eae89872c0fd07421f2c8a0220fc6e6ad464f6",
+    "pixelsSha256": "7787536d3223957133cc2a46d6d042fcf163d3b822e5cb90d3c54661f8eea94b",
+    "svgOffset": 312818,
+    "svgLength": 22235
+  },
+  "/assets/chain-goblin-starter-pack/contaminants/pixel_smoke.svg": {
+    "sourceSha256": "07d6159a9fd4e5fd0f79a041aacb9b4fe09b8f0e198a8b848ad08b0c81edbe25",
+    "pixelsSha256": "03ae1a4746a3170def581d307644ac01c916999023174a597b0d7bbe53418802",
+    "svgOffset": 335053,
+    "svgLength": 5935
+  },
+  "/assets/chain-goblin-starter-pack/contaminants/radioactive_glow.svg": {
+    "sourceSha256": "34dc211e9f5099410c16974071d6eedb9e4c718d3e5f7200b9056682c5314ac8",
+    "pixelsSha256": "f22aa9107973f11e520d5df4ebaad0bad89664812b57b23ac4058833e4fc0e15",
+    "svgOffset": 340988,
+    "svgLength": 114151
+  },
+  "/assets/chain-goblin-starter-pack/contaminants/red_scanlines.svg": {
+    "sourceSha256": "85b3d8671c12fa36e46b799d9f0ad0e369668b58562eebb4f177727de7cdcd04",
+    "pixelsSha256": "8208f5a8e17e485fb3bb98f42c181f66f213748292f2f7f8c7beedf693ec806c",
+    "svgOffset": 455139,
+    "svgLength": 4526
+  },
+  "/assets/chain-goblin-starter-pack/crypto-marks/bitcoin.png": {
+    "sourceSha256": "935a8614ef6f568e97254aeeb82a6ed8865564921be54b79485de758d3fd4e4f",
+    "pixelsSha256": "391c0757759dc792d893307cd1552be9748c2625661574e41880835ad32c9a02"
+  },
+  "/assets/chain-goblin-starter-pack/crypto-marks/bnb.png": {
+    "sourceSha256": "a884b580614d9d3a3024437590505b122e9c7ea8ee2161a3e603a1c617ca6e5c",
+    "pixelsSha256": "fd4cfead24b8a942ce896f5fad82a9f2c37d321fda048577f3c7676d84b62f51"
+  },
+  "/assets/chain-goblin-starter-pack/crypto-marks/cardano.png": {
+    "sourceSha256": "aaecc924b5a3edec22b8c55d603ca46f9b956dde3159d084ca4cd54ab006c368",
+    "pixelsSha256": "a4fbfa89e131313eb388483ea4ea5316acfddaecc43776041f1639ece2122b63"
+  },
+  "/assets/chain-goblin-starter-pack/crypto-marks/ethereum.png": {
+    "sourceSha256": "12b4bfc91f1958cf855e1bc24ed05dbd3266ffa8032129efe3b07c7098a2d9fd",
+    "pixelsSha256": "1ffd59bcc21687284a2fe44a29f96efdd578a8ed8f06341470a08105dd69b6cf"
+  },
+  "/assets/chain-goblin-starter-pack/crypto-marks/litecoin.png": {
+    "sourceSha256": "3134fc4e158d9c0418ea98a646ae9249ae62e1caffdb6436369de9d652fb289e",
+    "pixelsSha256": "33d8c8ba2f1d3fcac543825e019e5a02cfe0845a64b4f64c76e11bf75968811d"
+  },
+  "/assets/chain-goblin-starter-pack/crypto-marks/solana.png": {
+    "sourceSha256": "4532699e9d4d8dabf08a676651ac30ee88a84ba338a8dac8416432fd4b3c18c2",
+    "pixelsSha256": "dd203d2112f6f46d46612f97fd1eacee3eb61fecea25d8e59c44df8847faee93"
+  },
+  "/assets/chain-goblin-starter-pack/crypto-marks/tether.png": {
+    "sourceSha256": "7053759914fb80fbeab8d77b8568ca5d49ba776bd2647f392404f42b6e0fb1e4",
+    "pixelsSha256": "eaa022fa9dd230aa271d0251defc8c5c0c20539459222417b9fbd25edc6e04b2"
+  },
+  "/assets/chain-goblin-starter-pack/crypto-marks/tron.png": {
+    "sourceSha256": "4a9455e82949910efa0aea75ad9db3d1a72420e3d1246178aafdf85c8b60d427",
+    "pixelsSha256": "308392db7c6f00e3adb303aa008b74be001f9242e13fb2a5e70acf5ed42909a2"
+  },
+  "/assets/chain-goblin-starter-pack/crypto-marks/usdc.png": {
+    "sourceSha256": "6fc005f4ba95c94fc03f1874a4d2a5bcacb91164838a478cae6b8c627d083338",
+    "pixelsSha256": "3a3dd7e703325fdd51d93cb2f962450bcc3dfd64c4986be1830cde324a080368"
+  },
+  "/assets/chain-goblin-starter-pack/crypto-marks/xrp.png": {
+    "sourceSha256": "738007b84a25eaecd0d3929567985e926b3d23c4ef34f36d453913b2f7bfb4c9",
+    "pixelsSha256": "3e3a686db7caa83f5fe8ad2b962d2ba000508c530f2f7cdec836fad575272f65"
+  },
+  "/assets/chain-goblin-starter-pack/face_organs/angry_chud_auditor.svg": {
+    "sourceSha256": "d9e4da6edb7767715d07944ec1812ab7a0ba176223107881a38eba86b3adc6ac",
+    "pixelsSha256": "3a81adcdb708ecce5f129bf8e2f991d1d7aa65fa6a530adb8e6561f4dd6c34aa",
+    "svgOffset": 459665,
+    "svgLength": 17884
+  },
+  "/assets/chain-goblin-starter-pack/face_organs/blank_wojak_patient.svg": {
+    "sourceSha256": "10de3a4a129035e7a2affe3c090621d27ab73b7d849d3be0176a008c4314f121",
+    "pixelsSha256": "dc739255fbd7d24339d907df42fcb452d35b6ab68e1650b717b580cf81c7d75f",
+    "svgOffset": 477549,
+    "svgLength": 12635
+  },
+  "/assets/chain-goblin-starter-pack/face_organs/crying_holder.svg": {
+    "sourceSha256": "ee1ff507bf93b7b562562419f4a5e978fde4b05d2f20f8b40c58924969664e90",
+    "pixelsSha256": "4a9348d5b4a4532a3ae0b07ad8aea6baec30dfa479a6da7e5a4f0909ea0db1c1",
+    "svgOffset": 490184,
+    "svgLength": 19269
+  },
+  "/assets/chain-goblin-starter-pack/face_organs/grinning_troll_surgeon.svg": {
+    "sourceSha256": "5a555570a1f019b8c44c7013561b661814897a33844bc828a8ec5dcd56cada22",
+    "pixelsSha256": "3759b23236ee19b889f0fc935307fe203a1a19158e30624d47f5462025d63d11",
+    "svgOffset": 509453,
+    "svgLength": 27695
+  },
+  "/assets/chain-goblin-starter-pack/face_organs/hyper_goblin.svg": {
+    "sourceSha256": "bbf333e95fda69ddbf3cec11d10dae1ffbf1c7da6f3e96bc3b7eb66bbbf11781",
+    "pixelsSha256": "9be810d402dc161bf47d818d83f8debe209f8c7fa421a50a7f1b4da8dff6aa46",
+    "svgOffset": 537148,
+    "svgLength": 26369
+  },
+  "/assets/chain-goblin-starter-pack/face_organs/sleepy_intern.svg": {
+    "sourceSha256": "fde4b47b963894d0246c16208ef8ed398acaec0d82a1c584e05d987770fdc18a",
+    "pixelsSha256": "da46e1bd2e0dd4abc19e37eda9891c8b42e9fc025ad96a648975a9445fc7e13a",
+    "svgOffset": 563517,
+    "svgLength": 12793
+  },
+  "/assets/chain-goblin-starter-pack/face_organs/smug_trader.svg": {
+    "sourceSha256": "f47b86f7625ae01fd54e69bf701e91637bc77e5d4dafc2ae09f8ed96ca26888d",
+    "pixelsSha256": "bdfed7341f3dcd3b0c7be3cd1b16f95c8e69d54737b2ce91d97445f76c178e5f",
+    "svgOffset": 576310,
+    "svgLength": 21236
+  },
+  "/assets/chain-goblin-starter-pack/face_organs/wooden_bat_mascot.svg": {
+    "sourceSha256": "3b692857e6b0004e8362017f349c25b24351a0f7c9390826bb266f8c73aeae91",
+    "pixelsSha256": "12fec6394e0c4ae4f4eb99a79fbbf5eda8feea3eed97f68b590c985921cf5dcc",
+    "svgOffset": 597546,
+    "svgLength": 20147
+  },
+  "/assets/chain-goblin-starter-pack/reactions/reaction-speech-long-tail.png": {
+    "sourceSha256": "a785508b400576401aa622a249852294286fd8bcae8de9d612f3d5c2208ec7bf",
+    "pixelsSha256": "200dcf323c656b1bebef2cd7efc98542c139a9d17d80c57083d94305b38e55d3"
+  },
+  "/assets/chain-goblin-starter-pack/reactions/reaction-speech-oval.png": {
+    "sourceSha256": "a5095edc0f4cae88fe445a3215ba6ea5608ad81a1f421240283b875d45939097",
+    "pixelsSha256": "c768d456197999d17612071e381bdfdbf7b4001b922b172af53b3d0f71419a19"
+  },
+  "/assets/chain-goblin-starter-pack/reactions/reaction-speech-rectangle.png": {
+    "sourceSha256": "b0719ea08213be49e1b856fcea94b5c475f505071bab04d44d8d963a69f9699d",
+    "pixelsSha256": "dad99780af4482db212278d0feb258ff52b60aa3a04894dbb39e133a9594f5a8"
+  },
+  "/assets/chain-goblin-starter-pack/reactions/reaction-thought-cloud.png": {
+    "sourceSha256": "52a6c033e702b13cf7994489ce5fc5886067674f8ad90276d2bd7c232650de18",
+    "pixelsSha256": "c31523d5dbf18c049c76462c480e8e84de64aeac11089b062fbe7aadb37035f9"
+  },
+  "/assets/dead-internet-office/backgrounds/corrupted-browser.svg": {
+    "sourceSha256": "8662902db98d9f98462c175ffd8186b8cf937e9969e72555f6b827d68c683e5c",
+    "pixelsSha256": "5152d918137f4a44ad53d3cd7b427e90925ddd6b5b44695ead1074d8eceafe1b",
+    "svgOffset": 617693,
+    "svgLength": 19923
+  },
+  "/assets/dead-internet-office/backgrounds/dark-grid.svg": {
+    "sourceSha256": "40124b60a23715713f0d3771b7fbe95c2a5fae93cea5705a4245c98bd2a1767b",
+    "pixelsSha256": "f63d0e3be929c483c15bfb69fa223feacb08295df9aba98e10348b9538fb248f",
+    "svgOffset": 637616,
+    "svgLength": 16664
+  },
+  "/assets/dead-internet-office/backgrounds/office-desktop.svg": {
+    "sourceSha256": "7312a20e669da259085ee8e71de1a2142fb9841b52c4a1058044f716e1a8945e",
+    "pixelsSha256": "17f9c7a17e71899eb26fc23629d13ebe95ead8e6cc137065398560e7c67833cb",
+    "svgOffset": 654280,
+    "svgLength": 10371
+  },
+  "/assets/dead-internet-office/coffee-spill.svg": {
+    "sourceSha256": "a5140c23f67225afba9fc1d0739dd642e6779f7431f6f662324747474c43994b",
+    "pixelsSha256": "fe853552aa5314b4864952af8372cdc9fe7116b3620b0aa57a303b292fc81f22",
+    "svgOffset": 664651,
+    "svgLength": 7493
+  },
+  "/assets/dead-internet-office/crt.svg": {
+    "sourceSha256": "f621207634bdefcea427068f92e44b6b54bc3d7c3b9e707464cc337fdc3f7b03",
+    "pixelsSha256": "2674b8d8c83bffdd5e0c17798a264ecb139a1e029a531115fea6a91b89b18255",
+    "svgOffset": 672144,
+    "svgLength": 2660
+  },
+  "/assets/dead-internet-office/crypto/broken-coin.svg": {
+    "sourceSha256": "3479a30bccb3332ed44c0594dc628fe70809a24b464e68860c76a566eef1da51",
+    "pixelsSha256": "5528a9306e7fab2674d4ce885c6b7f1119423063e014c0d0b442992a4caf8bb7",
+    "svgOffset": 674804,
+    "svgLength": 16413
+  },
+  "/assets/dead-internet-office/crypto/gas-pump.svg": {
+    "sourceSha256": "88a342005f092a02d77be40e17f99b498f5c0de05de73ee97e51bb681de6ad85",
+    "pixelsSha256": "b7c74715d8b0fe474bb56392059e6535dab3a756d943d7c9f782b19f338c80e4",
+    "svgOffset": 691217,
+    "svgLength": 8326
+  },
+  "/assets/dead-internet-office/crypto/liquidation-warning.svg": {
+    "sourceSha256": "ce06c1e4c1f7a89b8b7362b3002a24e2edb1505bbd918abcaf9129d50aa72064",
+    "pixelsSha256": "6e0652a7ce7fbd56f6e4301ed5c3b5b05d088d07045514c8a1554390b494fd4b",
+    "svgOffset": 699543,
+    "svgLength": 15481
+  },
+  "/assets/dead-internet-office/crypto/red-candle-chart.svg": {
+    "sourceSha256": "f666350bab2d9294cc6bd5ea72a4e5c770887921c4d5b1022b7a3c1f09f6f321",
+    "pixelsSha256": "2ec11ac35885fd03e1a3c51507b3562612f06e47ae1830ed3e2408319d281077",
+    "svgOffset": 715024,
+    "svgLength": 10296
+  },
+  "/assets/dead-internet-office/crypto/vault.svg": {
+    "sourceSha256": "f70c44847b55bfe8a0fda3ad53b75b63aeb3c335807372fa90139f6785068d77",
+    "pixelsSha256": "b89881162d7d989b6bc07d260bb06682a1a4d532548cfc7a099201a7ce243b15",
+    "svgOffset": 725320,
+    "svgLength": 13811
+  },
+  "/assets/dead-internet-office/effects/censor-bar.svg": {
+    "sourceSha256": "298efcb509cb91187ab1ab2d77e1735b6161aed8ae7df5913c916317a62ea0bf",
+    "pixelsSha256": "5c13220df3d66f95e64540253534df230aa927b49a8efd916fc517504edd067a",
+    "svgOffset": 739131,
+    "svgLength": 4289
+  },
+  "/assets/dead-internet-office/effects/cracked-glass.svg": {
+    "sourceSha256": "dcb714c0c9602cccc2b8098e1ed1070a163ddbc4d6d2cd0c952ec21220682343",
+    "pixelsSha256": "6ae04d386df5737284b95c919f856707e04fe33a59d5befcc704434504661f4c",
+    "svgOffset": 743420,
+    "svgLength": 26455
+  },
+  "/assets/dead-internet-office/effects/red-glow.svg": {
+    "sourceSha256": "bab74c7c80971c8a26ec38e7794ec18039da85e0335f53d39479279e7bb0fb95",
+    "pixelsSha256": "bd82abf495d977923cde6f4eac22cbe6f5842302643cc87a0db9ef6512735242",
+    "svgOffset": 769875,
+    "svgLength": 66207
+  },
+  "/assets/dead-internet-office/effects/scanlines.svg": {
+    "sourceSha256": "2410ae156f69e7d53564130e3f20f831223ef6e1dfdb9a09dce868820904e729",
+    "pixelsSha256": "828f992d1ec622e074332fc71080bd6074e01b8e1f2f0034f9bc3f4b18bcfd0f",
+    "svgOffset": 836082,
+    "svgLength": 4774
+  },
+  "/assets/dead-internet-office/error-window.svg": {
+    "sourceSha256": "6d391134ca7b8a94aa311bac7d73fdfaa26e58558cd03efc18737afc00b4fd04",
+    "pixelsSha256": "0e6a40e46b65a906a38b1a7c0bce21eb41ed9370ca0337cf274635a19aebc198",
+    "svgOffset": 840856,
+    "svgLength": 2689
+  },
+  "/assets/dead-internet-office/loading-skull.svg": {
+    "sourceSha256": "468330697d013f4abc184b61db0446ff93df124a6cdbe4ee782f2f85d11f1b94",
+    "pixelsSha256": "335f44c43f48d8832ae3b68ebedb07eff434e8a5ebe81280c6f11b374b0774ed",
+    "svgOffset": 843545,
+    "svgLength": 5059
+  },
+  "/assets/dead-internet-office/office/badge.svg": {
+    "sourceSha256": "f79eec0ca4d44e9091dccab1abe0daed3ba210ad307d00e830f79aa80c4d482a",
+    "pixelsSha256": "0142a43e690a69a7a4c619a535ffd948c579c46f6239c9b97bd2c667d9b3caae",
+    "svgOffset": 848604,
+    "svgLength": 6903
+  },
+  "/assets/dead-internet-office/office/coffee-cup.svg": {
+    "sourceSha256": "784fb86b721eb670149fb986ae9da5ca7e3552bb794ad149497003eb7183f9f6",
+    "pixelsSha256": "8fd3f7ae25865ed6eb57deeba7bff66423f8efead6d14f847ecf529f0ba22e94",
+    "svgOffset": 855507,
+    "svgLength": 9279
+  },
+  "/assets/dead-internet-office/office/cubicle.svg": {
+    "sourceSha256": "49a655b825a4841ecfa36457429757f0a4530fc7e9b62028ab35f6cc83dc81e8",
+    "pixelsSha256": "10723c2d0967a1c52cd8e33688eaf5527db7757353cdd14398cc97929cbf3e73",
+    "svgOffset": 864786,
+    "svgLength": 3778
+  },
+  "/assets/dead-internet-office/office/printer.svg": {
+    "sourceSha256": "e4834ca3004cca7e6573111726366cb2d6a75ff030eeb06ce93ebad24f2f69bd",
+    "pixelsSha256": "9034f55b9e135e24250962f7f082074c023f31db4955defe04a5fe21afb1eb95",
+    "svgOffset": 868564,
+    "svgLength": 3093
+  },
+  "/assets/dead-internet-office/office/spreadsheet.svg": {
+    "sourceSha256": "43b3c24be2b9b9a58d2937b4912a7a5d71e4e2531085cbdf8b675b2f13febf16",
+    "pixelsSha256": "5eac904201eead5581eabc84defeff035d40684d5a9669595755850f8cd56779",
+    "svgOffset": 871657,
+    "svgLength": 7137
+  },
+  "/assets/dead-internet-office/paper-jam.svg": {
+    "sourceSha256": "ed18c3c39431f4c1923167b319f62874ff0f144faab1ea032b07443ff3951d4b",
+    "pixelsSha256": "5acde21da79049dfff4ed18c08b8a355a8f67618f4b139470a8cc7bed63b3c4b",
+    "svgOffset": 878794,
+    "svgLength": 2667
+  },
+  "/assets/dead-internet-office/text/culture-missing.svg": {
+    "sourceSha256": "abc854ada3e02bac6b8d12a25154f793bf54e4afd055e4a0ec3f7e3a127696bc",
+    "pixelsSha256": "67b23b422cf59b1fa91bf44ae21c6e381e2cdb97a9c53540a555a5cb1920a9c7",
+    "svgOffset": 881461,
+    "svgLength": 8351
+  },
+  "/assets/dead-internet-office/text/dao-admin.svg": {
+    "sourceSha256": "17907bf27948552d623ca893cfb594c16b7c2de875ebba5d31314232c643fac5",
+    "pixelsSha256": "27382d2a8653ba2c6af7a4bd210309defe8292c5f0a75a4d613d75624bbe40a1",
+    "svgOffset": 889812,
+    "svgLength": 7866
+  },
+  "/assets/dead-internet-office/text/insufficient-aura.svg": {
+    "sourceSha256": "01dc134a8abaee45337160ee74e6253e43b3e9e1c65c8c3c8940c2b443952b6f",
+    "pixelsSha256": "060be44378eaaf2a060f061965575fc45d772bb4fffa1f86512bc0c7acad046e",
+    "svgOffset": 897678,
+    "svgLength": 6223
+  },
+  "/assets/dead-internet-office/text/liquidity-not-found.svg": {
+    "sourceSha256": "2c2823c8fd1db60f59332b8f6b0d1b96b4379ca6b32a3f36a91e852dd9e88b4f",
+    "pixelsSha256": "afc245017a60ad2ca710eb247cad09948c54ac4c6c6e0e60391ab73279be5a78",
+    "svgOffset": 903901,
+    "svgLength": 6388
+  },
+  "/assets/dead-internet-office/text/protocol-stopped.svg": {
+    "sourceSha256": "99c56037ddf5140ebc95dfb2bca29ccaf8ff742ce14ba54ecd9d85f1fd588c2e",
+    "pixelsSha256": "a1222aeb1ca19111cc27da548cf7ad7c1088005ba619e0fe0d84b0ef4232ebd0",
+    "svgOffset": 910289,
+    "svgLength": 8771
+  },
+  "/assets/dead-internet-office/ui/cursor.svg": {
+    "sourceSha256": "ae754153c897c1bec992966c276671b68f98f562cc7e58b837306224aeaa53bb",
+    "pixelsSha256": "4f4ccb8a0a1e6f7dba8d681621962f066fee40563a127ffcf59b6ae1e79f9278",
+    "svgOffset": 919060,
+    "svgLength": 8572
+  },
+  "/assets/dead-internet-office/ui/error-popup.svg": {
+    "sourceSha256": "12e770ef6b999b6d5de03a3443864c074752216125c563e5aceae07795ce801a",
+    "pixelsSha256": "edddf33bdc32f719be5c5ad277f2b76c4e2b7b78f4dc8065800674637e789a95",
+    "svgOffset": 927632,
+    "svgLength": 14023
+  },
+  "/assets/dead-internet-office/ui/folder.svg": {
+    "sourceSha256": "2fa005191dbbac375f201608ab5e3232eb079adb1111a11f71ec5082789a7dce",
+    "pixelsSha256": "1cec0fc93a59cbb14b87ce92ca05546adb7c17aec5bf2f55ea80f6783d7fc1cd",
+    "svgOffset": 941655,
+    "svgLength": 3599
+  },
+  "/assets/dead-internet-office/ui/loading-bar.svg": {
+    "sourceSha256": "a8874b5a25d4c8ddba510c670ed02b70764fd9445a57cc01f7efbcc310306b3b",
+    "pixelsSha256": "ecd5268a1f43ba673a644d504e7b7863573ea3c8811a1a6c287a7b8fb42125df",
+    "svgOffset": 945254,
+    "svgLength": 5669
+  },
+  "/assets/dead-internet-office/ui/login-window.svg": {
+    "sourceSha256": "328ead9e96b3edbbb6129baf2ca356e113f2da0ed023ec6f6b65168fd04bc6bf",
+    "pixelsSha256": "60448f31091ab9f605f85648ee77f6bbb711ef60f01a7053e5e73f4758836dad",
+    "svgOffset": 950923,
+    "svgLength": 12804
+  },
+  "/assets/dead-internet-office/ui/warning-banner.svg": {
+    "sourceSha256": "d783ec42bf45697573cf3c45be62afa09eee534b0ddd8745fc0f2ff0633d8dc0",
+    "pixelsSha256": "4c9da002dbae717b4d65dcde5919545db1ab2b796431238e2018cbebd56585db",
+    "svgOffset": 963727,
+    "svgLength": 7837
+  },
+  "/assets/memes/meme-ape-sailor.png": {
+    "sourceSha256": "10b9e769c9b452b894aac9ec4b1b5b67cfb1691f928c420cdc17b81800a934a7",
+    "pixelsSha256": "f0d23a3a81353ee793c837dd9c7d212e6dfacf57ce6a62e44131a07dc72e0863"
+  },
+  "/assets/memes/meme-ape-stunt-helmet.png": {
+    "sourceSha256": "e6654aca02fe20516367ecfc3871704fa2ed4b1370d8f6469f126be5503694ec",
+    "pixelsSha256": "8337656bdf52da5d8f36431b205c8732ee549f55ad0aea489d4d1b3d4a96ae13"
+  },
+  "/assets/memes/meme-bat-character.png": {
+    "sourceSha256": "1c9726ddf2241f3c45c4c7041580cf6a0165db8b51f69200472b785308722911",
+    "pixelsSha256": "bd08073ff937611f4d70d9943b2019e9e726a4f7398e5df337eae57b399eeabb"
+  },
+  "/assets/memes/meme-blonde-chad-profile.png": {
+    "sourceSha256": "98825d67340e3a84cd172cfe04ff705d7cfefd2c811a39ffcddb3ac7f1208336",
+    "pixelsSha256": "bf6d55d3060fd355c51394db00e378e2f1770ab9bb2e8993adfec094f724d065"
+  },
+  "/assets/memes/meme-derp-stare.png": {
+    "sourceSha256": "ccf1b0f91c87f9d214ccf8e5da5b921fdd7f7986b78f22a96965476e9aadc734",
+    "pixelsSha256": "99115915c02fb777604387f075b8c13c3ee6420ba3ceb84484717319f628b203"
+  },
+  "/assets/memes/meme-drawn-face.png": {
+    "sourceSha256": "ab13cd478f0fefd7f50bff777379d9bef957d9a6391c4430ad7e34ed61720289",
+    "pixelsSha256": "2d9d21d3e7632eb42e013acdd65aac2a461281469b8d9a48509aa8156e55eb88"
+  },
+  "/assets/memes/meme-frog-dog.png": {
+    "sourceSha256": "789e06e4b0b695af438005fc722dd8349f1234cccdb9904e4a35d817df45ff4c",
+    "pixelsSha256": "5648140c1bbdebd57f224a7ff84f9aad02085648efeb399861cb4a5d9c985f51"
+  },
+  "/assets/memes/meme-glasses-wojak.png": {
+    "sourceSha256": "0abf48834fc8e86274ae81cb890a43e56696362f56d1c9becc71c43cd468916b",
+    "pixelsSha256": "66f1c7fd184856fa9dd1a6c2fac66f36bdbd2a7426af612b0c69de3dd93cff45"
+  },
+  "/assets/memes/meme-goth-girl.png": {
+    "sourceSha256": "88a616320952b00b9954aabf15163c658cd2f6f6baa12e1091b1600c17ac9290",
+    "pixelsSha256": "a6520ada02677fae53f9663d67b4a3bad662688036cce109df8a82682f9cffc3"
+  },
+  "/assets/memes/meme-head-blonde-elf.png": {
+    "sourceSha256": "c33fb95d4f0a52c3accb7e7e36e0ba61b638cf569c2db14b728c917f47397e2c",
+    "pixelsSha256": "6e058056e4ee01c3d168b478da91ba7c526a0ffe5446779e57418b7d324c3134"
+  },
+  "/assets/memes/meme-head-crying-blonde.png": {
+    "sourceSha256": "8b9674ef6224855202a64fc80ee919c695b97c909407005528895d5fb0f02a23",
+    "pixelsSha256": "96b8d158b5b9ab789a7d5cfb2ddd728e36231dbc038dc0aa9633d82504944c1b"
+  },
+  "/assets/memes/meme-head-devil-girl.png": {
+    "sourceSha256": "dea0423e3eb86a24154156f5e5bd2595493de159ea61e42a5b9182d342aab094",
+    "pixelsSha256": "ffec87bf35c04eb0c90ba8cfaef6c905668e56e44435e9f66f0b964f34c93631"
+  },
+  "/assets/memes/meme-head-lavender-student.png": {
+    "sourceSha256": "be43be601d6bc97bd666610bd2a7a1eed8e0a57b5dd7f8b9ff66f4b45997480e",
+    "pixelsSha256": "3e05474484c02630561efe96fbeb71025f4c65c3d8609a4e427afe6958665b00"
+  },
+  "/assets/memes/meme-penguin-blue-cap.png": {
+    "sourceSha256": "1b3e1aa6c7b9b77a60ce02591e1700b95a1ebc91de8e3ffb6e293f3d4f328dd1",
+    "pixelsSha256": "17317b9809f34b774f65887221a1dbb90c7a93426e1edcab741ae087aaa4401d"
+  },
+  "/assets/memes/meme-penguin-punk.png": {
+    "sourceSha256": "ed574ed18a643afdafc87628163a31c7480e3f7391a1799a27c70b773dcae148",
+    "pixelsSha256": "8344f36affe8d79da31453b7041b08a176bba210df9287dc83cf774f3f81d5b6"
+  },
+  "/assets/memes/meme-redhead-woman.png": {
+    "sourceSha256": "df173d8a4717a3348e79f07d79ea983cf95ba19eb9926a51a612d10d14fccfa5",
+    "pixelsSha256": "ae2d627269f11ed31e4f1acfa89d48c9c4a33486c7fbacd300a64d5a6be5d2e7"
+  },
+  "/assets/memes/meme-shrug-orb.png": {
+    "sourceSha256": "a48db0744e80e94bd00327d12384172cc30a703d729d5dcbfcef946a17090d00",
+    "pixelsSha256": "a7f039dbd463813d7dfff8302b0b27e84786f69fcf7664d48c4c3b023d00a471"
+  },
+  "/assets/memes/meme-smug-orb.png": {
+    "sourceSha256": "947fb30fa5071c0803d6ea4624debbfa5e2ef3430263d7d66a6fb562cf76aeea",
+    "pixelsSha256": "1a294c38061c2465cebd7f618fe14fc29b02e46bad36a4183d0a196a79932bca"
+  },
+  "/assets/memes/meme-smug-stick-character.png": {
+    "sourceSha256": "b727a56370298e3d82fbcf91b928b6fe669c23225dbd7f874045368002a3a2b9",
+    "pixelsSha256": "84f457f299f63e89a835009a30f5f5285cafa1fa4cae2c38c49487db07660bcf"
+  },
+  "/assets/memes/meme-trollface.png": {
+    "sourceSha256": "833dfd789c100aa2ac9159d74537df7cc8048b7d2f65bb169094d6c915fb0fdb",
+    "pixelsSha256": "d38c3401b2ac72a83f0b38ed915b36067dbde105e46294cd9d56482f96177042"
+  },
+  "/assets/memes/meme-wojak.png": {
+    "sourceSha256": "d4615081b97dc21ea26c00702c4a38c199ca1ec3eed542bc22dc7acc3b581b86",
+    "pixelsSha256": "d5991bc0aed1b94140f1ca8072d7678aec23d263a2f02031db3d55f82a1857a4"
+  },
+  "/assets/memes/stickman-rage-body.png": {
+    "sourceSha256": "88d750d4d75b4c3455f92c0c4eb9bb0a2f5ec77692450f3785fb578e388ba058",
+    "pixelsSha256": "a26a976cfd649387c9599f0a43328f470ee6b170e4a6fa9842ef355493a9b71b"
+  },
+  "/assets/memes/stickman-stairs-body.png": {
+    "sourceSha256": "7d3f77b33e1c5dea632acab666b92b9e8cc0819177a8df978f59ea1609ea5bec",
+    "pixelsSha256": "eb481ce0b0cd949ed6d912a5833c866f85d1ef9ea73533907831cb0fa8a9ad9d"
+  },
+  "/assets/memes/stickman-straight-body.png": {
+    "sourceSha256": "0cac1c37a2d71ee87680bea837e38dde8f1692370a605d47acb59d08c29e7236",
+    "pixelsSha256": "4cb067852a8c5c6f4602bf1ad7457a6a08e1cc6e5083590fe15717e8726945a4"
+  },
+  "/assets/memes/stickman-wave-body.png": {
+    "sourceSha256": "deea8a9437c29cb16333d56df4c1c3825fa906baf93c498469c9ea56c098e9a2",
+    "pixelsSha256": "c524c9d90567175b3f6894f4b864886aea263d0a4e63d37cf0d9238a7d8c37e2"
+  }
+}

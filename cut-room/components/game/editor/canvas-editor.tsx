@@ -1,6 +1,6 @@
 "use client";
 
-import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type DragEvent } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState, type DragEvent } from "react";
 import Konva from "konva";
 import { Image as KonvaImage, Layer, Line, Rect, Stage, Text, Transformer } from "react-konva";
 import useImage from "use-image";
@@ -11,11 +11,14 @@ import { textFontStack } from "@/lib/game/text-fonts";
 import { editorShortcutAction } from "./editor-shortcuts";
 import { CANVAS_HEIGHT, CANVAS_WIDTH, useEditorStore } from "./editor-store";
 
+import { PrintStyleControls } from "./print-style-controls";
+import { hasPrintStyle, printProof } from "./print-proof";
+
 export const ASSET_DRAG_MIME = "application/meme-surgery-asset";
 
 export type CanvasEditorHandle = {
-  exportPng: () => string;
-  exportSubmissionImage: () => string;
+  exportPng: (scene?: CanvasScene) => Promise<string>;
+  exportSubmissionImage: (scene?: CanvasScene) => Promise<string>;
   serializeScene: () => CanvasScene;
   undoStroke: () => void;
 };
@@ -261,6 +264,26 @@ export const CanvasEditor = forwardRef<CanvasEditorHandle, CanvasEditorProps>(fu
   const mutateAgain = useEditorStore((state) => state.mutateAgain);
   const reset = useEditorStore((state) => state.reset);
   const select = useEditorStore((state) => state.select);
+  const sheetStyle = useEditorStore((state) => state.style);
+  const scene = useMemo<CanvasScene>(() => ({
+    version: 1, width: CANVAS_WIDTH, height: CANVAS_HEIGHT,
+    background, nodes, strokes, deepFryLevel, ...(sheetStyle && { style: sheetStyle }),
+  }), [background, nodes, strokes, deepFryLevel, sheetStyle]);
+  const styled = hasPrintStyle(scene);
+  const [proofMode, setProofMode] = useState(true);
+  const [proof, setProof] = useState<{ scene: CanvasScene; url?: string; error?: string }>();
+  const [downloadError, setDownloadError] = useState("");
+  useEffect(() => {
+    if (!styled || !proofMode) return;
+    let active = true;
+    const timer = window.setTimeout(() => {
+      printProof(scene).then(
+        (url) => { if (active) setProof({ scene, url }); },
+        (cause) => { if (active) setProof({ scene, error: cause instanceof Error ? cause.message : "Print proof failed." }); },
+      );
+    }, 200);
+    return () => { active = false; window.clearTimeout(timer); };
+  }, [proofMode, styled, scene]);
 
   useEffect(() => {
     onStrokeCountChange?.(strokes.length);
@@ -325,11 +348,13 @@ export const CanvasEditor = forwardRef<CanvasEditorHandle, CanvasEditorProps>(fu
     return dataUrl;
   }
 
-  function exportPng() {
+  async function exportPng(snapshot = scene) {
+    if (hasPrintStyle(snapshot)) return printProof(snapshot);
     return exportImage("image/png");
   }
 
-  function exportSubmissionImage() {
+  async function exportSubmissionImage(snapshot = scene) {
+    if (hasPrintStyle(snapshot)) return printProof(snapshot);
     return exportImage("image/webp", deepFryLevel === 3 ? 0.82 : 0.9);
   }
 
@@ -337,19 +362,7 @@ export const CanvasEditor = forwardRef<CanvasEditorHandle, CanvasEditorProps>(fu
     setStrokes((current) => current.slice(0, -1));
   }
 
-  function serializeScene(): CanvasScene {
-    return {
-      version: 1,
-      width: CANVAS_WIDTH,
-      height: CANVAS_HEIGHT,
-      background,
-      nodes,
-      strokes,
-      deepFryLevel,
-    };
-  }
-
-  useImperativeHandle(ref, () => ({ exportPng, exportSubmissionImage, serializeScene, undoStroke }));
+  useImperativeHandle(ref, () => ({ exportPng, exportSubmissionImage, serializeScene: () => scene, undoStroke }));
 
   function canvasPointer(stage: Konva.Stage) {
     const pointer = stage.getPointerPosition();
@@ -389,8 +402,15 @@ export const CanvasEditor = forwardRef<CanvasEditorHandle, CanvasEditorProps>(fu
     activeStrokeRef.current = null;
   }
 
-  function downloadPreview() {
-    const dataUrl = exportPng();
+  async function downloadPreview() {
+    setDownloadError("");
+    let dataUrl: string;
+    try {
+      dataUrl = await exportPng();
+    } catch (cause) {
+      setDownloadError(cause instanceof Error ? cause.message : "Export failed.");
+      return;
+    }
     if (!dataUrl) return;
     const link = document.createElement("a");
     link.download = downloadName;
@@ -452,6 +472,8 @@ export const CanvasEditor = forwardRef<CanvasEditorHandle, CanvasEditorProps>(fu
           </ArcadeButton>
         </div>
       </div>
+      <PrintStyleControls proof={proofMode} setProof={setProofMode} styled={styled} />
+      {downloadError && <p role="alert" className="px-3 py-2 text-alert">{downloadError}</p>}
       <div className={publicMode ? "surgery-canvas-host w-full min-w-0 overflow-hidden p-2 sm:p-3" : "p-3"} ref={canvasHostRef}>
         <div
           className={`editor-canvas-viewport relative mx-0 overflow-hidden rounded-[18px] border bg-white shadow-[0_18px_65px_rgba(0,0,0,.28)] transition xl:mx-auto ${
@@ -527,6 +549,13 @@ export const CanvasEditor = forwardRef<CanvasEditorHandle, CanvasEditorProps>(fu
             </Layer>
             </Stage>
           </div>
+          {styled && proofMode && (
+            <div className="absolute inset-0 z-20 grid place-items-center bg-[#282721] text-bone">
+              {proof?.scene === scene && proof.url
+                ? <img src={proof.url} alt="Styled print proof" className="h-full w-full object-contain" />
+                : <p role="status" className="p-4">{proof?.scene === scene && proof.error ? proof.error : "Printing proof…"}</p>}
+            </div>
+          )}
         </div>
       </div>
       {helpOpen ? (

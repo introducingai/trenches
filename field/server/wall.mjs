@@ -25,6 +25,10 @@ function asWork(row) {
   work.id = row.id;
   for (const entry of work.entries) {
     if(entry.recipeSha256)entry.recipeUrl='/api/wall/'+row.id+'/recipe/'+encodeURIComponent(entry.id);
+    if (entry.selected && entry.recipeSha256 && entry.imageSha256) {
+      entry.evidence = 'witnessed';
+      entry.exhibitionOnly = true;
+    }
     entry.imageUrl = entry.imageSha256 ? '/api/wall/'+row.id+'/art/'+encodeURIComponent(entry.id) : null;
   }
   work.imageUrls = work.entries.filter(entry=>entry.selected).map(entry=>entry.imageUrl);

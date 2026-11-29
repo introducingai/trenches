@@ -10,11 +10,14 @@
     "dev": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vite",
     "build": "bash scripts/build-verified.sh",
     "start": "WRANGLER_LOG_PATH=.wrangler/wrangler.log vinext start",
-    "test": "npm run build && npm run test:rounds && node --test tests/rendered-html.test.mjs",
+    "test": "npm run build && npm run test:rounds && node --test tests/rendered-html.test.mjs && npm run test:print",
     "test:rounds": "node --import tsx --test lib/game/lifecycle.test.ts lib/game/deep-fry.test.ts lib/game/economy.test.ts lib/game/asset-safety.test.ts lib/i18n.test.ts lib/server/shared-game.integration.test.ts",
     "validate:artifact": "bash scripts/validate-artifact.sh",
     "lint": "bash scripts/sites-env.sh -- eslint . --ignore-pattern dist --ignore-pattern .next",
-    "db:generate": "bash scripts/sites-env.sh -- drizzle-kit generate"
+    "db:generate": "bash scripts/sites-env.sh -- drizzle-kit generate",
+    "prebuild": "node public/print-styles/scene-prepare.mjs",
+    "predev": "node public/print-styles/scene-prepare.mjs",
+    "test:print": "node --test public/print-styles/verify.test.mjs tests/scene-replay.test.mjs && node --import tsx --test lib/game/print-style-scene.test.ts"
   },
   "dependencies": {
     "@solana/web3.js": "1.98.4",
@@ -47,7 +50,8 @@
     "typescript": "5.9.3",
     "vinext": "0.0.50",
     "vite": "8.0.13",
-    "wrangler": "4.92.0"
+    "wrangler": "4.92.0",
+    "sharp": "0.34.5"
   },
   "type": "module",
   "displayName": "Meme Surgery Workflow"

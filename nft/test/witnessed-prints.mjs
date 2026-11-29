@@ -1,0 +1,55 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {readFile} from 'node:fs/promises';
+import {BrowserProvider,Contract,ContractFactory,TypedDataEncoder,Wallet,getBytes,sha256} from 'ethers';
+import ganache from 'ganache';
+import {compile} from '../scripts/compile.mjs';
+import {registry,registryCode} from '../scripts/registry.mjs';
+import {deployArguments} from '../scripts/specimen.mjs';
+import {prepareWitnessedPrint,witnessedTypes} from '../scripts/witnessed-print.mjs';
+
+test('a real exhibited winner can be read from the receipt while both NFT images keep their original bytes',async t => {
+  const chain=ganache.provider({logging:{quiet:true},chain:{chainId:46630},wallet:{deterministic:true}});
+  const rpc=new BrowserProvider(chain,undefined,{cacheTimeout:-1,pollingInterval:25});
+  t.after(async()=>{rpc.destroy();await chain.disconnect();});
+  await chain.request({method:'evm_setAccountCode',params:[registry,registryCode]});
+  const owner=await rpc.getSigner(), holder=await owner.getAddress();
+  const arts=compile();
+  async function deploy(name,...args) {
+    const artifact=arts[name];
+    const contract=await new ContractFactory(artifact.abi,artifact.evm.bytecode.object,owner).deploy(...args);
+    return contract.waitForDeployment();
+  }
+  const witnesses=[Wallet.createRandom(),Wallet.createRandom()].sort((a,b)=>BigInt(a.address)<BigInt(b.address)?-1:1);
+  const council=await deploy('FieldWitnesses',witnesses.map(w=>w.address),2);
+  const press=await deploy('RecipePressV2');
+  const trench=await deploy('StrataTextPair',...deployArguments(),await press.getAddress(),await council.getAddress());
+  await (await trench.openCut()).wait();
+  const resident=new Contract(await trench.resident(),arts.BoundResident.abi,owner);
+  const metadata=()=>Promise.all([trench.tokenURI(1),resident.tokenURI(1)]);
+  const before=await metadata();
+  const ledger=await deploy('WitnessedPrints',await trench.getAddress());
+  assert.equal(await ledger.mediaMode(),'witnessed');
+  const {work}=JSON.parse(await readFile(new URL('../../field/fixtures/cutroom-replay.json',import.meta.url)));
+  const winner=work.entries.find(e=>e.selected);
+  const archive=path=>readFile(new URL('../../field/web'+path,import.meta.url));
+  const [recipe,png]=await Promise.all([archive(winner.recipeUrl),archive(winner.imageUrl)]);
+  const subject={tokenId:1,holder,epoch:await council.epoch()};
+  const mark=prepareWitnessedPrint(work,winner.id,recipe,png,subject);
+  assert.throws(()=>prepareWitnessedPrint(work,work.entries.find(e=>!e.selected).id,recipe,png,subject),/selected/);
+  assert.throws(()=>prepareWitnessedPrint(work,winner.id,recipe,png.subarray(1),subject),/digest/);
+  const domain={name:'Strata Witnessed Print',version:'1',chainId:46630,verifyingContract:await ledger.getAddress()};
+  const digest=TypedDataEncoder.hash(domain,witnessedTypes,mark);
+  assert.equal(await ledger.markDigest(mark),digest);
+  const signatures=await Promise.all(witnesses.map(async w=>({signer:w.address,signature:await w.signTypedData(domain,witnessedTypes,mark)})));
+  await assert.rejects(ledger.exhibit.staticCall(mark,recipe,signatures.slice(0,1)),/witness quorum/);
+  await assert.rejects(ledger.exhibit.staticCall(mark,recipe.subarray(1),signatures),/layout digest/);
+  const tx=await (await ledger.exhibit(mark,recipe,signatures)).wait();
+  const event=ledger.interface.parseLog(tx.logs[0]);
+  assert.equal(event.name,'Witnessed');
+  assert.deepEqual(getBytes(event.args.recipe),new Uint8Array(recipe));
+  assert.equal(event.args.mark.imageSha256,sha256(png));
+  assert.equal(await ledger.receipt(event.args.key),digest);
+  await assert.rejects(ledger.exhibit.staticCall(mark,recipe,signatures),/already exhibited/);
+  assert.deepEqual(await metadata(),before);
+});

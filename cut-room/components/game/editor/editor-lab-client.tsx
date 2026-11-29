@@ -46,6 +46,7 @@ export function EditorLabClient() {
   const [tool, setTool] = useState<Tool>("images");
   const [category, setCategory] = useState<(typeof categories)[number]["id"]>("memes");
   const [emojiCategory, setEmojiCategory] = useState<EmojiCategory>("smileys");
+  const [proofError, setProofError] = useState("");
   const [submitted, setSubmitted] = useState(false);
   const [strokeCount, setStrokeCount] = useState(0);
   const [brushColor, setBrushColor] = useState("#111111");
@@ -101,10 +102,14 @@ export function EditorLabClient() {
     });
   }
 
-  function submit() {
-    const data = editorRef.current?.exportPng();
-    if (!data || (!nodes.length && !strokeCount && canvasBackground === "#ffffff")) return;
-    setSubmitted(true);
+  async function submit() {
+    setProofError("");
+    if (!nodes.length && !strokeCount && canvasBackground === "#ffffff") return;
+    try {
+      if (await editorRef.current?.exportPng()) setSubmitted(true);
+    } catch (cause) {
+      setProofError(cause instanceof Error ? cause.message : "Print proof failed.");
+    }
   }
 
   return (
@@ -251,6 +256,7 @@ export function EditorLabClient() {
             <button className="editor-tool text-white/65" onClick={() => editorRef.current?.undoStroke()}><span>↶</span>Undo</button>
           </nav>
 
+          {proofError && <p role="alert">{proofError}</p>}
           <button className="relative mt-2.5 w-full overflow-hidden rounded-[18px] border border-white/15 bg-gradient-to-r from-[#a06e4e] to-[#bb8966] px-6 py-4 text-xl font-black uppercase tracking-[.03em] shadow-[0_12px_40px_rgba(125,63,229,.35)] transition hover:brightness-110 disabled:opacity-40" disabled={(!nodes.length && !strokeCount && canvasBackground === "#ffffff") || submitted} onClick={submit}>
             <span aria-hidden className="absolute inset-y-0 left-4 grid place-items-center text-3xl text-[#eab183]">⌁</span>
             {submitted ? "Meme submitted ✓" : "Submit meme"}
