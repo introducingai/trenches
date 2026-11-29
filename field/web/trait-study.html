@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#232821"><title>Trait proofs · The Trenches</title>
+  <link rel="stylesheet" href="/trait-study.css">
+</head>
+<body>
+  <header class="mast"><nav aria-label="Main"><a href="/">The Trenches</a><a href="/pairs">Pair press <span aria-hidden="true">↗</span></a></nav></header>
+  <main>
+    <div class="intro"><div><p class="folio">Genesis art study</p><h1>Trait proofs</h1></div><p>Read the room by its cut and the Billposter by the way they work. Compare proposed proofs against the founding plates.</p></div>
+    <form id="controls" aria-label="Comparison controls">
+      <fieldset><legend>Subject</legend><div class="choices">
+        <label><input type="radio" name="kind" value="trench" checked><span>Trenches</span></label>
+        <label><input type="radio" name="kind" value="resident"><span>Residents</span></label>
+      </div></fieldset>
+      <label class="select">Edition pair<select name="set"><option value="rooms">0003 × 3003 · Different rooms</option><option value="courts">3003 × 3015 · Two sounding courts</option></select></label>
+      <label class="select">Plate<select name="view"><option value="proof">Proposed proof</option><option value="base">Founding plate</option><option value="both">Founding + proof</option></select></label>
+      <label class="blind"><input type="checkbox" name="blind">Hide labels</label>
+    </form>
+    <section id="cards" aria-label="Edition comparison"></section>
+    <noscript><p>Enable JavaScript to draw the editions from their catalogue traits.</p></noscript>
+    <footer><a href="/">Return to the field</a><a href="/pairs">Explore the full catalogue <span aria-hidden="true">↗</span></a></footer>
+  </main>
+  <script type="module" src="/trait-study.mjs"></script>
+</body>
+</html>

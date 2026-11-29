@@ -1,0 +1,13 @@
+[
+  {
+    "name": "invalid-count-and-paper-020900",
+    "recipe": "0x020900",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "literal-placeholder-names",
+    "recipe": "0x02000201010000001414030700140032087b787d7b696e6b7d",
+    "sectionBytes": 1526,
+    "sectionSha256": "0xb44cfa0828d42ebbfd706043009584d08ed3509dbc43cfe3b0facd90237c75e9"
+  }
+]

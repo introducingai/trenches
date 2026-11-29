@@ -1,0 +1,624 @@
+[
+  {
+    "name": "captionist-0852",
+    "recipe": "0x020208020d03702c4141021a02702c4141022a00458945450107037d3f1e1e010902567210100314000811ba0f42524944474520524553544f524544030e0208d2c8174556454e205448452044454e5420434f53545320474153030d026a72610c2250415920414741494e2e22",
+    "sectionBytes": 3450,
+    "sectionSha256": "0xf7e0df99fd0605b57ea593a1b63e3c5ee561a28150259c60d892f9264cd03dab"
+  },
+  {
+    "name": "block-1",
+    "recipe": "0x020102010101000014140307001400320141",
+    "sectionBytes": 1519,
+    "sectionSha256": "0xf63d78319b819cbe7408941f33d5c8f27e69e3705d1d054ade45f03d8a91939d"
+  },
+  {
+    "name": "block-2",
+    "recipe": "0x020202020202000014140307001400320141",
+    "sectionBytes": 1418,
+    "sectionSha256": "0x1b86b42dbc4b67d76854b233288cd7460870b4c715859cd11679c11e1ba53a79"
+  },
+  {
+    "name": "block-3",
+    "recipe": "0x020302040303000014140307001400320141",
+    "sectionBytes": 1393,
+    "sectionSha256": "0x49243f91a91f29eaa1b8069ce1505712c3e797b4b504b574680ccddbec3b3d0e"
+  },
+  {
+    "name": "block-4",
+    "recipe": "0x020002050404000014140307001400320141",
+    "sectionBytes": 1332,
+    "sectionSha256": "0xc9f567f087040f48eb8645c91c419a564fb04f13cda314c48f05bf6f901bff05"
+  },
+  {
+    "name": "block-5",
+    "recipe": "0x020102060500000014140307001400320141",
+    "sectionBytes": 1017,
+    "sectionSha256": "0xdf7ea7f939d961bce53ca38b4561da4a00187e9d0774737c68bafc02c7308b0d"
+  },
+  {
+    "name": "block-6",
+    "recipe": "0x020202070601000014140307001400320141",
+    "sectionBytes": 1069,
+    "sectionSha256": "0x8b275e0ab059163f95593b8152c5805c7720a25f53399103ed95036d1039d109"
+  },
+  {
+    "name": "block-7",
+    "recipe": "0x020302010702000014140307001400320141",
+    "sectionBytes": 1199,
+    "sectionSha256": "0xc62cf64c548f9995d1e56357b0e176d337f8bb1c802523ac493717f4745b5be1"
+  },
+  {
+    "name": "block-8",
+    "recipe": "0x020002020803000014140307001400320141",
+    "sectionBytes": 910,
+    "sectionSha256": "0x952162c1ddb0a5793ce8f90178a863a881f86554562de7d77f1d80af5c29b47f"
+  },
+  {
+    "name": "block-9",
+    "recipe": "0x020102040904000014140307001400320141",
+    "sectionBytes": 932,
+    "sectionSha256": "0xac4cb8a59ce47aff9e3a62b6bf3da8f76e74a65010ee1bc3dda92ad9bf1adca9"
+  },
+  {
+    "name": "block-10",
+    "recipe": "0x020202050a00000014140307001400320141",
+    "sectionBytes": 1270,
+    "sectionSha256": "0x7609f59017050bf92c9c160dfc47b33f4b48a0067f72c7d6afe4dd5637c88f5c"
+  },
+  {
+    "name": "block-11",
+    "recipe": "0x020302060b01000014140307001400320141",
+    "sectionBytes": 987,
+    "sectionSha256": "0x1c5bfc904369443fb9c94d4c88db11d1bc85a70e3cfd020d8ab2d972b74bca1e"
+  },
+  {
+    "name": "block-12",
+    "recipe": "0x020002070c02000014140307001400320141",
+    "sectionBytes": 1030,
+    "sectionSha256": "0x6a58698349fba541f9a66f2a473e34cdc4be6c96f87721f6323194d1e6b857aa"
+  },
+  {
+    "name": "block-13",
+    "recipe": "0x020102010d03000014140307001400320141",
+    "sectionBytes": 803,
+    "sectionSha256": "0x8893c77586c24b1f8a2f3783951d2cf06e908691ecb2a4f79d1f06b1eb53fa76"
+  },
+  {
+    "name": "block-14",
+    "recipe": "0x020202020e04000014140307001400320141",
+    "sectionBytes": 819,
+    "sectionSha256": "0xd3fd6e1c1f6e5c08f00e21d4e25a3bd126b9eca45b1a9286e0f3da64a0e0ed90"
+  },
+  {
+    "name": "block-15",
+    "recipe": "0x020302040f00000014140307001400320141",
+    "sectionBytes": 808,
+    "sectionSha256": "0x2ba9caef512726a8424c1ad056b703be462b9a20686dde2fbd0d5930662e8eeb"
+  },
+  {
+    "name": "block-16",
+    "recipe": "0x020002051001000014140307001400320141",
+    "sectionBytes": 859,
+    "sectionSha256": "0xc855f4636e74424e8d07cbf1a18c64a5023ad66f36facc041e2715b6096dac13"
+  },
+  {
+    "name": "block-17",
+    "recipe": "0x020102061102000014140307001400320141",
+    "sectionBytes": 1138,
+    "sectionSha256": "0x19d82bda3ba05f574e4f5b14aab027386a9b1243903eb76e6319edf7ae7dff8f"
+  },
+  {
+    "name": "block-18",
+    "recipe": "0x020202071203000014140307001400320141",
+    "sectionBytes": 1278,
+    "sectionSha256": "0x5c3f6f8b1ea61779446f05d2a3eeb55dd2a4a43a3c70134745a94e441d420050"
+  },
+  {
+    "name": "block-19",
+    "recipe": "0x020302011304000014140307001400320141",
+    "sectionBytes": 1193,
+    "sectionSha256": "0x9a5d20080f49c218522db3d8689c0e83d0d9e95e8108f6dd1d8b986ab0ad1a5e"
+  },
+  {
+    "name": "block-20",
+    "recipe": "0x020002021400000014140307001400320141",
+    "sectionBytes": 1062,
+    "sectionSha256": "0x63c6f64786ceb5baf0537939e7de453f6cdf14a38f3fbfd6289fef8e2121de2a"
+  },
+  {
+    "name": "block-21",
+    "recipe": "0x020102041501000014140307001400320141",
+    "sectionBytes": 1212,
+    "sectionSha256": "0x031952ef217184cc19e56c9df5d7a54b6288eb71ae231375bbde26c7d90426b2"
+  },
+  {
+    "name": "block-22",
+    "recipe": "0x020202051602000014140307001400320141",
+    "sectionBytes": 1128,
+    "sectionSha256": "0x65c66ca8a10941b8b496b3e791e78a6ea9dd941467cc61a55aaae20be892675b"
+  },
+  {
+    "name": "block-23",
+    "recipe": "0x020302061703000014140307001400320141",
+    "sectionBytes": 1120,
+    "sectionSha256": "0xddd82c17a5f242a75128819b7e36c3e43b236a18dc05e2473a5ba43d8e0e68e2"
+  },
+  {
+    "name": "block-24",
+    "recipe": "0x020002071804000014140307001400320141",
+    "sectionBytes": 1148,
+    "sectionSha256": "0x5322e9015b5382ed2c1ec1a3674c713d5d76848bb716116666abe2d09c694da5"
+  },
+  {
+    "name": "block-25",
+    "recipe": "0x020102011900000014140307001400320141",
+    "sectionBytes": 1179,
+    "sectionSha256": "0x1be582bb3f507d2ff5371c750163ec4e374158106cda6cfe2f671f038a0873d8"
+  },
+  {
+    "name": "block-26",
+    "recipe": "0x020202021a01000014140307001400320141",
+    "sectionBytes": 1208,
+    "sectionSha256": "0x055de1a60c86251950feccb7fe5fb79f90309b7e713b1f3f147d2f2a283c34bd"
+  },
+  {
+    "name": "block-27",
+    "recipe": "0x020302041b02000014140307001400320141",
+    "sectionBytes": 1217,
+    "sectionSha256": "0x56f729e2f459ce8da7626a42daa7b0a2723011c1f4295e6080867b6ce9fecc90"
+  },
+  {
+    "name": "block-28",
+    "recipe": "0x020002051c03000014140307001400320141",
+    "sectionBytes": 1277,
+    "sectionSha256": "0x8018fab8874672892e0cdb4b757b800aec0d0507ad0d051b132612055b65343c"
+  },
+  {
+    "name": "block-29",
+    "recipe": "0x020102061d04000014140307001400320141",
+    "sectionBytes": 1121,
+    "sectionSha256": "0x52059430aabef1b8c382d5089dadea87896ac003ed398f7b6f2aa70b9ca35d47"
+  },
+  {
+    "name": "block-30",
+    "recipe": "0x020202071e00000014140307001400320141",
+    "sectionBytes": 1267,
+    "sectionSha256": "0x2a50ee3a9367edb3285c1bb86352d2d33af1dba03e8f2571652b023d5fc913ae"
+  },
+  {
+    "name": "block-31",
+    "recipe": "0x020302011f01000014140307001400320141",
+    "sectionBytes": 1207,
+    "sectionSha256": "0xbdd23f70a05d976076643dfa7f1cc7fa16edfe823a2010213e83809cc0924efd"
+  },
+  {
+    "name": "block-32",
+    "recipe": "0x020002022002000014140307001400320141",
+    "sectionBytes": 1219,
+    "sectionSha256": "0xe4a05777fad91a7a4eb7e2d8270959bb1367f58193371bd1ad998a8e495e922a"
+  },
+  {
+    "name": "block-33",
+    "recipe": "0x020102042103000014140307001400320141",
+    "sectionBytes": 1033,
+    "sectionSha256": "0xb2442a3e3a927748556bdd0b33d2df98be9d108cc7b6023033e32508b032f094"
+  },
+  {
+    "name": "block-34",
+    "recipe": "0x020202052204000014140307001400320141",
+    "sectionBytes": 1054,
+    "sectionSha256": "0xfa9a948f8c026788573a3add8d355f140baf2d813c121708d7c032b9abcf4f78"
+  },
+  {
+    "name": "block-35",
+    "recipe": "0x020302062300000014140307001400320141",
+    "sectionBytes": 1035,
+    "sectionSha256": "0xcaa1ae653ab21e27f9a39bbdabefea4ff560c94d026f8cb8d375c5aa4b218b62"
+  },
+  {
+    "name": "block-36",
+    "recipe": "0x020002072401000014140307001400320141",
+    "sectionBytes": 1092,
+    "sectionSha256": "0x6842189cf18f23d0680dddaf29f6c7e9c31e14f4b0030070a3a8feec67d98eb5"
+  },
+  {
+    "name": "block-37",
+    "recipe": "0x020102012502000014140307001400320141",
+    "sectionBytes": 967,
+    "sectionSha256": "0x33cf35e1a8da94128127b346e6b1da64d9c792cb5b8bb177878e385b259cd7e8"
+  },
+  {
+    "name": "block-38",
+    "recipe": "0x020202022603000014140307001400320141",
+    "sectionBytes": 1046,
+    "sectionSha256": "0x25b71521ccdfb087524219a6669e4c624c64abdd724c83f847be0696069b26fc"
+  },
+  {
+    "name": "block-39",
+    "recipe": "0x020302042704000014140307001400320141",
+    "sectionBytes": 1021,
+    "sectionSha256": "0xbd9266ca5a62ee232fa63d2c18b6c5fe2d6724f08020d823cdcadfa897b7a291"
+  },
+  {
+    "name": "block-40",
+    "recipe": "0x020002052800000014140307001400320141",
+    "sectionBytes": 1056,
+    "sectionSha256": "0x708c61589b3d7e5460b96a367d2fa54dbb9c66005fc641c5a817bff5ad108971"
+  },
+  {
+    "name": "block-41",
+    "recipe": "0x020102062901000014140307001400320141",
+    "sectionBytes": 1138,
+    "sectionSha256": "0x84168bef32123af6145c8a6ee27dbf91854b52cae87cd3c57045fab4c679ae29"
+  },
+  {
+    "name": "block-42",
+    "recipe": "0x020202072a02000014140307001400320141",
+    "sectionBytes": 1080,
+    "sectionSha256": "0xa87be95d84c316de4e8af3898ffc8edb55536984c5f25283a997ad3b939115ed"
+  },
+  {
+    "name": "block-43",
+    "recipe": "0x020302012b03000014140307001400320141",
+    "sectionBytes": 996,
+    "sectionSha256": "0x9491a0e0edf615240cbc49ccd13cf7daca69d1aa90f050f602bb95a489aa40a4"
+  },
+  {
+    "name": "block-44",
+    "recipe": "0x020002022c04000014140307001400320141",
+    "sectionBytes": 1042,
+    "sectionSha256": "0x9cefbf39fb6f5033f63d3b802b414ef7c554b367910cbef3d40a393a1c3de11d"
+  },
+  {
+    "name": "block-45",
+    "recipe": "0x020102042d00000014140307001400320141",
+    "sectionBytes": 1139,
+    "sectionSha256": "0xca748d3e6f2e6b7e91bfd12dc011fcaf4464525d315947971e251df621913651"
+  },
+  {
+    "name": "block-46",
+    "recipe": "0x020202052e01000014140307001400320141",
+    "sectionBytes": 1046,
+    "sectionSha256": "0xea187c0457f0a3f6c2b7e5be1441cbcf7b1179d947fce2b8c672481022fa686e"
+  },
+  {
+    "name": "block-47",
+    "recipe": "0x020302062f02000014140307001400320141",
+    "sectionBytes": 1000,
+    "sectionSha256": "0xd9621c9295992ff5f08ced1ffb50ba75505853ed3541e7c4623acc40b8efd040"
+  },
+  {
+    "name": "block-48",
+    "recipe": "0x020002073003000014140307001400320141",
+    "sectionBytes": 1091,
+    "sectionSha256": "0x5a4f168d291e87ec96582064e63aac05749391e53f3d493304cd4abbe0ca8548"
+  },
+  {
+    "name": "block-49",
+    "recipe": "0x020102013104000014140307001400320141",
+    "sectionBytes": 949,
+    "sectionSha256": "0x792128048f38c359c5cb1bb4675ef2da318bb43f60eba9e2f992b118847b5c47"
+  },
+  {
+    "name": "block-50",
+    "recipe": "0x020202023200000014140307001400320141",
+    "sectionBytes": 1142,
+    "sectionSha256": "0xd020754d03b70ed2f4c7bd63a09109fb2a53bc07156e9eb3b3348b3a8ee7ee5f"
+  },
+  {
+    "name": "block-51",
+    "recipe": "0x020302043301000014140307001400320141",
+    "sectionBytes": 1076,
+    "sectionSha256": "0xb5f66af17dd5cd078ab77192984aad93d7279342de96609f612f531b96217231"
+  },
+  {
+    "name": "block-52",
+    "recipe": "0x020002053402000014140307001400320141",
+    "sectionBytes": 1074,
+    "sectionSha256": "0x26969aa1a26daf2e35f7d0241c4bab33c08d97cf3235f2f6231b33dc25ad9332"
+  },
+  {
+    "name": "block-53",
+    "recipe": "0x020102063503000014140307001400320141",
+    "sectionBytes": 1233,
+    "sectionSha256": "0x5a95bc5bf1501e359aa2f2760d3fd5acc548a77c682a809fdd94463636ab14c6"
+  },
+  {
+    "name": "block-54",
+    "recipe": "0x020202073604000014140307001400320141",
+    "sectionBytes": 1145,
+    "sectionSha256": "0xf9f3ab32c958b922e72ba4df07d122df1cca7c7c27d398f16509b1c5b126bf02"
+  },
+  {
+    "name": "block-55",
+    "recipe": "0x020302013700000014140307001400320141",
+    "sectionBytes": 977,
+    "sectionSha256": "0x51f152195381b07ec30303e67b5e52a4c83c2daac7ba43427b9c7479a37f6b25"
+  },
+  {
+    "name": "block-56",
+    "recipe": "0x020002023801000014140307001400320141",
+    "sectionBytes": 1032,
+    "sectionSha256": "0x40024f35b62efed05ef8f7d00332e3a9e76e82d120f504263fafeefad7c9449c"
+  },
+  {
+    "name": "block-57",
+    "recipe": "0x020102043902000014140307001400320141",
+    "sectionBytes": 995,
+    "sectionSha256": "0xf0d11cb6a1b56c7b4b77e6cc280c8f0be6fab7c6b238973e9494496143c55603"
+  },
+  {
+    "name": "block-58",
+    "recipe": "0x020202053a03000014140307001400320141",
+    "sectionBytes": 1047,
+    "sectionSha256": "0x5a45a893210bc566f82c755cb02ae508b4ca32aaab19ac87e2fe2ac83082df32"
+  },
+  {
+    "name": "block-59",
+    "recipe": "0x020302063b04000014140307001400320141",
+    "sectionBytes": 1054,
+    "sectionSha256": "0x7f7be5b99598605df7e8faf39efa11aa371b9a795b41a9ed5b94f8a9d3ade08e"
+  },
+  {
+    "name": "block-60",
+    "recipe": "0x020002073c00000014140307001400320141",
+    "sectionBytes": 1151,
+    "sectionSha256": "0x5d36207dfbb4a8c3d33bb1c85c3ae6eb03ffbc989140ff22d559f545368c3167"
+  },
+  {
+    "name": "block-61",
+    "recipe": "0x020102013d01000014140307001400320141",
+    "sectionBytes": 1011,
+    "sectionSha256": "0x2f26ee9f216a6efd5044fb9e0d53b9016b0f889ebb85472255847c266f6a09bb"
+  },
+  {
+    "name": "block-62",
+    "recipe": "0x020202023e02000014140307001400320141",
+    "sectionBytes": 1105,
+    "sectionSha256": "0x4f2e36478be2fcaa4d68cbb9ce1311695eae85392d375de23de4aaa9b45812a1"
+  },
+  {
+    "name": "block-63",
+    "recipe": "0x020302043f03000014140307001400320141",
+    "sectionBytes": 1024,
+    "sectionSha256": "0xa54ed6a4e26bece46f265a6035dd2ddb15ec3271f872da2ac637dae7bdc2f2cc"
+  },
+  {
+    "name": "block-64",
+    "recipe": "0x020002054004000014140307001400320141",
+    "sectionBytes": 1073,
+    "sectionSha256": "0xa630b083f09f115c2b00f867357760d674fd572f4f0f535a9ed311938814273e"
+  },
+  {
+    "name": "literal-punctuation",
+    "recipe": "0x020002010100000014140307001400960a20227b617d5c277e7d20",
+    "sectionBytes": 1529,
+    "sectionSha256": "0x6ce8cf2d6f05322ec2c0db5f2047379188c5a5729cd8976712190510730a1cf1"
+  },
+  {
+    "name": "edge-touch-text-and-cut",
+    "recipe": "0x020002030700000014014101010014001414",
+    "sectionBytes": 1519,
+    "sectionSha256": "0x244bedd5f8cc521cd3737a1cd964121eb027c3f8fd7417490d63719cfb887945"
+  },
+  {
+    "name": "edge-touch-two-texts",
+    "recipe": "0x0200030101000000141403070014003201410307004600320141",
+    "sectionBytes": 1666,
+    "sectionSha256": "0xbe68e9a86d3dcf2f571035ff405944cd37afa9b33f31b430916cd96b9deb4355"
+  },
+  {
+    "name": "overlapping-cuts",
+    "recipe": "0x02000301010000001414010200000014140307001400320141",
+    "sectionBytes": 2371,
+    "sectionSha256": "0xa9d31625c25e4b3cb3a2e80150e19d376251e1c446f7a626037cd6e271e65658"
+  },
+  {
+    "name": "max-font-boundary",
+    "recipe": "0x02000201010000001414032000e3cd0d0141",
+    "sectionBytes": 1523,
+    "sectionSha256": "0xfaad9f34dd77fcdefabb003e441cb297ee6a94802906bd34963652a9648da039"
+  },
+  {
+    "name": "max-letters-and-next-cut",
+    "recipe": "0x020002030700001470285a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a5a01010000001414",
+    "sectionBytes": 1559,
+    "sectionSha256": "0x76ff19424e90498ff0529f885a1e62f519b3a413e1dce6aa3d2b3fe56e49bfa0"
+  },
+  {
+    "name": "count12",
+    "recipe": "0x02000c01010000001414010100000014140101000000141401010000001414010100000014140101000000141401010000001414010100000014140101000000141401010000001414010100000014140307001400320141",
+    "sectionBytes": 11449,
+    "sectionSha256": "0xf5b60416be8faf0afcfcbd5908736e0fad7d6bcc35a2ca16cdb7d9522719cb5d"
+  },
+  {
+    "name": "empty",
+    "recipe": "0x",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "oversize",
+    "recipe": "0x00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "version",
+    "recipe": "0x010001",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "count-zero",
+    "recipe": "0x020000",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "count13",
+    "recipe": "0x02000d",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "paper",
+    "recipe": "0x020402010100000014140307001400320141",
+    "error": "UnknownInkOrCut"
+  },
+  {
+    "name": "partial-layer",
+    "recipe": "0x02000201",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "bad-ink",
+    "recipe": "0x020002010105000014140307001400320141",
+    "error": "UnknownInkOrCut"
+  },
+  {
+    "name": "block-zero",
+    "recipe": "0x020002010000000014140307001400320141",
+    "error": "UnknownInkOrCut"
+  },
+  {
+    "name": "block65",
+    "recipe": "0x020002014100000014140307001400320141",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "tag-zero",
+    "recipe": "0x020002000100000014140307001400320141",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "tag8",
+    "recipe": "0x020002080100000014140307001400320141",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "zero-width",
+    "recipe": "0x020002010100000000140307001400320141",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "x-overflow",
+    "recipe": "0x020002010100f00014140307001400320141",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "cut-height-zero",
+    "recipe": "0x020002010100000014000307001400320141",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "cut-bottom",
+    "recipe": "0x02000201010000dd14140307001400320141",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "text-bottom",
+    "recipe": "0x0200020101000000141403070014e7320141",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "too-small-font",
+    "recipe": "0x020002010100000014140306001400320141",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "too-large-font",
+    "recipe": "0x020002010100000014140321001400320141",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "n-zero",
+    "recipe": "0x0200020101000000141403070014003200",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "n41",
+    "recipe": "0x020002010100000014140307001400c8294141414141414141414141414141414141414141414141414141414141414141414141414141414141",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "letter-truncation",
+    "recipe": "0x0200020101000000141403070014003201",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "too-narrow",
+    "recipe": "0x0200020101000000141403070014001b0a41414141414141414141",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "no-visible-letter",
+    "recipe": "0x0200020101000000141403070014003203202020",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "low-ascii",
+    "recipe": "0x02000201010000001414030700140032011f",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "high-ascii",
+    "recipe": "0x02000201010000001414030700140032017f",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "amp",
+    "recipe": "0x020002010100000014140307001400320126",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "less",
+    "recipe": "0x02000201010000001414030700140032013c",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "greater",
+    "recipe": "0x02000201010000001414030700140032013e",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "text-over-cut",
+    "recipe": "0x020002010100000014140307001300320141",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "cut-over-text",
+    "recipe": "0x020002030700140032014101010013001414",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "type-over-type",
+    "recipe": "0x0200030101000000141403070014003201410307001400320141",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "all-cuts",
+    "recipe": "0x02000101010000001414",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "all-text",
+    "recipe": "0x0200010307001400320141",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "trailing",
+    "recipe": "0x02000201010000001414030700140032014121",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "width-before-ink",
+    "recipe": "0x020002010105000000140307001400320141",
+    "error": "InvalidRecipe"
+  },
+  {
+    "name": "ink-before-tag",
+    "recipe": "0x020002080105000014140307001400320141",
+    "error": "UnknownInkOrCut"
+  },
+  {
+    "name": "count-before-paper",
+    "recipe": "0x02ff00",
+    "error": "InvalidRecipe"
+  }
+]

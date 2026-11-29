@@ -1,6 +1,7 @@
 import { drawField } from './field.mjs';
 import { chamberRecord } from './chamber.mjs';
 import { createWallView } from './wall-view.mjs';
+import { readFieldState } from './field-state.mjs';
 
 const $ = id => document.getElementById(id);
 const names = {bowl:'soup bowl', radio:'field radio', chair:'folding chair', banner:'cloth banner'};
@@ -66,6 +67,7 @@ async function api(path, data) {
       try { errorBody = await response.json(); } catch {}
       const error = new Error(errorBody?.error || 'The field could not be reached. Please try again.');
       error.status = response.status;
+      error.retryAfter = response.headers.get('Retry-After');
       throw error;
     }
     return await response.json();
@@ -87,19 +89,24 @@ async function poll() {
   if (polling || writing) return;
   polling = true;
   const serial = ++requestSerial;
+  function showReadError(error) {
+    if (serial !== requestSerial) return;
+    online = false;
+    alertUser(error.message);
+    renderClock();
+    renderControls();
+  }
   try {
-    const next = await api('/api/state');
+    const next = await readFieldState(api, {
+      isCurrent: () => !document.hidden && serial === requestSerial,
+      onRetry: showReadError
+    });
     if (serial === requestSerial) {
       accept(next);
       alertUser();
     }
   } catch (error) {
-    if (serial === requestSerial) {
-      online = false;
-      alertUser(error.message);
-      renderClock();
-      renderControls();
-    }
+    showReadError(error);
   } finally { polling = false; }
 }
 function accept(next) {
