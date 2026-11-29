@@ -1,6 +1,8 @@
 import { fileTypes, notes, pages, contentType } from './assets.mjs';
 import { readingPage } from './reader.mjs';
 import http from 'node:http';
+import { Readable } from 'node:stream';
+import { pipeline } from 'node:stream/promises';
 import { DatabaseSync } from 'node:sqlite';
 import { mkdir, readFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
@@ -13,6 +15,7 @@ import { pressRequest, localPress } from './press.mjs';
 import { studyRequest, localStudy } from './print-study.mjs';
 import { localWallStore, wallRequest } from './wall.mjs';
 import { makeSurgerySource, surgeryStatus } from './surgery-source.mjs';
+import { isWorldPath, worldResponse, toolDocument } from './world.mjs';
 
 const project = fileURLToPath(new URL('../',import.meta.url));
 const dataDir = process.env.TRENCHES_DATA_DIR || path.join(project,'.trenches');
@@ -33,6 +36,13 @@ const host = option('--hostname') || option('--host') || process.env.HOST || '12
 const server = http.createServer(async (input, output) => {
   try {
     const target = new URL(input.url,'http://' + input.headers.host);
+    if (isWorldPath(target.pathname)) {
+      const result = await worldResponse(new Request(target, { method: input.method, headers: input.headers }));
+      output.writeHead(result.status, Object.fromEntries(result.headers));
+      if (result.body) await pipeline(Readable.fromWeb(result.body), output);
+      else output.end();
+      return;
+    }
     if (target.pathname.startsWith('/api/')) {
       const chunks = [];
       let size = 0;
@@ -78,10 +88,18 @@ const server = http.createServer(async (input, output) => {
         body = body.toString().replaceAll('https://meme-surgery-workflow.z3c4.chatgpt.site','http://127.0.0.1:8787');
       }
       if (note) body = readingPage(body.toString('utf8'));
-      output.writeHead(200,{'Content-Type':contentType(note ? 'text/html' : type),'Cache-Control':'no-cache'});
+      const isDocument = type === 'text/html' || note;
+      if (isDocument) body = toolDocument(body.toString(), target, input.headers['sec-fetch-dest']);
+      output.writeHead(200,{'Content-Type':contentType(note ? 'text/html' : type),'Cache-Control':'no-cache',...(isDocument && { Vary: 'Sec-Fetch-Dest' })});
       output.end(input.method === 'HEAD' ? undefined : body);
     }
-  } catch (error) { console.error(error.message); output.writeHead(500).end('Field unavailable.'); }
+  } catch (error) {
+    // Navigating away can close a model or texture stream during the fetch.
+    if (output.destroyed) return;
+    console.error(error.message);
+    if (output.headersSent) output.destroy();
+    else output.writeHead(500).end('Field unavailable.');
+  }
 });
 let ticking = false;
 async function tick() {

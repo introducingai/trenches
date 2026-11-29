@@ -88,7 +88,7 @@ function pick(study, write = true) {
   document.title = name + ' · ' + fitName + ' fit — The Trenches';
   byId('family-title').textContent = name;
   const vandal = current.family === 'vandal';
-  byId('posting').href = vandal ? '/#post-graft' : '/#post-console';
+  byId('posting').href = vandal ? '/field#post-graft' : '/field#post-console';
   byId('posting').textContent = vandal ? 'Wall painter · Visit Vandal’s chamber' : 'Type editor · Visit Captionist’s chamber';
   byId('fit-title').textContent = fitName + ' fit';
   byId('fit-code').textContent = study.id;

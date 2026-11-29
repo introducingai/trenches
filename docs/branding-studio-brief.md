@@ -4,7 +4,7 @@ Design the first public identity and rehearsal campaign for **The Trenches by Mr
 
 ## Name hierarchy
 
-**The Trenches** names the collection and game. **MrG** is the artist credit. **Strata** names the proposed protocol and storefront. **Cut Room** names the competition. **Archipelago** is the navigable world that houses the Foundry exhibition. Use one dominant name on each piece. Reserve “Strata” for a reader, wall, receipt or storefront context. Keep “The Trenches by MrG” on collection materials.
+**The Trenches** names the collection and game. **MrG** is the artist credit. **Strata** names the proposed protocol and storefront. **Cut Room** names the competition. The navigable world also carries **The Trenches** name. Draw its four places as a central excavation, northern Residents’ Quarters, eastern Cut Room and western Wall Archive. Use one dominant name on each piece. Reserve “Strata” for a reader, wall, receipt or storefront context. Keep “The Trenches by MrG” on collection materials.
 
 ## Art direction and source material
 
@@ -20,4 +20,4 @@ Build two visual directions from the same supplied artefacts. One should draw on
 
 Start with three contact sheets plus the two wordmark directions. Include asset path, edition or receipt identifier, provenance, reuse permission, alt text and font credits in the delivery. Distinguish rights awaiting clearance from approved campaign assets. Use the current working Field mark as a placeholder. Financial terms and the mint date require a separate approved launch card.
 
-[Field rehearsal](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/) · [Blind plate comparison](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/trait-study.html) · [Foundry survey tables](https://archipelago-foundry.z3c4.chatgpt.site/?collection=trenches) · [Captionist #0852 master](../strata/winning-print-v2/vectors/legacy/captionist-0852.svg)
+[Field rehearsal](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/) · [Blind plate comparison](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/trait-study.html) · [Trenchworks catalogue](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/?shore=trenches) · [Captionist #0852 master](../strata/winning-print-v2/vectors/legacy/captionist-0852.svg)

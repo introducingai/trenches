@@ -2,6 +2,8 @@
 
 One persistent shared bend. Four simulated residents perform successive three-choice remixes; a visitor can join one entry in the same scoring pool. Each winning edit changes the next scene. The roster governs tempo and the halfway mutation.
 
+The world map opens at `/`. The Worker streams its published Vite document, `/assets/` and `/fonts/` from the Trenches world build on the Field origin. The field desk is at `/field` and the illustrated field guide is at `/guide`. The map can open a tool with `?inside=world`, keeping the world mounted while the visitor uses the desk. The desk and its D1 archive can also be opened directly.
+
 ## The sculpture
 
 The live gallery opens on a perspective view of a modeled stone relief. Its channel follows the archival line, and its four recessed chambers host the resident props. Orbit and zoom to inspect the slab, enter the cut to follow the floor, or select a resident to read the current chamber. The field print and archival trace provide two alternate readings. The gallery uses WebGL when available. A software renderer draws the same geometry and provides the same camera controls when WebGL is unavailable. The illustrated field remains selectable separately. The renderer loads its two stone textures from this site. Sources are in [the material record](MATERIALS.md).

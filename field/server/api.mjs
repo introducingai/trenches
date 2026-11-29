@@ -1,4 +1,5 @@
 import { fresh, advance, toggle, submit, project } from '../engine.mjs';
+import { worldOrigin } from './world.mjs';
 
 export function json(data, status = 200, extra = {}) {
   return Response.json(data, { status, headers: { 'cache-control': 'no-store', ...extra } });
@@ -12,6 +13,11 @@ export async function fieldRequest(request, store, clock = Date.now, initiallyAc
   const writing = kind === 'active' || kind === 'play';
   if (!['active','play','state','archive'].includes(kind)) return json({error:'Unknown field route.'},404);
   if (request.method !== (writing ? 'POST' : 'GET')) return json({error:'Unsupported method.'},405);
+  const headers = writing ? {} : { vary: 'Origin' };
+  if (!writing && request.headers.get('Origin') === worldOrigin) {
+    headers['access-control-allow-origin'] = worldOrigin;
+    headers['access-control-expose-headers'] = 'Retry-After';
+  }
   let form;
   if (writing) {
     const origin = request.headers.get('Origin');
@@ -25,7 +31,7 @@ export async function fieldRequest(request, store, clock = Date.now, initiallyAc
 
   const beforeText = path.searchParams.get('before');
   const before = beforeText === null ? Number.MAX_SAFE_INTEGER : Number(beforeText);
-  if (kind === 'archive' && (!Number.isSafeInteger(before) || before < 1)) return json({error:'Invalid round cursor.'},400);
+  if (kind === 'archive' && (!Number.isSafeInteger(before) || before < 1)) return json({error:'Invalid round cursor.'},400,headers);
 
   // Limit the CPU and DB work in a single invocation after an extended absence.
   // A retry continues from the last durable boundary, without skipping any rounds.
@@ -49,9 +55,9 @@ export async function fieldRequest(request, store, clock = Date.now, initiallyAc
     if (actionError) return json({error:actionError},409);
     if (kind === 'archive') {
       const rows = await store.archive(before,21);
-      return json({rounds:rows.slice(0,20),more:rows.length > 20});
+      return json({rounds:rows.slice(0,20),more:rows.length > 20},200,headers);
     }
-    return json(project(state,time));
+    return json(project(state,time),200,headers);
   }
-  return json({error:'The field is recording elapsed rounds. Reconnect in a moment.'},503,{'Retry-After':'1'});
+  return json({error:'The field is recording elapsed rounds. Reconnect in a moment.'},503,{...headers,'Retry-After':'1'});
 }

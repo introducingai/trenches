@@ -1,13 +1,13 @@
 # The Trenches · Rehearsal and Genesis readiness
 
-**Decision. Keep the public rehearsal open. Keep checkout closed.** A visitor can compare room and maker proofs, enter the Foundry, follow an edition into the field and inspect winning prints. A paid mint needs the collection issuer, the operating service and the buyer's recovery path to work together under the published terms.
+**Decision. Keep the public rehearsal open. Keep checkout closed.** A visitor can compare room and maker proofs, start at the world map, follow an edition into the field and inspect winning prints. A paid mint needs the collection issuer, the operating service and the buyer's recovery path to work together under the published terms.
 
 ## What is playable
 
 | Surface | Evidence | Scope |
 | --- | --- | --- |
-| Field, archive and Cut Room | 113 Field tests passed, including a 300-round recovery after five idle hours. The packaged Worker exercised both database migrations and historic themed replay. The live Field returned its current state and 20 archived rounds after catching up. | Some rounds advance on access. These observations establish recovery, not sustained load or unattended operation. |
-| Art and geography | Compare #0003 / #3003 and same-family #3003 / #3015 with labels hidden. A common Billposter and brief can be staged from each room. Foundry tables display #0003, #3003 and #0001 from the edition catalogue. Its two Sounding Courts are #3003 and #0001. | Proposed print treatments are reviewable independently of the founding art. The Foundry uses lightweight samples of the actual relief heights and colours. The edition desk carries full geometry. |
+| Field, archive and Cut Room | 118 Field tests passed, including a 300-round recovery after five idle hours. The packaged Worker exercised both database migrations and historic themed replay. The live Field returned its current state and 20 archived rounds after catching up. | Some rounds advance on access. These observations establish recovery, not sustained load or unattended operation. |
+| Art and geography | Compare #0003 / #3003 and same-family #3003 / #3015 with labels hidden. A common Billposter and brief can be staged from each room. All 4,000 edition plans are searchable at Trenchworks. The north, east and west shores open resident studies, live rounds and the wall archive. | Proposed print treatments are reviewable independently of the founding art. The world builds a relief from the selected edition’s geometry. The edition desk carries the detailed study. |
 | Print conformance | Independent Python and local historical Solidity matched on 73 SVGs and 39 exact reverts. Captionist #0852 regenerated to all 3,450 archived bytes. | This measures print reconstruction. It does not establish winner fairness or a live paid service. |
 | NFT and game integration | The single-edition NFT build passed the 19 default tests, its separate 12,000-room / 48,000-submission stress case, and the two external observer smoke cases. | The stress case exercises game logic. It supplies no paid-mint concurrency figure. Confirm the public, production path independently. |
 
@@ -26,6 +26,6 @@
 | Strata and marketplace | Independent reader resolves press bytes, historical threshold and members from the declared public chain. Test collection discovery, code and dependency hashes, rights, read gas and output size. Record unattended metadata refresh and owner-side Resident listing behavior on a fresh item. |
 | Auction and treasury | Prove one finalized bid reaches one live round, receipts identify brief, maker and winning section, and refunds/abandonment settle. Deploy a token only under adopted activation rules. Confirm the funded vault, pool and signed budget before presenting a claim as available. |
 
-**Regenerate the Foundry exhibition.** From the Trenches field directory run `node scripts/export-foundry-reliefs.mjs /path/to/archipelago/apps/web/src`, review the JSON change in Archipelago, and build both projects. The 64 × 48 surface grid per table is exhibition data. The signed canonical SVG and press remain in the Strata review pack.
+**Catalogue updates.** When the Field v2 generator changes, update its three matching modules in the world’s `apps/web/src/fieldCatalogue` directory, review the source-hash change and compare the rendered plans across all 4,000 IDs. The signed historical SVG and press are in the Strata review pack.
 
-[Public rehearsal](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/) · [Foundry installation](https://archipelago-foundry.z3c4.chatgpt.site/?collection=trenches) · [Winning-print evidence](../strata/winning-print-v2/README.md) · [Genesis terms 0.4](../strata/winning-print-v2/reference/Trenches-Genesis-Terms-0.4.md) · [Branding brief](branding-studio-brief.md)
+[Public rehearsal](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/) · [Trenchworks catalogue](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/?shore=trenches) · [Winning-print evidence](../strata/winning-print-v2/README.md) · [Genesis terms 0.4](../strata/winning-print-v2/reference/Trenches-Genesis-Terms-0.4.md) · [Branding brief](branding-studio-brief.md)

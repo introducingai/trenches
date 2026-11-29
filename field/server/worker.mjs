@@ -6,12 +6,15 @@ import { studyRequest, d1Study } from './print-study.mjs';
 import { d1Store } from './store.mjs';
 import { d1WallStore, wallRequest } from './wall.mjs';
 import { makeSurgerySource, surgeryStatus } from './surgery-source.mjs';
+import { isWorldPath, worldResponse, toolDocument } from './world.mjs';
 
 // The build provides a static asset map. A fresh D1 session starts on the primary.
 export function createWorker(assets) {
   return {
     async fetch(request, env) {
-      const path = new URL(request.url).pathname;
+      const url = new URL(request.url);
+      const path = url.pathname;
+      if (isWorldPath(path)) return worldResponse(request);
       if (path.startsWith('/api/')) {
         try {
           if (path === '/api/themes' || path.startsWith('/api/themes/')) return await themeRequest(request,d1Press(env.DB));
@@ -31,8 +34,9 @@ export function createWorker(assets) {
       let body = null;
       if (request.method !== 'HEAD') {
         body = encoding === 'base64' ? Uint8Array.from(atob(content), ch => ch.charCodeAt(0)) : content;
+        if (type === 'text/html') body = toolDocument(body, url, request.headers.get('sec-fetch-dest'));
       }
-      return new Response(body, {headers:{'content-type':contentType(type),'cache-control':'no-cache','x-content-type-options':'nosniff'}});
+      return new Response(body, {headers:{'content-type':contentType(type),'cache-control':'no-cache','x-content-type-options':'nosniff',...(type === 'text/html' && { vary: 'Sec-Fetch-Dest' })}});
     }
   };
 }

@@ -90,7 +90,7 @@ function render() {
   $('refresh-room').hidden = Boolean(saved.workId || saved.stopped);
   $('forget-room').textContent = saved.workId || saved.stopped ? 'Track another round' : 'Stop tracking';
   $('visit-wall').hidden = !saved.workId;
-  if (saved.workId) $('visit-wall').href = '/#chamber-wall/' + saved.workId;
+  if (saved.workId) $('visit-wall').href = '/field#chamber-wall/' + saved.workId;
   $('track-status').textContent = saved.workId ? 'Mounted in the chamber. The wall label credits the original players.'
     : saved.stopped || saved.status || 'Checking the original room…';
 }

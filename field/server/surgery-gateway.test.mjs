@@ -45,7 +45,7 @@ for (const previousWork of [null,83]) {
     await events.focus();
     assert.deepEqual(statusQueries,[battleId,'DRY246']);
     assert.deepEqual(postings,[{roomCode:'DRY246',roundId:'original-round',character:'captionist',fit:'tailored'}]);
-    if (previousWork) assert.equal(element('visit-wall').href,'/#chamber-wall/83');
+    if (previousWork) assert.equal(element('visit-wall').href,'/field#chamber-wall/83');
     else assert.match(element('track-status').textContent,/before this work reached the wall/);
     await events.focus();
     assert.equal(postings.length,1);

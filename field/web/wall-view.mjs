@@ -128,7 +128,7 @@ export function createWallView({api,onMount}) {
   function showWork(work) {
     inspected = work;
     $('wall-permalink').hidden = false;
-    $('wall-permalink').href = '/#chamber-wall/' + encodeURIComponent(work.id);
+    $('wall-permalink').href = '/field#chamber-wall/' + encodeURIComponent(work.id);
     const winners = winningEntries(work);
     $('wall-title').textContent = studyName(work) + ' commission';
     const fieldRound = work.fieldRoundAtMount ?? work.fieldRound;

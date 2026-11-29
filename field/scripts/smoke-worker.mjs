@@ -29,7 +29,17 @@ const db = {prepare(sql) {
 async function get(path,form) {
   return worker.fetch(new Request('https://stage.invalid'+path,form ? {method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(form)} : undefined),{DB:db});
 }
-for (const path of ['/','/pairs','/pair-profile','/pairs.mjs','/pair-profile.mjs','/pair-census.mjs','/commission-briefs.mjs','/app.mjs','/sculpture.mjs','/relief-geometry.mjs','/relief-render.mjs','/relief-software.mjs','/slate.mjs','/chamber.mjs','/field.mjs','/source.mjs','/style.css','/product','/provenance','/materials','/characters','/characters.mjs','/characters-studies.mjs','/atlas','/atlas.mjs','/atlas-records.mjs','/surgery','/surgery.mjs','/surgery.css','/wall-view.mjs','/wall-mount.mjs']) assert.equal((await get(path)).status,200,path);
+const originalFetch = globalThis.fetch;
+try {
+  globalThis.fetch = async url => {
+    assert.equal(url, 'https://archipelago-foundry.z3c4.chatgpt.site/');
+    return new Response('<!doctype html><head></head><div id="root"></div>', { headers: { 'content-type': 'text/html' } });
+  };
+  const entry = await get('/');
+  assert.equal(entry.status, 200);
+  assert.match(await entry.text(), /<div id="root">/);
+} finally { globalThis.fetch = originalFetch; }
+for (const path of ['/guide','/field','/inside-world.mjs','/pairs','/pair-profile','/pairs.mjs','/pair-profile.mjs','/pair-census.mjs','/commission-briefs.mjs','/app.mjs','/sculpture.mjs','/relief-geometry.mjs','/relief-render.mjs','/relief-software.mjs','/slate.mjs','/chamber.mjs','/field.mjs','/source.mjs','/style.css','/product','/provenance','/materials','/characters','/characters.mjs','/characters-studies.mjs','/atlas','/atlas.mjs','/atlas-records.mjs','/surgery','/surgery.mjs','/surgery.css','/wall-view.mjs','/wall-mount.mjs']) assert.equal((await get(path)).status,200,path);
 for(const route of ['/canary','/canary-wallet.mjs','/canary-package.json','/press?study=supply']) {
   assert.equal((await get(route)).status,200,route);
 }
