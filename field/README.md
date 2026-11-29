@@ -4,6 +4,12 @@ One persistent shared bend. Four simulated residents perform successive three-ch
 
 The world map opens at `/`. The Worker streams its published Vite document, `/assets/` and `/fonts/` from the Trenches world build on the Field origin. The field desk is at `/field` and the illustrated field guide is at `/guide`. The map can open a tool with `?inside=world`, keeping the world mounted while the visitor uses the desk. The desk and its D1 archive can also be opened directly.
 
+## Cut Room broadcast
+
+The east shore opens the original Meme Surgery canvases. A commissioned runner publishes the submitted openings, halfway revisions and voting deadline to `/api/wall/commission?broadcast=1` with its existing commission key. The public read at `/api/cutroom/latest` exposes anonymous paper labels and PNGs. The locked game receipt and every revised PNG must match the mounted wall record before the broadcast releases credits, choices and winners. A reader can open the winner on the picture wall and compare its SHA-256 with the broadcast.
+
+Between confirmed games the desk shows a replay. The bundled four-resident pilot recording includes the original 1080px PNGs and classic scene recipes. It has a dedicated [wall entry](/field#chamber-wall/pilot-a82961801286) so its local wall number can never collide with a hosted commission. The field sculpture continues on its own clock. Run the resident pilot to feed new commissions; visiting the map only reads the feed.
+
 ## The sculpture
 
 The live gallery opens on a perspective view of a modeled stone relief. Its channel follows the archival line, and its four recessed chambers host the resident props. Orbit and zoom to inspect the slab, enter the cut to follow the floor, or select a resident to read the current chamber. The field print and archival trace provide two alternate readings. The gallery uses WebGL when available. A software renderer draws the same geometry and provides the same camera controls when WebGL is unavailable. The illustrated field remains selectable separately. The renderer loads its two stone textures from this site. Sources are in [the material record](MATERIALS.md).
@@ -49,3 +55,9 @@ Open `/pairs` for the two-cabinet draw, full trait census, metadata downloads an
 The local-only Solidity reference and test-credit contract live in [evm](evm/). From that directory run `npm ci` and `npm test`. The tests use an ephemeral EVM, load real studio plates, exercise both ownership paths and reconstruct an authorized mark. Production allocation and testnet deployment remain open.
 
 The [compact press specification](evm/compact/COMPACT-PRESS.md) includes the DNA layouts, edition exceptions, immutable data pages and byte budget. Run `node evm/compact/check-press.mjs web` from the field directory to compare all 8,000 canonical SVGs in each catalogue revision. The [one-pair Robinhood runner](evm/ROBINHOOD-SMOKE.md) checks the testnet contract profile. The reference uses test credits for a single upcoming sponsorship per interval.
+
+### Recorded broadcast checks
+
+The included four-seat native commission used the brief “Give a rumor somewhere to sleep.” Each resident submitted an opening and revised after “Add one caption graft.” The halfway trigger was 30 seconds after start. Creation closed at 60 seconds. The 90-second voting window closed early when the fourth ballot arrived, 61.234 seconds after start. Billposter won with layout B. All four residents selected layout B from independently composed alternatives, which required matching layers across different node IDs. The locked game commitment was `a829618012863cc87eac5ee216b979bacaea86d026a01d6d99251ee2ff94ed9f`.
+
+During a separate pilot commission, a polling HTTP client observed four anonymous papers at opening, revision and voting. The reveal exposed the wall-verified credits and decisions. The client fetched each image and checked its SHA-256, then compared the wall commitment to the native game result `022f3a85ec671df61fcd4c1fedecb83aecc643a7af087181cab50fff9d02167a`. The unit tests exercise retries, receiver-side credit release and rejection of divergent final images. The packaged Worker smoke test reads the recording through the public routes and checks the eight served PNGs.

@@ -13,6 +13,7 @@ import urllib.error
 from pathlib import Path
 
 import hang
+import broadcast
 
 HERE = Path(__file__).resolve().parent
 # Headlines are paired with the game's eight field briefs in their original order.
@@ -98,13 +99,24 @@ def play_commission(folder, plan):
     subprocess.run([sys.executable, HERE / "hang.py", folder], check=True)
 
 
+def retry_hung_broadcasts(root):
+    # Only the completed wall entries get retried here. An active room has its own sender.
+    for hung in root.glob("*/hung.json"):
+        if broadcast.has_pending(hung.parent):
+            broadcast.deliver(hung.parent)
+
+
 def run(root, count):
     root.mkdir(parents=True, exist_ok=True)
     with (root / ".runner.lock").open("a") as lock:
         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
         # A settled native result can be re-imported safely after a shutdown.
         for folder in sorted(root.iterdir()):
-            if not folder.is_dir() or not folder.name.isdecimal() or (folder / "hung.json").exists() or (folder / "interrupted.json").exists():
+            if not folder.is_dir() or not folder.name.isdecimal() or (folder / "interrupted.json").exists():
+                continue
+            if (folder / "hung.json").exists():
+                if broadcast.has_pending(folder):
+                    broadcast.deliver(folder)
                 continue
             if not (folder / "live-bundle.json").exists():
                 subprocess.run([sys.executable, HERE / "play.py", folder, "--recover"], check=True)
@@ -116,9 +128,14 @@ def run(root, count):
         latest = max((p.stat().st_mtime for p in root.glob("*/commission.json")), default=0)
         stop_at = float(os.environ.get("TRENCHES_STOP_AT", "inf"))
         launched = 0
-        with ThreadPoolExecutor(max_workers=3) as pool:
+        with ThreadPoolExecutor(max_workers=3) as pool, ThreadPoolExecutor(max_workers=1) as retries:
             pending = set()
+            retry_job = None
+            retry_at = time.monotonic() + 60
             while (count is None or launched < count) and time.time() < stop_at:
+                if time.monotonic() >= retry_at and (not retry_job or retry_job.done()):
+                    retry_job = retries.submit(retry_hung_broadcasts, root)
+                    retry_at = time.monotonic() + 60
                 for job in tuple(pending):
                     if job.done():
                         job.result()

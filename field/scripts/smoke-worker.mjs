@@ -86,6 +86,17 @@ for (const study of studies) {
 assert.equal(atlas.records.find(record=>record.id==='DUN-01').trace.points.length,168);
 for (const plate of atlas.records) assert.equal((await get(plate.image)).headers.get('content-type'),'image/jpeg',plate.id);
 assert.equal((await get('/api/surgery/room?code=bad')).status,400);
+const broadcast = await (await get('/api/cutroom/latest')).json();
+assert.equal(broadcast.sheet.mode,'replay');
+const broadcastWall = (await (await get('/api/wall?include=pilot')).json()).works;
+assert.equal(broadcastWall[0].commitment,broadcast.sheet.commitment);
+for(const paper of broadcast.sheet.papers) {
+  for(const media of [paper.opening,paper.revision]) {
+    const response = await get(media.url);
+    assert.equal(response.headers.get('content-type'),'image/png');
+    assert.equal(createHash('sha256').update(Buffer.from(await response.arrayBuffer())).digest('hex'),media.sha256);
+  }
+}
 const wall = await get('/api/wall');
 assert.equal(wall.status,200); assert.deepEqual((await wall.json()).works,[]);
 for (const name of ['stone-study.jpeg','stone-color.jpg','stone-normal.jpg']) {

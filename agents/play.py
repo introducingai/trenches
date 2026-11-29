@@ -10,6 +10,7 @@ import secrets
 import subprocess
 from taste import preference
 import hang
+import broadcast
 local = os.getenv('TRENCHES_LOCAL') == '1'
 if local: base = 'http://127.0.0.1:8787'
 secret = None if local else os.getenv('CUT_ROOM_TOKEN') or getpass.getpass('Private Meme Surgery site credential: ')
@@ -97,6 +98,7 @@ def run():
                       'edition':seat.get('editionId'),'parent':{'work':parent.get('work'),'entry':parent['entry'],'receipt':parent['receipt']} if used else None})
   hang.req('/api/wall/commission',{'battle':ident,'round':battle['roundId'],'fieldRound':plan['fieldRound'],
           'inherited':(plan.get('inherited') or {}).get('motif'),'seats':registered},os.environ['TRENCHES_COMMISSION_KEY'])
+ studio=broadcast.Broadcast(D,battle,seats,people) if trusted else None
  entries=catalog_entries()
  for token in tokens[1:]:
   req(route+'/actions','POST',{'action':'ready','ready':True},token)
@@ -105,6 +107,7 @@ def run():
  if plan:
   for token,en in zip(tokens,entries):
    req(route+'/draft','PUT',en,token)
+  if studio:studio.opening(state['battle'],seats,entries,create['prompt'])
   wait_until(state['battle']['mutationRevealsAt'],0.4)
   revealed=req(route,seat=host)['battle']
   if revealed['status']!='mutation_revealed' or not revealed['mutationRule']:
@@ -118,11 +121,13 @@ def run():
    assert req(route+'/draft',seat=token)['scene']==en['scene']
   else:
    req(route+'/submit','POST',en,token)
+ if studio:studio.revision(revealed['mutationRule'],seats,entries)
  mark('Submitted collages and saved the last seat’s editable draft.')
  wait_until(state['battle']['endsAt'],1)
  blind=req(route,seat=host)
  subs={s['userId']:s for s in blind['submissions']}
  assert all(subs[p['id']]['canvasScene']==en['scene'] for p,en in zip(people,entries))
+ if studio:studio.vote(blind['battle'])
  for person,token,label in zip(people,tokens,labels):
   eligible=[s for uid,s in subs.items() if uid!=person['id']]
   motif=((plan or {}).get('inherited') or {}).get('motif')

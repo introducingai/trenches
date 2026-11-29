@@ -1,3 +1,4 @@
+import {broadcastRequest,isBroadcastRequest} from './cutroom.mjs';
 import { contentType } from './assets.mjs';
 import { fieldRequest, json } from './api.mjs';
 import { themeRequest } from './theme-service.mjs';
@@ -17,6 +18,7 @@ export function createWorker(assets) {
       if (isWorldPath(path)) return worldResponse(request);
       if (path.startsWith('/api/')) {
         try {
+          if (isBroadcastRequest(url)) return await broadcastRequest(request,d1Press(env.DB),d1WallStore(env.DB),env.TRENCHES_COMMISSION_KEY);
           if (path === '/api/themes' || path.startsWith('/api/themes/')) return await themeRequest(request,d1Press(env.DB));
           if (path === '/api/press' || path.startsWith('/api/press/')) return await pressRequest(request,d1Press(env.DB));
           if (path === '/api/print-study' || path.startsWith('/api/print-study/')) return await studyRequest(request,d1Study(env.DB));

@@ -42,7 +42,9 @@ async function render(key){
   ctx.save();ctx.translate(n.x,n.y-20+n.fontSize/2);ctx.scale(n.scaleX??1,1);ctx.fillText(n.text,0,0);ctx.restore();
  }
  fs.writeFileSync(path.join(out,key+'.json'),JSON.stringify(scene));
- fs.writeFileSync(path.join(out,key+'.png'),c.toBuffer('image/png'));
+ const png=c.toBuffer('image/png');
+ fs.writeFileSync(path.join(out,key+'.png'),png);
+ if(!revision)fs.writeFileSync(path.join(out,key+'-draft.png'),png);
  if(revision){
    const memory=JSON.parse(fs.readFileSync(path.join(out,key+'-choices.json'),'utf8'));
    memory.revision={layout:decision.index?'B':'A',action:decision.action,scores:decision.scores};

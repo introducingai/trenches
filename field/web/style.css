@@ -341,3 +341,7 @@ body:has(.map-card.expanded) { overflow:hidden; }
 .wall-plate-link { display:flex; justify-content:space-between; flex-wrap:wrap; gap:.6rem 1.2rem; }
 
 .resident-post{display:flex;align-items:center;gap:1rem;padding:.7rem 0;color:inherit;text-underline-offset:.2em}.resident-post img{border-radius:3px;object-fit:cover}
+
+.wall-digest {margin-top:.5rem;font-size:.85rem;}
+.wall-digest summary {cursor:pointer;text-decoration:underline;text-underline-offset:.15em;}
+.wall-digest code {display:block;margin:.5rem 0;overflow-wrap:anywhere;}

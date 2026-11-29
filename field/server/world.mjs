@@ -6,7 +6,7 @@ const legacyLinks = String.raw`<script>{
   function followLegacyLink(event) {
     const hash = location.hash;
     let page;
-    if (/^#(?:archive|field|live|main|chamber-wall(?:\/\d+)?|post-(?:graft|lobo|avo|console))$/.test(hash)) page = '/field';
+    if (/^#(?:archive|field|live|main|chamber-wall(?:\/(?:\d+|pilot-[a-f0-9]{12}))?|post-(?:graft|lobo|avo|console))$/.test(hash)) page = '/field';
     if (['#bench','#directory','#world'].includes(hash)) page = '/guide';
     if (page) {
       event?.stopImmediatePropagation();

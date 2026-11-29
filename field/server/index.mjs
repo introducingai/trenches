@@ -1,3 +1,4 @@
+import {broadcastRequest,isBroadcastRequest,maxBroadcastBody,broadcastPath} from './cutroom.mjs';
 import { fileTypes, notes, pages, contentType } from './assets.mjs';
 import { readingPage } from './reader.mjs';
 import http from 'node:http';
@@ -44,15 +45,22 @@ const server = http.createServer(async (input, output) => {
       return;
     }
     if (target.pathname.startsWith('/api/')) {
+      const isUpload = target.pathname===broadcastPath&&target.searchParams.get('broadcast')==='1';
+      if(isUpload && (!process.env.TRENCHES_COMMISSION_KEY || input.headers.authorization!=='Bearer '+process.env.TRENCHES_COMMISSION_KEY)){
+        output.writeHead(403).end();return;
+      }
+      const bodyLimit=isUpload?maxBroadcastBody:2048;
       const chunks = [];
       let size = 0;
-      for await (const piece of input) { size += piece.length; if (size > 2048) {output.writeHead(413).end(); return;} chunks.push(piece); }
+      for await (const piece of input) { size += piece.length; if (size > bodyLimit) {output.writeHead(413).end(); return;} chunks.push(piece); }
       const origin = input.headers.origin;
       // Browser preview proxies can end TLS before this loopback-only Node listener.
       if (origin && new URL(origin).host === target.host) target.protocol = new URL(origin).protocol;
       const req = new Request(target, {method:input.method,headers:input.headers,body:chunks.length ? Buffer.concat(chunks) : undefined});
       let result;
-      if (target.pathname === '/api/themes' || target.pathname.startsWith('/api/themes/')) {
+      if (isBroadcastRequest(target)) {
+        result = await broadcastRequest(req,press,wall,process.env.TRENCHES_COMMISSION_KEY);
+      } else if (target.pathname === '/api/themes' || target.pathname.startsWith('/api/themes/')) {
         result = await themeRequest(req,press);
       } else if (target.pathname === '/api/press' || target.pathname.startsWith('/api/press/')) {
         result = await pressRequest(req,press);

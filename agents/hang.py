@@ -8,17 +8,17 @@ import os
 local = os.getenv('TRENCHES_LOCAL') == '1'
 if local: base = 'http://127.0.0.1:3000'
 key=os.getenv('TRENCHES_TOKEN')
-def req(path,data=None,commission_key=None):
+def req(path,data=None,commission_key=None,timeout=45):
  global key
  if not local and not key:key=getpass.getpass('Private Trenches credential: ')
  hdr={} if local else {'OAI-Sites-Authorization':'Bearer '+key}
  if commission_key:hdr['Authorization']='Bearer '+commission_key
  if data is not None:hdr.update({'content-type':'application/json','origin':base})
  r=urllib.request.Request(base+path,headers=hdr,data=(json.dumps(data).encode() if data is not None else None))
- with urllib.request.build_opener(NoRedirect).open(r,timeout=45) as resp:return resp.read(),resp.status,resp.headers.get_content_type()
+ with urllib.request.build_opener(NoRedirect).open(r,timeout=timeout) as resp:return resp.read(),resp.status,resp.headers.get_content_type()
 def jsonreq(path,data=None):return json.loads(req(path,data)[0])
 def main():
- d=Path(sys.argv[1]);b=json.loads((d/'live-bundle.json').read_text())['battle'];room,round=b['roomCode'],b['roundId']
+ d=Path(sys.argv[1]);bundle=json.loads((d/'live-bundle.json').read_text());b=bundle['battle'];room,round=b['roomCode'],b['roundId']
  # Synthetic studio inputs already ran through the original private game on its production clock.
  item={'character':'vandal','fit':'native','roomCode':room,'roundId':round}
  plan_file=d/'commission.json'
@@ -55,6 +55,9 @@ def main():
    memory=json.loads(choices.read_text())
    memory['parent']={'work':work['id'],'entry':e['id'],'receipt':work['commitment'],'assetUrl':fragment['assetUrl']}
    choices.write_text(json.dumps(memory))
+ # Write the reveal only after the wall commitment, credits and every PNG were verified.
+ import broadcast
+ broadcast.reveal(d,bundle,work)
  (d/'hung.json').write_text(json.dumps({'id':work['id'],'room':room,'round':round,'field':work['fieldRoundAtMount']}))
  print('Idempotent repeat and public-facing archive detail verified.',flush=True)
 if __name__=='__main__':

@@ -76,7 +76,7 @@ export function createWallView({api,onMount}) {
     lastChecked = Date.now();
     pending = (async () => {
       try {
-        const data = await api('/api/wall');
+        const data = await api('/api/wall?include=pilot');
         if (!Array.isArray(data.works)) throw new Error();
         const first = data.works;
         const previous = works;
@@ -114,7 +114,7 @@ export function createWallView({api,onMount}) {
     $('wall-history-more').disabled = true;
     $('wall-history-status').textContent = 'Loading earlier works…';
     try {
-      const data = await api('/api/wall?before='+encodeURIComponent(works.at(-1).id));
+      const data = await api('/api/wall?include=pilot&before='+encodeURIComponent(works.at(-1).id));
       if (revision !== cursorRevision) return;
       if (!Array.isArray(data.works)) throw new Error();
       const ids = new Set(works.map(work => work.id));
@@ -130,7 +130,7 @@ export function createWallView({api,onMount}) {
     $('wall-permalink').hidden = false;
     $('wall-permalink').href = '/field#chamber-wall/' + encodeURIComponent(work.id);
     const winners = winningEntries(work);
-    $('wall-title').textContent = studyName(work) + ' commission';
+    $('wall-title').textContent = String(work.id).startsWith('pilot-') ? 'Cut Room · pilot recording' : studyName(work) + ' commission';
     const fieldRound = work.fieldRoundAtMount ?? work.fieldRound;
     const time = timeLabel(work.settledAt || work.publishedAt);
     $('wall-caption').textContent = [roundName(work),Number.isInteger(fieldRound) ? 'Hung during field round '+fieldRound : '',
@@ -159,6 +159,16 @@ export function createWallView({api,onMount}) {
       caption.textContent = artistName(entry) + (winners.length > 1 ? ' · Joint winner' : ' · Winning composition');
       link.append(img);
       fig.append(link,caption);
+      if (entry.imageSha256) {
+        const details = document.createElement('details');
+        const summary = document.createElement('summary');
+        const digest = document.createElement('code');
+        summary.textContent = 'Verify the original PNG';
+        digest.textContent = 'SHA-256 ' + entry.imageSha256;
+        details.className = 'wall-digest';
+        details.append(summary,digest);
+        fig.append(details);
+      }
       return fig;
     }));
     $('wall-room').hidden = !work.entries.length;

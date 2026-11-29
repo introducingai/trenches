@@ -1,3 +1,4 @@
+import recording from '../fixtures/cutroom-replay.json' with {type:'json'};
 // The original game freezes this ordered object before adding its derived result fields.
 // See Meme Surgery v41, lib/game/ranking.ts, resultPayload and shared-game.ts, lockRoundResult.
 const committedFields = ['schemaVersion','outcome','battleId','sessionId','roundId','roundNumber','roomCode','kitId','prompt','finishedAt','ranking','disqualified','votes','lockedAt'];
@@ -345,7 +346,11 @@ export async function wallRequest(request,store,source,clock=Date.now,refreshFie
       const edition=url.searchParams.has('edition')?Number(url.searchParams.get('edition')):null;
       if(edition!==null && (!Number.isInteger(edition)||edition<1||edition>4000))throw fault(400,'Invalid edition.');
       const limit=12, works=await store.list(before,limit+1,edition);
-      return jsonReply({works:works.slice(0,limit),more:works.length>limit});
+      const page=works.slice(0,limit);
+      const pilot=recording.work;
+      if(url.searchParams.get('include')==='pilot' && works.length<=limit && pilot && (edition===null || pilot.entries.some(e=>e.editionId===edition)) &&
+         !(await store.existing(pilot.battleId,pilot.roundId))) page.push(pilot);
+      return jsonReply({works:page,more:works.length>limit});
     }
     const id=Number(route[1]);
     const work=Number.isSafeInteger(id) && await store.work(id);

@@ -488,7 +488,7 @@ async function loadArchive(replace = false) {
 function refreshArchive() { return loadArchive(true); }
 function setRoute() {
   archiveMode = location.hash === '#archive';
-  const wallRoute = /^#chamber-wall(?:\/(\d+))?$/.exec(location.hash);
+  const wallRoute = /^#chamber-wall(?:\/(\d+|pilot-[a-f0-9]{12}))?$/.exec(location.hash);
   enterPictureWall = Boolean(wallRoute);
   const postingRoute = /^#post-(graft|lobo|avo|console)$/.exec(location.hash);
   if (postingRoute) { selected=postingRoute[1]; view=sculptureFailed?'print':'sculpture'; enterPictureWall=true; sculpture?.focus(selected); }
