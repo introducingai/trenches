@@ -3,11 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#eee8d7">
+  <meta name="theme-color" content="#F4EFE5">
   <meta name="description" content="Explore The Trenches by MrG on Strata. Browse edition plans, trace the history of a wall, and visit the Robinhood Chain marketplace records.">
   <title>Strata · The Trenches storefront</title>
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="./assets/archivo-display.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="./storefront.css">
   <script type="module" src="./storefront.mjs"></script>
   <script type="module" src="./chain-record.mjs"></script>
@@ -16,18 +15,18 @@
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast">
   <div class="frame mast-row">
-    <a class="brand" href="./" aria-label="Strata home"><img src="./assets/mark.svg" width="38" height="38" alt=""><span>STRATA</span></a>
+    <a class="brand" href="./" aria-label="Strata home"><img src="./assets/signature.svg" alt="Strata" width="110" height="46"></a>
     <nav aria-label="Storefront"><a href="#trenchworks">Collection</a><a href="#market">Market</a><a href="#wall">Activity</a><a href="#protocol">Protocol</a></nav>
     <a class="world-link" href="https://the-trenches-field-rehearsal.z3c4.chatgpt.site/">Enter The Trenches <span class="world-glyph" aria-hidden="true">◎</span></a>
   </div>
 </header>
 <main id="main">
   <section class="frame hero" aria-labelledby="hero-title">
-    <div class="hero-copy">
+    <div class="hero-copy"><img class="atlas" src="./assets/cobalt-atlas.webp" alt="" width="1080" height="394">
       <p class="meta label-mark">The Trenches by MrG <span> / </span> Genesis</p>
-      <h1 id="hero-title">A place,<br>its resident,<br><em>its wall.</em></h1>
+      <h1 id="hero-title">The Trenches</h1>
       <p class="intro">A collection of sculpted trenches inhabited by meme makers. Walk the cuts, follow their residents, and read the prints they leave behind.</p>
-      <div class="actions"><a class="button primary" href="#trenchworks">Explore the collection</a><a class="button text-button" href="#market">View the market</a></div>
+      <div class="actions"><a class="button primary" href="#trenchworks">Browse 4,000 plans</a><a class="button text-button" href="#market">View the market</a></div>
     </div>
     <figure class="hero-figure">
       <div class="figure-head"><span class="meta">Trench <strong>#0003</strong></span><span class="figure-family">Returned enclosure</span></div>
@@ -43,6 +42,7 @@
     <div class="catalogue-tools"><label class="search-wrap"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><input id="search" type="search" placeholder="Search number, resident or source" aria-label="Search editions"></label><select id="family" aria-label="Filter by room family"><option value="">All room families</option></select><select id="sort" aria-label="Sort editions"><option value="curated">Curator’s selection</option><option value="asc">Number, low to high</option><option value="desc">Number, high to low</option></select><div class="segments mode" role="group" aria-label="Display"><button id="grid-view" aria-label="Grid view" aria-pressed="true">▦</button><button id="list-view" aria-label="List view" aria-pressed="false">☰</button></div></div>
     <noscript>Enable JavaScript to filter the catalogue or open individual edition records.</noscript>
     <p class="result-info" id="count" aria-live="polite">Loading catalogue…</p>
+    <button id="clear-filters" class="button secondary" type="button" hidden>Clear filters</button>
     <div id="cards" class="cards" aria-label="Edition results"></div>
     <div id="paging" class="paging"><button class="button secondary" id="back" type="button">Previous</button><span id="page-number"></span><button class="button secondary" id="next" type="button">Next</button></div>
   </section>
@@ -63,7 +63,7 @@
     </section>
   </div>
 </main>
-<footer><div class="frame foot"><a class="brand" href="./"><img src="./assets/mark.svg" width="28" height="28" alt=""><span>STRATA</span></a><span>The Trenches by MrG</span><a href="https://the-trenches-field-rehearsal.z3c4.chatgpt.site/">Explore the world</a></div></footer>
+<footer><div class="frame foot"><a class="brand" href="./"><img src="./assets/signature.svg" alt="Strata" width="110" height="46"></a><span>The Trenches by MrG</span><a href="https://the-trenches-field-rehearsal.z3c4.chatgpt.site/">Explore the world</a></div></footer>
 <dialog id="record" aria-labelledby="record-title"><div id="record-body"></div></dialog>
 </body>
 </html>

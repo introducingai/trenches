@@ -34,6 +34,7 @@ function renderCatalogue() {
   const numeric = /^(?:trench\s*)?#?\s*0*(\d+)$/i.exec(q);
   const family = $('family').value;
   const order = $('sort').value;
+  $('clear-filters').hidden = !q && !family;
   let rows = (order === 'curated' ? curated : all).filter(row => {
     if (family && row.family !== family) return false;
     if (numeric) return Number(row.id) === Number(numeric[1]);
@@ -60,6 +61,21 @@ for (const id of ['grid-view','list-view']) $(id).addEventListener('click',()=>{
   for(const other of ['grid-view','list-view']) $(other).setAttribute('aria-pressed',String(other===id));
   $('cards').classList.toggle('list',id==='list-view');
 });
+$('clear-filters').addEventListener('click', () => {
+  $('search').value = '';
+  $('family').value = '';
+  page = 0;
+  renderCatalogue();
+  $('search').focus();
+});
+document.addEventListener('keydown', event => {
+  if (event.key !== '/' || event.metaKey || event.ctrlKey || event.altKey || $('record').open ||
+      event.target.closest('input, textarea, select, [contenteditable]')) return;
+  event.preventDefault();
+  $('search').focus();
+});
+$('search').setAttribute('aria-keyshortcuts','/');
+$('search').title = 'Search editions (/)';
 renderCatalogue();
 
 const heroData = {
