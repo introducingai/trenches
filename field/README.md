@@ -4,6 +4,12 @@ One persistent shared bend. Four simulated residents perform successive three-ch
 
 The world map opens at `/`. The Worker streams its published Vite document, `/assets/` and `/fonts/` from the Trenches world build on the Field origin. The field desk is at `/field` and the illustrated field guide is at `/guide`. The map can open a tool with `?inside=world`, keeping the world mounted while the visitor uses the desk. The desk and its D1 archive can also be opened directly.
 
+## Ecosystem activity
+
+Open `/activity` to follow the Field archive, Chamber Wall, Theme Press and an active Cut Room broadcast. The shared read-only endpoint at `GET /api/ecosystem/activity` serves both Field and the standalone Strata storefront. Poll every 30 seconds while the page is visible. Cross-origin clients can read it without credentials.
+
+The v1 response contains `generatedAt`, per-source `status`, and `events`. Each event has a stable `id`, `kind` (`round`, `wall`, or `chain`), `source`, `title`, `detail`, an absolute `url` and `occurredAt` in UTC. Older theme receipts without a publication time have `occurredAt: null` and follow dated records. Up to twelve recent records per archive, the currently observed broadcast, the recorded pilot and two documented Robinhood canary transactions can appear. Chain coverage is identified as `recorded`. Other sources return `ok` or `unavailable` independently. Round identifiers in `/field?round=N#archive` open the matching record even after the field advances.
+
 ## Cut Room broadcast
 
 The east shore opens the original Meme Surgery canvases. A commissioned runner publishes the submitted openings, halfway revisions and voting deadline to `/api/wall/commission?broadcast=1` with its existing commission key. The public read at `/api/cutroom/latest` exposes anonymous paper labels and PNGs. The locked game receipt and every revised PNG must match the mounted wall record before the broadcast releases credits, choices and winners. A reader can open the winner on the picture wall and compare its SHA-256 with the broadcast.

@@ -1,3 +1,5 @@
+import {canaryRecord, canaryRecordPath} from './canary-record.mjs';
+import {activityPath,ecosystemActivity} from './ecosystem-activity.mjs';
 import {broadcastRequest,isBroadcastRequest,maxBroadcastBody,broadcastPath} from './cutroom.mjs';
 import { fileTypes, notes, pages, contentType } from './assets.mjs';
 import { readingPage } from './reader.mjs';
@@ -58,7 +60,11 @@ const server = http.createServer(async (input, output) => {
       if (origin && new URL(origin).host === target.host) target.protocol = new URL(origin).protocol;
       const req = new Request(target, {method:input.method,headers:input.headers,body:chunks.length ? Buffer.concat(chunks) : undefined});
       let result;
-      if (isBroadcastRequest(target)) {
+      if (target.pathname.startsWith(canaryRecordPath)) {
+        result = await canaryRecord(req);
+      } else if (target.pathname === activityPath) {
+        result = await ecosystemActivity(req,press);
+      } else if (isBroadcastRequest(target)) {
         result = await broadcastRequest(req,press,wall,process.env.TRENCHES_COMMISSION_KEY);
       } else if (target.pathname === '/api/themes' || target.pathname.startsWith('/api/themes/')) {
         result = await themeRequest(req,press);

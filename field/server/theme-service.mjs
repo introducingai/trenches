@@ -114,14 +114,14 @@ async function start(db,registry,body,now,entropy) {
   return resume(row,row.id===id?201:200);
 }
 
-function hanging(result) {
+function hanging(result,publishedAt) {
   const {record:r,receiptSha256}=result;
   const winners=r.winners.map(seat=>{
     const e=r.entries.find(x=>x.seat===seat);
     return {seat,recipe:e.recipe,editionId:e.editionId,sceneId:e.sceneId,loadoutId:e.loadoutId,
       templateId:e.templateId,credits:e.credits};
   });
-  return {id:r.id,trialRound:r.trialRound,theme:r.theme,brief:r.brief,winners,
+  return {id:r.id,trialRound:r.trialRound,theme:r.theme,brief:r.brief,winners,publishedAt:new Date(publishedAt).toISOString(),
     bundleSha256:r.bundleSha256,receiptSha256};
 }
 export async function themeRequest(request,db,registry=themeRegistry,clock=Date.now,entropy=crypto) {
@@ -196,7 +196,7 @@ export async function themeRequest(request,db,registry=themeRegistry,clock=Date.
   if(!row.result) {
     const result=await sealThemeRecord(themeRecord(row,bundle,JSON.parse(row.revised),body.picks));
     await db.run('UPDATE theme_commissions SET result=?,hanging=? WHERE id=? AND result IS NULL',
-      JSON.stringify(result),JSON.stringify(hanging(result)),row.id);
+      JSON.stringify(result),JSON.stringify(hanging(result,now)),row.id);
   }
   const saved=await db.first('SELECT result FROM theme_commissions WHERE id=?',row.id);
   if(!saved?.result)return problem('This commission expired.',410);

@@ -1,0 +1,10 @@
+{
+  "name": "strata-market",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node --check public/storefront.mjs && node --check public/chain-record.mjs && node --check public/market-data.mjs",
+    "test": "node scripts/verify-catalogue.mjs"
+  }
+}

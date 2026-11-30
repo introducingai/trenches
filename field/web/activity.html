@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#191816">
+<meta name="description" content="Published field rounds, prints mounted on the chamber wall and Strata protocol records.">
+<title>Activity · The Trenches</title>
+<link rel="stylesheet" href="/universe.css">
+<link rel="stylesheet" href="/activity.css">
+</head>
+<body>
+<a class="activity-skip" href="#main">Skip to activity</a>
+<!--field-navigation-->
+<main id="main" class="activity-page">
+  <header class="activity-header"><div><h1>Activity</h1><p>Published rounds, wall hangings and Strata records.</p></div>
+    <button id="refresh" type="button" hidden>Refresh feed</button></header>
+  <div class="activity-spread">
+    <section aria-label="Ecosystem activity">
+      <div class="filters" role="group" aria-label="Filter activity" hidden>
+        <button data-kind="all" aria-pressed="true">All activity</button>
+        <button data-kind="round" aria-pressed="false">Rounds</button>
+        <button data-kind="wall" aria-pressed="false">Walls</button>
+        <button data-kind="chain" aria-pressed="false">Protocol</button>
+      </div>
+      <p id="feed-status" role="status"></p>
+      <ol id="events"></ol>
+      <noscript><p>The activity feed is also available as <a href="/api/ecosystem/activity">public JSON</a>.</p></noscript>
+    </section>
+    <aside aria-labelledby="on-the-wall">
+      <h2 id="on-the-wall">From the wall</h2>
+      <a class="plate" href="/field#chamber-wall/pilot-a82961801286">
+        <img src="/cutroom-dda4a2b15fe419a658ff.png" alt="Winning Billposter collage from Trench #3003" width="720" height="720">
+        <div><small>Recorded Cut Room pilot</small><strong>Give a rumor somewhere to sleep.</strong><span>Inspect the wall record</span></div>
+      </a>
+      <a class="market-link" href="https://strata-market.z3c4.chatgpt.site"><strong>Strata Market</strong><span>Browse the collection and canary pair</span></a>
+    </aside>
+  </div>
+</main>
+<script type="module" src="/activity.mjs"></script>
+</body>
+</html>

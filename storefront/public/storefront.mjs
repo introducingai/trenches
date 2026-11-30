@@ -1,0 +1,152 @@
+import { getEdition, getEditions, canaries } from './market-data.mjs';
+
+const field = 'https://the-trenches-field-rehearsal.z3c4.chatgpt.site';
+const firstPicks = [3, 852, 3003, 12, 1024, 240];
+const featured = new Set(firstPicks);
+const size = 8;
+const all = getEditions();
+const byId = new Map(all.map(row => [Number(row.id), row]));
+const curated = firstPicks.map(id => byId.get(id)).filter(Boolean).concat(all.filter(row => !featured.has(Number(row.id))));
+const $ = id => document.getElementById(id);
+const pad = id => String(id).padStart(4, '0');
+const asImage = svg => 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+const escape = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;'}[char]));
+const url = value => { try { const u = new URL(value, location.href); return u.protocol === 'https:' || (u.origin === location.origin && u.protocol === 'http:') ? u.href : ''; } catch { return ''; } };
+const ext = (href, label) => url(href) ? '<a href="'+escape(url(href))+'" target="_blank" rel="noopener noreferrer">'+escape(label)+'</a>' : '';
+const label = (name, value) => '<div><dt>'+escape(name)+'</dt><dd>'+escape(value)+'</dd></div>';
+const normalize = value => String(value ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+const handoff = (href, text, primary=false) => '<a class="button '+(primary ? 'primary':'secondary')+'" href="'+escape(url(href))+'">'+escape(text)+'</a>';
+let page = 0, lastCard = null, openId = null, activeRecord = null;
+let recordLoadingToken = 0, feedController = null, lastGoodFeed = null;
+const cache = new Map();
+function edition(id) {
+  if (!cache.has(id)) {
+    if (cache.size > 48) cache.clear();
+    cache.set(id, getEdition(id));
+  }
+  return cache.get(id);
+}
+function imageFor(e) {
+  return featured.has(Number(e.id)) ? './assets/relief-'+Number(e.id)+'.webp' : asImage(e.reliefSvg);
+}
+function renderCatalogue() {
+  const q = normalize($('search').value);
+  const numeric = /^(?:trench\s*)?#?\s*0*(\d+)$/i.exec(q);
+  const family = $('family').value;
+  const order = $('sort').value;
+  let rows = (order === 'curated' ? curated : all).filter(row => {
+    if (family && row.family !== family) return false;
+    if (numeric) return Number(row.id) === Number(numeric[1]);
+    return !q || normalize([row.name,row.family,row.resident,row.stone,row.tool,row.site,row.fitting].join(' ')).includes(q);
+  });
+  if (order === 'asc' || order === 'desc') rows = rows.sort((a,b) => (Number(a.id)-Number(b.id))*(order === 'desc' ? -1:1));
+  const pages = Math.ceil(rows.length/size);
+  page = Math.max(0, Math.min(page,pages-1));
+  const current = rows.slice(page*size,(page+1)*size);
+  $('count').textContent = rows.length ? (page*size+1).toLocaleString()+'–'+(page*size+current.length).toLocaleString()+' of '+rows.length.toLocaleString()+' edition plans' : 'No matching edition plans';
+  $('cards').innerHTML = current.length ? current.map(row => {
+    const e = edition(Number(row.id)), name='Trench #'+pad(e.id);
+    return '<a class="card" href="?edition='+e.id+'" data-edition-link="'+e.id+'"><img class="card-img '+(featured.has(Number(e.id))?'':'projection')+'" loading="lazy" alt="'+escape(e.family+' in '+e.stone)+'" src="'+escape(imageFor(e))+'"><div class="card-foot"><h3>'+escape(name)+'</h3><span class="card-chip">'+escape(e.resident)+'</span></div><p class="card-family">'+escape(e.family)+'</p></a>';
+  }).join('') : '<p class="empty">Try a different number, source, or room family.</p>';
+  $('paging').hidden = !rows.length;
+  $('page-number').textContent = 'Page '+(page+1)+' / '+pages;
+  $('back').disabled = page===0;
+  $('next').disabled = page>=pages-1;
+}
+for (const family of [...new Set(all.map(row=>row.family))].sort()) $('family').add(new Option(family,family));
+for (const [id,event] of [['search','input'],['sort','change'],['family','change']]) $(id).addEventListener(event,()=>{page=0;renderCatalogue();});
+for (const [id,delta] of [['back',-1],['next',1]]) $(id).addEventListener('click',()=>{page+=delta;renderCatalogue();$('trenchworks').scrollIntoView({block:'start'});});
+for (const id of ['grid-view','list-view']) $(id).addEventListener('click',()=>{
+  for(const other of ['grid-view','list-view']) $(other).setAttribute('aria-pressed',String(other===id));
+  $('cards').classList.toggle('list',id==='list-view');
+});
+renderCatalogue();
+
+const heroData = {
+  relief:{src:'./assets/relief-3.webp',alt:'Trench 0003 in grey marl, seen from above the cut',text:'Grey marl · Billposter · Drying rack'},
+  plan:{src:asImage(edition(3).planSvg),alt:'Plan of the returned enclosure for edition 0003',text:'Ground plan · Greater Cursus, Durrington'},
+  print:{src:'./assets/captionist-0852.svg',alt:'Bridge Restored. Pay Again. Even the Dent Costs Gas.',text:'Local replay · Round 2 · Captionist from #0852'}
+};
+for (const button of document.querySelectorAll('[data-hero]')) button.addEventListener('click',()=>{
+  const mode=button.dataset.hero, selected=heroData[mode];
+  for (const peer of document.querySelectorAll('[data-hero]')) peer.setAttribute('aria-pressed',String(peer===button));
+  $('hero-art').classList.toggle('paper',mode!=='relief');$('hero-image').src=selected.src;$('hero-image').alt=selected.alt;$('hero-caption').textContent=selected.text;
+});
+$('market-records').innerHTML=canaries.map(item=>{
+  const isTrench=item.transferable, kind=isTrench?'trench':'resident';
+  return '<article class="market-item"><img src="'+escape(url(item.imageUrl))+'" loading="lazy" alt="'+escape(item.name)+'"><div class="market-body"><p class="meta">'+(isTrench?'Transferable':'Wallet-bound')+'</p><h3>'+escape(kind+' #'+item.tokenId)+'</h3><div class="market-actions">'+ext(item.openseaUrl,'View on OpenSea')+ext(item.explorerUrl,'Contract')+'</div><strata-chain-record data-kind="'+kind+'"></strata-chain-record></div></article>';
+}).join('');
+
+function recordView(mode) {
+  const e=activeRecord;
+  if (!e) return;
+  const src = mode==='print'?'./assets/captionist-0852.svg':mode==='plan'?asImage(e.planSvg):imageFor(e);
+  const note = mode==='print'?'Local replay · Round 2 · Captionist #0852':mode==='plan'?'Edition catalogue · Ground plan':featured.has(Number(e.id))?'Edition catalogue · Sculpture view':'Edition catalogue · Axonometric study';
+  for (const b of document.querySelectorAll('[data-section]')) b.setAttribute('aria-pressed',String(b.dataset.section===mode));
+  $('record-image').src=src;
+  $('record-image').alt=mode==='print'?heroData.print.alt:(mode==='plan'?'Ground plan':'Relief')+' of Trench #'+pad(e.id);
+  $('record-plane').classList.toggle('relief',mode==='relief'&&featured.has(Number(e.id)));
+  $('record-caption').textContent=note;
+  const download=$('download-section'); download.href=mode==='relief'&&!featured.has(Number(e.id))?asImage(e.reliefSvg):src;
+  download.download=mode==='print'?'captionist-0852.svg':'trench-'+pad(e.id)+'-'+mode+(mode==='relief'&&featured.has(Number(e.id))?'.webp':'.svg');
+}
+async function appendProof(token) {
+  try{
+    const response=await fetch('./assets/captionist-0852-receipt.json');
+    if(!response.ok) throw new Error('missing receipt');
+    const {layer,approvals}=await response.json(); if(token!==recordLoadingToken) return;
+    const el=$('proof-facts');if (!el) return;
+    el.innerHTML='<p>'+escape(layer.brief)+'</p><p>Halfway rule · '+escape(layer.rule)+'</p><p>'+escape(approvals.length)+' recorded signatures · '+escape((layer.recipe.length-2)/2)+' recipe bytes</p><p>Section SHA-256 · '+escape(layer.sectionSha256)+'</p>';
+  }catch{ const el=$('proof-facts');if (token===recordLoadingToken && el) el.textContent='Open the receipt for the signed data.'; }
+}
+function showRecord(id) {
+  const dialog=$('record'), e=edition(id);if(!e)return;
+  const token=++recordLoadingToken;
+  activeRecord=e; openId=id;
+  $('record-body').innerHTML='<div class="record-top"><span class="meta">Trenchworks / Edition record</span><button class="button secondary" id="close-record" autofocus>Close</button></div><div class="record-grid"><div><div class="record-image" id="record-plane"><img id="record-image" alt=""></div><div class="segments" role="group" aria-label="Record view"><button data-section="relief">Relief</button><button data-section="plan">Ground plan</button>'+(id===3?'<button data-section="print">Stratum 1</button>':'')+'</div><p class="record-view-note" id="record-caption"></p></div><div class="record-detail"><p class="meta kicker">Genesis edition plan</p><h2 id="record-title">Trench #'+pad(id)+'</h2><dl class="record-data">'+label('Room',e.family)+label('Resident',e.resident)+label('Tool',e.tool)+label('Stone',e.stone)+label('Fitting',e.fitting)+label('Source',e.site)+'</dl><div class="actions">'+handoff(e.fieldUrl,'Visit the trench',true)+'<a class="button secondary" id="download-section" download>Download section</a></div></div></div><div class="record-notes"><details><summary>Source and interpretation</summary><p>'+escape(e.sourceNote)+'</p><p>'+escape(e.translation)+'</p>'+ext(e.sourceUrl,'View archival source')+'</details>'+(id===3?'<details><summary>Stratum 1 · Signed local replay</summary><div id="proof-facts"></div><p>'+ext('./assets/captionist-0852-receipt.json','Read signed receipt')+' · '+ext(field+'/press?study=supply','Replay the round')+'</p></details>':'')+'</div>';
+  for(const b of dialog.querySelectorAll('[data-section]')) b.addEventListener('click',()=>recordView(b.dataset.section));
+  $('close-record').addEventListener('click',closeRecord);
+  recordView('relief'); if(!dialog.open) dialog.showModal(); dialog.scrollTop=0;
+  document.title='Trench #'+pad(id)+' · Strata';
+  if(id===3) appendProof(token);
+}
+function closeRecord() {
+  if(history.state?.strataRecord){history.back();return;}
+  const target=new URL(location.href);target.searchParams.delete('edition');history.replaceState(null,'',target);syncRecord();
+}
+function syncRecord() {
+  const value=new URL(location.href).searchParams.get('edition'); const id=value && /^\d{1,4}$/.test(value)?Number(value):null;
+  if(id && byId.has(id)){if(openId!==id || !$('record').open)showRecord(id);return;}
+  ++recordLoadingToken; openId=null;activeRecord=null;document.title='Strata · The Trenches storefront';
+  if($('record').open){$('record').close();if(lastCard?.isConnected)lastCard.focus({preventScroll:true});}
+  if((value && !id) || (id && !byId.has(id))){const t=new URL(location.href);t.searchParams.delete('edition');history.replaceState(null,'',t);}
+}
+document.addEventListener('click',e=>{
+  const a=e.target.closest?.('a[data-edition-link]');if(!a||e.defaultPrevented||e.button!==0||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+  e.preventDefault();lastCard=a;const t=new URL(location.href);t.searchParams.set('edition',a.dataset.editionLink);history.pushState({strataRecord:true},'',t);syncRecord();
+});
+$('record').addEventListener('cancel',e=>{e.preventDefault();closeRecord();});
+$('record').addEventListener('click',e=>{if(e.target===$('record')){const r=e.target.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)closeRecord();}});
+window.addEventListener('popstate',syncRecord);syncRecord();
+
+async function refreshFeed() {
+  if(feedController) return;
+  feedController=new AbortController();const timeout=setTimeout(()=>feedController?.abort(),9500);
+  $('refresh').disabled=true;
+  try{
+    const response=await fetch(field+'/api/ecosystem/activity',{credentials:'omit',signal:feedController.signal});
+    if(!response.ok) throw new Error('feed unavailable');
+    const data=await response.json(); if(!Array.isArray(data.events))throw new TypeError('events');
+    const valid=data.events.filter(e=>e.title&&typeof e.url==='string'&&/^https:\/\//.test(e.url)); const items=valid.slice(0,5);
+    $('feed').innerHTML=items.map(e=>'<li><a href="'+escape(url(e.url))+'"><span class="stamp">'+escape(e.kind)+'</span><span><strong>'+escape(e.title)+'</strong><small>'+escape([e.detail,e.occurredAt?new Date(e.occurredAt).toLocaleDateString(undefined,{month:'short',day:'numeric'}):null].filter(Boolean).join(' · '))+'</small></span></a></li>').join('');
+    lastGoodFeed = new Date();
+    const sources=data.status||{};
+    const unavailable=['field','wall','themes','broadcast'].filter(key=>sources[key]==='unavailable').length;
+    const timestamp=lastGoodFeed.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'});
+    $('feed-state').textContent=unavailable===4?'Live sources unavailable. Showing recorded events.':unavailable?'Updated '+timestamp+' · Some sources are unavailable.':items.length?'Updated '+timestamp:'No published activity yet.';
+  }catch{
+    $('feed-state').textContent=lastGoodFeed?'Refresh unavailable. Showing the last successful update.':'The feed is unavailable. You can still open the Field activity channel.';
+  }finally{clearTimeout(timeout);feedController=null;$('refresh').disabled=false;}
+}
+$('refresh').addEventListener('click',refreshFeed);refreshFeed();
+setInterval(()=>{if(!document.hidden)refreshFeed();},60000);

@@ -1,3 +1,4 @@
+import { fieldNavigationHtml } from './navigation.mjs';
 export const worldOrigin = 'https://archipelago-foundry.z3c4.chatgpt.site';
 
 // Fragments are only visible in the browser. Keep shared Field and guide links
@@ -18,8 +19,10 @@ const legacyLinks = String.raw`<script>{
 }</script>`;
 
 export function toolDocument(html, url, destination) {
-  if (url.searchParams.get('inside') !== 'world' && destination !== 'iframe') return html;
-  return html.replace(/<\/html>/i, '<script type="module" src="/inside-world.mjs"></script></html>');
+  const embedded = url.searchParams.get('inside') === 'world' || destination === 'iframe';
+  const page = fieldNavigationHtml(html, url, embedded);
+  if (!embedded) return page;
+  return page.replace(/<\/html>/i, '<script type="module" src="/inside-world.mjs"></script></html>');
 }
 
 export function isWorldPath(path) {

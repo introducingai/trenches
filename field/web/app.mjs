@@ -27,6 +27,9 @@ let requestSerial = 0;
 let targetRound = null;
 let boundaryChecked = '';
 let archiveMode = false;
+const requestedRound = Number(new URL(location.href).searchParams.get('round'));
+const pinnedRound = Number.isSafeInteger(requestedRound) && requestedRound > 0 && requestedRound < Number.MAX_SAFE_INTEGER ? requestedRound : null;
+let archivePinOpened = false;
 let archiveRows = [];
 let archiveMore = false;
 let archivePending = false;
@@ -458,7 +461,7 @@ async function loadArchive(replace = false) {
   $('load-more').disabled = true;
   $('archive-status').textContent = 'Loading field records…';
   try {
-    const before = replace ? null : archiveRows.at(-1)?.round;
+    const before = replace || !archiveRows.length ? (pinnedRound ? pinnedRound + 1 : null) : archiveRows.at(-1)?.round;
     const page = await api('/api/archive' + (before ? '?before=' + encodeURIComponent(before) : ''));
     if (!Array.isArray(page.rounds)) throw new Error('The archive returned an unreadable page.');
     const items = replace ? [...page.rounds,...archiveRows] : [...archiveRows,...page.rounds];
@@ -469,6 +472,10 @@ async function loadArchive(replace = false) {
     archiveRows = separated ? [...page.rounds] : deduped;
     if (!keepOlder) archiveMore = page.more;
     renderRecords($('archive-list'), archiveRows, 'The first completed round will appear here.');
+    if (pinnedRound && !archivePinOpened) {
+      const item = $('archive-list').querySelector('details[data-round="' + pinnedRound + '"]');
+      if (item) { item.open = true; archivePinOpened = true; }
+    }
     $('load-more').textContent = 'Load earlier rounds';
     $('load-more').hidden = !archiveMore;
     $('archive-status').textContent = '';

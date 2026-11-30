@@ -1,0 +1,3 @@
+The Trenches by Mr G. Strata winning-print reference materials.
+The digest-bound profile reproduces drawing strings and plate data from OriginalCuts.sol and MarketPageV2.sol, and documents RecipePressV2.sol. These source files carry SPDX-License-Identifier: Apache-2.0. Source revision: introducingai/trenches 944e3e986503e704a34f4cd719b74fecabb6ed48. In this package the source tables have been decoded and arranged by block ID to allow independent implementation. Apache-2.0.txt contains the license. Commercial terms for the Genesis NFTs and rights to incorporated source materials are addressed separately in the Genesis draft.
+

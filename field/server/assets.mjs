@@ -20,6 +20,8 @@ export const notes = Object.freeze({
 });
 
 export const pages = Object.freeze({
+  '/activity': '/activity.html',
+  '/market': '/market.html',
   '/guide': '/shores.html',
   '/field': '/index.html',
   '/perham-study': '/perham-study.html',

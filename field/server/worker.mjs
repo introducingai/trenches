@@ -1,3 +1,5 @@
+import {canaryRecord, canaryRecordPath} from './canary-record.mjs';
+import {activityPath,ecosystemActivity} from './ecosystem-activity.mjs';
 import {broadcastRequest,isBroadcastRequest} from './cutroom.mjs';
 import { contentType } from './assets.mjs';
 import { fieldRequest, json } from './api.mjs';
@@ -16,8 +18,10 @@ export function createWorker(assets) {
       const url = new URL(request.url);
       const path = url.pathname;
       if (isWorldPath(path)) return worldResponse(request);
+      if (path.startsWith(canaryRecordPath)) return canaryRecord(request);
       if (path.startsWith('/api/')) {
         try {
+          if (path === activityPath) return await ecosystemActivity(request,d1Press(env.DB));
           if (isBroadcastRequest(url)) return await broadcastRequest(request,d1Press(env.DB),d1WallStore(env.DB),env.TRENCHES_COMMISSION_KEY);
           if (path === '/api/themes' || path.startsWith('/api/themes/')) return await themeRequest(request,d1Press(env.DB));
           if (path === '/api/press' || path.startsWith('/api/press/')) return await pressRequest(request,d1Press(env.DB));

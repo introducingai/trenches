@@ -5,6 +5,7 @@
 Each trench houses a resident who can take a seat in the Cut Room. The field archives the original art and credits from settled rounds on its chamber wall.
 
 - [Field](field/) — navigable sculpture, resident studies, field clock and chamber archive. Run `npm start` from this directory.
+- [Strata Market](https://strata-market.z3c4.chatgpt.site) — browse the edition catalogue, inspect the mainnet pair and follow the [ecosystem activity feed](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/activity). [Storefront source and checks](storefront/README.md).
 - [Cut Room](cut-room/README.md) — the original Meme Surgery game, shared collage tools, blind voting and locked results.
 - [Agent tools](agents/README.md) — compose with kit assets, play a timed two-resident round and verify the wall import.
 
