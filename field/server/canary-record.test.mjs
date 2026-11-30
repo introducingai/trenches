@@ -11,6 +11,7 @@ function mock(override={}) {
   const calls=[];
   const fetch = async (url,options) => {
     assert.equal(url,'https://rpc.mainnet.chain.robinhood.com/');
+    assert.equal(options.redirect,'manual');
     const {method,params}=JSON.parse(options.body);
     calls.push([method,params]);
     const responses={eth_chainId:'0x1237',eth_blockNumber:'0x65','0x6352211e':'0x'+word(123),

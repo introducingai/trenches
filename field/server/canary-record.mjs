@@ -25,7 +25,7 @@ function tokenImage(encoded) {
 export function createCanaryReader(fetcher = fetch, clock = Date.now, origins = endpoints) {
   const cached = new Map();
   async function rpc(origin, method, params, signal) {
-    const response = await fetcher(origin, {method:'POST', redirect:'error', headers:{'content-type':'application/json'},
+    const response = await fetcher(origin, {method:'POST', redirect:'manual', headers:{'content-type':'application/json'},
       body:JSON.stringify({jsonrpc:'2.0',id:1,method,params}),signal});
     if (!response.ok) throw new Error('HTTP '+response.status+' '+method);
     const message = await response.json();
