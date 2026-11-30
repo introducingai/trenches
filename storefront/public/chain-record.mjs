@@ -1,3 +1,5 @@
+import {canaries} from './market-data.mjs';
+
 const reader = 'https://the-trenches-field-rehearsal.z3c4.chatgpt.site/api/ecosystem/canary/';
 const explorer = 'https://robinhoodchain.blockscout.com';
 const contracts = {
@@ -41,8 +43,15 @@ class ChainRecord extends HTMLElement {
         details.replaceChildren(img,ownership,proof);
         status.textContent='Current contract artwork and ownership';button.textContent='Refresh chain record';
       }catch{
-        status.replaceChildren('Live read unavailable. ',explorerLink('Open the contract record','/token/'+contracts[kind]+'/instance/1'));
-        details.replaceChildren();button.textContent='Retry chain read';
+        const saved=canaries.find(record=>record.kind===kind);
+        const img=element('img');
+        img.src=saved.imageUrl;img.alt='Archived '+kind+' artwork at block '+saved.imageBlock;
+        img.style.cssText='display:block;width:100%;max-width:32rem;height:auto;margin:.8rem 0';
+        const proof=element('p');
+        proof.append(explorerLink('Recorded block '+saved.imageBlock.toLocaleString('en-US'),'/block/'+saved.imageBlock),
+          ' · ',explorerLink('Open the contract record','/token/'+contracts[kind]+'/instance/1'));
+        status.textContent='Live read unavailable. Showing the verified artwork from the first mark.';
+        details.replaceChildren(img,proof);button.textContent='Retry live read';
       }finally{button.disabled=false}
     });
     wrap.append(button,status,details);this.append(wrap);

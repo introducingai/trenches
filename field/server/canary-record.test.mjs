@@ -39,7 +39,7 @@ test('the storefront reads current ERC-721 metadata and ownership at one pinned 
 
 test('fixed contract allowlist, strict reads and explicit unavailable state',async()=>{
   const invalid=mock({eth_chainId:'0x1'});
-  const read=createCanaryReader(invalid.fetch);
+  const read=createCanaryReader(invalid.fetch,Date.now,['https://rpc.mainnet.chain.robinhood.com/']);
   assert.equal((await read(req('x'))).status,404);
   assert.equal((await read(req('trench','POST'))).status,405);
   assert.equal(invalid.calls.length,0);
@@ -50,4 +50,15 @@ test('fixed contract allowlist, strict reads and explicit unavailable state',asy
   const locked=mock({'0xb45a3c0e':'0x'+word(1)});
   const actual=await (await createCanaryReader(locked.fetch)(req('resident'))).json();
   assert.equal(actual.locked,true);assert.equal(actual.contract,'0xe8e7f47fc9e775e7bddff24f57b17aa951f16e95');
+});
+
+test('uses a second verified chain provider after a transport failure',async()=>{
+  const {fetch}=mock();let second=0;
+  const switched=async(url,options)=>{
+    if(url.includes('rpc.mainnet.chain'))return new Response(null,{status:503});
+    assert.equal(url,'https://robinhood-rpc.publicnode.com/');second++;
+    return fetch('https://rpc.mainnet.chain.robinhood.com/',options);
+  };
+  const result=await createCanaryReader(switched)(req());
+  assert.equal(result.status,200);assert.equal(second,5);
 });
