@@ -83,7 +83,7 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
       draftSaving.current = true;
       try {
         const image = await table.exportSubmissionImage(scene);
-        if (!image || editorRef.current?.serializeScene() !== scene) return;
+        if (cancelled || !image || JSON.stringify(editorRef.current?.serializeScene()) !== serialized) return;
         await saveBattleDraft(room, scene, image);
         lastDraftScene.current = serialized;
       } catch {
@@ -113,7 +113,10 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
     setSubmissionPending(true);
     void (async () => {
       const scene = editorRef.current?.serializeScene();
-      if (!scene) return;
+      if (!scene) {
+        setSubmissionPending(false);
+        return;
+      }
       try {
         const image = await editorRef.current?.exportSubmissionImage(scene);
         if (!image) throw new Error("Canvas export is not ready.");
@@ -123,6 +126,7 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
         else await refresh();
       } catch {
         // At zero, the server promotes the most recent saved draft.
+        setSubmissionPending(false);
         await refresh();
       }
     })();

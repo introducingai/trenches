@@ -29,3 +29,8 @@
 #room-error{color:var(--orange)}
 .surgery-controls button:disabled{opacity:.6;cursor:wait}
 @media(max-width:660px){.surgery-spread{display:flex;flex-direction:column;gap:1.4rem}.surgery-study{align-items:center;display:flex;gap:1rem;width:100%;border-bottom:1px solid var(--seam);padding-bottom:1.05rem}.surgery-study img{width:100px;height:100px}.surgery-study figcaption{flex-direction:column;justify-content:center;gap:.3rem;border-bottom:0}.surgery-controls{width:100%}.surgery-heading{margin-bottom:1rem}.surgery-page{padding-bottom:2rem}}
+
+/* Consistent keyboard and touch affordances on the game gateway. */
+.surgery-page :is(a,button,input):focus-visible{outline:2px solid var(--orange);outline-offset:3px}
+.surgery-controls .surgery-secondary{padding:.5rem .25rem;white-space:normal}
+@media(max-width:660px){.surgery-controls .surgery-primary,.surgery-controls .surgery-secondary{display:flex;width:100%;margin:.5rem 0;justify-content:center}.room-input button{flex:1 1 100%}.surgery-study figcaption{min-width:0;overflow-wrap:anywhere}.tracking-actions button{min-height:44px}}
