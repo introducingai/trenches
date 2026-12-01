@@ -1,3 +1,4 @@
+import {walletChooser} from './wallet.mjs';
 import { getEdition, getEditions, canaries } from './market-data.mjs';
 
 const field = 'https://the-trenches-field-rehearsal.z3c4.chatgpt.site';
@@ -92,24 +93,21 @@ document.addEventListener('keydown', event => {
 $('search').setAttribute('aria-keyshortcuts','/');
 $('search').title = 'Search editions (/)';
 for (const craft of [...new Set(all.map(e=>e.resident))].sort()) $('craft').add(new Option(craft,craft));
+const query=new URL(location.href).searchParams;
+$('search').value=query.get('q')||'';
+if([...$('craft').options].some(o=>o.value===query.get('craft'))) $('craft').value=query.get('craft');
+if(['Latest','Top','Owned'].includes(query.get('view'))) tab=query.get('view');
+for(const button of $('tabs').querySelectorAll('button'))button.setAttribute('aria-pressed',String(button.dataset.tab===tab));
 for (const button of $('tabs').querySelectorAll('button')) button.onclick=()=>{
-  tab=button.dataset.tab; page=0;
-  for(const peer of $('tabs').querySelectorAll('button'))peer.setAttribute('aria-pressed',String(peer===button));
-  renderCatalogue();
+  const next=new URL('./collection.html',location.href);
+  next.searchParams.set('view',button.dataset.tab);
+  for(const [key,value] of [['q',$('search').value],['craft',$('craft').value]]) {
+    if(value) next.searchParams.set(key,value);
+  }
+  location.assign(next);
+
 };
-function walletChanged(accounts) {
-  account = (accounts?.[0] || '').toLowerCase();
-  $('wallet').textContent = account ? account.slice(0,6)+'…'+account.slice(-4) : 'Connect wallet';
-  renderCatalogue();
-}
-$('wallet').onclick=async()=>{
-  try {
-    if (!window.ethereum) throw Error('Open this page in an EVM wallet browser to connect.');
-    walletChanged(await window.ethereum.request({method:'eth_requestAccounts'}));
-    $('wallet-status').textContent='';
-  } catch(error){$('wallet-status').textContent=error.code===4001?'Connection cancelled.':error.message;}
-};
-window.ethereum?.on?.('accountsChanged',walletChanged);
+walletChooser(window,$('wallet'),address=>{account=address;renderCatalogue()});
 async function loadOwners(){
   await Promise.allSettled(canaries.map(async item=>{
     const res=await fetch(field+'/api/ecosystem/canary/'+item.kind);
@@ -182,7 +180,7 @@ function closeRecord() {
 function syncRecord() {
   const value=new URL(location.href).searchParams.get('edition'); const id=value && /^\d{1,4}$/.test(value)?Number(value):null;
   if(id && byId.has(id)){if(openId!==id || !$('record').open)showRecord(id);return;}
-  ++recordLoadingToken; openId=null;activeRecord=null;document.title='Strata · The Trenches storefront';
+  ++recordLoadingToken; openId=null;activeRecord=null;document.title=location.pathname.includes('collection')?'Collection / Strata':'Market / Strata';
   if($('record').open){$('record').close();if(lastCard?.isConnected)lastCard.focus({preventScroll:true});}
   if((value && !id) || (id && !byId.has(id))){const t=new URL(location.href);t.searchParams.delete('edition');history.replaceState(null,'',t);}
 }
