@@ -294,3 +294,173 @@
   #tabs button::before { display: none; }
   .catalogue-tools select, .catalogue-filters select, .route-content #kind { appearance: auto; }
 }
+
+/* The grid reserves only the spine. The open index floats over the catalogue. */
+.market-rail {
+  --closed: 3.65rem;
+  --edge: #343c772b;
+  --nav-ink: #252b60;
+}
+.shell .market-rail {
+  display: block;
+  padding: .75rem 0 .75rem .4rem;
+  border: 0;
+  background: transparent;
+}
+.market-rail-panel {
+  --index-width: var(--closed);
+  --label-alpha: 0;
+  --panel-shadow: 0 4px 14px #252c5010;
+  position: sticky;
+  top: .65rem;
+  z-index: 4;
+  width: var(--index-width);
+  max-height: calc(100dvh - 1.3rem);
+  padding: .38rem;
+  border: 1px solid var(--edge);
+  border-radius: 1.22rem;
+  background: linear-gradient(155deg, #ffffffed, #e6eafaed 70%, #e5e4eeef);
+  box-shadow: inset 1px 1px 0 #fff, inset -1px -1px 0 #5b63941a, var(--panel-shadow);
+  backdrop-filter: blur(18px) saturate(1.12);
+  -webkit-backdrop-filter: blur(18px) saturate(1.12);
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+  transition: width 220ms cubic-bezier(.2,.8,.2,1), box-shadow 200ms;
+}
+.market-rail-panel:is([data-open],:not([data-enhanced]):hover,:not([data-enhanced]):focus-within) {
+  --index-width: 15.75rem;
+  --label-alpha: 1;
+  --panel-shadow: 0 12px 32px #252c502d;
+}
+.market-rail svg {
+  width: 1.22rem;
+  height: 1.22rem;
+  flex: none;
+  stroke: currentColor;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+}
+.market-rail .market-rail-toggle,
+.market-rail nav a {
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: flex-start;
+  gap: .76rem;
+  min-height: 2.8rem;
+  padding: .45rem .77rem;
+  border: 1px solid transparent;
+  border-radius: .85rem;
+  overflow: hidden;
+  white-space: nowrap;
+  color: var(--nav-ink);
+  font: 600 .92rem/1.2 system-ui,sans-serif;
+  text-decoration: none;
+}
+.market-rail .market-rail-toggle {
+  margin: 0 0 .36rem;
+  background: transparent;
+  color: #535c85;
+}
+.market-rail nav {
+  gap: .18rem;
+  padding-top: .38rem;
+  border-top: 1px solid var(--edge);
+}
+.market-rail nav a span,
+.market-rail-toggle .rail-label-desktop {
+  opacity: var(--label-alpha);
+  transition: opacity 150ms ease;
+}
+.market-rail nav a[aria-current="page"] {
+  border-color: #1a286e29;
+  color: #fff;
+  background: linear-gradient(150deg, #6574b9 -14%, #37468b 42%, #232d69);
+  box-shadow: inset 0 1px 0 #b8c8fbad,inset 0 -2px 2px #11174a47,0 2px 5px #29357024;
+}
+.market-rail nav a:not([aria-current]):hover,
+.market-rail .market-rail-toggle:hover {
+  border-color: var(--edge);
+  background: #ffffffa8;
+  box-shadow: inset 0 1px 0 #fff;
+  text-decoration: none;
+}
+.market-rail :is(button,a):focus-visible {
+  outline: 2px solid #3e53a4;
+  outline-offset: -3px;
+}
+.market-rail nav a[aria-current]:focus-visible {outline-color: #f4f7ff}
+.market-rail .rail-summary {
+  display: none;
+  margin: .65rem .2rem .16rem;
+  padding: .85rem .6rem .15rem;
+  border-top: 1px solid var(--edge);
+  color: var(--nav-ink);
+}
+.market-rail-panel:is([data-open],:not([data-enhanced]):hover,:not([data-enhanced]):focus-within) .rail-summary {
+  display: block;
+}
+.market-rail .rail-summary :is(h3,dl,a) {white-space: nowrap}
+.market-rail .rail-summary h3 {margin: 0 0 .68rem; font-size: .9rem}
+.market-rail .rail-summary dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: .46rem;
+  font-size: .77rem;
+}
+.market-rail .rail-summary :is(dt,dd) {margin: 0}
+.market-rail .rail-summary dd {text-align: right;font-weight: 650}
+.market-rail .rail-summary a {font-size: .8rem;text-decoration: underline;text-underline-offset: .2rem}
+.market-rail .rail-label-mobile {display: none}
+@media (min-width: 901px) {
+  .shell {grid-template-columns: 4.5rem minmax(0,1fr) minmax(240px,280px)}
+  .collection-page .shell {grid-template-columns: 4.5rem minmax(0,1fr)}
+}
+@media (min-width: 901px) and (max-width: 1240px) {
+  .shell {grid-template-columns: 4.5rem minmax(0,1fr)}
+  .shell .market-rail {grid-row: 1 / 3}
+  .collection-page .market-rail {grid-row: auto}
+}
+@media (max-width: 900px) {
+  .shell .market-rail {padding: .35rem clamp(.75rem,2vw,1.1rem) 0}
+  .market-rail .market-rail-panel {
+    position: relative;
+    top: auto;
+    width: 100%;
+    max-height: none;
+    padding: 0 .35rem;
+    border-radius: 1rem;
+    box-shadow: inset 0 1px 0 #fff;
+    background: linear-gradient(110deg,#fbfbfa,#e8ecf6);
+  }
+  .market-rail .market-rail-toggle {
+    gap: .55rem;
+    margin: 0;
+    padding: .5rem .55rem;
+    color: var(--nav-ink);
+    font-size: .85rem;
+  }
+  .market-rail .market-rail-toggle::after {
+    content: "";
+    width: .48rem;
+    height: .48rem;
+    margin: -.2rem .4rem 0 auto;
+    border: solid currentColor;
+    border-width: 0 1.5px 1.5px 0;
+    transform: rotate(45deg);
+  }
+  .market-rail .market-rail-toggle[aria-expanded="true"]::after {transform: rotate(225deg)}
+  .market-rail .rail-label-mobile {display: inline}
+  .market-rail :is(nav,.rail-label-desktop,.rail-summary h3) {display: none}
+  .market-rail-panel[data-enhanced]:not([data-open]) .rail-summary {display: none}
+  .market-rail-panel:not([data-enhanced]) .rail-summary {display: block}
+  .market-rail .rail-summary {margin: 0;padding: .8rem .75rem .1rem}
+  .market-rail-panel:not([data-enhanced]) .rail-summary h3 {display: block}
+}
+@media (prefers-reduced-motion: reduce) {
+  .market-rail-panel,.market-rail nav a span,.market-rail-toggle .rail-label-desktop {transition: none}
+}
