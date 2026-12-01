@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import {rehearse} from '../profiles/csc-resident/archive/rehearsal.mjs';
 import {readFile} from 'node:fs/promises';
 import {BrowserProvider,Contract,ContractFactory,TypedDataEncoder,Wallet,getBytes,sha256} from 'ethers';
 import ganache from 'ganache';
@@ -52,4 +53,5 @@ test('a real exhibited winner can be read from the receipt while both NFT images
   assert.equal(await ledger.receipt(event.args.key),digest);
   await assert.rejects(ledger.exhibit.staticCall(mark,recipe,signatures),/already exhibited/);
   assert.deepEqual(await metadata(),before);
+  await rehearse({deploy,ledger,resident,mark,winner,signers:witnesses,receiptKey:event.args.key,chainId:46630});
 });

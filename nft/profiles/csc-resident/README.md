@@ -5,6 +5,8 @@
 
 **Trust boundary.** The chain can establish which action an authorized party accepted and which bytes a work committed. A reader must independently reconstruct the expression to establish replay. A council can witness a game result. Its signatures alone cannot establish fair play. This document defines a Trenches application profile for discussion. The historical reader and a small WAV transport vector have been tested. The Resident carrier contracts, founder grammars and complete v4 codec remain proposed.
 
+**Working studies.** [Two founder traces](proof/README.md) exercise lite playback at birth and after practice. [Billposter’s full archival carrier](archive/README.md) binds a witnessed Cut Room result to a Resident Matrix and recovers both complete WAVs from local EVM reads. The experiment uses its own versioned encoding and rehearsal council.
+
 ### Source record
 
 | Recovered source | Authority and limits |
