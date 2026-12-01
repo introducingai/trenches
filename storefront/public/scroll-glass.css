@@ -1,0 +1,38 @@
+/* A narrow lens samples the surface beneath it. The scroll position controls
+   each edge separately, so unobstructed content stays sharp at either end. */
+.scroll-glass {
+  --glass-tint: 218 210 187;
+  --glass-depth: clamp(16px, 2.5vh, 28px);
+  --glass-top: 0;
+  --glass-bottom: 0;
+}
+.scroll-glass::before, .scroll-glass::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  height: var(--glass-depth);
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(var(--glass-direction), rgb(var(--glass-tint) / .25), rgb(var(--glass-tint) / .05) 55%, transparent);
+  -webkit-backdrop-filter: blur(6px) saturate(1.14);
+  backdrop-filter: blur(6px) saturate(1.14);
+  -webkit-mask-image: linear-gradient(var(--glass-direction), #000 0%, #000c 25%, #0004 64%, transparent);
+  mask-image: linear-gradient(var(--glass-direction), #000 0%, #000c 25%, #0004 64%, transparent);
+}
+.scroll-glass::before {
+  --glass-direction: to bottom;
+  inset-block-start: 0;
+  opacity: var(--glass-top);
+  box-shadow: inset 0 1px rgb(255 249 224 / .42);
+}
+.scroll-glass::after {
+  --glass-direction: to top;
+  inset-block-end: 0;
+  opacity: var(--glass-bottom);
+  box-shadow: inset 0 -1px rgb(255 249 224 / .36);
+}
+.scroll-glass-page { position: fixed; inset: 0; z-index: 3; pointer-events: none }
+@media (prefers-reduced-transparency: reduce), (forced-colors: active), print {
+  .scroll-glass::before, .scroll-glass::after { display: none }
+}
+.scroll-glass-page { --glass-tint: 193 203 240 }

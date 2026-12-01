@@ -1,27 +1,62 @@
 const rail = document.querySelector('.field-rail');
 if (rail) {
-  const button = rail.querySelector('.field-menu');
+  const menu = rail.querySelector('.field-menu');
+  const toggle = rail.querySelector('.field-expand');
   const nav = rail.querySelector('nav');
   const mobile = matchMedia('(max-width: 900px)');
   const compact = () => mobile.matches || rail.dataset.embedded === 'true';
-  function show(open, restore = false) {
-    document.documentElement.classList.toggle('field-compact', compact());
+  let keyboardInside = false;
+
+  function show(open) {
+    rail.dataset.expanded = String(open);
     nav.hidden = compact() && !open;
-    button.hidden = !compact();
-    button.setAttribute('aria-expanded', String(!nav.hidden));
-    if (restore) button.focus();
+    menu.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.setAttribute('aria-label', open ? 'Collapse navigation' : 'Expand navigation');
+    toggle.title = toggle.getAttribute('aria-label');
+    toggle.querySelector('span').textContent = open ? 'Collapse menu' : 'Expand menu';
   }
-  show(false);
+  function resetMode() {
+    document.documentElement.classList.toggle('field-compact', compact());
+    menu.hidden = !compact();
+    toggle.hidden = compact();
+    keyboardInside = false;
+    show(false);
+  }
+
+  resetMode();
   rail.dataset.enhanced = 'true';
-  mobile.addEventListener('change', () => show(false));
-  button.addEventListener('click', () => show(nav.hidden));
+  mobile.addEventListener('change', resetMode);
+  for (const control of [menu, toggle]) {
+    control.addEventListener('click', () => show(rail.dataset.expanded !== 'true'));
+  }
+  rail.addEventListener('pointerenter', event => {
+    if (!compact() && event.pointerType === 'mouse') show(true);
+  });
+  rail.addEventListener('pointerleave', event => {
+    if (!compact() && event.pointerType === 'mouse' && !keyboardInside) show(false);
+  });
+  rail.addEventListener('pointerdown', () => { keyboardInside = false; });
+  rail.addEventListener('focusin', event => {
+    if (!compact() && event.target.matches(':focus-visible')) {
+      keyboardInside = true;
+      show(true);
+    }
+  });
+  rail.addEventListener('focusout', event => {
+    if (!rail.contains(event.relatedTarget)) {
+      keyboardInside = false;
+      if (compact() || !rail.matches(':hover')) show(false);
+    }
+  });
   document.addEventListener('pointerdown', event => {
-    if (compact() && !nav.hidden && !rail.contains(event.target)) show(false);
+    if (rail.dataset.expanded === 'true' && !rail.contains(event.target)) show(false);
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && compact() && !nav.hidden && !document.querySelector('dialog[open]')) {
+    if (event.key === 'Escape' && rail.dataset.expanded === 'true' && !document.querySelector('dialog[open]')) {
       event.preventDefault();
-      show(false, true);
+      if (compact()) menu.focus();
+      show(false);
     }
   });
   nav.addEventListener('click', event => {

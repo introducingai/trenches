@@ -8,13 +8,31 @@
   <title>Strata · The Trenches storefront</title>
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="./storefront.css">
+  <link rel="stylesheet" href="./scroll-glass.css">
+  <script type="module" src="./scroll-glass.mjs"></script>
   <script type="module" src="./storefront.mjs"></script>
   <script type="module" src="./chain-record.mjs"></script>
-<link rel="stylesheet" href="./market-shell.css"><link rel="stylesheet" href="./atlas.css"></head>
+<link rel="stylesheet" href="./market-shell.css"><link rel="stylesheet" href="./atlas.css">
+<link rel="stylesheet" href="./market-rail.css"></head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
 <header class="mast"><a class="logo" href="./"><img src="./assets/signature.svg" width="110" height="45" alt="Strata"><small>by Mr G</small></a><nav><a href="./">Market</a><a href="./collection.html">Collection</a><a href="./residents.html">Residents</a><a href="./protocol.html">Protocol</a><a href="./activity.html">Activity</a><a href="./portfolio.html">Portfolio</a></nav><label class="search-wrap"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><input id="search" type="search" placeholder="Search number, resident or source" aria-label="Search editions"></label><a href="https://the-trenches-field-rehearsal.z3c4.chatgpt.site/">Enter The Trenches</a><button id="wallet">Connect wallet</button></header><p id="wallet-status" role="status"></p>
-<div class="shell"><aside class="rail"><nav><a href="./">Market</a><a href="./collection.html">Collection</a><a href="./residents.html">Residents</a><a href="./protocol.html">Protocol</a><a href="./activity.html">Activity</a><a href="./portfolio.html">Portfolio</a></nav><div class="rail-summary"><h3>Genesis status</h3><dl><dt>Planned supply</dt><dd data-supply></dd><dt>Reservations</dt><dd>Closed</dd><dt>Verified floor / volume</dt><dd>Not available</dd></dl><a href="./marketplace-roadmap.html">Marketplace roadmap</a></div></aside><main id="main">
+<div class="shell"><aside class="rail market-rail" aria-label="Market directory">
+  <div class="market-rail-panel">
+    <button type="button" class="market-rail-toggle" aria-expanded="false" aria-controls="market-rail-content" hidden><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M9 5v14m4.2-10 3 3-3 3"/></svg><span class="rail-label-desktop">Market index</span><span class="rail-label-mobile">Genesis status</span></button>
+    <div id="market-rail-content">
+      <nav aria-label="Market navigation">
+        <a href="./"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m12 3 9 6-9 6-9-6 9-6Zm-9 10 9 6 9-6"/></svg><span>Market</span></a>
+        <a href="./collection.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 4h7v7H3zm11 0h7v7h-7zM3 15h7v5H3zm11 0h7v5h-7z"/></svg><span>Collection</span></a>
+        <a href="./residents.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="7.5" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg><span>Residents</span></a>
+        <a href="./protocol.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 3.5h7.5l4.5 4.7v12.3H5zm7.5 0v5H17M8 12.5h6M8 16h4"/></svg><span>Protocol</span></a>
+        <a href="./activity.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2 13h4l3-8 5 14 3-9 2 3h3"/></svg><span>Activity</span></a>
+        <a href="./portfolio.html"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 7.5h18v12H3zM8 7.5V4h8v3.5M3 12.5l9 2 9-2"/></svg><span>Portfolio</span></a>
+      </nav>
+      <div class="rail-summary"><h3>Genesis status</h3><dl><dt>Planned supply</dt><dd data-supply></dd><dt>Reservations</dt><dd>Closed</dd><dt>Verified floor / volume</dt><dd>Not available</dd></dl><a href="./marketplace-roadmap.html">Marketplace roadmap</a></div>
+    </div>
+  </div>
+</aside><script type="module" src="./market-rail.mjs"></script><main id="main">
   <section class="frame hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <p class="meta label-mark">Genesis collection</p>
