@@ -19,3 +19,14 @@ for(const [path,[title,intro,content]] of Object.entries(routes)){
 const editionHead=template.slice(0,template.indexOf('<body>')).replace('./storefront.mjs','./edition-page.mjs').replace(/<title>.*?<\/title>/,'<title>Edition / Strata</title>');
 const page=await readFile(new URL('edition-body.html',new URL('./',import.meta.url)),'utf8');
 await writeFile(new URL('edition.html',dist),editionHead+'<body class="destination">'+header+page+'</body></html>');
+
+for(const name of ['profile','portfolio']) {
+ const head=template.slice(0,template.indexOf('<body>')).replace('./storefront.mjs','./account-page.mjs').replace(/<title>.*?<\/title>/,'<title>'+name+' / Strata</title>');
+ const content=await readFile(new URL('account-body.html',new URL('./',import.meta.url)),'utf8');
+ await writeFile(new URL(name+'.html',dist),head+'<body class="destination" data-account-page="'+name+'">'+header+content+'</body></html>');
+}
+for(const name of ['trenches','marketplace-roadmap']) {
+ const content=await readFile(new URL('papers/'+name+'.html',src),'utf8');
+ const head=template.slice(0,template.indexOf('<body>')).replace('./storefront.mjs','./destinations.mjs').replace(/<title>.*?<\/title>/,'<title>'+name+' / Strata</title>');
+ await writeFile(new URL(name+'.html',dist),head+'<body class="destination">'+header+'<main id="main" class="route-content paper">'+content+'</main></body></html>');
+}

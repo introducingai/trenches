@@ -53,7 +53,7 @@ export function walletChooser(win, trigger, onAccount) {
   win.addEventListener('eip6963:announceProvider',e=>{if(e.detail?.info?.uuid)add(e.detail.provider,e.detail.info.name,e.detail.info.rdns||'')});
   const discover=()=>win.dispatchEvent(new Event('eip6963:requestProvider'));
   discover();
-  trigger.onclick=()=>{
+  function openChooser(){
     discover();
     const old=win.ethereum?.providers;
     for(const p of Array.isArray(old)?old:win.ethereum?[win.ethereum]:[]){
@@ -62,5 +62,11 @@ export function walletChooser(win, trigger, onAccount) {
     }
     status.textContent='';draw();dialog.showModal();
   };
+  trigger.onclick=()=>{
+    if(account) win.location.assign('./profile.html');
+    else openChooser();
+  };
   dialog.querySelector('[data-close]').onclick=()=>dialog.close();
+  return {open:openChooser,disconnect};
+
 }

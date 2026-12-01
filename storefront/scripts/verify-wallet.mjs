@@ -17,6 +17,8 @@ class Element {
 globalThis.document = {createElement: () => new Element(), body: new Element()};
 globalThis.sessionStorage = new Map();
 const win = new EventTarget();
+let navigated;
+win.location={assign:path=>{navigated=path}};
 const calls = [];
 const account = '0x' + '1'.repeat(40);
 for (const name of ['Pelagus','Rabby']) {
@@ -40,4 +42,7 @@ await buttons[1].onclick();
 assert.deepEqual(calls,[['Rabby','eth_requestAccounts']]);
 assert.equal(connected,account);
 assert.equal(dialog.open,false);
+trigger.onclick();
+assert.equal(navigated,'./profile.html');
+assert.equal(calls.length,1);
 console.log('Multi-provider wallet regression passed');
