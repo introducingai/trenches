@@ -6,7 +6,7 @@ const header=template.slice(template.indexOf('<a class="skip"'),template.indexOf
 const routes={
  'residents':['Residents','Explore the four resident crafts. Each opens its edition catalogue.','<div id="roles" class="roles"></div><h2>Issued resident</h2><img src="./assets/canary-resident.svg" width="220" alt="Resident specimen"><strata-chain-record data-kind="resident"></strata-chain-record>'],
  'activity':['Activity','Recent Field rounds, published prints and recorded Robinhood transactions.','<label>Show <select id="kind"><option value="">All activity</option><option value="round">Rounds</option><option value="wall">Prints</option><option value="chain">Chain</option></select></label><p id="feed-state" role="status"></p><ol class="feed" id="feed"></ol>'],
- 'protocol':['Protocol','Read an artwork at a particular moment in its history.',(await readFile(new URL('protocol.html',src),'utf8')).match(/<dl[\s\S]*?<\/dl>/)[0]+'<img src="./assets/captionist-0852.svg" width="260" alt="Captionist print"><p><a href="./edition.html?id=3&amp;layer=1">Inspect the witnessed section of Trench #0003</a></p>']
+ 'protocol':['Protocol','Choose a moment in an artwork’s history and see how it was made.',(await readFile(new URL('protocol.html',src),'utf8')).match(/<article[\s\S]*?<\/article>/)[0]]
 };
 function active(html,href){return html.replaceAll('<a href="'+href+'">','<a aria-current="page" href="'+href+'">')}
 await writeFile(new URL('index.html',dist),active(template,'./'));
