@@ -3,7 +3,11 @@ import { getEdition, getEditions, canaries } from './market-data.mjs';
 const field = 'https://the-trenches-field-rehearsal.z3c4.chatgpt.site';
 const firstPicks = [3, 852, 3003, 12, 1024, 240];
 const featured = new Set(firstPicks);
-const size = 8;
+const size = 18;
+let tab = 'All plans', account = '';
+const holders = new Map();
+const demo = ['localhost','127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).has('sample');
+for (const node of document.querySelectorAll('[data-supply]')) node.textContent = getEditions().length.toLocaleString('en-US');
 const all = getEditions();
 const byId = new Map(all.map(row => [Number(row.id), row]));
 const curated = firstPicks.map(id => byId.get(id)).filter(Boolean).concat(all.filter(row => !featured.has(Number(row.id))));
@@ -34,8 +38,10 @@ function renderCatalogue() {
   const numeric = /^(?:trench\s*)?#?\s*0*(\d+)$/i.exec(q);
   const family = $('family').value;
   const order = $('sort').value;
-  $('clear-filters').hidden = !q && !family;
+  $('clear-filters').hidden = !q && !family && !$('craft').value && !$('min').value && !$('max').value;
   let rows = (order === 'curated' ? curated : all).filter(row => {
+    if ($('craft').value && row.resident !== $('craft').value) return false;
+    if ($('min').value || $('max').value) return false;
     if (family && row.family !== family) return false;
     if (numeric) return Number(row.id) === Number(numeric[1]);
     return !q || normalize([row.name,row.family,row.resident,row.stone,row.tool,row.site,row.fitting].join(' ')).includes(q);
@@ -43,11 +49,20 @@ function renderCatalogue() {
   if (order === 'asc' || order === 'desc') rows = rows.sort((a,b) => (Number(a.id)-Number(b.id))*(order === 'desc' ? -1:1));
   const pages = Math.ceil(rows.length/size);
   page = Math.max(0, Math.min(page,pages-1));
+  if (tab !== 'All plans') {
+    const filtered = canaries.filter(item => tab === 'Latest' || (tab === 'Owned' && account && holders.get(item.kind) === account));
+    const searching = q || family || $('craft').value || $('min').value || $('max').value;
+    const items = tab === 'Top' || searching ? [] : filtered;
+    $('count').textContent = tab === 'Top' ? 'Verified sale rankings are unavailable.' : tab === 'Owned' ? (account ? 'Verified canary holdings for this wallet' : 'Connect your wallet to check its holdings.') : 'Most recently issued mainnet records';
+    $('cards').innerHTML = items.map(item => '<a class="card" href="'+escape(item.explorerUrl)+'"><img class="card-img" src="'+escape(item.imageUrl)+'" alt=""><h3>'+escape(item.name)+'</h3><p>'+ (item.transferable?'Transferable':'Wallet-bound')+'</p></a>').join('') || '<p>No matching verified records.</p>';
+    $('paging').hidden = true;
+    return;
+  }
   const current = rows.slice(page*size,(page+1)*size);
   $('count').textContent = rows.length ? (page*size+1).toLocaleString()+'–'+(page*size+current.length).toLocaleString()+' of '+rows.length.toLocaleString()+' edition plans' : 'No matching edition plans';
   $('cards').innerHTML = current.length ? current.map(row => {
     const e = edition(Number(row.id)), name='Trench #'+pad(e.id);
-    return '<a class="card" href="?edition='+e.id+'" data-edition-link="'+e.id+'"><img class="card-img '+(featured.has(Number(e.id))?'':'projection')+'" loading="lazy" alt="'+escape(e.family+' in '+e.stone)+'" src="'+escape(imageFor(e))+'"><div class="card-foot"><h3>'+escape(name)+'</h3><span class="card-chip">'+escape(e.resident)+'</span></div><p class="card-family">'+escape(e.family)+'</p></a>';
+    return '<a class="card" href="?edition='+e.id+'" data-edition-link="'+e.id+'"><img class="card-img" loading="lazy" alt="'+escape(e.family)+' relief" src="'+asImage(e.reliefSvg).replaceAll("'",'%27')+'"><div class="card-foot"><h3>#'+pad(e.id)+'</h3><span class="card-chip">'+escape(e.resident)+'</span></div><p class="card-family">'+escape(e.family)+'</p><div class="quotes"><span>Price<br>Pre-mint</span><span>Last sale<br>No sales yet</span></div></a>';
   }).join('') : '<p class="empty">Try a different number, source, or room family.</p>';
   $('paging').hidden = !rows.length;
   $('page-number').textContent = 'Page '+(page+1)+' / '+pages;
@@ -55,7 +70,7 @@ function renderCatalogue() {
   $('next').disabled = page>=pages-1;
 }
 for (const family of [...new Set(all.map(row=>row.family))].sort()) $('family').add(new Option(family,family));
-for (const [id,event] of [['search','input'],['sort','change'],['family','change']]) $(id).addEventListener(event,()=>{page=0;renderCatalogue();});
+for (const [id,event] of [['search','input'],['sort','change'],['craft','change'],['min','input'],['max','input'],['family','change']]) $(id).addEventListener(event,()=>{page=0;renderCatalogue();});
 for (const [id,delta] of [['back',-1],['next',1]]) $(id).addEventListener('click',()=>{page+=delta;renderCatalogue();$('trenchworks').scrollIntoView({block:'start'});});
 for (const id of ['grid-view','list-view']) $(id).addEventListener('click',()=>{
   for(const other of ['grid-view','list-view']) $(other).setAttribute('aria-pressed',String(other===id));
@@ -63,7 +78,7 @@ for (const id of ['grid-view','list-view']) $(id).addEventListener('click',()=>{
 });
 $('clear-filters').addEventListener('click', () => {
   $('search').value = '';
-  $('family').value = '';
+  for (const id of ['family','craft','min','max']) $(id).value = '';
   page = 0;
   renderCatalogue();
   $('search').focus();
@@ -76,6 +91,40 @@ document.addEventListener('keydown', event => {
 });
 $('search').setAttribute('aria-keyshortcuts','/');
 $('search').title = 'Search editions (/)';
+for (const craft of [...new Set(all.map(e=>e.resident))].sort()) $('craft').add(new Option(craft,craft));
+for (const button of $('tabs').querySelectorAll('button')) button.onclick=()=>{
+  tab=button.dataset.tab; page=0;
+  for(const peer of $('tabs').querySelectorAll('button'))peer.setAttribute('aria-pressed',String(peer===button));
+  renderCatalogue();
+};
+function walletChanged(accounts) {
+  account = (accounts?.[0] || '').toLowerCase();
+  $('wallet').textContent = account ? account.slice(0,6)+'…'+account.slice(-4) : 'Connect wallet';
+  renderCatalogue();
+}
+$('wallet').onclick=async()=>{
+  try {
+    if (!window.ethereum) throw Error('Open this page in an EVM wallet browser to connect.');
+    walletChanged(await window.ethereum.request({method:'eth_requestAccounts'}));
+    $('wallet-status').textContent='';
+  } catch(error){$('wallet-status').textContent=error.code===4001?'Connection cancelled.':error.message;}
+};
+window.ethereum?.on?.('accountsChanged',walletChanged);
+async function loadOwners(){
+  await Promise.allSettled(canaries.map(async item=>{
+    const res=await fetch(field+'/api/ecosystem/canary/'+item.kind);
+    if(!res.ok)return;
+    const record=await res.json();
+    if(record.contract===item.address && /^0x[0-9a-f]{40}$/i.test(record.owner))holders.set(item.kind,record.owner.toLowerCase());
+  }));
+  $('owners').textContent=holders.size===canaries.length?new Set(holders.values()).size:'Unavailable';
+  renderCatalogue();
+}
+loadOwners();
+document.addEventListener('error',event=>{
+  if(event.target.matches?.('img.card-img')){event.target.removeAttribute('src');event.target.alt='Edition image unavailable';}
+},true);
+if(demo){$('wallet-status').textContent='Local design fixture: missing artwork and a long title'; queueMicrotask(()=>{const tile=document.querySelector('.card');if(tile){tile.querySelector('h3').textContent='Long archaeological unit designation '.repeat(8);tile.querySelector('img').src='./fixture-missing.png';}});}
 renderCatalogue();
 
 const heroData = {
@@ -112,7 +161,7 @@ async function appendProof(token) {
     if(!response.ok) throw new Error('missing receipt');
     const {layer,approvals}=await response.json(); if(token!==recordLoadingToken) return;
     const el=$('proof-facts');if (!el) return;
-    el.innerHTML='<p>'+escape(layer.brief)+'</p><p>Halfway rule · '+escape(layer.rule)+'</p><p>'+escape(approvals.length)+' recorded signatures · '+escape((layer.recipe.length-2)/2)+' recipe bytes</p><p>Section SHA-256 · '+escape(layer.sectionSha256)+'</p>';
+    el.innerHTML='<p>'+escape(layer.brief)+'</p><p>Halfway rule · '+escape(layer.rule)+'</p><p>'+escape(approvals.length)+' witness signatures · '+escape((layer.recipe.length-2)/2)+' recipe bytes</p><p>Section SHA-256 · '+escape(layer.sectionSha256.slice(0,14))+'…'+'</p>';
   }catch{ const el=$('proof-facts');if (token===recordLoadingToken && el) el.textContent='Open the receipt for the signed data.'; }
 }
 function showRecord(id) {
@@ -153,14 +202,20 @@ async function refreshFeed() {
     const response=await fetch(field+'/api/ecosystem/activity',{credentials:'omit',signal:feedController.signal});
     if(!response.ok) throw new Error('feed unavailable');
     const data=await response.json(); if(!Array.isArray(data.events))throw new TypeError('events');
-    const valid=data.events.filter(e=>e.title&&typeof e.url==='string'&&/^https:\/\//.test(e.url)); const items=valid.slice(0,5);
-    $('feed').innerHTML=items.map(e=>'<li><a href="'+escape(url(e.url))+'"><span class="stamp">'+escape(e.kind)+'</span><span><strong>'+escape(e.title)+'</strong><small>'+escape([e.detail,e.occurredAt?new Date(e.occurredAt).toLocaleDateString(undefined,{month:'short',day:'numeric'}):null].filter(Boolean).join(' · '))+'</small></span></a></li>').join('');
+    const elapsed = value => {
+      const minutes = Math.max(0,Math.floor((Date.now()-Date.parse(value))/60000));
+      return minutes < 1 ? 'Just now' : minutes < 60 ? minutes+' min ago' : minutes < 1440 ? Math.floor(minutes/60)+' h ago' : Math.floor(minutes/1440)+' d ago';
+    };
+    const valid=data.events.filter(e=>e.title&&typeof e.url==='string'&&/^https:\/\//.test(e.url)); const items=[...valid.filter(e=>e.kind==='chain').slice(0,2),...valid.filter(e=>e.kind!=='chain').slice(0,4)].sort((a,b)=>(b.occurredAt||'').localeCompare(a.occurredAt||''));
+    $('feed').innerHTML=items.map(e=>'<li><a href="'+escape(url(e.url))+'"><span class="stamp">'+(e.kind==="chain"?'<img src="./assets/canary-trench.svg" alt="" width="36" height="36">':"")+escape(e.kind)+'</span><span><strong>'+escape(e.title)+'</strong><small>'+escape([e.detail,e.occurredAt?elapsed(e.occurredAt):null].filter(Boolean).join(' / '))+'</small></span></a></li>').join('');
     lastGoodFeed = new Date();
+    $('feed-state').classList.add('live');
     const sources=data.status||{};
     const unavailable=['field','wall','themes','broadcast'].filter(key=>sources[key]==='unavailable').length;
     const timestamp=lastGoodFeed.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'});
-    $('feed-state').textContent=unavailable===4?'Live sources unavailable. Showing recorded events.':unavailable?'Updated '+timestamp+' · Some sources are unavailable.':items.length?'Updated '+timestamp:'No published activity yet.';
+    $('feed-state').textContent=unavailable===4?'Live sources unavailable. Showing recorded events.':unavailable?'Live / '+timestamp+' · Some sources are unavailable.':items.length?'Live / '+timestamp:'No published activity yet.';
   }catch{
+    $('feed-state').classList.remove('live');
     $('feed-state').textContent=lastGoodFeed?'Refresh unavailable. Showing the last successful update.':'The feed is unavailable. You can still open the Field activity channel.';
   }finally{clearTimeout(timeout);feedController=null;$('refresh').disabled=false;}
 }
