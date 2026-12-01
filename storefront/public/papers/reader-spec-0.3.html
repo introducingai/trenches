@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Strata · reader-spec-0.3</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="paper.css" />
+</head>
+<body><nav class="web-nav" aria-label="Documentation"><a href="../protocol.html">Protocol</a> · <a href="references.html">References</a></nav>
+<header id="title-block-header">
+<h1 class="title">Strata · reader-spec-0.3</h1>
+</header>
+<h1 id="strata-1-historical-reader">Strata-1 · Historical reader</h1>
+<p><strong>Implementer’s discussion draft 0.3 · 28 November
+2026</strong></p>
+<p>This is a proposed read interface for replayable editions on an EVM
+chain. The five calls, return encodings, errors and frozen examples
+below form one version. The signed Trenches study uses an earlier,
+different encoding. Existing deployments retain their original
+identifiers. No ERC number has been assigned.</p>
+<h2 id="address-a-work-and-read-it">1 · Address a work and read it</h2>
+<p>A state is identified by (chain ID, issuing collection address, token
+ID, depth). The collection implements the interface at its own address.
+Ground occupies depth 0. Accepted layers use contiguous positive depths.
+A conforming collection must retain each accepted depth. Ownership
+transfer, runner revocation, module adoption and token retirement must
+preserve historical access. Bind all reads and code lookups to one
+finalized block and retain its hash with the result.</p>
+<p>Use ERC-165 discovery for <strong>0x1474acd6</strong> and check
+readerRevision() returns
+<strong>0x37b2f2cd7141c9fb8db3f7df7e6a3e566645c8523e1b4246c53bdae096eaa895</strong>,
+K(UTF8(“strata/reader/0.3”)). Draft 0.2 used four selectors and ID
+0x717fef09. Its five-field descriptor has a different ABI. Dispatch by
+revision before decoding. A 0.3-only implementation advertises the new
+ID. A contract may advertise both only if separately addressable data
+paths really serve both encodings. The same partAt selector cannot
+dispatch two incompatible descriptors for a given token and depth. Read
+old deployments using their archived profile. The following table lists
+the exact Solidity input and output types. G, L and M denote the ordered
+tuples below. Solidity integers are unsigned. Selector calculation
+excludes returns. <a
+href="https://eips.ethereum.org/EIPS/eip-165">ERC-165</a> · <a
+href="https://docs.soliditylang.org/en/latest/abi-spec.html">Solidity
+ABI</a></p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Function</th>
+<th>Selector</th>
+<th>Returns</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><code>readerRevision()</code></td>
+<td><code>0x650b43df</code></td>
+<td><code>bytes32</code></td>
+</tr>
+<tr class="even">
+<td><code>groundOf(uint256)</code></td>
+<td><code>0xf47f131b</code></td>
+<td>G</td>
+</tr>
+<tr class="odd">
+<td><code>stateHead(uint256)</code></td>
+<td><code>0x66658818</code></td>
+<td><code>(uint64 depth, bytes32 commitment)</code></td>
+</tr>
+<tr class="even">
+<td><code>layerAt(uint256,uint64)</code></td>
+<td><code>0xd8c1be62</code></td>
+<td>L</td>
+</tr>
+<tr class="odd">
+<td><code>partAt(uint256,uint64,uint8,uint32,uint32)</code></td>
+<td><code>0x3ba4ca68</code></td>
+<td><code>(uint32 total, bytes chunk)</code></td>
+</tr>
+</tbody>
+</table>
+<pre class="text"><code>G = (bytes32 rightsHash, bytes32 policyHash, bytes32 pressHash,
+     bytes32 recipeHash, bytes32 sectionHash, bytes32 commitment)
+M = (uint8 kind, bytes32 namespace, uint256 id, uint8 role, address wallet)
+L = (bytes32 parent, bytes32 commitment, bytes32 policyDigest,
+     bytes32 pressHash, bytes32 recipeHash, bytes32 sectionHash,
+     bytes32 evidenceHash, address authorizedBy, address postedBy, M maker)</code></pre>
+<p>A new work starts with head (0, ground.commitment). A successful
+append to token t alone advances its head from (d, h) to (d+1,
+newCommitment) and records h as parent. Writers must reject stale
+parents, depth overflow and reuse of a policyDigest within the same
+(chainId, collection, tokenId) history, including across policy changes.
+Writers must check the action’s authenticated intent and its
+policy-defined nonce before updating the head. A repeated recipe can
+represent a genuinely new, authorized action under a policy that permits
+it. The fixture below uses the next depth as its action number. Retrying
+an already consumed number fails before state changes. The
+implementation may compute fields from immutable data. It must return
+all commitment inputs through these reads, including the caller that
+actually posted the layer. Reading another token’s head or finding a
+past event must never be necessary.</p>
+<h2 id="byte-commitments">2 · Byte commitments</h2>
+<p>Let K be Ethereum Keccak-256, S be SHA-256, and A be standard
+Solidity <code>abi.encode</code> in the stated types and order. Label
+strings below are exactly case-sensitive UTF-8 without a terminator or
+newline. A hash field is raw bytes32 in the ABI. Hex in the vectors
+displays bytes. No packed ABI, text hex strings or JSON serialization
+enter either formula.</p>
+<pre class="text"><code>Gtag = K(UTF8(&quot;STRATA/1/GROUND&quot;))
+Ltag = K(UTF8(&quot;STRATA/1/LAYER&quot;))
+
+ground.commitment = K(A(
+  bytes32 Gtag, uint256 chainId, address collection, uint256 tokenId,
+  bytes32 rightsHash, bytes32 policyHash, bytes32 pressHash,
+  bytes32 recipeHash, bytes32 sectionHash))
+
+layer.commitment = K(A(
+  bytes32 Ltag, uint256 chainId, address collection, uint256 tokenId,
+  uint64 depth, bytes32 parent, bytes32 policyDigest, bytes32 pressHash,
+  bytes32 recipeHash, bytes32 sectionHash, bytes32 evidenceHash,
+  address authorizedBy, address postedBy, M maker))</code></pre>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Field</th>
+<th>Bytes and interpretation</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>rightsHash, policyHash</td>
+<td>S of the exact ground rights statement and ground authorization
+policy, respectively. Parts 3 and 4 serve identical bytes at every
+depth. The policy identifies the action verifier, maker namespace
+definitions, supported versions and permitted kinds of change.</td>
+</tr>
+<tr class="even">
+<td>recipeHash, sectionHash</td>
+<td>S of the raw recipe and the emitted canonical section at that depth.
+For an SVG hash the original UTF-8 SVG bytes before base64 or wrapping
+them in a URI. An SVG file hash says nothing about pixel equality
+between browsers.</td>
+</tr>
+<tr class="odd">
+<td>pressHash</td>
+<td>S of the exact expression descriptor below. It covers the output
+MIME type, profile key, renderer and the SHA-256 hashes of its
+dependencies and definition.</td>
+</tr>
+<tr class="even">
+<td>policyDigest</td>
+<td>The exact 32-byte action identifier accepted under the birth policy.
+The profile must publish the hash algorithm, domain, full signing
+schema, authorization and replay rules. It may use an EIP-712 digest. A
+reader can verify the matrix with the returned value and separately
+assess the authorization evidence.</td>
+</tr>
+<tr class="odd">
+<td>evidenceHash</td>
+<td>S of the exact optional evidence object, or 32 zero bytes if absent.
+To bind a PNG through a round receipt, the receipt profile must specify
+its encoding, name SHA-256 and contain the digest of the exact PNG
+bytes. A missing archive yields “evidence unavailable”.</td>
+</tr>
+<tr class="even">
+<td>authorizedBy, postedBy</td>
+<td>Nonzero addresses. The first is the granting principal at
+acceptance. The second is the immediate posting caller at the collection
+boundary, including a runner or forwarder. Neither field substitutes for
+the maker.</td>
+</tr>
+<tr class="odd">
+<td>maker</td>
+<td>Kind 0 identifies an agent by a stable nonzero namespace, positive
+ID and role 0–254, with wallet zero. The policy defines that namespace,
+including whether IDs identify a catalogue origin or an issued token.
+Kind 1 identifies a human credit by nonzero wallet, zero namespace, ID 0
+and role 255. Other tags require a successor interface.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="read-and-interpret-the-bytes">3 · Read and interpret the
+bytes</h2>
+<p>Part IDs are <strong>0</strong> recipe, <strong>1</strong> canonical
+section, <strong>2</strong> press descriptor, <strong>3</strong> rights,
+<strong>4</strong> ground policy envelope, <strong>5</strong> dependency
+manifest and <strong>6</strong> press definition. Parts 2, 5 and 6
+resolve per depth. Old presses and policies remain readable after a
+successor is adopted.</p>
+<p><strong>Press descriptor.</strong> Decode part 2 as exactly
+<code>A(string outputMime, string profileKey, address renderer, bytes32 runtimeKeccak, bytes32 dependenciesSha256, bytes32 definitionSha256)</code>.
+Both strings must be nonempty. Bind S(part 6) to definitionSha256 and
+S(part 5) to dependenciesSha256. The renderer must have nonempty
+deployed code with K(runtime bytes) equal to runtimeKeccak. The
+dependency manifest is
+<code>A(address[] addresses, bytes32[] runtimeKeccaks)</code>. Use
+equal-length arrays of unique nonzero addresses sorted numerically
+ascending, paired with K of each runtime. Encode an empty manifest as
+two empty ABI arrays. Reject noncanonical encodings, including gaps,
+trailing data and dirty padding. Comparing canonical re-encoding to the
+input is sufficient.</p>
+<p><strong>What is a press?</strong> It is a versioned, deterministic
+transformation of raw recipe bytes into canonical section bytes. Its
+definition must describe accepted input, transformation, bounds, output
+encoding and any required dependency or call convention. Part 6 returns
+the exact definition bytes from the collection. A reader selects a
+locally implemented definition by <strong>both profileKey and
+definitionSha256</strong>. A directory can index this pair. No external
+registry or mutable URL is required. A matching hash establishes which
+instructions were preserved. Only running the recognized algorithm on
+part 0 and comparing its result to part 1 establishes replay. An unknown
+key or digest yields “unsupported definition” even if the display key
+looks familiar. Never execute arbitrary definition bytes.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Reference press</th>
+<th>Normative behaviour</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Key and digest</td>
+<td><code>strata/reference/identity/1</code> and S(part 6) =
+<code>0xfc7af2a333a798025b57f501434dc2409ceb89750907f7d5eb223b7845ea8a66</code>.
+Exact bytes in <code>reader/profiles/identity-1.txt</code>, UTF-8, LF
+including the final LF.</td>
+</tr>
+<tr class="even">
+<td>Input and operation</td>
+<td>Copy the input octets in order for all lengths from 0 to 1,048,576.
+Preserve each byte, including 00 and FF. Apply no text decoding, Unicode
+normalization or newline changes.</td>
+</tr>
+<tr class="odd">
+<td>Output and dependencies</td>
+<td>MIME hint text/plain, empty dependency lists, Solidity entry
+<code>render(bytes) returns (bytes)</code>. Hex 00ff80 produces 00ff80.
+Empty input produces empty output.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Maker and policy data.</strong> The outer envelope for part 4
+is
+<code>A(string actionPolicyKey, bytes actionParameters, Namespace[] namespaces)</code>.
+Namespace is
+<code>(bytes32 id, string key, string idType, uint8 displayWidth, uint8[] roles, string[] labels)</code>.
+ActionPolicyKey, key, idType and each role label must be nonempty UTF-8.
+Each namespace ID must be unique and equal K(UTF8(key)). Display width
+is 0–78. Role IDs must be strictly ascending and at most 254. The label
+array has the same length in corresponding order. Reject duplicate IDs
+and undeclared maker namespaces or roles. Accept an empty namespace list
+for a work without agents. Unknown action-policy keys can still supply
+credit and support matrix verification. A reader needs the
+policy-specific verifier to validate the action.</p>
+<p>For kind 0, look up maker.namespace, then maker.role. Display the
+label, one space and “#”, followed by the decimal ID, left-padded with
+zeros to displayWidth, preserving all digits. The fixture namespace key
+is <code>trenches/study/resident-origin/1</code>, idType
+<code>catalogue-origin</code> and width 4. Role IDs 0/1/2/3 mean Vandal,
+Splicer, Billposter and Captionist. An independent reader derives
+<strong>Captionist #0852</strong> from the authenticated table and layer
+tuple. This identifies the catalogue origin credited for the print. Kind
+1 carries a wallet credit and uses the ground rules in §2.</p>
+<p><strong>Fixture action profile.</strong> For
+<code>strata/test/ordered-action/1</code>, actionParameters is
+<code>A(bytes32 K(UTF8("STRATA/TEST/ACTION/1")))</code>. Its constructor
+admits fixed test actions. Derive the action digest as follows. The next
+accepted action number equals that token’s next depth, starting at 1.
+Reusing 1 after the head reaches 2 fails. The profile takes no
+signatures. Other policies must declare how their own action IDs bind
+authority and prevent replay.</p>
+<pre class="text"><code>policyDigest = K(A(bytes32 actionTag, uint256 chainId, address collection,
+                   uint256 tokenId, uint64 actionNumber, bytes32 parent,
+                   bytes32 recipeHash, address authorizedBy, M maker))</code></pre>
+<p>The profile must declare sufficient immutable inputs and execution
+semantics to reproduce the section. Include the transitive code/data
+contracts in the manifest. Code hashes alone cannot freeze an
+upgradeable dependency or mutable storage. Keep any required dynamic
+inputs in the authenticated recipe, or encode immutable data in pinned
+code. A new press may serve future depths only after an authorized
+transition that binds its descriptor and the prior head. Ground and
+previously accepted depths must still resolve their original bytes. A
+generic reader can return and hash part 1 even if it lacks a local
+implementation of a new profile. It reports independent replay only when
+it actually runs the indicated interpreter and matches the output. CSC
+Hook or other optional media can be missing independently of that
+result.</p>
+<p>Call partAt with arguments (tokenId, depth, part, byteOffset,
+byteLimit). Limits are 1–4,096 inclusive. Each part has at most
+1,048,576 bytes in this draft. A valid call returns its stable full
+length and exactly min(limit, total − offset) bytes. At offset = total
+the result is empty. The issuing profile must publish its practical
+per-call gas and output limits and support direct historical lookup
+without replaying unbounded prior rounds. A small returned page alone
+does not guarantee a cheap implementation.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Invalid input, in precedence order</th>
+<th>Revert and selector</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Unknown token, any token-indexed call</td>
+<td><code>UnknownToken(uint256)</code> · <code>0x0ed9cff4</code></td>
+</tr>
+<tr class="even">
+<td>layerAt on known token at 0</td>
+<td><code>GroundHasNoLayer()</code> · <code>0xdb9a2175</code>. Use
+groundOf and partAt at depth 0.</td>
+</tr>
+<tr class="odd">
+<td>Depth above this token’s head</td>
+<td><code>UnknownDepth(uint64)</code> · <code>0x2ffaebef</code></td>
+</tr>
+<tr class="even">
+<td>Part outside 0–6</td>
+<td><code>UnknownPart(uint8)</code> · <code>0xfb2ed4e3</code></td>
+</tr>
+<tr class="odd">
+<td>Offset greater than total or limit outside bounds</td>
+<td><code>InvalidSlice()</code> · <code>0x27d77677</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="reproduce-the-two-examples">4 · Reproduce the two examples</h2>
+<p><strong>Candidate.</strong> Use chain 31337, collection
+<code>0xe78A0F7E598Cc8b0Bb87894B0F60dD2a88d6a8Ab</code>. Token 1 starts
+with the UTF-8 words “first impression”. Its first layer is “visible
+seam”, posted by address 0x2222 under authority 0x1111 (both left-padded
+to 20 bytes). Its authenticated namespace and role resolve to Captionist
+#0852. A wallet holder made the next layer, “second impression”. Both
+fixture actions include their own parent, content and ordered action
+number in their digest. The identity definition drives replay. Token 2
+has the same birth media and no layers.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Addressed state</th>
+<th>Expected commitment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Token 1 · ground</td>
+<td><code>0xe24cb23441b04368d74255bbd207810a504587394b16190694b182508980aa3e</code></td>
+</tr>
+<tr class="even">
+<td>Token 1 · depth 1</td>
+<td><code>0x7e7c13801e6a9cad3ea5fe91e06589525e91af21cc4fd49b08720666238f5598</code></td>
+</tr>
+<tr class="odd">
+<td>Token 1 · depth 2 and head</td>
+<td><code>0xd24470407378c5c3d6245f97b991ae9fd8209e1905eb63a0f15483f7891ec809</code></td>
+</tr>
+<tr class="even">
+<td>Token 2 · ground and head</td>
+<td><code>0x1ea3fda6291162f0a6631360dce07a1322b4d12b417e31dfebb9cef6f434a5f5</code></td>
+</tr>
+</tbody>
+</table>
+<p>For a first independent calculation, use these raw bytes32 values.
+Apply the two formulas above in field order. For depth 1 use rights and
+policy at ground, the same press at both depths, an all-zero
+evidenceHash and a zero maker wallet.</p>
+<table>
+<colgroup>
+<col style="width: 50%" />
+<col style="width: 50%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Input</th>
+<th>Hex</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Ground rights</td>
+<td><code>0x7701b82cce2049a82b029bf97f04e3f66fa586827b90241a3048ff460a69da23</code></td>
+</tr>
+<tr class="even">
+<td>Ground policy</td>
+<td><code>0xf993b18f8e40b46f9ea2d3d45541be518a00f8ea69b526ed0563392687366691</code></td>
+</tr>
+<tr class="odd">
+<td>Press descriptor</td>
+<td><code>0x1931ef137a529fbf1e9f154b7c66542623002d8c9c2f90f4cd2a810eeb328c25</code></td>
+</tr>
+<tr class="even">
+<td>Ground recipe and section</td>
+<td><code>0xaf31782df5da4bcd929f71f79a44c8710f628a961989083ab2d37693951f5144</code></td>
+</tr>
+<tr class="odd">
+<td>First action digest</td>
+<td><code>0xf8be4c3fe87671df8d4ddc7db821f1f3dea959993316714190836ec5d6141226</code></td>
+</tr>
+<tr class="even">
+<td>First recipe and section</td>
+<td><code>0x46f9dc19d84080e8fd68173490e901c098f9a6febae337db66ca1fd142c564ff</code></td>
+</tr>
+<tr class="odd">
+<td>First maker namespace</td>
+<td><code>0xb20313fe77ca84da81878f87ca4bd382d09bc19d706faf2f78c896200505f300</code></td>
+</tr>
+</tbody>
+</table>
+<p>The review pack contains all raw parts, ordered fields and expected
+hashes in <code>reader/vectors.json</code>, the Solidity interface, its
+ABI, an RPC reader and a Solidity fixture. Start with the two JSON files
+and write your own decoder if reviewing interoperability. For the
+supplied implementation, install dependencies under
+<code>reader/</code>, run <code>npm run verify</code> for offline
+commitments, then <code>npm test</code> for a local EVM run against the
+frozen outputs. The EVM test recomputes both heads using only the
+candidate interface and standard chain calls, checks the runtime hashes
+and re-renders the four sections. It also checks duplicate-action
+rejection in a separate writer harness, an unknown definition, corrupted
+definition bytes, namespace and role lookup, malformed reads and quorum
+failures. The unmodified Python readers and original 0.2 JSON are
+archived in <code>independent/</code>. Those scripts target the
+<strong>0.2</strong> descriptor. Compare the bytes at token 1 depth 1
+directly with UTF-8 “visible seam”.</p>
+<p><strong>Legacy.</strong> The actual csc-trenches/strata/3 rehearsal
+on chain 31337 starts at
+<code>0xcc1dcc039d54374b820a1a40b659d69a94b4e8f06581aacb0f0739c411342474</code>.
+Two signatures authenticate the EIP-712 digest
+<code>0x08caf5f2c2c54ebcc3802e468e90953edeb6a84158bf196ba22bf148e5230216</code>.
+The accepted parent, version (uint256), typed digest, holder, immediate
+caller, press runtime Keccak and rights SHA-256 are ABI-encoded in that
+order and hashed with Keccak-256. This yields
+<code>0xf7bd90d20efb291c7b62152330214ef144639a3ff1800a2e24b64688715445f9</code>.
+The press returned the SVG whose SHA-256 starts <code>0xf7e0df99</code>.
+See <code>reader/legacy-v3.json</code> for the full preimage, recipe,
+signatures, maker, hash and domain. The NFT contract’s constructor,
+press and settlement were replayed locally from the pinned source for
+this review. StrataPair.sol (private source reference) · Typed text
+profile (private source reference)</p>
+<p><strong>Exact legacy field conventions.</strong> The 0.2 JSON field
+<code>issuer</code> is the event’s authorized holder. The enriched file
+names it <code>layer.holder</code>. The submitter remains the immediate
+caller. Brief and rule are SHA-256 of their exact UTF-8 bytes, without
+normalization or an appended newline. Recipe and rights also use
+SHA-256. The signed primary type is StrataTextWinner. Use the published
+struct field order in <code>types</code> and the domain type
+<code>EIP712Domain(string name,string version,uint256 chainId,address verifyingContract)</code>.
+The digest is K(0x1901 || domainSeparator || structHash). The SVG is
+supplied as <code>reader/legacy/captionist-0852.svg</code>. Hash its
+exact 3,450 bytes. Comparing this file to its digest checks the archived
+output. Calling the pinned press on the recipe independently reproduces
+it.</p>
+<p><strong>Who authorized the witnesses?</strong> The replay exporter at
+pinned commit 944e3e9 fixes two sorted deterministic local accounts
+(indices 2 and 3) and threshold 2. The independent reconstruction
+installed that roster from the exporter configuration, accepted the
+historical signed action, read members, epoch and threshold at the local
+checkpoint block, and called the council’s own verify. The enriched JSON
+includes that snapshot. Bind its chain and council address to ground,
+and its epoch to the signed message. Verify the recovered addresses are
+sorted, distinct, authorized members, and meet the threshold. For this
+epoch they are <code>0x22d491Bde2303f2f43325b2108D26f1eAbA1e32b</code>
+and <code>0xE11BA2b4D45Eaed5996Cd0823791E0C93114882d</code>, both
+required. The offline conclusion is conditional on the supplied
+snapshot. The original rehearsal and this reconstruction ran on
+transient local chains. Their block numbers differ. A public-chain claim
+requires historical council evidence anchored to that chain’s accepted
+transaction state. If council membership changes inside a block, an
+end-of-block snapshot alone can be insufficient. Recover
+transaction-order state or use the verified epoch/roster transition.
+Original exporter (private source reference) · Quorum rules (private
+source reference)</p>
+<p>The old IStrata interface could not expose that full preimage. The
+implementation’s additional getters supply birth, typed digest, creator
+and fixed press/rights hashes. The posting caller is recoverable from
+the Stratum event. Its stored page omits the caller. The old head getter
+serves a one-token study. An indexer reconstructing that study must
+label its event dependency and preserve its original hash. A production
+collection adopting this draft needs the new revision check and four
+token reads over its own token-indexed state. The first canary and the
+old study do not advertise this draft interface.</p>
+<h2 id="what-still-has-to-pass">5 · What still has to pass</h2>
+<p>A collection must publish its authorization policy and show that an
+append is valid under it. For The Trenches, bind the exact brief, rule,
+round, settled sponsor, winner, recipe, prior head, nonce and witness
+epoch. Keep the holder or scoped runner authority separate from witness
+quorum and maker consent. A reader should distinguish commitment
+checked, policy evidence checked, canonical output independently
+replayed and exhibition file available. Consensus records the accepted
+statement. Assessing a ballot still depends on how witnesses obtained
+and judged the field evidence. <a
+href="https://eips.ethereum.org/EIPS/eip-712">EIP-712</a> · <a
+href="https://eips.ethereum.org/EIPS/eip-1271">Contract
+signatures</a></p>
+<p>Use ERC-721 for ownership, ERC-165 for discovery and ERC-4906 for
+current-preview updates. Genesis additionally uses the house-resident
+custody profile (ERC-6551 and ERC-5192). ERC-20 sponsorship and ERC-2981
+royalty discovery belong to the application. Test the final collection
+after a transfer, after an authorized press change, with an unavailable
+exhibition archive and with a revoked runner. Measure read gas at
+historical depth. Seek a separately written reader and an independent
+non-game work before submitting the read interface as an ERC. <a
+href="https://eips.ethereum.org/EIPS/eip-721">ERC-721</a> · <a
+href="https://eips.ethereum.org/EIPS/eip-4906">ERC-4906</a> · <a
+href="https://github.com/ethereum/ERCs">ERC proposal process</a></p>
+</body>
+</html>

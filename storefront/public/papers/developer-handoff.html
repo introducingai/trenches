@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Strata · developer-handoff</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="paper.css" />
+</head>
+<body><nav class="web-nav" aria-label="Documentation"><a href="../protocol.html">Protocol</a> · <a href="references.html">References</a></nav>
+<header id="title-block-header">
+<h1 class="title">Strata · developer-handoff</h1>
+</header>
+<h1 id="developer-handoff">Developer handoff</h1>
+<p>Companion to the Strata artist guide · 1 December 2026</p>
+<h2 id="receive-the-studio-package">Receive the studio package</h2>
+<p>Collect the statement, trait sheet, contact sheet, source masters,
+rights worksheet, approved birth output and one approved evolved output.
+Identify each external asset and the output that requires it.</p>
+<h2 id="freeze-a-reproducible-press">Freeze a reproducible press</h2>
+<p>Document recipe encoding, allowed values, coordinates, sample format,
+deterministic arithmetic, errors and their precedence. Preserve the
+exact definition and dependencies. Supply a golden vector with input
+bytes, expected output bytes and SHA-256. Add a refused-input
+vector.</p>
+<p>Confirm whether the implementation supports Strata-1 reader 0.3 or a
+narrower study ABI. The public reader specification fixes selectors,
+tuples, commitment encodings, pagination and error behavior. Match its
+revision before decoding.</p>
+<h2 id="specify-authority">Specify authority</h2>
+<p>Identify the creator, accepting principal and transaction submitter.
+Define the action signing domain, parent, nonce and duplicate-credit
+rules. State the effect of ownership changes and expired or revoked
+grants. Publish witness members, threshold and key custody arrangements
+for each applicable epoch.</p>
+<h2 id="rehearse-the-actual-edition">Rehearse the actual edition</h2>
+<p>Record chain ID, collection, token, block hash and depths. Retrieve
+the seven parts and check their hashes. Recompute commitments with the
+declared encoding. Run the selected press and compare exact section
+bytes.</p>
+<p>Append another layer and read the older depths again. Try stale,
+duplicate and unauthorized actions, a transfer and revoked delegation
+where supported. Test missing exhibition assets. Measure realistic RPC
+gas and data limits. Keep the evidence and commands with the
+release.</p>
+<h2 id="describe-verification-precisely">Describe verification
+precisely</h2>
+<p>Use the shared Recorded / Replayed / Witnessed table. Name who wrote
+each implementation and whether a blind outside implementer has
+reproduced it. A matching hash of a downloaded PNG alone establishes
+file identity.</p>
+<p>Before publishing, agree fees, royalties, support, curation, key
+custody and submission handling with the artist. Record unresolved terms
+explicitly.</p>
+<p><a
+href="https://strata-market.z3c4.chatgpt.site/papers/reader-spec-0.3.html">Read
+the public Strata-1 specification</a> · <a
+href="https://strata-market.z3c4.chatgpt.site/papers/claims.html">Evidence
+claim table</a></p>
+</body>
+</html>

@@ -9,7 +9,10 @@
   <p>In the Billposter study, the left and right audio channels draw the edge of a torn poster. One winning round adds a harmonic. A reader can still recover the birth sound after the win. You can hear both states from the local rehearsal below.</p>
   <div class="carrier-samples"><label>Birth<audio controls preload="none" loop src="./papers/billposter-birth.wav"></audio></label><label>After the winning print<audio controls preload="none" loop src="./papers/billposter-practice.wav"></audio></label></div>
   <h2>What the evidence means</h2>
-  <dl class="terms"><div><dt>Recorded</dt><dd>The saved bytes match the work’s commitment.</dd></div><div><dt>Replayed</dt><dd>A reader followed the saved instructions and produced the same bytes.</dd></div><div><dt>Witnessed</dt><dd>Authorized witnesses signed a result or file fingerprint. You can check a saved exhibition PNG against that fingerprint. Assessing the judging requires the game evidence.</dd></div></dl>
+  <dl class="terms"><div><dt>Recorded</dt><dd>Retrieved bytes match the commitment in an identified record.</dd></div><div><dt>Replayed</dt><dd>A named implementation regenerates the canonical output exactly. Its authorship is disclosed.</dd></div><div><dt>Witnessed</dt><dd>Signatures meet the authorized roster and threshold at acceptance.</dd></div></dl>
+<p>A raster PNG checked against a verified receipt can be Recorded and Witnessed. Replaying it also requires reconstructing its bytes from preserved inputs. A missing PNG leaves its availability unknown.</p>
+<p>The Billposter rehearsal used two test witnesses, with both signatures required. One local test harness controlled both keys. The same team wrote the Python encoder and JavaScript verifier. A blind external implementation remains open.</p>
+<p><a href="./papers/claims.html">Evidence claim table</a> · <a href="./papers/reader-spec-0.3.html">Public reader specification</a> · <a href="./papers/artist-guide.pdf">Artist guide</a> · <a href="./papers/developer-handoff.pdf">Developer handoff</a> · <a href="./papers/artist-worksheet.pdf">Fillable worksheet</a> · <a href="./papers/rights-template.html">Rights worksheet</a></p>
   <p>Strata-1 is a draft EVM reader protocol. The Robinhood specimens demonstrate NFT display. The sound example above ran on a local chain.</p>
 </article>
 </main></html>

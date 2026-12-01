@@ -1,6 +1,6 @@
 # Strata
 ## A reader protocol for replayable editions
-The Trenches by Mr G · Technical whitepaper · Discussion draft, 1 December 2026
+The Trenches by Mr G · Technical whitepaper · Revised discussion draft 0.2 · 1 December 2026
 
 ### What survives a change?
 In The Trenches, a Resident makes a print in response to a brief. Its host Trench can exhibit the winning sheet. A collector who arrives later may want to see the room before the print, identify who made it, or hear what changed in the Resident after the win. A marketplace thumbnail answers only the first-order question of what the collection displays today.
@@ -13,7 +13,15 @@ Strata proposes an address for each state of a work: chain, collection, token an
 A Trench and its Resident have separate identities. The Trench can transfer while earlier prints keep their attribution. A Resident can acquire a practice that affects its own sound. A collection selects custody and participation rules when it issues the pair. The read protocol also applies to works with a single token, a single artist and no game.
 
 ### Three claims a collector can check
-**Recorded.** The reader retrieved particular bytes and checked their commitment. **Replayed.** It ran the pinned press and independently produced those same bytes. **Witnessed.** Authorized signers attested to a particular outcome or file digest. A print can carry more than one of these claims. Each needs its own evidence.
+| Claim | Evidence required | What a reader can say |
+|---|---|---|
+| Recorded | Retrieved bytes match a commitment anchored to an identified record. | This copy matches the recorded file. |
+| Replayed | A specified implementation runs the pinned definition and matches the canonical output bytes. | This output was regenerated exactly. Name the implementation and its author. |
+| Witnessed | Signatures meet the policy and the authorized roster and threshold at acceptance. | These authorized witnesses attested this statement. |
+
+These claims can coexist. A retrieved raster PNG that matches a verified council receipt is Recorded and Witnessed. Replay requires regenerating the PNG from the preserved dependencies. With the PNG missing, the receipt can remain Witnessed while file availability is unknown. List each claim for the particular output and depth. A recipe, PNG and sound carrier can have different evidence.
+
+The Billposter rehearsal uses two council members and requires both signatures. The local test harness creates and controls both signing keys. They represent one operator in this experiment. Production key custodians and governance remain to be designated and published. Readers must resolve the roster and threshold that applied when each statement was accepted.
 
 ## Reading a historical section
 ### Discovery and retrieval
@@ -38,7 +46,7 @@ The lite study packs 512 stereo frames at 48 kHz into a 2,092-byte PCM WAV. Graf
 ### Following one win
 Billposter’s recorded entry placed “WHO TOLD YOU?” and “YOU DID.” across two courts. The rehearsal retrieved the winning layout and PNG and checked their SHA-256 digests. The exhibition ledger accepted a signed mark identifying the host token, battle, round and submission. That mark has no Resident ID. A second council attestation therefore bound the receipt, maker and current Resident head to the specimen Resident. The contract allowed one credit for that round.
 
-At the resulting block, a reader recovered the birth inputs, rules and integer sine table from the local EVM. Python emitted the complete WAV at each depth, and a JavaScript verifier checked every sample, descriptor copy and chunk. The archive descriptor binds the Resident asset key, definition digest, selected head and semantic content hash. Generating the full archive after the layer exists avoids making its commitment depend on its own file hash.
+At the resulting block, a reader recovered the birth inputs, rules and integer sine table from the local EVM. The same implementation team wrote the Python encoder and JavaScript verifier. Python emitted the complete WAV at each depth, and JavaScript checked every sample, descriptor copy and chunk. This cross-language check is complete. A blind implementation by an unrelated author remains open. The archive descriptor binds the Resident asset key, definition digest, selected head and semantic content hash. Generating the full archive after the layer exists avoids making its commitment depend on its own file hash.
 
 ### What the proof establishes
 The archived game entry existed. Its mapping to specimen token 1 was a local rehearsal decision. Both WAVs reproduced from the local chain reads. The meme imagery remains an exhibition asset whose saved bytes can be checked against its receipt. The original-art NFT preview and the Resident sound can be read independently of that PNG. The Billposter study has its own ABI and encoding revision.
@@ -54,11 +62,11 @@ A work can permit future practices or presses through its Ground policy. A colle
 
 **Chain studies.** The Robinhood Trench and Resident canaries exercise NFT display. The historical print, founder WAVs and full Billposter transition have separate local evidence. Public-chain replay of the full Billposter carrier and a blind external implementation of that archive profile remain open. Strata-1 is a proposed interface with no assigned ERC number.
 
-### Implementation references
-[Strata-1 historical reader 0.3 · ABI, commitments and vectors](https://github.com/introducingai/trenches/blob/1f70d6caa8965b6a3c1cab3c8792d6862a273e42/strata/winning-print-v2/reference/Strata-1-Reader-Spec-0.3.md)
+### Public implementation references
+[Strata-1 historical reader 0.3 · public ABI and commitment specification](https://strata-market.z3c4.chatgpt.site/papers/reader-spec-0.3.html)
 
-[Winning-print definition and Captionist evidence](https://github.com/introducingai/trenches/tree/1f70d6caa8965b6a3c1cab3c8792d6862a273e42/strata/winning-print-v2)
+[CSC carrier profile and archive encoding reference](https://strata-market.z3c4.chatgpt.site/papers/references.html)
 
-[CSC lineage, founder studies and Billposter archive](https://github.com/introducingai/trenches/tree/1f70d6caa8965b6a3c1cab3c8792d6862a273e42/nft/profiles/csc-resident)
+[Artist guide](https://strata-market.z3c4.chatgpt.site/papers/artist-guide.html) · [Developer handoff](https://strata-market.z3c4.chatgpt.site/papers/developer-handoff.html)
 
 [ERC-4906 metadata updates](https://eips.ethereum.org/EIPS/eip-4906) · [ERC-5192 locked tokens](https://eips.ethereum.org/EIPS/eip-5192) · [ERC-6551 token-bound accounts](https://eips.ethereum.org/EIPS/eip-6551)

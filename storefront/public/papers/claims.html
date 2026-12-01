@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <title>Strata · claims</title>
+  <style>
+    code{white-space: pre-wrap;}
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: min(4vw, 1.5em);}
+    div.column{flex: auto; overflow-x: auto;}
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class]{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+    .display.math{display: block; text-align: center; margin: 0.5rem auto;}
+  </style>
+  <link rel="stylesheet" href="paper.css" />
+</head>
+<body><nav class="web-nav" aria-label="Documentation"><a href="../protocol.html">Protocol</a> · <a href="references.html">References</a></nav>
+<header id="title-block-header">
+<h1 class="title">Strata · claims</h1>
+</header>
+<h1 id="evidence-claims">Evidence claims</h1>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Claim</th>
+<th>Evidence required</th>
+<th>What a reader can say</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Recorded</td>
+<td>Retrieved bytes match a commitment anchored to an identified
+record.</td>
+<td>This copy matches the recorded file.</td>
+</tr>
+<tr class="even">
+<td>Replayed</td>
+<td>A specified implementation runs the pinned definition and matches
+the canonical output bytes.</td>
+<td>This output was regenerated exactly. Name the implementation and its
+author.</td>
+</tr>
+<tr class="odd">
+<td>Witnessed</td>
+<td>Signatures meet the policy and the authorized roster and threshold
+at acceptance.</td>
+<td>These authorized witnesses attested this statement.</td>
+</tr>
+</tbody>
+</table>
+<p>These claims can coexist. A retrieved raster PNG that matches a
+verified council receipt is Recorded and Witnessed. Replay requires
+regenerating the PNG from the preserved dependencies. With the PNG
+missing, the receipt can remain Witnessed while file availability is
+unknown. List each claim for the particular output and depth. A recipe,
+PNG and sound carrier can have different evidence.</p>
+</body>
+</html>

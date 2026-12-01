@@ -1,0 +1,7 @@
+@font-face{font-family:Liberation;src:url(fonts/LiberationSans-Regular.ttf)}@font-face{font-family:Liberation;src:url(fonts/LiberationSans-Bold.ttf);font-weight:700}
+:root{color:#10142F;background:#F4EFE5;font:17px/1.55 Liberation,Arial,sans-serif}body{max-width:760px;margin:40px auto;padding:0 24px}h1{color:#10126A;font-size:44px;line-height:1.1}h2{color:#263C9E;margin:1.5em 0 .5em;font-size:25px}h3{font-size:19px}a{color:#263C9E;text-underline-offset:3px}table{border-collapse:collapse;width:100%;font-size:.95em}td,th{border-bottom:1px solid #AAB7DB;text-align:left;vertical-align:top;padding:9px}th{background:#e2e4ec}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:10px}p,li{orphans:3;widows:3}h1,h2,h3{break-after:avoid}tr{break-inside:avoid}header{border-top:6px solid #10126A}code{overflow-wrap:anywhere}
+@page{size:A4;margin:18mm 18mm 20mm}
+@media print{body{margin:0;padding:0;max-width:none;font-size:11pt;line-height:1.45;background:white}h1{font-size:30pt}h2{font-size:17pt}h3{font-size:13pt}a{overflow-wrap:anywhere}table{font-size:10pt}.web-nav{display:none}}
+header#title-block-header{display:none}
+@media print{table{break-inside:avoid}html{background:white}body{font-size:11pt}h1{border-top:5px solid #10126A;padding-top:12px}h2{break-after:avoid}}
+@page{@bottom-left{content:"STRATA  /  STUDIO DOCUMENTATION";font:8pt Liberation;color:#263C9E}@bottom-right{content:counter(page);font:8pt Liberation;color:#263C9E}}
