@@ -1,99 +1,38 @@
 "use client";
-
 import { useState, type DragEvent } from "react";
 import { useEditorStore } from "@/components/game/editor/editor-store";
 
 export function LayerMiniList({ focusMode }: { focusMode: boolean }) {
-  const nodes = useEditorStore((state) => state.nodes);
-  const selectedId = useEditorStore((state) => state.selectedId);
-  const lower = useEditorStore((state) => state.lower);
-  const moveLayer = useEditorStore((state) => state.moveLayer);
-  const raise = useEditorStore((state) => state.raise);
-  const select = useEditorStore((state) => state.select);
-  const [open, setOpen] = useState(focusMode);
-  const [draggedId, setDraggedId] = useState<string | null>(null);
-
-  const expanded = focusMode || open;
-
-  function dropOn(event: DragEvent<HTMLButtonElement>, targetIndex: number) {
+  const nodes = useEditorStore((s) => s.nodes);
+  const selectedId = useEditorStore((s) => s.selectedId);
+  const moveLayer = useEditorStore((s) => s.moveLayer);
+  const select = useEditorStore((s) => s.select);
+  const [open, setOpen] = useState(true);
+  const locked = (node: (typeof nodes)[number]) => node.type === "asset" && node.category === "backgrounds";
+  function move(id: string, index: number) {
+    const source = nodes.find((node) => node.id === id);
+    if (!source || locked(source) || !nodes[index] || locked(nodes[index])) return;
+    moveLayer(id, index);
+  }
+  function drop(event: DragEvent<HTMLElement>, index: number) {
     event.preventDefault();
-    const id = draggedId ?? event.dataTransfer.getData("text/layer-id");
-    if (id) moveLayer(id, targetIndex);
-    setDraggedId(null);
+    move(event.dataTransfer.getData("text/layer-id"), index);
   }
-
-  function isLockedBackground(node: (typeof nodes)[number]) {
-    return node.type === "asset" && node.category === "backgrounds";
-  }
-
-  return (
-    <section className="rounded-3xl border border-blood/25 bg-theater/65">
-      <button
-        className="flex w-full items-center justify-between px-4 py-3 text-left text-[10px] font-bold uppercase tracking-[0.18em] text-muted hover:text-bone"
-        onClick={() => setOpen((current) => !current)}
-        type="button"
-      >
-        Layers
-        <span>{expanded ? "Hide" : `${nodes.length}`}</span>
-      </button>
-      {expanded ? (
-        <div className="space-y-2 border-t border-blood/25 p-3">
-          {nodes.length ? nodes.map((node, index) => {
-            const locked = isLockedBackground(node);
-            return (
-            <button
-              className={`grid w-full grid-cols-[1fr_auto_auto] items-center gap-2 rounded-xl border px-3 py-2 text-left text-[10px] uppercase tracking-[0.1em] transition ${
-                selectedId === node.id ? "border-alert bg-alert/10 text-bone" : "border-blood/30 bg-black/15 text-muted hover:border-alert hover:text-bone"
-              }`}
-              draggable={!locked}
-              key={node.id}
-              onClick={() => {
-                if (!locked) select(node.id);
-              }}
-              onDragOver={(event) => event.preventDefault()}
-              onDragStart={(event) => {
-                if (locked) return;
-                setDraggedId(node.id);
-                event.dataTransfer.setData("text/layer-id", node.id);
-                event.dataTransfer.effectAllowed = "move";
-              }}
-              onDrop={(event) => dropOn(event, index)}
-              type="button"
-            >
-              <span className="truncate">{index + 1}. {node.type === "text" ? node.text : node.name}</span>
-              {locked ? (
-                <span className="col-span-2 rounded border border-blood/30 px-2 py-1 text-center">Locked</span>
-              ) : (
-                <>
-                  <span
-                    className="rounded border border-blood/30 px-2 py-1 hover:border-alert"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      raise(node.id);
-                    }}
-                  >
-                    Up
-                  </span>
-                  <span
-                    className="rounded border border-blood/30 px-2 py-1 hover:border-alert"
-                    onClick={(event) => {
-                      event.stopPropagation();
-                      lower(node.id);
-                    }}
-                  >
-                    Down
-                  </span>
-                </>
-              )}
-            </button>
-          );
-          }) : (
-            <p className="rounded-xl border border-dashed border-blood/30 p-3 text-center text-[10px] uppercase tracking-[0.14em] text-muted">
-              No layers yet.
-            </p>
-          )}
-        </div>
-      ) : null}
-    </section>
-  );
+  return <section className="rounded-xl border border-white/15 bg-[#23221f]">
+    <button aria-expanded={open} className="flex min-h-11 w-full items-center justify-between px-4 text-sm font-semibold text-bone" onClick={() => setOpen(!open)} type="button">Layers <span>{open ? "Hide" : nodes.length}</span></button>
+    {open ? <div className={`space-y-1 overflow-y-auto border-t border-white/10 p-2 ${focusMode ? "max-h-64" : "max-h-48"}`}>
+      {nodes.length ? nodes.map((_, reverseIndex) => {
+        const index = nodes.length - reverseIndex - 1;
+        const node = nodes[index];
+        const name = node.type === "text" ? node.text : node.name;
+        return <div key={node.id} onDragOver={(event) => { if (!locked(node)) event.preventDefault(); }} onDrop={(event) => drop(event, index)} className={`flex items-center gap-1 rounded-lg border ${selectedId === node.id ? "border-[#eab183] bg-white/10" : "border-white/10"}`}>
+          <button aria-label={`Select ${name}`} aria-pressed={selectedId === node.id} disabled={locked(node)} draggable={!locked(node)} onDragStart={(event) => {event.dataTransfer.setData("text/layer-id", node.id); event.dataTransfer.effectAllowed = "move";}} onClick={() => select(node.id)} type="button" className="min-h-11 min-w-0 flex-1 truncate px-3 text-left text-xs text-bone">{name}</button>
+          {locked(node) ? <span className="px-3 text-xs text-muted">Background</span> : <>
+            <button aria-label={`Move ${name} forward`} disabled={index === nodes.length - 1} onClick={() => move(node.id,index+1)} type="button" className="min-h-11 min-w-11 text-bone disabled:opacity-30">↑</button>
+            <button aria-label={`Move ${name} backward`} disabled={index === 0 || locked(nodes[index-1])} onClick={() => move(node.id,index-1)} type="button" className="min-h-11 min-w-11 text-bone disabled:opacity-30">↓</button>
+          </>}
+        </div>;
+      }) : <p className="p-3 text-sm text-muted">No layers yet. Add material or text to begin.</p>}
+    </div> : null}
+  </section>;
 }

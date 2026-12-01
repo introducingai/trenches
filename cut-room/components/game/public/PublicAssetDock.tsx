@@ -18,12 +18,14 @@ import type { Kit, KitAsset } from "@/lib/game/types";
 import { useEditorStore } from "@/components/game/editor/editor-store";
 
 const tabs: Array<{ id: DockTab; label: string }> = [
+  { id: "all", label: "All" },
+  { id: "recent", label: "Recent" },
   { id: "memes", label: "Memes" },
-  { id: "faces", label: "Emoji" },
+  { id: "faces", label: "Faces / Emoji" },
   { id: "objects", label: "Objects" },
   { id: "captions", label: "Reactions" },
   { id: "backdrops", label: "Backgrounds" },
-  { id: "effects", label: "Deep Fry" },
+  { id: "effects", label: "Effects" },
 ];
 
 const emojiCategories = {
@@ -133,11 +135,12 @@ export function PublicAssetDock({
   const setBackdrop = useEditorStore((state) => state.setBackdrop);
   const applyOverlay = useEditorStore((state) => state.applyOverlay);
   const addText = useEditorStore((state) => state.addText);
-  const [activeTab, setActiveTab] = useState<DockTab>("memes");
+  const [activeTab, setActiveTab] = useState<DockTab>("all");
   const [query, setQuery] = useState("");
   const [recentIds, setRecentIds] = useState<string[]>([]);
   const [emojiCategory, setEmojiCategory] = useState<EmojiCategory>("smileys");
   const [brushOpen, setBrushOpen] = useState(false);
+  const [placementSize, setPlacementSize] = useState<"normal" | "large" | "small">("normal");
 
   const assets = useMemo(() => kit.assets.map(classifyDockAsset), [kit.assets]);
   const visibleAssets = useMemo(
@@ -151,17 +154,10 @@ export function PublicAssetDock({
   }
 
   function chooseTab(tab: DockTab) {
-    const verticalPosition = window.scrollY;
-    const anchorPage = () => window.scrollTo({ behavior: "auto", left: 0, top: verticalPosition });
     setActiveTab(tab);
-    anchorPage();
-    window.requestAnimationFrame(() => {
-      anchorPage();
-      window.requestAnimationFrame(anchorPage);
-    });
   }
 
-  function graft(asset: DockAsset, event?: MouseEvent<HTMLButtonElement>, mode: "normal" | "backdrop" | "overlay" = "normal", size: "normal" | "large" | "small" = "normal") {
+  function graft(asset: DockAsset, event?: MouseEvent<HTMLButtonElement>, mode: "normal" | "backdrop" | "overlay" = "normal", size: "normal" | "large" | "small" = placementSize) {
     const scale = size === "large" ? 1.48 : event?.shiftKey || size === "small" ? 0.72 : event?.altKey ? 1.2 : 1;
     markRecent(asset);
     if (mode === "backdrop" || asset.friendlyCategory === "backdrops") setBackdrop(asset);
@@ -185,11 +181,11 @@ export function PublicAssetDock({
   }
 
   return (
-    <aside className={`asset-tray site-shell relative min-w-0 max-w-full overflow-hidden rounded-[26px] border border-white/10 bg-[#27251f]/95 p-3 shadow-[0_20px_60px_rgba(0,0,0,.35)] max-xl:sticky max-xl:bottom-0 max-xl:z-30 max-xl:max-h-[42svh] max-xl:rounded-b-none max-xl:rounded-t-[26px] ${
+    <aside className={`asset-tray site-shell relative min-w-0 max-w-full overflow-hidden rounded-[26px] border border-white/10 bg-[#27251f]/95 p-3 shadow-[0_20px_60px_rgba(0,0,0,.35)]  ${
       compact ? "text-[11px]" : "xl:sticky xl:top-24"
     }`}>
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-        <p className="text-xs font-black uppercase tracking-[0.14em] text-bone">Shared kit</p>
+        <p className="text-xs font-black uppercase tracking-[0.14em] text-bone">Material bank</p>
         <div className="flex gap-2">
           <ArcadeButton className="px-3 py-2" onClick={() => addText("MAKE IT WORSE")} type="button" variant="quiet">+ Text</ArcadeButton>
           {brushTools ? <ArcadeButton className="px-3 py-2" onClick={() => setBrushOpen((current) => !current)} type="button" variant={brushOpen ? "secondary" : "quiet"}>+ Brush</ArcadeButton> : null}
@@ -216,7 +212,8 @@ export function PublicAssetDock({
         <input
           className="machine-input mb-3 px-3 py-2 text-xs"
           onChange={(event) => setQuery(event.target.value)}
-          placeholder="Search images..."
+          aria-label="Search material bank"
+          placeholder="Search the shared kit…"
           value={query}
         />
       ) : null}
@@ -224,14 +221,12 @@ export function PublicAssetDock({
       <div className="mb-3 flex min-w-0 max-w-full gap-2 overflow-x-auto pb-1">
         {tabs.map((tab) => (
           <button
-            className={`shrink-0 rounded-full border px-3 py-1.5 text-[10px] font-black uppercase tracking-[0.08em] transition ${
+            className={`shrink-0 min-h-11 rounded-lg border px-3 py-1.5 text-xs font-semibold transition ${
               activeTab === tab.id ? "border-[#eab183] bg-[#eab183] text-[#181715]" : "border-white/10 bg-white/[.03] text-white/55 hover:border-[#cb9973] hover:text-white"
             }`}
             key={tab.id}
-            onClick={(event) => {
-              event.currentTarget.blur();
-              chooseTab(tab.id);
-            }}
+            aria-pressed={activeTab === tab.id}
+            onClick={() => chooseTab(tab.id)}
             type="button"
           >
             {tab.label}
@@ -239,6 +234,7 @@ export function PublicAssetDock({
         ))}
       </div>
 
+      <div className="mb-3 flex items-center gap-2 text-xs text-bone"><label htmlFor="material-size">Placement size</label><select id="material-size" className="machine-input min-h-11 flex-1" value={placementSize} onChange={(event) => setPlacementSize(event.target.value as typeof placementSize)}><option value="small">Small</option><option value="normal">Normal</option><option value="large">Large</option></select></div>
       <details className={`mb-3 hidden rounded-xl border border-white/10 px-3 py-2 xl:block ${activeTab === "effects" ? "xl:hidden" : ""}`}>
         <summary className="cursor-pointer text-[10px] font-bold uppercase tracking-[0.12em] text-muted">Quick picks</summary>
       <div className="mt-2 grid grid-cols-2 gap-2">
@@ -262,7 +258,7 @@ export function PublicAssetDock({
         </div>
       ) : null}
 
-      <div className="asset-content-rail min-w-0 max-w-full max-h-[540px] overflow-y-auto max-xl:overflow-y-hidden">
+      <div className="asset-content-rail min-w-0 max-w-full max-h-[540px] overflow-y-auto">
         {activeTab === "effects" ? (
           <section className="rounded-[20px] border border-[#cb9973]/30 bg-[#cb9973]/[.06] p-3">
             <div className="mb-3 flex items-start justify-between gap-3">
@@ -289,7 +285,7 @@ export function PublicAssetDock({
             </div>
             <p className="mt-3 text-[9px] uppercase tracking-[.12em] text-white/35">Nuclear previews live damage; export adds dense grain, crushed ink and bleached highlights.</p>
           </section>
-        ) : activeTab === "faces" && emojiCategory !== "meme" ? (
+        ) : activeTab === "faces" && emojiCategory !== "meme" && !query.trim() ? (
           <div className="emoji-grid grid grid-cols-6 gap-2 sm:grid-cols-8 xl:grid-cols-5 2xl:grid-cols-6">
             {emojiCategories[emojiCategory].map((emoji) => {
               const asset = emojiAsset(emoji, kit.id);
@@ -315,7 +311,6 @@ export function PublicAssetDock({
                     disabled={blocked}
                     draggable={!blocked}
                     onClick={(event) => graft(asset, event)}
-                    onDoubleClick={(event) => graft(asset, event, "normal", "large")}
                     onDragStart={(event) => {
                       markRecent(asset);
                       dragAsset(event, asset);
@@ -345,7 +340,7 @@ export function PublicAssetDock({
           </div>
         ) : (
           <div className="rounded-2xl border border-dashed border-blood/35 p-6 text-center text-xs uppercase tracking-[0.16em] text-muted">
-            No organs in this tray.
+            No matching material. Try All or another search.
           </div>
         )}
       </div>

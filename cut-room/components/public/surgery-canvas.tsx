@@ -40,13 +40,13 @@ export const SurgeryCanvas = forwardRef<CanvasEditorHandle, {
       <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
         <div>
           <p className="text-xs font-black uppercase tracking-[0.14em] text-bone">Make your meme</p>
-          <p className="mt-1 text-[10px] uppercase tracking-[0.16em] text-muted">
-            {nodes.length ? `${nodes.length} layers` : "Choose an image below to start"}
+          <p className="mt-1 text-xs text-muted">
+            {nodes.length ? `${nodes.length} layers` : "Choose material from the shared kit"}
           </p>
         </div>
         <details className="relative">
           <summary className="pixel-edge cursor-pointer list-none border border-blood/50 px-3 py-2 text-[10px] font-bold uppercase tracking-[0.14em] text-muted hover:border-alert hover:text-bone">
-            Table Menu
+            More tools
           </summary>
           <div className="absolute right-0 z-20 mt-2 grid w-52 gap-2 rounded-2xl border border-blood/35 bg-theater p-3 shadow-[0_20px_50px_rgba(0,0,0,0.45)]">
             <ArcadeButton className="px-3 py-2" onClick={() => randomSurgery(kit)} type="button" variant="secondary">

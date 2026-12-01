@@ -293,24 +293,11 @@ export const CanvasEditor = forwardRef<CanvasEditorHandle, CanvasEditorProps>(fu
     const host = canvasHostRef.current;
     if (!host) return;
     const resize = () => {
-      if (publicMode && window.innerWidth < 1280) {
-        const viewportWidth = window.visualViewport?.width ?? window.innerWidth;
-        setScale(Math.min(1, Math.max(0.1, (viewportWidth - 48) / CANVAS_WIDTH)));
-        return;
-      }
       const styles = window.getComputedStyle(host);
       const availableWidth = host.clientWidth - Number.parseFloat(styles.paddingLeft) - Number.parseFloat(styles.paddingRight);
       setScale(Math.min(1, Math.max(0.1, availableWidth / CANVAS_WIDTH)));
     };
     resize();
-    if (publicMode && window.innerWidth < 1280) {
-      window.visualViewport?.addEventListener("resize", resize);
-      window.addEventListener("orientationchange", resize);
-      return () => {
-        window.visualViewport?.removeEventListener("resize", resize);
-        window.removeEventListener("orientationchange", resize);
-      };
-    }
     const observer = new ResizeObserver(resize);
     observer.observe(host);
     return () => observer.disconnect();
@@ -319,7 +306,7 @@ export const CanvasEditor = forwardRef<CanvasEditorHandle, CanvasEditorProps>(fu
   useEffect(() => {
     function shortcuts(event: KeyboardEvent) {
       const active = event.target as HTMLElement | null;
-      if (active && ["INPUT", "TEXTAREA", "SELECT"].includes(active.tagName)) return;
+      if (active && (active.isContentEditable || active.closest("input, textarea, select, button, a, [role=dialog]"))) return;
       const action = editorShortcutAction(event, selectedId);
       if (!action) return;
       event.preventDefault();
@@ -341,11 +328,13 @@ export const CanvasEditor = forwardRef<CanvasEditorHandle, CanvasEditorProps>(fu
     markers.forEach((marker) => marker.hide());
     stage.draw();
     const pixelRatio = Math.max(1, 1 / scale);
-    const rendered = stage.toCanvas({ pixelRatio });
-    const dataUrl = deepFryCanvas(rendered, deepFryLevel).toDataURL(mime, quality);
-    markers.forEach((marker) => marker.show());
-    stage.draw();
-    return dataUrl;
+    try {
+      const rendered = stage.toCanvas({ pixelRatio });
+      return deepFryCanvas(rendered, deepFryLevel).toDataURL(mime, quality);
+    } finally {
+      markers.forEach((marker) => marker.show());
+      stage.draw();
+    }
   }
 
   async function exportPng(snapshot = scene) {

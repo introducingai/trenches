@@ -7,7 +7,7 @@ import { formatSol } from "@/lib/game/economy";
 import { DevnetWalletStatus } from "@/components/devnet-wallet-status";
 
 function clock(seconds: number) {
-  return `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(Math.max(0, seconds) % 60).padStart(2, "0")}`;
+  return `${String(Math.floor(Math.max(0, seconds) / 60)).padStart(2, "0")}:${String(Math.max(0, seconds) % 60).padStart(2, "0")}`;
 }
 
 function timerClass(remaining: number) {
@@ -62,19 +62,19 @@ export function InGameTopBar({
               {submitting ? "Sending…" : "Sent ✓"}
             </p>
           ) : (
-            <ArcadeButton className="min-h-10 px-2 py-2 text-[9px] sm:px-3 sm:text-[10px]" disabled={submitDisabled} onClick={onSubmit} type="button">
+            <ArcadeButton className="min-h-11 px-3 py-2 text-xs sm:px-4" disabled={submitDisabled} onClick={onSubmit} type="button">
               {submitLabel}
             </ArcadeButton>
           )}
         </div>
         <div className="col-span-3 flex min-w-0 items-center gap-2 rounded-[13px] border border-white/10 bg-white/[.035] px-3 py-2">
           <div className="min-w-0 flex-1">
-            <p className="truncate text-[10px] font-black text-bone">{battle.prompt}</p>
+            <p className="break-words text-sm font-semibold text-bone">{battle.prompt}</p>
             <p className="mt-0.5 truncate text-[9px] font-bold uppercase tracking-[.1em] text-[#cb9973]">
               Round {battle.roundNumber ?? 1} · {submissionCount}/{playerCount} submissions locked
             </p>
           </div>
-          <button className="rounded-[9px] border border-white/10 px-2 py-1.5 text-[9px] font-black uppercase text-white/45" onClick={onFocusToggle} type="button">{focusMode ? "Exit" : "Focus"}</button>
+          <button className="min-h-11 rounded-lg border border-white/20 px-3 text-xs font-semibold text-bone" aria-pressed={focusMode} onClick={onFocusToggle} type="button">{focusMode ? "Exit" : "Focus"}</button>
           {battle.isWager ? <span className="rounded-[9px] border border-[#eab183]/25 bg-[#eab183]/10 px-2 py-1.5 text-[9px] font-black uppercase text-[#eab183]">{formatSol((battle.entryFeeLamports ?? 0) * battle.maxPlayers)} SOL pot</span> : null}
         </div>
       </div>
