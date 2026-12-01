@@ -1,4 +1,5 @@
 import {walletChooser} from './wallet.mjs';
+import {validateHolding} from './portfolio-policy.mjs';
 import { getEdition, getEditions, canaries } from './market-data.mjs';
 
 const field = 'https://the-trenches-field-rehearsal.z3c4.chatgpt.site';
@@ -7,6 +8,7 @@ const featured = new Set(firstPicks);
 const size = 18;
 let tab = 'All plans', account = '';
 const holders = new Map();
+let ownerReadsComplete = false;
 const demo = ['localhost','127.0.0.1'].includes(location.hostname) && new URLSearchParams(location.search).has('sample');
 for (const node of document.querySelectorAll('[data-supply]')) node.textContent = getEditions().length.toLocaleString('en-US');
 const all = getEditions();
@@ -53,7 +55,7 @@ function renderCatalogue() {
       const text=normalize([item.name,item.kind,item.transferable?'trench':'resident',item.tokenId].join(' '));
       return !family && !$('craft').value && (!q || text.includes(q) || Number(numeric?.[1])===Number(item.tokenId));
     });
-    $('count').textContent = tab === 'Top' ? 'Verified sale rankings are unavailable.' : tab === 'Owned' ? (account ? 'Verified canary holdings for this wallet' : 'Connect your wallet to check its holdings.') : 'Most recently issued mainnet records';
+    $('count').textContent = tab === 'Top' ? 'Verified sale rankings are unavailable.' : tab === 'Owned' ? (account ? (ownerReadsComplete ? 'Registered canary holdings for this wallet' : 'Ownership reads incomplete · results may be partial') : 'Connect your wallet to check its holdings.') : 'Most recently issued mainnet records';
     $('cards').innerHTML = items.map(item => '<a class="card" href="'+escape(item.explorerUrl)+'"><img class="card-img" src="'+escape(item.imageUrl)+'" alt=""><h3>'+escape(item.name)+'</h3><p>'+ (item.transferable?'Transferable':'Wallet-bound')+'</p></a>').join('') || '<p>No matching verified records.</p>';
     $('paging').hidden = true;
     return;
@@ -144,12 +146,13 @@ for (const button of $('tabs').querySelectorAll('button')) button.onclick=()=>{
 walletChooser(window,$('wallet'),address=>{account=address;renderCatalogue()});
 async function loadOwners(){
   await Promise.allSettled(canaries.map(async item=>{
-    const res=await fetch(field+'/api/ecosystem/canary/'+item.kind);
+    const res=await fetch(field+'/api/ecosystem/canary/'+item.kind,{signal:AbortSignal.timeout(15000),credentials:'omit'});
     if(!res.ok)return;
     const record=await res.json();
-    if(record.contract===item.address && /^0x[0-9a-f]{40}$/i.test(record.owner))holders.set(item.kind,record.owner.toLowerCase());
+    if(validateHolding(record,item,record.owner))holders.set(item.kind,record.owner.toLowerCase());
   }));
-  $('owners').textContent=holders.size===canaries.length?new Set(holders.values()).size:'Unavailable';
+  ownerReadsComplete=holders.size===canaries.length;
+  $('owners').textContent=ownerReadsComplete?new Set(holders.values()).size:'Unavailable';
   renderCatalogue();
 }
 loadOwners();

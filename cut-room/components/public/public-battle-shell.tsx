@@ -54,6 +54,7 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
   const hydrate = useEditorStore((state) => state.hydrate);
   const [restored, setRestored] = useState<{ key: string; scene: CanvasScene | null } | null>(null);
   const [draftNotice, setDraftNotice] = useState("Not saved yet");
+  const [restoreAttempt, setRestoreAttempt] = useState(0);
   const draftSaving = useRef(false);
   const lastDraftScene = useRef("");
   const autoSubmitAttempted = useRef(false);
@@ -79,7 +80,7 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
   }, [battleId, roundKey, reset]);
 
   useEffect(() => {
-    if (!roomId || !restoreKey || !composing || !seated || locked) return;
+    if (!roomId || !restoreKey || !composing || !seated || locked || readyToEdit) return;
     let active = true;
     setDraftNotice("Checking for a saved draft…");
     void loadBattleDraft(roomId).then((draft) => {
@@ -96,7 +97,7 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
       setDraftNotice("Draft recovery unavailable");
     });
     return () => { active = false; };
-  }, [roomId, restoreKey, composing, seated, locked, hydrate]);
+  }, [roomId, restoreKey, composing, seated, locked, readyToEdit, restoreAttempt, hydrate]);
 
   useEffect(() => {
     if (bundle?.submissions.some((submission) => submission.userId === user?.id)) setSubmissionPending(false);
@@ -121,7 +122,7 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
           setDraftNotice("Unsaved changes");
           return;
         }
-        await saveBattleDraft(roomId!, scene, image);
+        await saveBattleDraft(roomId!, scene, image, roundKey);
         if (!cancelled) {
           lastDraftScene.current = serialized;
           setDraftNotice("Draft saved");
@@ -134,7 +135,7 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
     }
     const timer = window.setInterval(() => void saveLatestDraft(), 1500);
     return () => { cancelled = true; window.clearInterval(timer); };
-  }, [roomId, restoreKey, readyToEdit, composing, seated, locked, submissionPending]);
+  }, [roomId, roundKey, restoreKey, readyToEdit, composing, seated, locked, submissionPending]);
 
   useEffect(() => {
     if (!bundle || !user || !readyToEdit || !seated || busy || submissionPending || autoSubmitAttempted.current) return;
@@ -154,7 +155,7 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
       try {
         const image = await editorRef.current?.exportSubmissionImage(scene);
         if (!image) throw new Error("Canvas export is not ready.");
-        await saveBattleDraft(bundle.battle.id, scene, image).catch(() => undefined);
+        await saveBattleDraft(bundle.battle.id, scene, image, bundle.battle.roundId ?? bundle.battle.id).catch(() => undefined);
         const next = await submitCanvas(bundle.battle, user, scene, image, placedAssetIds);
         if (next) applyBundle(next);
         else { await refresh(); setSubmissionPending(false); }
@@ -387,7 +388,7 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
               </section>
               <RoomFeed bundle={bundle} onChanged={refresh} phase={phase} userId={user?.id} />
             </div>
-          ) : !seated ? <p className="p-6 text-bone">This round is in progress. You can watch the results when voting opens.</p> : !readyToEdit ? <div className="p-6 text-bone" role="status">{draftNotice} {draftNotice === "Draft recovery unavailable" ? <button type="button" className="underline" onClick={() => { setRestored({key: restoreKey, scene: null}); setDraftNotice("Started without restoring"); }}>Start without restoring</button> : null}</div> : <><p role="status" className="mb-2 text-sm text-muted">{submissionPending ? "Submitting… Keep this window open." : draftNotice}</p><div inert={submissionPending} className={`game-creation-grid grid min-w-0 max-w-full gap-3 ${
+          ) : !seated ? <p className="p-6 text-bone">This round is in progress. You can watch the results when voting opens.</p> : !readyToEdit ? <div className="p-6 text-bone" role="status">{draftNotice} {draftNotice === "Draft recovery unavailable" ? <span className="flex flex-wrap gap-3"><button type="button" className="min-h-11 underline" onClick={() => setRestoreAttempt((value) => value + 1)}>Retry recovery</button><button type="button" className="min-h-11 underline" onClick={() => { if (window.confirm("Continue with a blank canvas? Saving may replace an existing draft.")) { reset(); setDeepFryLevel(0); setRestored({key: restoreKey, scene: null}); setDraftNotice("Started without restoring"); } }}>Start blank</button></span> : null}</div> : <><p role="status" className="mb-2 text-sm text-muted">{submissionPending ? "Submitting… Keep this window open." : draftNotice}</p><div inert={submissionPending} className={`game-creation-grid grid min-w-0 max-w-full gap-3 ${
             focusMode ? "xl:grid-cols-[minmax(0,1fr)_minmax(220px,300px)]" : "xl:grid-cols-[minmax(0,1fr)_minmax(250px,340px)] 2xl:grid-cols-[200px_minmax(0,1fr)_320px]"
           }`}>
             {!focusMode ? (

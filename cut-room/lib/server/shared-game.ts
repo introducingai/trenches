@@ -978,10 +978,12 @@ export async function saveSharedDraft(
   seatToken: string,
   scene: CanvasScene,
   pngDataUrl: string,
+  expectedRoundId?: string,
 ) {
   const bundle = await loadSharedBundle(idOrCode);
   if (!bundle) throw new Error("Room not found.");
   const player = await authenticateSeat(bundle.battle.id, seatToken);
+  if (expectedRoundId !== undefined && expectedRoundId !== (bundle.battle.roundId ?? bundle.battle.id)) throw new Error("Draft belongs to a previous round.");
   if (!["creating", "mutation_revealed"].includes(bundle.battle.status)) throw new Error("Draft saving is closed.");
   if (!bundle.battle.endsAt || Date.now() >= new Date(bundle.battle.endsAt).getTime()) throw new Error("Draft saving is closed.");
   const validationError = validateSharedScene(scene, bundle.kit);
