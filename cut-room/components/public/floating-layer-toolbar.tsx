@@ -29,8 +29,8 @@ export function InlineLayerToolbar() {
     <aside className="mt-2 overflow-hidden rounded-[16px] border border-white/15 bg-[#23221f]">
       <div className="grid grid-cols-3 gap-1 p-1 text-xs font-semibold sm:grid-cols-5">
         <button className="editor-action min-h-11 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px]" onClick={() => duplicate(selected.id)} type="button">▣ Duplicate</button>
-        <button className="editor-action min-h-11 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px]" onClick={() => lower(selected.id)} type="button">← Back</button>
-        <button className="editor-action min-h-11 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px]" onClick={() => raise(selected.id)} type="button">Forward →</button>
+        <button className="editor-action min-h-11 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px]" disabled={nodes.indexOf(selected) <= 0 || nodes.slice(0,nodes.indexOf(selected)).every((node) => node.type === "asset" && node.category === "backgrounds")} onClick={() => lower(selected.id)} type="button">← Back</button>
+        <button className="editor-action min-h-11 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px]" disabled={nodes.indexOf(selected) === nodes.length - 1} onClick={() => raise(selected.id)} type="button">Forward →</button>
         {selected.type === "text"
           ? <button className="editor-action min-h-11 text-[#eab183]" aria-expanded={textOpen} onClick={() => setTextOpen((current) => !current)} type="button">T Edit</button>
           : <button className="editor-action min-h-11 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-[-2px]" onClick={() => flipHorizontal(selected.id)} type="button">◧ Flip</button>}

@@ -71,8 +71,11 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
     reset();
     autoSubmitAttempted.current = false;
     lastDraftScene.current = "";
-    const frame = window.requestAnimationFrame(() => setDeepFryLevel(0));
-    return () => window.cancelAnimationFrame(frame);
+    setDeepFryLevel(0);
+    setStrokeCount(0);
+    setSubmissionPending(false);
+    setConfirmSubmit(false);
+    setDraftNotice("Not saved yet");
   }, [battleId, roundKey, reset]);
 
   useEffect(() => {
@@ -113,7 +116,11 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
       setDraftNotice("Saving draft…");
       try {
         const image = await table.exportSubmissionImage(scene);
-        if (cancelled || !image || JSON.stringify(editorRef.current?.serializeScene()) !== serialized) return;
+        if (cancelled) return;
+        if (!image || JSON.stringify(editorRef.current?.serializeScene()) !== serialized) {
+          setDraftNotice("Unsaved changes");
+          return;
+        }
         await saveBattleDraft(roomId!, scene, image);
         if (!cancelled) {
           lastDraftScene.current = serialized;
@@ -150,7 +157,7 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
         await saveBattleDraft(bundle.battle.id, scene, image).catch(() => undefined);
         const next = await submitCanvas(bundle.battle, user, scene, image, placedAssetIds);
         if (next) applyBundle(next);
-        else await refresh();
+        else { await refresh(); setSubmissionPending(false); }
       } catch {
         // At zero, the server promotes the most recent saved draft.
         setSubmissionPending(false);
@@ -199,7 +206,7 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
   const submitted = hasSubmitted || submissionPending;
   const currentPlayer = bundle.players.find((player) => player.userId === user?.id);
   const submissionOpen = canSubmitEntry(bundle.battle, new Date(now));
-  const submitDisabled = busy || !readyToEdit || !seated || !submissionOpen || (!nodes.length && !strokeCount && canvasBackground === "#ffffff");
+  const submitDisabled = busy || submissionPending || !readyToEdit || !seated || !submissionOpen || (!nodes.length && !strokeCount && canvasBackground === "#ffffff");
   const submitLabel = busy ? "Submitting..." : remaining !== undefined && remaining <= 0 ? "Expired" : "Submit";
 
   async function start() {
@@ -217,7 +224,7 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
   }
 
   async function submit() {
-    if (!user) return;
+    if (!user || busy || submissionPending || !seated || !readyToEdit) return;
     if (!nodes.length && !strokeCount && canvasBackground === "#ffffff") {
       setActionError("Add an image, caption, brush stroke, fill, or background first.");
       return;
@@ -233,7 +240,7 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
       if (!image) throw new Error("Canvas export is not ready.");
       const next = await submitCanvas(activeBundle.battle, user, scene, image, placedAssetIds);
       if (next) applyBundle(next);
-      else await refresh();
+      else { await refresh(); setSubmissionPending(false); }
       setBusy(false);
     } catch (cause) {
       setActionError(cause instanceof Error ? cause.message : "Could not submit meme.");
@@ -371,7 +378,7 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
             submitDisabled={submitDisabled}
             submitLabel={submitLabel}
           />
-          {submitted ? (
+          {hasSubmitted ? (
             <div className="mx-auto mt-6 grid max-w-5xl gap-4 lg:grid-cols-[minmax(0,1fr)_340px]">
               <section className="site-shell relative rounded-[28px] border border-[#eab183]/30 bg-[#27251f] p-7 text-center">
                 <p className="text-[10px] font-black uppercase tracking-[.18em] text-[#eab183]">{hasSubmitted ? "Meme locked" : "Compressing and uploading"}</p>
@@ -380,7 +387,7 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
               </section>
               <RoomFeed bundle={bundle} onChanged={refresh} phase={phase} userId={user?.id} />
             </div>
-          ) : !seated ? <p className="p-6 text-bone">This round is in progress. You can watch the results when voting opens.</p> : !readyToEdit ? <div className="p-6 text-bone" role="status">{draftNotice} {draftNotice === "Draft recovery unavailable" ? <button type="button" className="underline" onClick={() => { setRestored({key: restoreKey, scene: null}); setDraftNotice("Started without restoring"); }}>Start without restoring</button> : null}</div> : <><p role="status" className="mb-2 text-sm text-muted">{draftNotice}</p><div className={`game-creation-grid grid min-w-0 max-w-full gap-3 ${
+          ) : !seated ? <p className="p-6 text-bone">This round is in progress. You can watch the results when voting opens.</p> : !readyToEdit ? <div className="p-6 text-bone" role="status">{draftNotice} {draftNotice === "Draft recovery unavailable" ? <button type="button" className="underline" onClick={() => { setRestored({key: restoreKey, scene: null}); setDraftNotice("Started without restoring"); }}>Start without restoring</button> : null}</div> : <><p role="status" className="mb-2 text-sm text-muted">{submissionPending ? "Submitting… Keep this window open." : draftNotice}</p><div inert={submissionPending} className={`game-creation-grid grid min-w-0 max-w-full gap-3 ${
             focusMode ? "xl:grid-cols-[minmax(0,1fr)_minmax(220px,300px)]" : "xl:grid-cols-[minmax(0,1fr)_minmax(250px,340px)] 2xl:grid-cols-[200px_minmax(0,1fr)_320px]"
           }`}>
             {!focusMode ? (
@@ -391,16 +398,16 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
                 </div>
               </div>
             ) : null}
-            <div className="order-1 min-w-0 2xl:order-2"><SurgeryCanvas brushColor={brushColor} brushSize={brushSize} deepFryLevel={deepFryLevel} drawMode={drawMode} focusMode={focusMode} initialScene={restored?.scene ?? null} kit={bundle.kit} onStrokeCountChange={setStrokeCount} ref={editorRef} sceneKey={bundle.battle.roundId ?? bundle.battle.id} /></div>
+            <div className="order-1 min-w-0 2xl:order-2"><SurgeryCanvas key={restoreKey} brushColor={brushColor} brushSize={brushSize} deepFryLevel={deepFryLevel} drawMode={drawMode} focusMode={focusMode} initialScene={restored?.scene ?? null} kit={bundle.kit} onStrokeCountChange={setStrokeCount} ref={editorRef} sceneKey={bundle.battle.roundId ?? bundle.battle.id} /></div>
             <div className="game-kit-column order-2 min-w-0 2xl:order-3"><DynamicAssetDock brushTools={{ color: brushColor, drawMode, onColor: setBrushColor, onDrawMode: setDrawMode, onSize: setBrushSize, onUndo: () => editorRef.current?.undoStroke(), size: brushSize }} compact={focusMode} deepFryLevel={deepFryLevel} kit={bundle.kit} onDeepFryLevel={setDeepFryLevel} /></div>
           </div>
           <SubmitPanel
-            disabled={submitDisabled}
+            disabled={submitDisabled || submissionPending}
             expired={(remaining ?? 0) <= 0}
             onRequestSubmit={() => setConfirmSubmit(true)}
             submitted={submitted}
           />
-          {confirmSubmit ? (
+          {confirmSubmit && !submissionPending ? (
             <div className="fixed inset-0 z-50 flex items-center justify-center bg-theater/85 p-5">
               <section className="site-shell relative max-w-sm rounded-[26px] border border-[#cb9973]/45 bg-[#27251f] p-6 shadow-[0_24px_80px_rgba(0,0,0,.5)]">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-alert">Submit this surgery?</p>
