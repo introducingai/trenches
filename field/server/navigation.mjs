@@ -12,6 +12,8 @@ const sections = [
   ]]
 ];
 const icons = {
+  guide: '<path d="M4 4h12a3 3 0 0 1 3 3v13H6a2 2 0 0 1-2-2zm0 13a2 2 0 0 1 2-2h13M8 8h7"/>',
+  fold: '<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M9 4v16"/>',
   map: '<path d="m3 5 5-2 7 3 6-2v15l-6 2-7-3-5 2zM8 3v15m7-12v15"/>',
   field: '<path d="M3 5h9v6h8v8H9v-5H3z"/>',
   room: '<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 8h10M7 12h4m3 0h3M7 16h8"/>',
@@ -64,7 +66,8 @@ export function fieldNavigationHtml(html, url, embedded) {
   const markup = '<div class="field-rail" data-embedded="' + embedded + '"><div class="field-rail-mast">'
     + '<a class="field-signature" href="/" aria-label="' + (embedded ? 'Back to the world map' : 'The Trenches world map') + '"><span class="field-brand-mark" aria-hidden="true"></span><span><strong>The Trenches</strong><small>by Mr G</small></span></a>'
     + '<button class="field-menu" type="button" hidden aria-expanded="false" aria-controls="field-rail-links"><svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 6h18M3 12h18M3 18h18"/></svg>Menu</button></div>'
-    + '<nav id="field-rail-links" aria-label="The Trenches">' + sectionsHtml + '<div class="field-rail-bottom"><a href="/guide"' + current('/guide') + '>Field guide</a></div></nav></div>'
+    + '<nav id="field-rail-links" aria-label="The Trenches">' + sectionsHtml + '<div class="field-rail-bottom"><a href="/guide" title="Field guide"' + current('/guide') + '>' + iconSvg('guide') + '<span>Field guide</span></a></div></nav>'
+    + '<button class="field-expand" type="button" hidden aria-controls="field-rail-links" aria-expanded="false" aria-label="Expand navigation">' + iconSvg('fold') + '<span>Expand menu</span></button></div>'
     + local + '<script type="module" src="/field-navigation.mjs"></script>';
   // The shared reader's HTML and each tool carry this marker, while the proxied world keeps its own shell.
   const mainId = html.match(/<main\b[^>]*\bid="([^"]+)"/i)?.[1] ?? 'field-content';
@@ -72,6 +75,7 @@ export function fieldNavigationHtml(html, url, embedded) {
   const skip = hasSkip ? '' : '<a class="field-nav-skip" href="#' + mainId + '">Skip to content</a>';
   return html.replace(/<main\b([^>]*)>/i, (match, attrs) => /\bid=/.test(attrs) ? match : '<main id="field-content"' + attrs + '>')
     .replace(marker, skip + markup)
+    .replace('</head>', '<link rel="stylesheet" href="/scroll-glass.css"><script type="module" src="/scroll-glass.mjs"></script></head>')
     .replace('<html lang="en"', '<html class="field-shell' + (embedded ? ' field-inside-world' : '') + '" lang="en"')
     .replace('</head>', html.includes('href="/universe.css"') ? '</head>' : '<link rel="stylesheet" href="/universe.css"></head>');
 }

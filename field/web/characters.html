@@ -17,7 +17,15 @@
     
     <main id="character-main">
       <div class="study-heading">
-        <div><p class="eyebrow">Character studies</p><h1 id="family-title">Vandal</h1></div>
+        <header class="resident-frontispiece" data-craft="vandal">
+          <img class="resident-detail" id="family-detail" src="/resident-detail-vandal.svg" width="208" height="222" alt="Peaked mask, hand and brush from the Vandal edition illustration.">
+          <div class="resident-title-block">
+            <p class="eyebrow">Character studies</p>
+            <h1 id="family-title">Vandal</h1>
+            <p class="study-material" id="family-material">Pigment and stitched canvas</p>
+          </div>
+          <span class="specimen-tool" id="family-tool">Flat brush</span>
+        </header>
         <div class="families" role="group" aria-label="Character family">
           <button type="button" data-family="vandal" aria-pressed="true">Vandal</button>
           <button type="button" data-family="captionist" aria-pressed="false">Captionist</button>
@@ -65,9 +73,10 @@
         </section>
       </div>
       <noscript><p>Enable JavaScript to change the fit or inspect the trace.</p></noscript>
-    <section class="edition-sheet" aria-labelledby="paper-cast"><h2 id="paper-cast">Paste room &amp; cutting bench</h2>
-<figure><img src="/resident-concepts.jpg" width="1280" height="853" loading="lazy" alt="Sculptural studies of the Billposter carrying torn notices and the Splicer wearing twin film reels."><figcaption>Costume and material studies. The edition plates below carry each resident’s reproducible print.</figcaption></figure>
-<div id="new-residents"></div></section></main>
+    <section class="edition-sheet" aria-labelledby="paper-cast"><h2 id="paper-cast">Resident edition plates</h2>
+<div id="new-residents"></div>
+<details class="costume-studies"><summary>Costume and material studies</summary><figure><img src="/resident-concepts.jpg" width="1280" height="853" loading="lazy" alt="Sculptural studies of the Billposter carrying torn notices and the Splicer wearing twin film reels."><figcaption>Billposter at the paste room and Splicer at the cutting bench.</figcaption></figure></details>
+</section></main>
   </div>
   <script type="module" src="/characters.mjs"></script>
 <script type="module" src="/plate-sheet.mjs"></script></body></html>

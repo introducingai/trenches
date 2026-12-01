@@ -1,4 +1,5 @@
 import { studies } from './characters-studies.mjs';
+import { editions } from './resident-plates.mjs';
 
 const byId = id => document.getElementById(id);
 const labels = {vandal: 'Vandal', captionist: 'Captionist'};
@@ -87,6 +88,12 @@ function pick(study, write = true) {
   const fitName = study.fit[0].toUpperCase() + study.fit.slice(1);
   document.title = name + ' · ' + fitName + ' fit — The Trenches';
   byId('family-title').textContent = name;
+  const edition = editions[study.family];
+  document.querySelector('.resident-frontispiece').dataset.craft = study.family;
+  byId('family-detail').src = '/resident-detail-' + study.family + '.svg';
+  byId('family-detail').alt = edition.silhouette + ' from the ' + name + ' edition illustration.';
+  byId('family-material').textContent = edition.material;
+  byId('family-tool').textContent = edition.tool;
   const vandal = current.family === 'vandal';
   byId('posting').href = vandal ? '/field#post-graft' : '/field#post-console';
   byId('posting').textContent = vandal ? 'Wall painter · Visit Vandal’s chamber' : 'Type editor · Visit Captionist’s chamber';
