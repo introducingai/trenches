@@ -988,7 +988,6 @@ export async function saveSharedDraft(
   if (!bundle.battle.endsAt || Date.now() >= new Date(bundle.battle.endsAt).getTime()) throw new Error("Draft saving is closed.");
   const validationError = validateSharedScene(scene, bundle.kit);
   if (validationError) throw new Error(validationError);
-  if (!sceneHasContent(scene)) throw new Error("Add something before saving a draft.");
   const { bytes, contentType } = decodeDataUrl(pngDataUrl);
   const roundId = bundle.battle.roundId ?? bundle.battle.id;
   const imageKey = `rooms/${bundle.battle.id}/rounds/${roundId}/drafts/${player.userId}.png`;

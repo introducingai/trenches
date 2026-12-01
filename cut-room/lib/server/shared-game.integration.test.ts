@@ -125,6 +125,10 @@ describe("shared multiplayer round integrity", () => {
       await new Promise((resolve) => setTimeout(resolve, 5_100));
 
       await saveSharedDraft(created.battle.id, created.seatToken, scene("host"), pixel);
+      const cleared = { ...scene("host"), strokes: [], nodes: [] };
+      await saveSharedDraft(created.battle.id, created.seatToken, cleared, pixel);
+      assert.deepEqual((await loadSharedDraft(created.battle.id, created.seatToken))?.scene, cleared);
+      await saveSharedDraft(created.battle.id, created.seatToken, scene("host"), pixel);
       await saveSharedDraft(created.battle.id, joined.seatToken, scene("guest"), pixel);
       assert.equal((await loadSharedDraft(created.battle.id, created.seatToken))?.scene.strokes?.length, 1);
       await forceSharedRoomPhase(created.battle.id, created.seatToken, "end");

@@ -1,6 +1,6 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useEffectEvent, useRef, useState } from "react";
 import { ensureGuestUser } from "./guest";
 import { deriveDisplayStatus, lifecycleNeedsSync } from "./lifecycle";
 import { loadBattle, subscribeToBattle, synchronizeBattle } from "./service";
@@ -70,7 +70,9 @@ export function useBattle(roomCode: string) {
 
   useEffect(() => {
     const refreshWhenActive = () => {
-      if (document.visibilityState === "visible") void refresh();
+      if (document.visibilityState !== "visible") return;
+      setNow(Date.now());
+      void refresh();
     };
     window.addEventListener("focus", refreshWhenActive);
     window.addEventListener("pageshow", refreshWhenActive);
@@ -84,23 +86,25 @@ export function useBattle(roomCode: string) {
     };
   }, [refresh]);
 
+  const tick = useEffectEvent(() => {
+    const instant = new Date();
+    setNow(instant.getTime());
+    if (!bundle || !user || synchronizing.current || !lifecycleNeedsSync(bundle.battle, instant)) return;
+    synchronizing.current = true;
+    void synchronizeBattle(bundle.battle)
+      .then(refresh)
+      .catch((cause) => {
+        setError(cause instanceof Error ? cause.message : "Could not synchronize battle clock.");
+      })
+      .finally(() => {
+        synchronizing.current = false;
+      });
+  });
+
   useEffect(() => {
-    const interval = window.setInterval(() => {
-      const instant = new Date();
-      setNow(instant.getTime());
-      if (!bundle || !user || synchronizing.current || !lifecycleNeedsSync(bundle.battle, instant)) return;
-      synchronizing.current = true;
-      void synchronizeBattle(bundle.battle)
-        .then(refresh)
-        .catch((cause) => {
-          setError(cause instanceof Error ? cause.message : "Could not synchronize battle clock.");
-        })
-        .finally(() => {
-          synchronizing.current = false;
-        });
-    }, 1000);
+    const interval = window.setInterval(tick, 1000);
     return () => window.clearInterval(interval);
-  }, [bundle, refresh, user]);
+  }, []);
 
   const phase = bundle ? deriveDisplayStatus(bundle.battle, new Date(now)) : null;
   const resolvedUser = user && bundle?.viewerUserId && bundle.viewerUserId !== user.id
