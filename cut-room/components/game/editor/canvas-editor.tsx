@@ -1,6 +1,6 @@
 "use client";
 
-import { forwardRef, useEffect, useImperativeHandle, useMemo, useRef, useState, type DragEvent } from "react";
+import { forwardRef, useEffect, useImperativeHandle, useLayoutEffect, useMemo, useRef, useState, type DragEvent } from "react";
 import Konva from "konva";
 import { Image as KonvaImage, Layer, Line, Rect, Stage, Text, Transformer } from "react-konva";
 import useImage from "use-image";
@@ -33,6 +33,7 @@ export type CanvasEditorProps = {
   initialScene?: CanvasScene | null;
   kit?: Kit;
   onStrokeCountChange?: (count: number) => void;
+  onSceneChange?: (scene: CanvasScene) => void;
   publicMode?: boolean;
   resetLabel?: string;
 };
@@ -238,6 +239,7 @@ export const CanvasEditor = forwardRef<CanvasEditorHandle, CanvasEditorProps>(fu
     initialScene = null,
     kit,
     onStrokeCountChange,
+    onSceneChange,
     publicMode = false,
     resetLabel = "Clear Table",
   },
@@ -269,6 +271,9 @@ export const CanvasEditor = forwardRef<CanvasEditorHandle, CanvasEditorProps>(fu
     version: 1, width: CANVAS_WIDTH, height: CANVAS_HEIGHT,
     background, nodes, strokes, deepFryLevel, ...(sheetStyle && { style: sheetStyle }),
   }), [background, nodes, strokes, deepFryLevel, sheetStyle]);
+  useLayoutEffect(() => {
+    onSceneChange?.(scene);
+  }, [onSceneChange, scene]);
   const styled = hasPrintStyle(scene);
   const [proofMode, setProofMode] = useState(true);
   const [proof, setProof] = useState<{ scene: CanvasScene; url?: string; error?: string }>();

@@ -1,7 +1,7 @@
 "use client";
 
 import { residentInfo } from "@/lib/game/resident";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { ArcadeButton } from "@/components/ui/arcade-button";
 import { ArcadeLink } from "@/components/ui/arcade-button";
 import { StateScreen } from "@/components/game/state-screen";
@@ -55,8 +55,7 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
   const [restored, setRestored] = useState<{ key: string; scene: CanvasScene | null } | null>(null);
   const [draftNotice, setDraftNotice] = useState("Not saved yet");
   const [restoreAttempt, setRestoreAttempt] = useState(0);
-  const draftSaving = useRef(false);
-  const lastDraftScene = useRef("");
+  const draftSession = useRef<{ scene: CanvasScene | null; saved: CanvasScene | null; saving: boolean }>({ scene: null, saved: null, saving: false });
   const autoSubmitAttempted = useRef(false);
 
   const roomId = bundle?.battle.id;
@@ -71,7 +70,6 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
   useEffect(() => {
     reset();
     autoSubmitAttempted.current = false;
-    lastDraftScene.current = "";
     setDeepFryLevel(0);
     setStrokeCount(0);
     setSubmissionPending(false);
@@ -88,8 +86,8 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
       if (draft?.scene) {
         hydrate(draft.scene);
         setDeepFryLevel(draft.scene.deepFryLevel ?? 0);
-        lastDraftScene.current = JSON.stringify(draft.scene);
       }
+      draftSession.current = { scene: null, saved: null, saving: false };
       setRestored({ key: restoreKey, scene: draft?.scene ?? null });
       setDraftNotice(draft ? "Draft restored" : "Not saved yet");
     }).catch(() => {
@@ -103,34 +101,39 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
     if (bundle?.submissions.some((submission) => submission.userId === user?.id)) setSubmissionPending(false);
   }, [bundle?.submissions, user?.id]);
 
+  const onSceneChange = useCallback((scene: CanvasScene) => {
+    const draft = draftSession.current;
+    if (draft.scene === scene) return;
+    if (!draft.scene) {
+      // The mounted canvas is the recovered draft, or the untouched blank canvas.
+      draft.saved = scene;
+    } else {
+      setDraftNotice("Unsaved changes");
+    }
+    draft.scene = scene;
+  }, []);
+
   useEffect(() => {
     if (!roomId || !readyToEdit || !composing || !seated || locked || submissionPending) return;
+    const draft = draftSession.current;
     let cancelled = false;
     async function saveLatestDraft() {
-      if (cancelled || draftSaving.current) return;
       const table = editorRef.current;
-      const scene = table?.serializeScene();
-      if (!table || !scene || (!scene.nodes.length && !scene.strokes?.length && scene.background === "#ffffff")) return;
-      const serialized = JSON.stringify(scene);
-      if (serialized === lastDraftScene.current) return;
-      draftSaving.current = true;
+      const scene = draft.scene;
+      if (cancelled || draft.saving || !table || !scene || scene === draft.saved) return;
+      draft.saving = true;
       setDraftNotice("Saving draft…");
       try {
         const image = await table.exportSubmissionImage(scene);
-        if (cancelled) return;
-        if (!image || JSON.stringify(editorRef.current?.serializeScene()) !== serialized) {
-          setDraftNotice("Unsaved changes");
-          return;
-        }
+        if (cancelled || draft.scene !== scene) return;
+        if (!image) throw new Error("Canvas export is not ready.");
         await saveBattleDraft(roomId!, scene, image, roundKey);
-        if (!cancelled) {
-          lastDraftScene.current = serialized;
-          setDraftNotice("Draft saved");
-        }
+        draft.saved = scene;
+        if (draftSession.current === draft && draft.scene === scene) setDraftNotice("Draft saved");
       } catch {
-        if (!cancelled) setDraftNotice("Save failed · retrying");
+        if (!cancelled && draft.scene === scene) setDraftNotice("Save failed · retrying");
       } finally {
-        draftSaving.current = false;
+        draft.saving = false;
       }
     }
     const timer = window.setInterval(() => void saveLatestDraft(), 1500);
@@ -155,7 +158,11 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
       try {
         const image = await editorRef.current?.exportSubmissionImage(scene);
         if (!image) throw new Error("Canvas export is not ready.");
-        await saveBattleDraft(bundle.battle.id, scene, image, bundle.battle.roundId ?? bundle.battle.id).catch(() => undefined);
+        // An older draft upload may still be in flight. Prioritize this final submission
+        // over starting a second, competing draft write at the deadline.
+        if (!draftSession.current.saving) {
+          await saveBattleDraft(bundle.battle.id, scene, image, bundle.battle.roundId ?? bundle.battle.id).catch(() => undefined);
+        }
         const next = await submitCanvas(bundle.battle, user, scene, image, placedAssetIds);
         if (next) applyBundle(next);
         else { await refresh(); setSubmissionPending(false); }
@@ -320,6 +327,21 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
                 <ArcadeButton className="mt-3 w-full" disabled={busy || !effectiveJoinName.trim()} onClick={join} type="button">{busy ? "Joining..." : "Join room"}</ArcadeButton>
               </div>
             ) : null}
+            <div className="mb-5 rounded-[20px] border border-white/10 bg-white/[.035] p-4">
+              <p className="mb-4 text-sm text-muted">{bundle.battle.isWager ? `${fundedPlayers.size}/${bundle.players.length} seats funded. All four players must fund and mark ready before launch.` : `Anyone with this URL can join. This test starts with ${minimumPlayers} players; the ballot adapts from one to three medals.`}</p>
+              {currentPlayer?.ready ? (
+                <p role="status" className="mb-3 text-sm font-bold text-bone">
+                  {enoughPlayers
+                    ? isHost ? "Everyone is ready. Start the battle when you’re ready." : "Everyone is ready. Waiting for the host to start."
+                    : "You’re ready. Waiting for the other seats."}
+                </p>
+              ) : null}
+              <div className="flex flex-wrap gap-3">
+                {isHost ? <ArcadeButton disabled={!enoughPlayers || busy} onClick={start} type="button">{busy ? "Starting..." : enoughPlayers ? "Start Battle" : bundle.battle.isWager && !allStakesFunded ? `Funded ${fundedPlayers.size}/${bundle.players.length}` : `Ready ${readyPlayers}/${Math.max(minimumPlayers, bundle.players.length)}`}</ArcadeButton> : null}
+                <ArcadeButton onClick={copyInvite} type="button" variant="secondary">{copied ? "Copied" : "Copy Invite"}</ArcadeButton>
+                {isJoined ? <ArcadeButton disabled={busy} onClick={toggleReady} type="button" variant={currentPlayer?.ready ? "quiet" : "secondary"}>{currentPlayer?.ready ? "Not ready" : "I'm ready"}</ArcadeButton> : null}
+              </div>
+            </div>
             <div className="grid gap-3 sm:grid-cols-2">
               {bundle.players.map((player) => (
                 <div className="rounded-[16px] border border-white/10 bg-white/[.035] p-4" key={player.id}>
@@ -342,14 +364,6 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
               <p className="text-xs uppercase tracking-[0.18em] text-muted">Theme</p>
               <h2 className="mt-2 text-2xl font-black uppercase text-bone">{bundle.kit.name}</h2>
               <p className="mt-2 text-sm text-muted">{bundle.kit.description}</p>
-            </div>
-            <div className="site-shell relative rounded-[24px] border border-white/10 bg-[#27251f] p-5">
-              <p className="mb-4 text-sm text-muted">{bundle.battle.isWager ? `${fundedPlayers.size}/${bundle.players.length} seats funded. All four players must fund and mark ready before launch.` : `Anyone with this URL can join. This test starts with ${minimumPlayers} players; the ballot adapts from one to three medals.`}</p>
-              <div className="flex flex-wrap gap-3">
-                <ArcadeButton onClick={copyInvite} type="button" variant="secondary">{copied ? "Copied" : "Copy Invite"}</ArcadeButton>
-                {isJoined ? <ArcadeButton disabled={busy} onClick={toggleReady} type="button" variant={currentPlayer?.ready ? "quiet" : "secondary"}>{currentPlayer?.ready ? "Not ready" : "I'm ready"}</ArcadeButton> : null}
-                {isHost ? <ArcadeButton disabled={!enoughPlayers || busy} onClick={start} type="button">{busy ? "Starting..." : enoughPlayers ? "Start Battle" : bundle.battle.isWager && !allStakesFunded ? `Funded ${fundedPlayers.size}/${bundle.players.length}` : `Ready ${readyPlayers}/${Math.max(minimumPlayers, bundle.players.length)}`}</ArcadeButton> : null}
-              </div>
             </div>
           </aside>
         </section>
@@ -388,7 +402,7 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
               </section>
               <RoomFeed bundle={bundle} onChanged={refresh} phase={phase} userId={user?.id} />
             </div>
-          ) : !seated ? <p className="p-6 text-bone">This round is in progress. You can watch the results when voting opens.</p> : !readyToEdit ? <div className="p-6 text-bone" role="status">{draftNotice} {draftNotice === "Draft recovery unavailable" ? <span className="flex flex-wrap gap-3"><button type="button" className="min-h-11 underline" onClick={() => setRestoreAttempt((value) => value + 1)}>Retry recovery</button><button type="button" className="min-h-11 underline" onClick={() => { if (window.confirm("Continue with a blank canvas? Saving may replace an existing draft.")) { reset(); setDeepFryLevel(0); setRestored({key: restoreKey, scene: null}); setDraftNotice("Started without restoring"); } }}>Start blank</button></span> : null}</div> : <><p role="status" className="mb-2 text-sm text-muted">{submissionPending ? "Submitting… Keep this window open." : draftNotice}</p><div inert={submissionPending} className={`game-creation-grid grid min-w-0 max-w-full gap-3 ${
+          ) : !seated ? <p className="p-6 text-bone">This round is in progress. You can watch the results when voting opens.</p> : !readyToEdit ? <div className="p-6 text-bone" role="status">{draftNotice} {draftNotice === "Draft recovery unavailable" ? <span className="flex flex-wrap gap-3"><button type="button" className="min-h-11 underline" onClick={() => setRestoreAttempt((value) => value + 1)}>Retry recovery</button><button type="button" className="min-h-11 underline" onClick={() => { if (window.confirm("Continue with a blank canvas? Saving may replace an existing draft.")) { reset(); setDeepFryLevel(0); draftSession.current = { scene: null, saved: null, saving: false }; setRestored({key: restoreKey, scene: null}); setDraftNotice("Started without restoring"); } }}>Start blank</button></span> : null}</div> : <><p role="status" className="mb-2 text-sm text-muted">{submissionPending ? "Submitting… Keep this window open." : draftNotice}</p><div inert={submissionPending} className={`game-creation-grid grid min-w-0 max-w-full gap-3 ${
             focusMode ? "xl:grid-cols-[minmax(0,1fr)_minmax(220px,300px)]" : "xl:grid-cols-[minmax(0,1fr)_minmax(250px,340px)] 2xl:grid-cols-[200px_minmax(0,1fr)_320px]"
           }`}>
             {!focusMode ? (
@@ -399,7 +413,7 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
                 </div>
               </div>
             ) : null}
-            <div className="order-1 min-w-0 2xl:order-2"><SurgeryCanvas key={restoreKey} brushColor={brushColor} brushSize={brushSize} deepFryLevel={deepFryLevel} drawMode={drawMode} focusMode={focusMode} initialScene={restored?.scene ?? null} kit={bundle.kit} onStrokeCountChange={setStrokeCount} ref={editorRef} sceneKey={bundle.battle.roundId ?? bundle.battle.id} /></div>
+            <div className="order-1 min-w-0 2xl:order-2"><SurgeryCanvas key={restoreKey} brushColor={brushColor} brushSize={brushSize} deepFryLevel={deepFryLevel} drawMode={drawMode} focusMode={focusMode} initialScene={restored?.scene ?? null} kit={bundle.kit} onSceneChange={onSceneChange} onStrokeCountChange={setStrokeCount} ref={editorRef} sceneKey={bundle.battle.roundId ?? bundle.battle.id} /></div>
             <div className="game-kit-column order-2 min-w-0 2xl:order-3"><DynamicAssetDock brushTools={{ color: brushColor, drawMode, onColor: setBrushColor, onDrawMode: setDrawMode, onSize: setBrushSize, onUndo: () => editorRef.current?.undoStroke(), size: brushSize }} compact={focusMode} deepFryLevel={deepFryLevel} kit={bundle.kit} onDeepFryLevel={setDeepFryLevel} /></div>
           </div>
           <SubmitPanel

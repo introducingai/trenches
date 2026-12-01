@@ -19,9 +19,10 @@ export const SurgeryCanvas = forwardRef<CanvasEditorHandle, {
   initialScene: CanvasScene | null;
   kit: Kit;
   onStrokeCountChange: (count: number) => void;
+  onSceneChange: (scene: CanvasScene) => void;
   sceneKey: string;
 }>(function SurgeryCanvas(
-  { brushColor, brushSize, deepFryLevel, drawMode, focusMode, initialScene, kit, onStrokeCountChange, sceneKey },
+  { brushColor, brushSize, deepFryLevel, drawMode, focusMode, initialScene, kit, onSceneChange, onStrokeCountChange, sceneKey },
   ref,
 ) {
   const history = useLayerHistory();
@@ -72,7 +73,7 @@ export const SurgeryCanvas = forwardRef<CanvasEditorHandle, {
         </div>
       </div>
       <div className={focusMode ? "mx-auto min-w-0 max-w-[min(92vh,1180px)]" : "mx-auto min-w-0 max-w-[1120px]"}>
-        <CanvasEditor brushColor={brushColor} brushSize={brushSize} deepFryLevel={deepFryLevel} drawMode={drawMode} exportLabel="Export" initialScene={initialScene} key={`${sceneKey}:${initialScene ? "restored" : "blank"}`} kit={kit} onStrokeCountChange={onStrokeCountChange} publicMode ref={ref} resetLabel="Clear" />
+        <CanvasEditor brushColor={brushColor} brushSize={brushSize} deepFryLevel={deepFryLevel} drawMode={drawMode} exportLabel="Export" initialScene={initialScene} key={`${sceneKey}:${initialScene ? "restored" : "blank"}`} kit={kit} onSceneChange={onSceneChange} onStrokeCountChange={onStrokeCountChange} publicMode ref={ref} resetLabel="Clear" />
       </div>
       <InlineLayerToolbar />
       <div className="mt-3">
