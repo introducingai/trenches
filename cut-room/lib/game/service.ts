@@ -1012,11 +1012,11 @@ export async function loadBattleDraft(battleId: string) {
   });
 }
 
-export async function saveBattleDraft(battleId: string, scene: CanvasScene, image: string) {
+export async function saveBattleDraft(battleId: string, scene: CanvasScene, image: string, expectedRoundId?: string) {
   return sharedRequest<{ saved: true }>(`/api/game/rooms/${encodeURIComponent(battleId)}/draft`, {
     method: "PUT",
     headers: seatHeaders(battleId),
-    body: JSON.stringify({ scene, image }),
+    body: JSON.stringify({ scene, image, expectedRoundId }),
   });
 }
 

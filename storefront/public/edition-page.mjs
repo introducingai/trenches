@@ -16,6 +16,9 @@ function display(e) {
   const title='Trench #'+number;
   document.title=title+' / Strata';
   $('edition-title').textContent=title;
+  for(const [id,delta] of [['previous-edition',-1],['next-edition',1]]){
+    const target=e.id+delta;try{getEdition(target);$(id).href='./edition.html?id='+target;$(id).hidden=false;}catch{$(id).hidden=true;}
+  }
   $('room').textContent=e.family;
   $('work').hidden=false;
   for(const [label,value] of Object.entries({Resident:e.resident,Tool:e.tool,Stone:e.stone,Fitting:e.fitting})) {
@@ -56,7 +59,7 @@ function display(e) {
     link.href=address;link.dataset.key=view.key;link.textContent=view.label;
     link.onclick=event=>{
       if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
-      event.preventDefault();history.replaceState(null,'',link.href);paint();
+      event.preventDefault();history.pushState(null,'',link.href);paint();
     };
     $('layers').append(link);
   }

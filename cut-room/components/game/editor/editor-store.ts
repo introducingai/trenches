@@ -377,7 +377,7 @@ export const useEditorStore = create<EditorState>((set, get) => ({
   lower: (id) =>
     set((state) => {
       const index = state.nodes.findIndex((node) => node.id === id);
-      if (index <= 0) return state;
+      if (index <= 0 || (state.nodes[index - 1].type === "asset" && (state.nodes[index - 1] as Extract<CanvasNode, { type: "asset" }>).category === "backgrounds")) return state;
       const nodes = [...state.nodes];
       [nodes[index], nodes[index - 1]] = [nodes[index - 1], nodes[index]];
       return { nodes };

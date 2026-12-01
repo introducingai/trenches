@@ -44,7 +44,7 @@ export function classifyDockAsset(asset: KitAsset): DockAsset {
 export function filterDockAssets(assets: DockAsset[], activeTab: DockTab, query: string, recentIds: string[]) {
   const normalized = query.trim().toLowerCase();
   const randomIds = activeTab === "random" ? new Set(randomDockAssets(assets, 12, () => 0.42).map((asset) => asset.id)) : null;
-  return assets.filter((asset) => {
+  const matches = assets.filter((asset) => {
     const categoryMatch = activeTab === "objects"
       ? ["objects", "symbols", "ui"].includes(asset.friendlyCategory)
       : asset.friendlyCategory === activeTab;
@@ -55,9 +55,10 @@ export function filterDockAssets(assets: DockAsset[], activeTab: DockTab, query:
         : activeTab === "random"
           ? randomIds?.has(asset.id)
           : categoryMatch);
-    const searchMatch = !normalized || asset.searchableText.includes(normalized);
+    const searchMatch = !normalized || normalized.split(/\s+/).every((word) => asset.searchableText.includes(word));
     return tabMatch && searchMatch;
   });
+  return activeTab === "recent" ? matches.sort((a,b) => recentIds.indexOf(a.id) - recentIds.indexOf(b.id)) : matches;
 }
 
 export function updateRecentAssetIds(current: string[], assetId: string, limit = RECENT_ASSET_LIMIT) {

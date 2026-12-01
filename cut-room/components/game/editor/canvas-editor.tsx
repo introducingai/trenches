@@ -293,24 +293,11 @@ export const CanvasEditor = forwardRef<CanvasEditorHandle, CanvasEditorProps>(fu
     const host = canvasHostRef.current;
     if (!host) return;
     const resize = () => {
-      if (publicMode && window.innerWidth < 1280) {
-        const viewportWidth = window.visualViewport?.width ?? window.innerWidth;
-        setScale(Math.min(1, Math.max(0.1, (viewportWidth - 48) / CANVAS_WIDTH)));
-        return;
-      }
       const styles = window.getComputedStyle(host);
       const availableWidth = host.clientWidth - Number.parseFloat(styles.paddingLeft) - Number.parseFloat(styles.paddingRight);
       setScale(Math.min(1, Math.max(0.1, availableWidth / CANVAS_WIDTH)));
     };
     resize();
-    if (publicMode && window.innerWidth < 1280) {
-      window.visualViewport?.addEventListener("resize", resize);
-      window.addEventListener("orientationchange", resize);
-      return () => {
-        window.visualViewport?.removeEventListener("resize", resize);
-        window.removeEventListener("orientationchange", resize);
-      };
-    }
     const observer = new ResizeObserver(resize);
     observer.observe(host);
     return () => observer.disconnect();
@@ -319,7 +306,7 @@ export const CanvasEditor = forwardRef<CanvasEditorHandle, CanvasEditorProps>(fu
   useEffect(() => {
     function shortcuts(event: KeyboardEvent) {
       const active = event.target as HTMLElement | null;
-      if (active && ["INPUT", "TEXTAREA", "SELECT"].includes(active.tagName)) return;
+      if (active && (active.isContentEditable || active.closest("input, textarea, select, button, a, [role=dialog]"))) return;
       const action = editorShortcutAction(event, selectedId);
       if (!action) return;
       event.preventDefault();
@@ -341,11 +328,13 @@ export const CanvasEditor = forwardRef<CanvasEditorHandle, CanvasEditorProps>(fu
     markers.forEach((marker) => marker.hide());
     stage.draw();
     const pixelRatio = Math.max(1, 1 / scale);
-    const rendered = stage.toCanvas({ pixelRatio });
-    const dataUrl = deepFryCanvas(rendered, deepFryLevel).toDataURL(mime, quality);
-    markers.forEach((marker) => marker.show());
-    stage.draw();
-    return dataUrl;
+    try {
+      const rendered = stage.toCanvas({ pixelRatio });
+      return deepFryCanvas(rendered, deepFryLevel).toDataURL(mime, quality);
+    } finally {
+      markers.forEach((marker) => marker.show());
+      stage.draw();
+    }
   }
 
   async function exportPng(snapshot = scene) {
@@ -421,9 +410,13 @@ export const CanvasEditor = forwardRef<CanvasEditorHandle, CanvasEditorProps>(fu
   function dropAsset(event: DragEvent<HTMLDivElement>) {
     event.preventDefault();
     setDragActive(false);
-    const raw = event.dataTransfer.getData(ASSET_DRAG_MIME);
-    if (!raw || !tableRef.current) return;
-    const asset = JSON.parse(raw) as KitAsset;
+    const raw = event.dataTransfer.getData(ASSET_DRAG_MIME) || event.dataTransfer.getData("application/meme-surgery-asset");
+    if (!raw || !tableRef.current || !kit) return;
+    let id: string;
+    try { id = (JSON.parse(raw) as KitAsset).id; } catch { return; }
+    const asset = kit.assets.find((candidate) => candidate.id === id);
+    if (!asset || asset.safetyStatus === "blocked" || asset.licenseStatus === "blocked" || asset.licenseStatus === "do_not_use") return;
+    if (asset.category === "backgrounds") { useEditorStore.getState().setBackdrop(asset); return; }
     const rect = tableRef.current.getBoundingClientRect();
     const x = Math.max(0, Math.min(CANVAS_WIDTH, (event.clientX - rect.left) / scale));
     const y = Math.max(0, Math.min(CANVAS_HEIGHT, (event.clientY - rect.top) / scale));
@@ -489,10 +482,10 @@ export const CanvasEditor = forwardRef<CanvasEditorHandle, CanvasEditorProps>(fu
           ref={tableRef}
           style={{ height: `${CANVAS_HEIGHT * scale}px`, maxWidth: "100%", width: `${CANVAS_WIDTH * scale}px` }}
         >
-          {!publicMode && !nodes.length && !strokes.length ? (
+          {!nodes.length && !strokes.length && background === "#ffffff" ? (
             <div className="pointer-events-none absolute inset-0 z-10 flex items-center justify-center">
               <p className="rounded-full border border-black/20 bg-[#fffaf0]/85 px-5 py-3 text-[11px] font-bold uppercase tracking-[0.16em] text-black/55 shadow-sm backdrop-blur-sm">
-                Click an asset or drag one here
+                Choose material or drag it here
               </p>
             </div>
           ) : null}

@@ -21,9 +21,9 @@ export async function GET(request: Request, { params }: { params: Params }) {
 export async function PUT(request: Request, { params }: { params: Params }) {
   try {
     const token = seatToken(request);
-    const body = await request.json() as { scene?: CanvasScene; image?: string };
+    const body = await request.json() as { scene?: CanvasScene; image?: string; expectedRoundId?: string };
     if (!token || !body.scene || !body.image) throw new Error("Draft is incomplete.");
-    await saveSharedDraft((await params).roomId, token, body.scene, body.image);
+    await saveSharedDraft((await params).roomId, token, body.scene, body.image, body.expectedRoundId);
     return NextResponse.json({ saved: true });
   } catch (cause) {
     return NextResponse.json({ error: cause instanceof Error ? cause.message : "Could not save draft." }, { status: 400 });
