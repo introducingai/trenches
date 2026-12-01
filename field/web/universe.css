@@ -49,6 +49,9 @@ html.field-shell.field-compact{padding:3.45rem 0 0;scroll-padding-top:3.85rem}
 .field-compact .field-rail nav a{min-height:2.75rem}
 .field-compact .field-context{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;gap:1.05rem}
 .field-compact .field-context a{padding:.32rem 0}
+.field-compact .field-rail .field-tool-mast{justify-content:flex-start;gap:.75rem}
+.field-compact .field-tool-mast .field-menu{flex:none}
+.field-compact .field-tool-mast .field-context{min-width:0;flex:1;align-self:stretch;margin:0;padding:0 .5rem;border:0;background:transparent}
 @media print{
   html.field-shell,html.field-shell.field-compact{padding:0}
   .field-rail,.field-context{display:none!important}

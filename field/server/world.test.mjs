@@ -94,8 +94,21 @@ test('embedded tools close to the validated outer map and preserve edition links
   for (const parentOrigin of [origin,worldOrigin,'https://other.example']) {
     const events = {}, messages = [];
     const window = { parent: { postMessage: (...args) => messages.push(args) } };
-    const document = { referrer: parentOrigin, querySelector: () => null, addEventListener: (type, cb) => { events[type] = cb; } };
+    let signatureRemoved = false, relatedInMast = false;
+    const related = {};
+    const mast = {
+      classList: { add() {} },
+      querySelector: selector => selector === '.field-signature' ? { remove() { signatureRemoved = true; } } : null,
+      append: node => { relatedInMast = node === related; }
+    };
+    const document = {
+      referrer: parentOrigin,
+      querySelector: selector => ({ '.field-rail-mast': mast, '.field-context': related })[selector] ?? null,
+      addEventListener: (type, cb) => { events[type] = cb; }
+    };
     runInNewContext(source, { window, document, URL, location: { href: origin + '/pairs?inside=world', origin } });
+    assert.equal(signatureRemoved, parentOrigin !== 'https://other.example');
+    assert.equal(relatedInMast, signatureRemoved);
     if (parentOrigin === 'https://other.example') { assert.equal(events.click, undefined); continue; }
     const click = href => {
       const a = { href: origin + href, hasAttribute: () => false, getAttribute: () => href };

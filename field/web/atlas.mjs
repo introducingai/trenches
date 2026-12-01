@@ -1,4 +1,5 @@
 import { atlas } from './atlas-records.mjs';
+import { dismissOnBackdrop } from './dialog-backdrop.mjs';
 const byId = id => document.getElementById(id);
 const el = (tag, text) => { const n = document.createElement(tag); if (text) n.textContent = text; return n; };
 const safeLink = value => { try { const url = new URL(value); return ['https:','http:'].includes(url.protocol) ? url.href : ''; } catch { return ''; } };
@@ -30,7 +31,7 @@ function setZoom(expanded) {
 }
 zoom.addEventListener('click',() => setZoom(!scroll.classList.contains('detail')));
 byId('close').addEventListener('click',() => dialog.close());
-dialog.addEventListener('click',event => { if(event.target === dialog){ const box=dialog.getBoundingClientRect(); if(event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close(); } });
+dismissOnBackdrop(dialog);
 dialog.addEventListener('close',() => { fullImage.removeAttribute('src'); if(invoker) invoker.focus({preventScroll:true}); });
 function showPlate(record, button) {
   invoker = button;

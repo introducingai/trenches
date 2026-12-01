@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { ArcadeButton } from "@/components/ui/arcade-button";
+import { PopupDialog } from "@/components/ui/popup-dialog";
 import { rematchBattle, runBattleTestAction, updateBattleTestSettings } from "@/lib/game/service";
 import type { BattleBundle, GuestUser } from "@/lib/game/types";
 
@@ -35,7 +36,7 @@ export function TestControls({ bundle, onChanged, onClose, user }: { bundle: Bat
   }
 
   return (
-    <div className="fixed inset-0 z-[70] flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-5">
+    <PopupDialog label="Test controls" className="open:flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-5" onDismiss={onClose}>
       <section className="max-h-[92svh] w-full max-w-2xl overflow-y-auto rounded-t-[28px] border border-white/15 bg-[#27251f] p-4 pb-[max(1rem,env(safe-area-inset-bottom))] shadow-[0_30px_100px_rgba(0,0,0,.65)] sm:rounded-[28px] sm:p-6">
         <header className="mb-5 flex items-start justify-between gap-4">
           <div>
@@ -101,6 +102,6 @@ export function TestControls({ bundle, onChanged, onClose, user }: { bundle: Bat
         </div>
         {message ? <p className="mt-3 rounded-[14px] border border-white/10 bg-white/[.04] p-3 text-xs text-white/70">{message}</p> : null}
       </section>
-    </div>
+    </PopupDialog>
   );
 }

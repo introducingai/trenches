@@ -1,6 +1,7 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { PopupDialog } from "@/components/ui/popup-dialog";
 
 export const EXTENDED_COLORS = [
   ["#f4ecdf", "Bone"],
@@ -29,6 +30,7 @@ export function ColorPopover({
   onSelect: (color: string) => void;
 }) {
   const [open, setOpen] = useState(false);
+  const trigger = useRef<HTMLButtonElement>(null);
 
   function select(nextColor: string) {
     onSelect(nextColor);
@@ -40,6 +42,8 @@ export function ColorPopover({
       <button
         aria-expanded={open}
         aria-label={`More ${label.toLowerCase()} colors`}
+        aria-haspopup="dialog"
+        ref={trigger}
         className="grid size-10 place-items-center rounded-full border-2 border-dashed border-white/35 bg-white/[.06] text-xl font-black text-bone transition hover:border-[#d6a67f] hover:text-[#d9b08d]"
         onClick={() => setOpen((current) => !current)}
         type="button"
@@ -47,7 +51,8 @@ export function ColorPopover({
         +
       </button>
       {open ? (
-        <div className="absolute bottom-12 right-0 z-50 w-56 rounded-[16px] border border-white/15 bg-[#211f1b] p-3 shadow-[0_20px_60px_rgba(0,0,0,.55)]">
+        <PopupDialog anchor={trigger} label={`More ${label.toLowerCase()} colors`} onDismiss={() => setOpen(false)}>
+        <div className="w-56 rounded-[16px] border border-white/15 bg-[#211f1b] p-3 shadow-[0_20px_60px_rgba(0,0,0,.55)]">
           <div className="mb-2 flex items-center justify-between gap-3">
             <p className="text-[9px] font-black uppercase tracking-[.14em] text-white/50">More {label} colors</p>
             <button aria-label="Close colors" className="grid size-7 place-items-center rounded-full text-white/50 hover:bg-white/10 hover:text-white" onClick={() => setOpen(false)} type="button">×</button>
@@ -71,6 +76,7 @@ export function ColorPopover({
             <input aria-label={`Custom ${label.toLowerCase()} color`} className="h-7 w-10 cursor-pointer border-0 bg-transparent p-0" onChange={(event) => select(event.currentTarget.value)} type="color" value={color} />
           </label>
         </div>
+        </PopupDialog>
       ) : null}
     </div>
   );

@@ -67,6 +67,22 @@ export function walletChooser(win, trigger, onAccount) {
     else openChooser();
   };
   dialog.querySelector('[data-close]').onclick=()=>dialog.close();
+  function onBackdrop(event) {
+    if (event.target !== dialog) return false;
+    const {left, right, top, bottom} = dialog.getBoundingClientRect();
+    return event.clientX < left || event.clientX >= right || event.clientY < top || event.clientY >= bottom;
+  }
+  let backdropPointer = null, releasedOutside = false;
+  dialog.onpointerdown = event => {
+    backdropPointer = event.isPrimary && event.button === 0 && onBackdrop(event) ? event.pointerId : null;
+    releasedOutside = false;
+  };
+  dialog.onpointerup = event => { releasedOutside = backdropPointer === event.pointerId && onBackdrop(event); };
+  dialog.onpointercancel = () => { backdropPointer = null; releasedOutside = false; };
+  dialog.onclick = event => {
+    if (releasedOutside && onBackdrop(event)) dialog.close();
+    releasedOutside = false;
+  };
   return {open:openChooser,disconnect};
 
 }

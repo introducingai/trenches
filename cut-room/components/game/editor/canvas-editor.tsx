@@ -5,6 +5,7 @@ import Konva from "konva";
 import { Image as KonvaImage, Layer, Line, Rect, Stage, Text, Transformer } from "react-konva";
 import useImage from "use-image";
 import { ArcadeButton } from "@/components/ui/arcade-button";
+import { PopupDialog } from "@/components/ui/popup-dialog";
 import { deepFryCanvas, deepFryCssFilter, type DeepFryLevel } from "@/lib/game/deep-fry";
 import type { CanvasNode, CanvasScene, CanvasStroke, Kit, KitAsset } from "@/lib/game/types";
 import { textFontStack } from "@/lib/game/text-fonts";
@@ -311,7 +312,7 @@ export const CanvasEditor = forwardRef<CanvasEditorHandle, CanvasEditorProps>(fu
   useEffect(() => {
     function shortcuts(event: KeyboardEvent) {
       const active = event.target as HTMLElement | null;
-      if (active && (active.isContentEditable || active.closest("input, textarea, select, button, a, [role=dialog]"))) return;
+      if (active && (active.isContentEditable || active.closest("input, textarea, select, button, a, dialog, [role=dialog]"))) return;
       const action = editorShortcutAction(event, selectedId);
       if (!action) return;
       event.preventDefault();
@@ -557,7 +558,7 @@ export const CanvasEditor = forwardRef<CanvasEditorHandle, CanvasEditorProps>(fu
         </div>
       </div>
       {helpOpen ? (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-theater/85 p-5">
+        <PopupDialog label="Table controls" className="open:flex items-center justify-center bg-theater/85 p-5" onDismiss={() => setHelpOpen(false)}>
           <div className="machine-panel max-w-lg p-6">
             <div className="mb-5 flex items-center justify-between gap-5">
               <h2 className="text-lg font-bold uppercase tracking-[0.2em] text-bone">Table Controls</h2>
@@ -575,7 +576,7 @@ export const CanvasEditor = forwardRef<CanvasEditorHandle, CanvasEditorProps>(fu
               <p><span className="text-bone">Esc</span> deselect layer.</p>
             </div>
           </div>
-        </div>
+        </PopupDialog>
       ) : null}
     </section>
   );
