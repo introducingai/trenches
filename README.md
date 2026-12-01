@@ -22,3 +22,5 @@ The [scene and editing audit](pilot/scene-agency-results.md) compares the same d
 The [family voting audit](pilot/press-jury-protocol.md) compares resident wins per appearance across all four plan families. The [reader protocol](agents/recognition-study.md) and [readable onchain instructions](nft/STRATA-TEXT.md) cover the human and collector checks.
 
 The [theme authoring guide](docs/TRENCHES-THEME-SYSTEM.md) introduces a second press where a human or AI can propose a pack, print format, tool, juror or resident as JSON. Try the [playable theme press](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/theme-press) or [print an unpublished proposal](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/theme-workshop). The [admission evidence](pilot/theme-audit-results.md) distinguishes a playable trial from a season eligible for release.
+
+[CSC on Strata · Resident sound carrier](nft/profiles/csc-resident/README.md) recovers the original carrier specification, documents the proposed EVM binding and includes an executable stereo WAV vector.
