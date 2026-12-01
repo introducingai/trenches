@@ -4,6 +4,7 @@ import { residentInfo } from "@/lib/game/resident";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { ArcadeButton } from "@/components/ui/arcade-button";
 import { ArcadeLink } from "@/components/ui/arcade-button";
+import { PopupDialog } from "@/components/ui/popup-dialog";
 import { StateScreen } from "@/components/game/state-screen";
 import { useEditorStore } from "@/components/game/editor/editor-store";
 import type { CanvasEditorHandle } from "@/components/game/editor/canvas-editor-dynamic";
@@ -423,7 +424,7 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
             submitted={submitted}
           />
           {confirmSubmit && !submissionPending ? (
-            <div className="fixed inset-0 z-50 flex items-center justify-center bg-theater/85 p-5">
+            <PopupDialog label="Submit this surgery?" className="open:flex items-center justify-center bg-theater/85 p-5" onDismiss={() => setConfirmSubmit(false)}>
               <section className="site-shell relative max-w-sm rounded-[26px] border border-[#cb9973]/45 bg-[#27251f] p-6 shadow-[0_24px_80px_rgba(0,0,0,.5)]">
                 <p className="text-xs font-bold uppercase tracking-[0.2em] text-alert">Submit this surgery?</p>
                 <p className="mt-3 text-sm leading-relaxed text-muted">
@@ -433,12 +434,12 @@ export function PublicBattleShell({ battleId }: { battleId: string }) {
                   <ArcadeButton disabled={submitDisabled} onClick={submit} type="button">
                     {busy ? "Submitting..." : "Submit"}
                   </ArcadeButton>
-                  <ArcadeButton onClick={() => setConfirmSubmit(false)} type="button" variant="quiet">
+                  <ArcadeButton data-popup-focus onClick={() => setConfirmSubmit(false)} type="button" variant="quiet">
                     Keep Editing
                   </ArcadeButton>
                 </div>
               </section>
-            </div>
+            </PopupDialog>
           ) : null}</>}
         </section>
       ) : null}

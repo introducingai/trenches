@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ColorPopover } from "@/components/ui/color-popover";
+import { PopupDialog } from "@/components/ui/popup-dialog";
 
 const colors = ["#111111", "#ffffff", "#c9ff38", "#a979ff"];
 const sizes = [6, 12, 22, 36, 56];
@@ -33,6 +34,7 @@ export function BrushControls({
 }) {
   const [internalOpen, setInternalOpen] = useState(false);
   const [sizeOpen, setSizeOpen] = useState(false);
+  const sizeTrigger = useRef<HTMLButtonElement>(null);
   const open = controlledOpen ?? internalOpen;
   const setOpen = (next: boolean) => {
     setInternalOpen(next);
@@ -97,6 +99,8 @@ export function BrushControls({
           <button
             aria-expanded={sizeOpen}
             aria-label="Choose brush size"
+            aria-haspopup="dialog"
+            ref={sizeTrigger}
             className="grid h-11 w-12 place-items-center rounded-xl border border-white/15 bg-white/[.05]"
             onClick={() => setSizeOpen((current) => !current)}
             type="button"
@@ -104,7 +108,8 @@ export function BrushControls({
             <span className="rounded-full bg-white" style={{ height: Math.max(5, Math.min(24, size / 2)), width: Math.max(5, Math.min(24, size / 2)) }} />
           </button>
           {sizeOpen ? (
-            <div className="absolute bottom-14 left-1/2 z-40 grid -translate-x-1/2 gap-1 rounded-[14px] border border-white/15 bg-[#fff7e8] p-1.5 shadow-2xl">
+            <PopupDialog anchor={sizeTrigger} align="center" label="Choose brush size" onDismiss={() => setSizeOpen(false)}>
+            <div className="grid gap-1 rounded-[14px] border border-white/15 bg-[#fff7e8] p-1.5 shadow-2xl">
               {sizes.map((entry) => (
                 <button
                   aria-label={`${entry} pixel brush`}
@@ -116,8 +121,8 @@ export function BrushControls({
                   <span className="rounded-full bg-[#111]" style={{ height: Math.max(4, Math.min(30, entry / 2)), width: Math.max(4, Math.min(30, entry / 2)) }} />
                 </button>
               ))}
-              <span className="absolute -bottom-2 left-1/2 h-4 w-4 -translate-x-1/2 rotate-45 bg-[#fff7e8]" />
             </div>
+            </PopupDialog>
           ) : null}
         </div>
         <button className="min-h-11 shrink-0 rounded-xl border border-white/15 px-3 text-[10px] font-black uppercase text-white/65" onClick={onUndo} type="button">

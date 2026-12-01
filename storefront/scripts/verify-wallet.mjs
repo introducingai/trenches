@@ -13,6 +13,7 @@ class Element {
   }
   showModal() { this.open = true; }
   close() { this.open = false; }
+  getBoundingClientRect() { return {left:100,top:100,right:300,bottom:300}; }
 }
 globalThis.document = {createElement: () => new Element(), body: new Element()};
 globalThis.sessionStorage = new Map();
@@ -38,7 +39,18 @@ const dialog = document.body.children[0];
 const buttons = dialog.querySelector('.wallet-options').children;
 assert.deepEqual(buttons.map(b => b.textContent),['Pelagus','Rabby']);
 assert.deepEqual(calls,[]);
-await buttons[1].onclick();
+const pointerAt = x => ({target:dialog,clientX:x,clientY:150,isPrimary:true,button:0,pointerId:1});
+dialog.onpointerdown(pointerAt(150));
+dialog.onpointerup(pointerAt(20));
+dialog.onclick(pointerAt(20));
+assert.equal(dialog.open,true,'dragging out of the chooser should keep it open');
+dialog.onpointerdown(pointerAt(20));
+dialog.onpointerup(pointerAt(20));
+dialog.onclick(pointerAt(20));
+assert.equal(dialog.open,false,'the backdrop should dismiss the chooser');
+assert.deepEqual(calls,[],'dismissal must not request provider access');
+trigger.onclick();
+await dialog.querySelector('.wallet-options').children[1].onclick();
 assert.deepEqual(calls,[['Rabby','eth_requestAccounts']]);
 assert.equal(connected,account);
 assert.equal(dialog.open,false);

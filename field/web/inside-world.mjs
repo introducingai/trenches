@@ -7,10 +7,14 @@ if (window.parent !== window) {
     (url.searchParams.get('from') === 'foundry' ? foundryOrigin : referrer);
   if (parentOrigin === location.origin || parentOrigin === foundryOrigin) {
     const close = () => window.parent.postMessage({ type: 'trenches:close-tool' }, parentOrigin);
-    const home = document.querySelector('a[href="/"]');
-    if (home) {
-      home.textContent = '← Back to map';
-      home.setAttribute('aria-label', 'Back to the world map');
+    const mast = document.querySelector('.field-rail-mast');
+    if (mast) {
+      // The world toolbar owns the return action. Keep the tool directory and
+      // its related pages together on the remaining navigation row.
+      mast.classList.add('field-tool-mast');
+      mast.querySelector('.field-signature')?.remove();
+      const related = document.querySelector('.field-context');
+      if (related) mast.append(related);
     }
     document.addEventListener('click', event => {
       const anchor = event.target.closest?.('a[href]');

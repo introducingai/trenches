@@ -1,4 +1,5 @@
 import { drawField } from './field.mjs';
+import { dismissOnBackdrop } from './dialog-backdrop.mjs';
 import { chamberRecord } from './chamber.mjs';
 import { createWallView } from './wall-view.mjs';
 import { readFieldState } from './field-state.mjs';
@@ -565,7 +566,7 @@ $('open-entry').addEventListener('click', () => {
   renderEntryControls();
 });
 $('cancel-entry').addEventListener('click', () => dialog.close());
-dialog.addEventListener('click', event => { if (event.target === dialog) dialog.close(); });
+dismissOnBackdrop(dialog);
 $('move').addEventListener('change', () => {
   const moves = {
     place: 'Place the prop at your role’s station.',

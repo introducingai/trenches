@@ -1,3 +1,5 @@
+import { dismissOnBackdrop } from './dialog-backdrop.mjs';
+
 const $ = id => document.getElementById(id);
 const studyName = work => ({vandal:'Vandal', captionist:'Captionist',billposter:'Billposter',splicer:'Splicer'}[work.character] || 'Character');
 const roundName = work => Number.isInteger(work.roundNumber) ? 'Meme Surgery round ' + work.roundNumber : 'Meme Surgery round';
@@ -229,11 +231,7 @@ export function createWallView({api,onMount}) {
 
   $('wall-close').addEventListener('click',() => dialog.close());
   dialog.addEventListener('close',() => { ++opening; inspected = null; $('wall-history').open = false; });
-  dialog.addEventListener('click',event => {
-    if (event.target !== dialog) return;
-    const rect = dialog.getBoundingClientRect();
-    if (event.clientX < rect.left || event.clientX > rect.right || event.clientY < rect.top || event.clientY > rect.bottom) dialog.close();
-  });
+  dismissOnBackdrop(dialog);
   for (const id of ['inspect-hanging','hanging-picture']) $(id).addEventListener('click',() => { if (latest) inspect(latest.id); });
   $('wall-history-more').addEventListener('click',earlier);
   $('wall-retry').addEventListener('click',() => refresh(true));
