@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {validateHolding,verifyCanaryImage} from '../public/portfolio-policy.mjs';
+import {validateHolding,verifyCanaryImage,resolvePair,registerProfiles,readProfile} from '../public/portfolio-policy.mjs';
 import {canaries} from '../public/market-data.mjs';
 const holder='0x'+'1'.repeat(40);
 for(const item of canaries){
@@ -13,3 +13,22 @@ for(const item of canaries){
  await assert.rejects(()=>verifyCanaryImage({...record,image:'data:image/svg+xml;base64,'+Buffer.from('<svg/>').toString('base64')},item));
 }
 console.log('Portfolio identity, ownership, lock and artwork tampering checks passed.');
+
+const addr=n=>'0x'+String(n).repeat(40);
+const trench={chainId:46630,address:addr(3),tokenId:1,transferable:true};
+const resident={chainId:46630,address:addr(4),tokenId:1,transferable:false};
+const profile={id:'fixture',custody:'trench',trench,resident,readUrl:'https://example.invalid/pair'};
+const record=(registration,owner)=>({chainId:registration.chainId,contract:registration.address,tokenId:1,owner,block:123,locked:!registration.transferable});
+const proof={pairContract:trench.address,residentContract:resident.address,desk:addr(5),holder,block:123,trench:record(trench,holder),resident:record(resident,addr(5))};
+assert.equal(resolvePair(profile,proof,holder).state,'confirmed');
+assert.equal(resolvePair(profile,proof,addr(2)).state,'not-owned');
+const sold={...proof,holder:addr(2),trench:{...proof.trench,owner:addr(2)}};
+assert.equal(resolvePair(profile,sold,holder).state,'not-owned');
+assert.equal(resolvePair(profile,sold,addr(2)).state,'confirmed');
+for(const bad of [{desk:holder},{residentContract:addr(6)},{block:124},{resident:{...proof.resident,locked:false}},{resident:{...proof.resident,owner:holder}},{trench:{...proof.trench,chainId:4663}}])assert.equal(resolvePair(profile,{...proof,...bad},holder).state,'invalid');
+assert.equal((await readProfile({id:'genesis',custody:'trench'},holder,()=>assert.fail('must not fetch'))).state,'not-configured');
+assert.equal((await readProfile(profile,holder,()=>{throw Error('offline')})).state,'unavailable');
+assert.equal((await readProfile(profile,holder,()=>proof)).state,'confirmed');
+assert.equal(registerProfiles(canaries,[profile]).length,3);
+assert.throws(()=>registerProfiles(canaries,[profile,profile]));
+console.log('Paired custody and verification state checks passed.');
