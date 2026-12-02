@@ -13,7 +13,7 @@ export async function allowedIndexTrigger(request) {
     const [header,payload] = parts.map((part,i)=>i<2 ? json(part) : null);
     const now = Date.now()/1000;
     if (header.alg !== 'RS256' || payload.iss !== issuer || payload.aud !== audience ||
-        payload.workflow_ref !== workflow || payload.sub !== 'repo:introducingai/trenches:ref:refs/heads/main' ||
+        payload.workflow_ref !== workflow || payload.repository_id !== '1472634772' || payload.ref !== 'refs/heads/main' ||
         !['push','schedule','workflow_dispatch'].includes(payload.event_name) ||
         !Number.isFinite(payload.exp) || payload.exp <= now || !Number.isFinite(payload.nbf) || payload.nbf > now+30) return false;
     const response = await fetch(issuer+'/.well-known/jwks',{redirect:'error',signal:AbortSignal.timeout(5000)});
