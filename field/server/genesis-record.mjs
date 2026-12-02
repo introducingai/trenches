@@ -22,7 +22,12 @@ export async function genesisRecord(request,env,fetcher=fetch){
   }
   async function rpc(method,params=[]){
    try{return await readRpc(rpcUrl,method,params);}
-   catch(error){if(fetcher!==fetch)throw error;return readRpc('https://rpc.testnet.chain.robinhood.com',method,params);}
+   catch(error){
+    if(fetcher!==fetch)throw error;
+    const fallback='https://rpc.testnet.chain.robinhood.com';
+    if(BigInt(await readRpc(fallback,'eth_chainId',[]))!==46630n)throw Error('Wrong fallback chain');
+    return readRpc(fallback,method,params);
+   }
   }
   if(BigInt(await rpc('eth_chainId'))!==46630n)throw Error('Wrong chain');
   const snapshot=await rpc('eth_getBlockByNumber',['latest',false]);
