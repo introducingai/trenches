@@ -63,7 +63,7 @@ const server = http.createServer(async (input, output) => {
       if (origin && new URL(origin).host === target.host) target.protocol = new URL(origin).protocol;
       const req = new Request(target, {method:input.method,headers:input.headers,body:chunks.length ? Buffer.concat(chunks) : undefined});
       let result;
-      if (target.pathname === ownershipPath || target.pathname === ownershipPath+'/health') {
+      if (target.pathname === ownershipPath || target.pathname === ownershipPath+'/health' || target.pathname === ownershipPath+'/stats') {
         result = await ownershipHttp(req,configuredOwnership(process.env,localOwnershipStore(database)));
       } else if (target.pathname === genesisPath) {
         result = await genesisRecord(req,process.env);

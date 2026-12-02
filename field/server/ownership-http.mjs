@@ -21,6 +21,12 @@ export async function ownershipHttp(request,service){
  const url=new URL(request.url);
  try{
   if(url.pathname===ownershipPath+'/health')return reply({collections:await service.health()});
+  if(url.pathname===ownershipPath+'/stats'){
+   const id=url.searchParams.get('collection');
+   if(!id)return reply({state:'invalid'},400);
+   const result=await service.stats(id);
+   return reply(result,result.state==='indexed'?200:503);
+  }
   if(url.pathname!==ownershipPath)return reply({state:'not-found'},404);
   const holder=url.searchParams.get('holder'),id=url.searchParams.get('collection');
   if(!id||!/^0x[0-9a-f]{40}$/i.test(holder||'')||/^0x0{40}$/i.test(holder))return reply({state:'invalid'},400);

@@ -14,6 +14,25 @@ export function ownershipService({store,registrations,rpcFor}){
    if(row?.index.state!=='projected')return {state:'unavailable'};
    return {state:'candidate-only',block:row.index.block,blockHash:row.index.blockHash,assets:discoverCandidates(row.index,holder)};
   },
+  async stats(id){
+   const registration=registry.get(id);
+   if(!registration)return {state:'not-configured'};
+   const row=await store.load(registration.chainId,registration.address);
+   const index=row?.index;
+   if(index?.state!=='projected')return {state:index?.state??'not-indexed'};
+   const owners=new Set();
+   const tokens=new Set();
+   if(index.chainId!==registration.chainId || index.contract!==registration.address.toLowerCase() ||
+      !/^0x[0-9a-f]{64}$/i.test(index.blockHash) || !/^\d+$/.test(index.block) || !Array.isArray(index.assets))throw Error('Invalid snapshot');
+   for(const asset of index.assets){
+    if(!/^(0|[1-9]\d*)$/.test(asset.tokenId) || tokens.has(asset.tokenId) ||
+       !/^0x[0-9a-f]{40}$/i.test(asset.owner) || /^0x0{40}$/i.test(asset.owner))throw Error('Invalid indexed asset');
+    owners.add(asset.owner.toLowerCase());
+    tokens.add(asset.tokenId);
+   }
+   return {state:'indexed',collection:id,chainId:index.chainId,contract:index.contract,block:index.block,
+    blockHash:index.blockHash,observedAt:index.observedAt??null,outstandingTrenches:tokens.size,distinctHolderAddresses:owners.size};
+  },
   async health(){
    return Promise.all([...registry].map(async([id,r])=>{
     try{
