@@ -1,6 +1,6 @@
 import {walletChooser} from './wallet.mjs';
 import {canaries,fieldOrigin} from './market-data.mjs';
-import {registerProfiles,readProfile} from './portfolio-policy.mjs';
+import {registerProfiles,readProfile,resolveDiscoveredPairs} from './portfolio-policy.mjs';
 import {genesisProfiles} from './deployment-registry.mjs';
 const profiles=registerProfiles(canaries,genesisProfiles(fieldOrigin));
 const $=id=>document.getElementById(id);
@@ -53,6 +53,7 @@ async function refreshIndex(holder, current) {
     indexPanel.append(node('p', candidates.length
       ? 'Candidates at block ' + snapshot.block + ' (custody unverified): ' + candidates.join(', ')
       : 'No candidates in the indexed snapshot at block ' + snapshot.block + '.'));
+    return snapshot;
   } catch {
     if (current === generation) indexPanel.append(node('p', 'Index data unavailable.'));
   }
@@ -78,18 +79,34 @@ $('search').onkeydown=e=>{if(e.key==='Enter')location.assign('./collection.html?
 function node(tag,text){const e=document.createElement(tag);e.textContent=text;return e;}
 async function refresh(){
   const current=++generation,holder=account;
-  if (portfolio) void refreshIndex(holder, current);
+  const discovery = portfolio ? refreshIndex(holder, current) : Promise.resolve();
   $('holdings').replaceChildren();
   $('read-issues').replaceChildren();
   for(const id of ['holdings-confirmed','holdings-verified','holdings-unavailable'])$(id).textContent='—';
   if(!holder){$('holdings-state').textContent='Connect your wallet to read its registered holdings.';return;}
   if(!portfolio)return;
   $('holdings-state').textContent='Reading registered contracts…';
-  const results=await Promise.all(profiles.map(async profile=>({profile,...await readProfile(profile,holder,async p=>{
+  const read=async p=>{
     const response=await fetch(p.custody==='wallet'?fieldOrigin+'/api/ecosystem/canary/'+p.registration.kind:p.readUrl,{credentials:'omit',signal:AbortSignal.timeout(22000)});
     if(!response.ok)throw Error('Read unavailable');
     return response.json();
-  })})));
+  };
+  const results=await Promise.all(profiles.map(async profile=>({profile,...await readProfile(profile,holder,read)})));
+  const snapshot=await discovery;
+  if(current!==generation)return;
+  const genesis=profiles.find(p=>p.id==='genesis'&&p.trench);
+  if(snapshot&&genesis){
+    try{
+      const resolved=await resolveDiscoveredPairs(snapshot,genesis.trench,holder,id=>String(genesis.trench.tokenId)===id?genesis:null,read);
+      if(current!==generation)return;
+      for(const item of resolved){
+        if(item.profile){
+          const i=results.findIndex(r=>r.profile.id===item.profile.id);
+          if(i>=0)results[i]=item;else results.push(item);
+        }else results.push({...item,profile:{id:'genesis-'+item.tokenId,name:'Genesis #'+item.tokenId}});
+      }
+    }catch{if(current!==generation)return;indexPanel.append(node('p','Candidate custody resolution unavailable.'));}
+  }
   if(current!==generation)return;
   let count=0,failures=0,verified=0;
   for(const result of results){
@@ -103,7 +120,7 @@ async function refresh(){
     if(result.profile.custody==='trench'){
       count+=2;
       const card=node('article','');card.className='card holding';
-      card.append(node('h3',result.profile.name||result.profile.id),node('p','Robinhood testnet · Verified paired custody at block '+result.block),node('p','Resident custodian: '+result.custodian),node('p','Effective collector: '+result.effectiveHolder),node('p','Trench transferable; Resident cannot transfer independently'),node('p','Artwork unverified; historical replay pending'));
+      card.append(node('h3',result.profile.name||result.profile.id),node('p','Robinhood testnet · Pair #'+result.profile.trench.tokenId+' · Verified custody at block '+result.block),node('p','Resident custodian: '+result.custodian),node('p','Effective collector: '+result.effectiveHolder),node('p','Trench transferable; Resident cannot transfer independently'),node('p','Artwork unverified; historical replay pending'));
       $('holdings').append(card);continue;
     }
     count++;
