@@ -1,0 +1,28 @@
+const select='SELECT revision, record FROM strata_ownership_snapshot WHERE chain_id=? AND contract=?';
+const insert='INSERT INTO strata_ownership_snapshot (chain_id,contract,revision,block_height,block_hash,record) VALUES (?,?,1,?,?,?) ON CONFLICT(chain_id,contract) DO NOTHING';
+const update='UPDATE strata_ownership_snapshot SET revision=revision+1,block_height=?,block_hash=?,record=? WHERE chain_id=? AND contract=? AND revision=?';
+function key(chainId,contract){
+ if(!Number.isSafeInteger(chainId)||chainId<1||!/^0x[0-9a-f]{40}$/i.test(contract))throw Error('Invalid collection');
+ return [chainId,contract.toLowerCase()];
+}
+export function ownershipStore(driver){
+ return {
+  async load(chainId,contract){
+   const row=await driver.first(select,key(chainId,contract));
+   return row?{revision:row.revision,index:JSON.parse(row.record)}:null;
+  },
+  async commit(index,expectedRevision=0){
+   const k=key(index.chainId,index.contract);
+   if(index.state!=='projected'||!/^\d+$/.test(index.block)||!/^0x[0-9a-f]{64}$/i.test(index.blockHash)||!Array.isArray(index.assets)||!Number.isSafeInteger(expectedRevision)||expectedRevision<0)throw Error('Invalid projection');
+   const payload=[index.block,index.blockHash,JSON.stringify(index)];
+   return (await driver.changes(expectedRevision===0?insert:update,expectedRevision===0?[...k,...payload]:[...payload,...k,expectedRevision]))===1;
+  }
+ };
+}
+export function localOwnershipStore(db){
+ return ownershipStore({first:(sql,args)=>db.prepare(sql).get(...args),changes:(sql,args)=>Number(db.prepare(sql).run(...args).changes)});
+}
+export function d1OwnershipStore(binding){
+ const db=binding.withSession?.('first-primary')??binding;
+ return ownershipStore({first:(sql,args)=>db.prepare(sql).bind(...args).first(),changes:async(sql,args)=>(await db.prepare(sql).bind(...args).run()).meta.changes});
+}
