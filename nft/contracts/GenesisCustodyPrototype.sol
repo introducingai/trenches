@@ -63,6 +63,8 @@ contract GenesisCustodyPrototype is ERC721, ReentrancyGuard, EIP712, IGenesisCus
     struct Grant {address runner; uint64 expires; uint32 remaining;}
     mapping(uint256=>Grant) public grants;
     mapping(uint256=>bytes32[]) private witnessed;
+    mapping(uint256=>mapping(bytes32=>bool)) public witnessedEvidence;
+    mapping(uint256=>mapping(uint256=>bytes32)) public witnessedDigestAt;
     bytes32 public constant WITNESS_TYPEHASH=keccak256("PrototypeWitness(uint256 tokenId,bytes32 previous,uint256 nonce,bytes32 evidence,uint64 epoch,address holder)");
     event WitnessedPrototype(uint256 indexed id,uint256 indexed version,bytes32 digest,bytes32 commitment);
     function permitRunner(uint256 id,address runner,uint64 expires,uint32 remaining) external {
@@ -80,12 +82,14 @@ contract GenesisCustodyPrototype is ERC721, ReentrancyGuard, EIP712, IGenesisCus
     function appendWitnessedPrototype(uint256 id,bytes32 previous,uint256 nonce,bytes32 evidence,uint64 epoch,FieldWitnesses.Approval[] calldata approvals) external nonReentrant {
         address holder=ownerOf(id);
         if(msg.sender!=holder){Grant storage g=grants[id];require(msg.sender==g.runner&&block.timestamp<=g.expires&&g.remaining>0,"runner grant");--g.remaining;}
-        require(nonce==authorizationNonce[id]&&evidence!=bytes32(0),"authorization");
+        require(nonce==authorizationNonce[id]&&evidence!=bytes32(0)&&!witnessedEvidence[id][evidence],"authorization");
         uint256 version=witnessed[id].length;
         require(previous==(version==0?births[id]:witnessed[id][version-1]),"previous");
         bytes32 digest=witnessDigest(id,previous,nonce,evidence,epoch);
         council.verify(digest,epoch,approvals);
         bytes32 commitment=keccak256(abi.encode("genesis-witness-prototype/1",digest,version,msg.sender));
+        witnessedEvidence[id][evidence]=true;
+        witnessedDigestAt[id][version]=digest;
         witnessed[id].push(commitment);++authorizationNonce[id];
         emit WitnessedPrototype(id,version,digest,commitment);
     }
