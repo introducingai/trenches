@@ -32,3 +32,15 @@ assert.equal((await readProfile(profile,holder,()=>proof)).state,'confirmed');
 assert.equal(registerProfiles(canaries,[profile]).length,3);
 assert.throws(()=>registerProfiles(canaries,[profile,profile]));
 console.log('Paired custody and verification state checks passed.');
+
+const {genesisProfiles}=await import('../public/deployment-registry.mjs');
+const origin='https://field.example.invalid';
+assert.equal(genesisProfiles(origin)[0].trench,undefined);
+const deployment={chainId:46630,trench:addr(3),resident:addr(4),deploymentTx:'0x'+'a'.repeat(64)};
+const [registered]=genesisProfiles(origin,[deployment]);
+assert.equal(registered.readUrl,origin+'/api/ecosystem/genesis');
+assert.equal(registered.resident.transferable,false);
+assert.equal(registered.trench.transferable,true);
+for(const bad of [{chainId:4663},{resident:deployment.trench},{deploymentTx:'bad'},{trench:addr(0)}])assert.throws(()=>genesisProfiles(origin,[{...deployment,...bad}]));
+assert.throws(()=>genesisProfiles(origin,[deployment,deployment]));
+console.log('Independent deployment registry checks passed.');
