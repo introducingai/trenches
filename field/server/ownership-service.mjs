@@ -16,7 +16,18 @@ export function ownershipService({store,registrations,rpcFor}){
   },
   async health(){
    return Promise.all([...registry].map(async([id,r])=>{
-    try{const row=await store.load(r.chainId,r.address);return {id,chainId:r.chainId,state:row?.index.state??'not-indexed',block:row?.index.block??null};}
+    try{
+     const row=await store.load(r.chainId,r.address);
+     const block=row?.index.block??null;
+     let lag=null;
+     if(block!==null){
+      try{
+       const tip=BigInt(await rpcFor(r)('eth_blockNumber',[]));
+       if(tip>=BigInt(block))lag=(tip-BigInt(block)).toString();
+      }catch{}
+     }
+     return {id,chainId:r.chainId,contract:r.address,state:row?.index.state??'not-indexed',block,lag};
+    }
     catch{return {id,chainId:r.chainId,state:'unavailable',block:null};}
    }));
   }

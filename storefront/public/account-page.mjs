@@ -30,7 +30,7 @@ async function refreshIndex(holder, current) {
       indexPanel.append(node('p', 'Index status: ' + collection.state));
       return;
     }
-    indexPanel.append(node('p', 'Last indexed block: ' + collection.block));
+    indexPanel.append(node('p', 'Indexed block ' + collection.block + (collection.lag == null ? ' · chain-tip lag unavailable' : ' · ' + collection.lag + ' blocks behind tip')));
     if (!holder) return;
     const query = new URLSearchParams({collection:'genesis', holder});
     const snapshot = await read(base + '?' + query);
@@ -70,6 +70,7 @@ async function refresh(){
   const current=++generation,holder=account;
   if (portfolio) void refreshIndex(holder, current);
   $('holdings').replaceChildren();
+  $('read-issues').replaceChildren();
   for(const id of ['holdings-confirmed','holdings-verified','holdings-unavailable'])$(id).textContent='—';
   if(!holder){$('holdings-state').textContent='Connect your wallet to read its registered holdings.';return;}
   if(!portfolio)return;
@@ -87,7 +88,7 @@ async function refresh(){
       failures++;
       const card=node('article','');card.className='card holding';
       card.append(node('h3',result.profile.name||result.profile.registration?.name||result.profile.id),node('p',{'not-configured':'Deployment or read endpoint not registered','unavailable':'Chain data unavailable','invalid':'Ownership evidence invalid'}[result.state]||'Verification unavailable'));
-      $('holdings').append(card);continue;
+      $('read-issues').append(card);continue;
     }
     if(result.profile.custody==='trench'){
       count+=2;
@@ -101,12 +102,16 @@ async function refresh(){
     if(image){verified++;const img=node('img','');img.src=image;img.alt=registration.name;img.className='card-img';card.append(img);}
     else card.append(node('p','Artwork needs verification.'));
     card.append(node('h3',registration.name),node('p',record.locked?'Wallet-bound resident':'Transferable trench'),node('p','Ownership read at block '+record.block),node('p',image?'Registered artwork hash matched':'Artwork hash unconfirmed'),node('p','Historical replay certification pending'));
-    const reader=document.createElement('strata-chain-record');reader.dataset.kind=registration.kind;card.append(reader);
-    const link=node('a',record.locked?'Inspect token on explorer':'View on OpenSea');link.href=record.locked?registration.explorerUrl:registration.openseaUrl;card.append(link);$('holdings').append(card);
+    const details=node('details','');details.append(node('summary','Inspect provenance'));
+    for(const paragraph of [...card.querySelectorAll('p')].slice(image?1:2))details.append(paragraph);
+    card.append(details);
+    const reader=document.createElement('strata-chain-record');reader.dataset.kind=registration.kind;details.append(reader);
+    const link=node('a',record.locked?'Inspect token on explorer':'View on OpenSea');link.href=record.locked?registration.explorerUrl:registration.openseaUrl;details.append(link);$('holdings').append(card);
   }
   $('holdings-confirmed').textContent=String(count);$('holdings-verified').textContent=String(verified);$('holdings-unavailable').textContent=String(failures);
   $('holdings-state').textContent=failures
-    ?count+' registered holdings confirmed. '+failures+' profiles unavailable, unconfigured or invalid. This view is incomplete.'
+    ?count+' registered holdings confirmed. '+failures+ (failures===1?' collection could not be verified.':' collections could not be verified.')
     :count?count+' registered holdings confirmed.':'No holdings found in the configured profiles.';
 }
 refresh();
+

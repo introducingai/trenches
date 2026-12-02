@@ -1,3 +1,4 @@
+import {allowedIndexTrigger} from './index-trigger.mjs';
 import {configuredOwnership,ownershipHttp,ownershipPath} from './ownership-http.mjs';
 import {d1OwnershipStore} from './ownership-store.mjs';
 import {genesisRecord,genesisPath} from './genesis-record.mjs';
@@ -24,6 +25,14 @@ export function createWorker(assets) {
     async fetch(request, env) {
       const url = new URL(request.url);
       const path = url.pathname;
+      if (path === ownershipPath+'/refresh') {
+        if (request.method !== 'POST') return new Response(null,{status:405});
+        if (!await allowedIndexTrigger(request)) return new Response(null,{status:403});
+        try {
+          const result=await configuredOwnership(env,d1OwnershipStore(env.DB)).refresh('genesis',{maxBlocks:15000,chunkSize:2000,maxLogs:1000});
+          return Response.json({state:result.state,block:result.index?.block??null});
+        } catch {return Response.json({state:'refresh-failed'},{status:503});}
+      }
       if (isWorldPath(path)) return worldResponse(request);
       if (path === ownershipPath || path === ownershipPath+'/health') return ownershipHttp(request,configuredOwnership(env,d1OwnershipStore(env.DB)));
       if (path === genesisPath) return genesisRecord(request,env);

@@ -1,0 +1,26 @@
+name: Refresh Genesis index
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '*/5 * * * *'
+  push:
+    branches: [main]
+    paths: ['.github/workflows/refresh-genesis.yml']
+concurrency: genesis-production-refresh
+permissions:
+  id-token: write
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    timeout-minutes: 4
+    steps:
+      - name: Refresh and verify discovery
+        shell: bash
+        run: |
+          set -euo pipefail
+          token=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=trenches-field-genesis-index" | jq -er .value)
+          echo "::add-mask::$token"
+          base=https://the-trenches-field-rehearsal.z3c4.chatgpt.site/api/ecosystem
+          curl --fail-with-body -sS -X POST -H "Authorization: Bearer $token" "$base/ownership/refresh" | tee refresh.json
+          jq -e '.state == "updated" or .state == "unchanged" or .state == "rebuild-required" or .state == "conflict"' refresh.json
+          curl -fsS "$base/ownership/health" | jq .

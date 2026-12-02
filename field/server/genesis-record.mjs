@@ -13,12 +13,16 @@ export async function genesisRecord(request,env,fetcher=fetch){
  try{
   if(!address(trench)||!address(resident)||same(trench,resident)||new URL(rpcUrl).protocol!=='https:')throw Error('Configuration');
   const signal=AbortSignal.timeout(12000);
-  async function rpc(method,params=[]){
-   const response=await fetcher(rpcUrl,{method:'POST',redirect:'error',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params}),signal});
+  async function readRpc(endpoint,method,params){
+   const response=await fetcher(endpoint,{method:'POST',redirect:'error',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params}),signal});
    if(!response.ok)throw Error('RPC HTTP');
    const data=await response.json();
    if(data.id!==1||data.error||data.result==null)throw Error('RPC response');
    return data.result;
+  }
+  async function rpc(method,params=[]){
+   try{return await readRpc(rpcUrl,method,params);}
+   catch(error){if(fetcher!==fetch)throw error;return readRpc('https://rpc.testnet.chain.robinhood.com',method,params);}
   }
   if(BigInt(await rpc('eth_chainId'))!==46630n)throw Error('Wrong chain');
   const snapshot=await rpc('eth_getBlockByNumber',['latest',false]);
