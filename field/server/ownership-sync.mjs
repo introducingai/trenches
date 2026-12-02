@@ -14,7 +14,7 @@ export async function syncOwnership(registration,rpc,{confirmations=12,chunkSize
  const end=target-start+1n>BigInt(maxBlocks)?start+BigInt(maxBlocks)-1n:target;
  if(target<deployment||target<start-1n)throw Error('Snapshot outside bounded scan');
  async function blockAt(n){const b=await rpc('eth_getBlockByNumber',[hex(n),false]);if(!b||quantity(b.number)!==n||!hash(b.hash))throw Error('Invalid block');return b.hash.toLowerCase();}
- if(previous&&await blockAt(start-1n)!==previous.blockHash.toLowerCase())throw Error('Checkpoint reorganized; rebuild required');
+ if(previous&&await blockAt(start-1n)!==previous.blockHash.toLowerCase())throw Object.assign(Error('Checkpoint reorganized; rebuild required'),{code:'CHECKPOINT_REORG'});
  if(previous&&target===start-1n)return previous;
  const blockHash=await blockAt(end),events=[],blocks=new Map();
  for(let from=start;from<=end;from+=BigInt(chunkSize)){
@@ -29,7 +29,7 @@ export async function syncOwnership(registration,rpc,{confirmations=12,chunkSize
    events.push({chainId:registration.chainId,contract:l.address,block:height.toString(),logIndex:quantity(l.logIndex).toString(),tokenId:BigInt(l.topics[3]).toString(),from:account(l.topics[1]),to:account(l.topics[2]),removed:false,blockHash:l.blockHash,transactionHash:l.transactionHash});
   }
  }
- if(previous&&await blockAt(start-1n)!==previous.blockHash.toLowerCase())throw Error('Checkpoint reorganized; rebuild required');
+ if(previous&&await blockAt(start-1n)!==previous.blockHash.toLowerCase())throw Object.assign(Error('Checkpoint reorganized; rebuild required'),{code:'CHECKPOINT_REORG'});
  if(await blockAt(end)!==blockHash)throw Error('Snapshot reorganized');
  return projectOwnership(registration,{chainId:registration.chainId,block:end.toString(),blockHash,complete:true},events,previous);
 }
