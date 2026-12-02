@@ -1,3 +1,4 @@
+import {genesisRecord,genesisPath} from './genesis-record.mjs';
 import {canaryRecord, canaryRecordPath} from './canary-record.mjs';
 import {activityPath,ecosystemActivity} from './ecosystem-activity.mjs';
 import {broadcastRequest,isBroadcastRequest,maxBroadcastBody,broadcastPath} from './cutroom.mjs';
@@ -60,7 +61,9 @@ const server = http.createServer(async (input, output) => {
       if (origin && new URL(origin).host === target.host) target.protocol = new URL(origin).protocol;
       const req = new Request(target, {method:input.method,headers:input.headers,body:chunks.length ? Buffer.concat(chunks) : undefined});
       let result;
-      if (target.pathname.startsWith(canaryRecordPath)) {
+      if (target.pathname === genesisPath) {
+        result = await genesisRecord(req,process.env);
+      } else if (target.pathname.startsWith(canaryRecordPath)) {
         result = await canaryRecord(req);
       } else if (target.pathname === activityPath) {
         result = await ecosystemActivity(req,press);
