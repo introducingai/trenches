@@ -28,5 +28,9 @@ jobs:
             base=https://the-trenches-field-rehearsal.z3c4.chatgpt.site/api/ecosystem
             indexed=$(curl -fsS "$base/ownership/refresh" | jq -er .checkpoint.block)
             observed=$(curl -fsS "$base/genesis" | jq -er .block)
-            if (( observed - indexed < 300 )); then break; fi
+            [[ "$indexed" =~ ^[0-9]+$ && "$observed" =~ ^[0-9]+$ ]] || exit 1
+            if (( observed < indexed )); then echo 'Checkpoint ahead of observation' >&2; exit 1; fi
+            if (( observed - indexed < 300 )); then exit 0; fi
           done
+          echo 'Catch-up incomplete after 15 batches' >&2
+          exit 1
