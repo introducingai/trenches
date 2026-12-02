@@ -1,5 +1,10 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {localStore} from './local-store.mjs';
+import {localOwnershipStore} from './ownership-store.mjs';
+import {ownershipService} from './ownership-service.mjs';
+import {ownershipHttp, ownershipPath} from './ownership-http.mjs';
 import {syncOwnership} from './ownership-sync.mjs';
 const a=n=>'0x'+String(n).repeat(40),h=n=>'0x'+String(n).repeat(64),aw=n=>'0x'+a(n).slice(2).padStart(64,'0');
 const reg={chainId:46630,address:a(1),deploymentBlock:'10'};
@@ -32,4 +37,38 @@ test('incremental catch-up preserves ownership and rejects orphan checkpoint',as
  assert.equal(last.block,'12');assert.deepEqual(last.assets,first.assets);
  assert.equal(await syncOwnership(reg,fixture(),{previous:last}),last);
  await assert.rejects(()=>syncOwnership(reg,fixture(),{previous:{...first,blockHash:h(9)}}),/Checkpoint reorganized/);
+});
+
+test('orphaned ownership disappears from HTTP discovery until the next refresh rebuilds SQLite', async () => {
+  const db = new DatabaseSync(':memory:');
+  try {
+    localStore(db);
+    const store = localOwnershipStore(db);
+    let reorganized = false;
+    const original = fixture();
+    const rpc = async (method, params) => {
+      const result = await original(method, params);
+      if (!reorganized) return result;
+      if (method === 'eth_getBlockByNumber' && params[0] === '0xc') return {...result, hash:h(8)};
+      if (method === 'eth_getLogs') return result.map(entry => ({...entry, topics:[topic,aw(0),aw(7),h(1)]}));
+      return result;
+    };
+    const service = ownershipService({store, registrations:[{...reg,id:'genesis'}], rpcFor:() => rpc});
+    const discover = holder => ownershipHttp(new Request('https://field.example' + ownershipPath
+      + '?collection=genesis&holder=' + holder), service);
+    assert.equal((await service.refresh('genesis')).state, 'updated');
+    assert.equal((await (await discover(a(3))).json()).assets.length, 1);
+    reorganized = true;
+    assert.equal((await service.refresh('genesis')).state, 'rebuild-required');
+    const invalidated = await discover(a(3));
+    assert.equal(invalidated.status, 503);
+    assert.equal((await invalidated.json()).state, 'unavailable');
+    const revision = (await store.load(reg.chainId, reg.address)).revision;
+    assert.equal((await service.refresh('genesis')).state, 'updated');
+    assert.ok((await store.load(reg.chainId, reg.address)).revision > revision);
+    assert.deepEqual((await (await discover(a(3))).json()).assets, []);
+    assert.equal((await (await discover(a(7))).json()).assets[0].state, 'candidate');
+  } finally {
+    db.close();
+  }
 });
