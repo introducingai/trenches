@@ -7,16 +7,18 @@
   <meta name="description" content="Explore The Trenches by MrG on Strata. Browse edition plans, trace the history of a wall, and visit the Robinhood Chain marketplace records.">
   <title>Strata · The Trenches storefront</title>
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <script src="./appearance.js"></script>
   <link rel="stylesheet" href="./storefront.css">
   <link rel="stylesheet" href="./scroll-glass.css">
   <script type="module" src="./scroll-glass.mjs"></script>
   <script type="module" src="./storefront.mjs"></script>
   <script type="module" src="./chain-record.mjs"></script>
 <link rel="stylesheet" href="./market-shell.css"><link rel="stylesheet" href="./atlas.css">
+<link rel="stylesheet" href="./crystal.css">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
-<header class="mast"><a class="logo" href="./"><img src="./assets/signature.svg" width="110" height="45" alt="Strata"><small>by Mr G</small></a><nav><a href="./">Market</a><a href="./collection.html">Collection</a><a href="./residents.html">Residents</a><a href="./protocol.html">Protocol</a><a href="./activity.html">Activity</a><a href="./portfolio.html">Portfolio</a></nav><label class="search-wrap"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><input id="search" type="search" placeholder="Search number, resident or source" aria-label="Search editions"></label><a href="https://the-trenches-field-rehearsal.z3c4.chatgpt.site/">Enter The Trenches</a><button id="wallet">Connect wallet</button></header><p id="wallet-status" role="status"></p>
+<header class="mast"><a class="logo" href="./"><img src="./assets/signature.svg" width="110" height="45" alt="Strata"><small>by Mr G</small></a><nav><a href="./">Market</a><a href="./collection.html">Collection</a><a href="./residents.html">Residents</a><a href="./protocol.html">Protocol</a><a href="./activity.html">Activity</a><a href="./portfolio.html">Portfolio</a><button type="button" id="appearance" aria-label="Dark appearance" aria-pressed="false">Appearance</button></nav><label class="search-wrap"><svg class="search-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10" cy="10" r="6.5"/><path d="m15 15 5 5"/></svg><input id="search" type="search" placeholder="Search number, resident or source" aria-label="Search editions"></label><a href="https://the-trenches-field-rehearsal.z3c4.chatgpt.site/">Enter The Trenches</a><button id="wallet">Connect wallet</button></header><p id="wallet-status" role="status"></p>
 <div class="shell"><aside class="rail market-rail" aria-label="Market directory">
   <div class="market-rail-panel">
     <button type="button" class="market-rail-toggle" aria-expanded="false" aria-controls="market-rail-content" hidden><svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="15" rx="2.5"/><path d="M9 5v14m4.2-10 3 3-3 3"/></svg><span class="rail-label-desktop">Market index</span><span class="rail-label-mobile">Genesis status</span></button>
