@@ -1,8 +1,8 @@
 import {walletChooser} from './wallet.mjs';
 import {canaries,fieldOrigin} from './market-data.mjs';
 import {registerProfiles,readProfile} from './portfolio-policy.mjs';
-// No public Genesis deployment or paired read endpoint is asserted here.
-const profiles=registerProfiles(canaries,[{id:'genesis',name:'Genesis trench-bound profile'}]);
+import {genesisProfiles} from './deployment-registry.mjs';
+const profiles=registerProfiles(canaries,genesisProfiles(fieldOrigin));
 const $=id=>document.getElementById(id);
 const portfolio=document.body.dataset.accountPage==='portfolio';
 let account='',generation=0;
