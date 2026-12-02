@@ -43,6 +43,9 @@ contract GenesisCustodyPrototype is ERC721, ReentrancyGuard, IGenesisCustody {
     mapping(uint256=>address) private desks;
     mapping(address=>bool) public isDesk;
     mapping(uint256=>bytes32) private births;
+    mapping(uint256=>bytes32[]) private commitments;
+    mapping(uint256=>mapping(bytes32=>bool)) public usedEvidence;
+    event PrototypeCommitment(uint256 indexed id,uint256 indexed version,bytes32 previous,bytes32 evidence,bytes32 commitment,address holder);
     mapping(uint256=>uint256) public authorizationNonce;
     event PairOpened(uint256 indexed id,address indexed holder,address indexed desk,bytes32 birth);
 
@@ -55,8 +58,26 @@ contract GenesisCustodyPrototype is ERC721, ReentrancyGuard, IGenesisCustody {
     function resident() external view returns(address) { return address(residents); }
     function deskOf(uint256 id) external view returns(address) { _requireOwned(id); return desks[id]; }
     function residentIdOf(uint256 id) external view returns(uint256) { _requireOwned(id); return id; }
-    function stateCount(uint256 id) external view returns(uint256) { _requireOwned(id); return 1; }
-    function matrixHead(uint256 id) external view returns(bytes32) { _requireOwned(id); return births[id]; }
+    function stateCount(uint256 id) external view returns(uint256) { _requireOwned(id); return 1+commitments[id].length; }
+    function matrixHead(uint256 id) external view returns(bytes32) { _requireOwned(id); return commitments[id].length==0?births[id]:commitments[id][commitments[id].length-1]; }
+    function commitmentAt(uint256 id,uint256 version) external view returns(bytes32) {
+        _requireOwned(id);
+        return version==0?births[id]:commitments[id][version-1];
+    }
+    // Owner-only experimental commitment log; not a witnessed Strata impression.
+    function appendPrototypeCommitment(uint256 id,bytes32 previous,uint256 nonce,bytes32 evidence) external {
+        address holder=ownerOf(id);
+        require(msg.sender==holder,"holder only");
+        require(evidence!=bytes32(0)&&!usedEvidence[id][evidence],"evidence");
+        require(nonce==authorizationNonce[id],"nonce");
+        uint256 version=commitments[id].length+1;
+        require(previous==(version==1?births[id]:commitments[id][version-2]),"previous");
+        bytes32 commitment=keccak256(abi.encode("genesis-prototype-log/1",block.chainid,address(this),id,version,previous,nonce,evidence,holder));
+        usedEvidence[id][evidence]=true;
+        commitments[id].push(commitment);
+        ++authorizationNonce[id];
+        emit PrototypeCommitment(id,version,previous,evidence,commitment,holder);
+    }
     function openPair(address holder) external nonReentrant returns(uint256 id) {
         require(msg.sender==opener,"opener only");
         require(holder!=address(0)&&holder.code.length==0,"prototype recipient");
