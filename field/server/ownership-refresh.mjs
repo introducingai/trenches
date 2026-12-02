@@ -1,0 +1,9 @@
+import {syncOwnership} from './ownership-sync.mjs';
+export async function refreshOwnership(store,registration,rpc,options){
+ const previous=await store.load(registration.chainId,registration.address);
+ const index=await syncOwnership(registration,rpc,options);
+ if(previous&&BigInt(index.block)<BigInt(previous.index.block))throw Error('Snapshot regression');
+ if(previous&&index.block===previous.index.block&&index.blockHash===previous.index.blockHash)return {state:'unchanged',index:previous.index};
+ if(!await store.commit(index,previous?.revision??0))return {state:'conflict'};
+ return {state:'updated',index};
+}
