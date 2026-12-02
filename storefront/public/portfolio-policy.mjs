@@ -16,3 +16,42 @@ export async function verifyCanaryImage(record, registration) {
   if(digest!==registration.imageSha256) throw Error('Artwork requires review');
   return record.image;
 }
+
+const address = v => typeof v==='string' && /^0x[0-9a-f]{40}$/i.test(v) && !/^0x0{40}$/i.test(v);
+const same = (a,b) => address(a)&&address(b)&&a.toLowerCase()===b.toLowerCase();
+export function registerProfiles(canaries, pairs=[]) {
+  const profiles=canaries.map(registration=>({id:'canary-'+registration.kind, custody:'wallet', registration}));
+  profiles.push(...pairs.map(pair=>({...pair,custody:'trench'})));
+  if(new Set(profiles.map(p=>p.id)).size!==profiles.length)throw Error('Duplicate profile');
+  return Object.freeze(profiles.map(Object.freeze));
+}
+export function resolvePair(profile, proof, holder) {
+  if(!profile.trench || !profile.resident) return {state:'not-configured'};
+  if(!proof) return {state:'unavailable'};
+  if(!/^0x[0-9a-f]{64}$/i.test(proof.blockHash||''))return {state:'invalid'};
+  try {
+    if(!address(holder)||!address(proof.desk)||same(proof.desk,profile.trench.address)||same(proof.desk,profile.resident.address)||same(proof.desk,proof.holder)||!same(proof.residentContract,profile.resident.address)||
+       !same(proof.trench.owner,proof.holder)||!same(proof.resident.owner,proof.desk)||
+       profile.trench.chainId!==profile.resident.chainId||
+       String(proof.trench.block)!==String(proof.resident.block)||
+       String(proof.block)!==String(proof.trench.block)||
+       !same(proof.pairContract,profile.trench.address)||
+       profile.trench.transferable!==true||profile.resident.transferable!==false)throw Error('Invalid pair');
+    const owned=validateHolding(proof.trench,profile.trench,holder);
+    if(!validateHolding(proof.resident,profile.resident,proof.desk))throw Error('Invalid custody');
+    return {state:owned?'confirmed':'not-owned',effectiveHolder:proof.trench.owner,custodian:proof.desk,
+      block:proof.block,blockHash:proof.blockHash,transferPolicy:'trench-only',artwork:'unverified',replay:'pending'};
+  } catch {return {state:'invalid'};}
+}
+export async function readProfile(profile, holder, read) {
+  if(profile.custody==='trench'&&(!profile.trench||!profile.resident||!profile.readUrl))return {state:'not-configured'};
+  let record;
+  try {record=await read(profile);}catch{return {state:'unavailable'};}
+  if(profile.custody==='trench')return {...resolvePair(profile,record,holder),record};
+  try {
+    if(!validateHolding(record,profile.registration,holder))return {state:'not-owned'};
+    let image=null;
+    try{image=await verifyCanaryImage(record,profile.registration);}catch{}
+    return {state:'confirmed',record,registration:profile.registration,image};
+  } catch{return {state:'invalid'};}
+}

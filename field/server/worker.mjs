@@ -1,3 +1,6 @@
+import {configuredOwnership,ownershipHttp,ownershipPath} from './ownership-http.mjs';
+import {d1OwnershipStore} from './ownership-store.mjs';
+import {genesisRecord,genesisPath} from './genesis-record.mjs';
 import {canaryRecord, canaryRecordPath} from './canary-record.mjs';
 import {activityPath,ecosystemActivity} from './ecosystem-activity.mjs';
 import {broadcastRequest,isBroadcastRequest} from './cutroom.mjs';
@@ -14,10 +17,16 @@ import { isWorldPath, worldResponse, toolDocument } from './world.mjs';
 // The build provides a static asset map. A fresh D1 session starts on the primary.
 export function createWorker(assets) {
   return {
+    async scheduled(event,env){
+      if(env.STRATA_INDEX_ENABLED!=='true')return;
+      await configuredOwnership(env,d1OwnershipStore(env.DB)).refresh('genesis',{maxBlocks:1000,chunkSize:500,maxLogs:1000});
+    },
     async fetch(request, env) {
       const url = new URL(request.url);
       const path = url.pathname;
       if (isWorldPath(path)) return worldResponse(request);
+      if (path === ownershipPath || path === ownershipPath+'/health') return ownershipHttp(request,configuredOwnership(env,d1OwnershipStore(env.DB)));
+      if (path === genesisPath) return genesisRecord(request,env);
       if (path.startsWith(canaryRecordPath)) return canaryRecord(request);
       if (path.startsWith('/api/')) {
         try {

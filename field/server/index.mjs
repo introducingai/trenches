@@ -1,3 +1,6 @@
+import {configuredOwnership,ownershipHttp,ownershipPath} from './ownership-http.mjs';
+import {localOwnershipStore} from './ownership-store.mjs';
+import {genesisRecord,genesisPath} from './genesis-record.mjs';
 import {canaryRecord, canaryRecordPath} from './canary-record.mjs';
 import {activityPath,ecosystemActivity} from './ecosystem-activity.mjs';
 import {broadcastRequest,isBroadcastRequest,maxBroadcastBody,broadcastPath} from './cutroom.mjs';
@@ -60,7 +63,11 @@ const server = http.createServer(async (input, output) => {
       if (origin && new URL(origin).host === target.host) target.protocol = new URL(origin).protocol;
       const req = new Request(target, {method:input.method,headers:input.headers,body:chunks.length ? Buffer.concat(chunks) : undefined});
       let result;
-      if (target.pathname.startsWith(canaryRecordPath)) {
+      if (target.pathname === ownershipPath || target.pathname === ownershipPath+'/health') {
+        result = await ownershipHttp(req,configuredOwnership(process.env,localOwnershipStore(database)));
+      } else if (target.pathname === genesisPath) {
+        result = await genesisRecord(req,process.env);
+      } else if (target.pathname.startsWith(canaryRecordPath)) {
         result = await canaryRecord(req);
       } else if (target.pathname === activityPath) {
         result = await ecosystemActivity(req,press);
@@ -125,5 +132,14 @@ async function tick() {
 }
 await tick();
 const timer = setInterval(tick,10000);
+let indexing=false;
+async function indexTick(){
+ if(indexing||process.env.STRATA_INDEX_ENABLED!=='true')return;
+ indexing=true;
+ try{await configuredOwnership(process.env,localOwnershipStore(database)).refresh('genesis',{maxBlocks:1000,chunkSize:500,maxLogs:1000});}
+ catch{console.error('Strata index refresh unavailable');}
+ finally{indexing=false;}
+}
+const indexTimer=setInterval(indexTick,60000);
 server.listen(port,host,() => console.log('Field rehearsal listening on ' + host + ':' + port));
-for (const signal of ['SIGTERM','SIGINT']) process.on(signal,()=>{clearInterval(timer);server.close(()=>database.close());});
+for (const signal of ['SIGTERM','SIGINT']) process.on(signal,()=>{clearInterval(timer);clearInterval(indexTimer);server.close(()=>database.close());});

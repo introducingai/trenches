@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {validateHolding,verifyCanaryImage} from '../public/portfolio-policy.mjs';
+import {validateHolding,verifyCanaryImage,resolvePair,registerProfiles,readProfile} from '../public/portfolio-policy.mjs';
 import {canaries} from '../public/market-data.mjs';
 const holder='0x'+'1'.repeat(40);
 for(const item of canaries){
@@ -13,3 +13,34 @@ for(const item of canaries){
  await assert.rejects(()=>verifyCanaryImage({...record,image:'data:image/svg+xml;base64,'+Buffer.from('<svg/>').toString('base64')},item));
 }
 console.log('Portfolio identity, ownership, lock and artwork tampering checks passed.');
+
+const addr=n=>'0x'+String(n).repeat(40);
+const trench={chainId:46630,address:addr(3),tokenId:1,transferable:true};
+const resident={chainId:46630,address:addr(4),tokenId:1,transferable:false};
+const profile={id:'fixture',custody:'trench',trench,resident,readUrl:'https://example.invalid/pair'};
+const record=(registration,owner)=>({chainId:registration.chainId,contract:registration.address,tokenId:1,owner,block:123,locked:!registration.transferable});
+const proof={blockHash:'0x'+'a'.repeat(64),pairContract:trench.address,residentContract:resident.address,desk:addr(5),holder,block:123,trench:record(trench,holder),resident:record(resident,addr(5))};
+assert.equal(resolvePair(profile,proof,holder).state,'confirmed');
+assert.equal(resolvePair(profile,proof,addr(2)).state,'not-owned');
+const sold={...proof,holder:addr(2),trench:{...proof.trench,owner:addr(2)}};
+assert.equal(resolvePair(profile,sold,holder).state,'not-owned');
+assert.equal(resolvePair(profile,sold,addr(2)).state,'confirmed');
+for(const bad of [{blockHash:'bad'},{desk:holder},{residentContract:addr(6)},{block:124},{resident:{...proof.resident,locked:false}},{resident:{...proof.resident,owner:holder}},{trench:{...proof.trench,chainId:4663}}])assert.equal(resolvePair(profile,{...proof,...bad},holder).state,'invalid');
+assert.equal((await readProfile({id:'genesis',custody:'trench'},holder,()=>assert.fail('must not fetch'))).state,'not-configured');
+assert.equal((await readProfile(profile,holder,()=>{throw Error('offline')})).state,'unavailable');
+assert.equal((await readProfile(profile,holder,()=>proof)).state,'confirmed');
+assert.equal(registerProfiles(canaries,[profile]).length,3);
+assert.throws(()=>registerProfiles(canaries,[profile,profile]));
+console.log('Paired custody and verification state checks passed.');
+
+const {genesisProfiles}=await import('../public/deployment-registry.mjs');
+const origin='https://field.example.invalid';
+assert.equal(genesisProfiles(origin)[0].trench,undefined);
+const deployment={chainId:46630,trench:addr(3),resident:addr(4),deploymentTx:'0x'+'a'.repeat(64)};
+const [registered]=genesisProfiles(origin,[deployment]);
+assert.equal(registered.readUrl,origin+'/api/ecosystem/genesis');
+assert.equal(registered.resident.transferable,false);
+assert.equal(registered.trench.transferable,true);
+for(const bad of [{chainId:4663},{resident:deployment.trench},{deploymentTx:'bad'},{trench:addr(0)}])assert.throws(()=>genesisProfiles(origin,[{...deployment,...bad}]));
+assert.throws(()=>genesisProfiles(origin,[deployment,deployment]));
+console.log('Independent deployment registry checks passed.');

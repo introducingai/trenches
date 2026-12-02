@@ -1,6 +1,8 @@
 import {walletChooser} from './wallet.mjs';
 import {canaries,fieldOrigin} from './market-data.mjs';
-import {validateHolding,verifyCanaryImage} from './portfolio-policy.mjs';
+import {registerProfiles,readProfile} from './portfolio-policy.mjs';
+import {genesisProfiles} from './deployment-registry.mjs';
+const profiles=registerProfiles(canaries,genesisProfiles(fieldOrigin));
 const $=id=>document.getElementById(id);
 const portfolio=document.body.dataset.accountPage==='portfolio';
 let account='',generation=0;
@@ -29,22 +31,29 @@ async function refresh(){
   if(!holder){$('holdings-state').textContent='Connect your wallet to read its registered holdings.';return;}
   if(!portfolio)return;
   $('holdings-state').textContent='Reading registered contracts…';
-  const results=await Promise.allSettled(canaries.map(async registration=>{
-    const response=await fetch(fieldOrigin+'/api/ecosystem/canary/'+registration.kind,{credentials:'omit',signal:AbortSignal.timeout(22000)});
-    if(!response.ok)throw Error();
-    const record=await response.json();
-    if(!validateHolding(record,registration,holder))return null;
-    let image=null;
-    try{image=await verifyCanaryImage(record,registration)}catch{}
-    return {record,registration,image};
-  }));
+  const results=await Promise.all(profiles.map(async profile=>({profile,...await readProfile(profile,holder,async p=>{
+    const response=await fetch(p.custody==='wallet'?fieldOrigin+'/api/ecosystem/canary/'+p.registration.kind:p.readUrl,{credentials:'omit',signal:AbortSignal.timeout(22000)});
+    if(!response.ok)throw Error('Read unavailable');
+    return response.json();
+  })})));
   if(current!==generation)return;
   let count=0,failures=0,verified=0;
   for(const result of results){
-    if(result.status==='rejected'){failures++;continue;}
-    if(!result.value)continue;
+    if(result.state==='not-owned')continue;
+    if(result.state!=='confirmed'){
+      failures++;
+      const card=node('article','');card.className='card holding';
+      card.append(node('h3',result.profile.name||result.profile.registration?.name||result.profile.id),node('p',{'not-configured':'Deployment or read endpoint not registered','unavailable':'Chain data unavailable','invalid':'Ownership evidence invalid'}[result.state]||'Verification unavailable'));
+      $('holdings').append(card);continue;
+    }
+    if(result.profile.custody==='trench'){
+      count+=2;
+      const card=node('article','');card.className='card holding';
+      card.append(node('h3',result.profile.name||result.profile.id),node('p','Verified paired custody at block '+result.block),node('p','Resident custodian: '+result.custodian),node('p','Effective collector: '+result.effectiveHolder),node('p','Trench transferable; Resident cannot transfer independently'),node('p','Artwork unverified; historical replay pending'));
+      $('holdings').append(card);continue;
+    }
     count++;
-    const {record,registration,image}=result.value;
+    const {record,registration,image}=result;
     const card=node('article','');card.className='card holding';
     if(image){verified++;const img=node('img','');img.src=image;img.alt=registration.name;img.className='card-img';card.append(img);}
     else card.append(node('p','Artwork needs verification.'));
@@ -54,7 +63,7 @@ async function refresh(){
   }
   $('holdings-confirmed').textContent=String(count);$('holdings-verified').textContent=String(verified);$('holdings-unavailable').textContent=String(failures);
   $('holdings-state').textContent=failures
-    ?count+' registered holdings confirmed. '+failures+' contract reads unavailable. Retry to complete this view.'
-    :count?count+' registered holdings confirmed.':'No holdings found in the two registered canary contracts.';
+    ?count+' registered holdings confirmed. '+failures+' profiles unavailable, unconfigured or invalid. This view is incomplete.'
+    :count?count+' registered holdings confirmed.':'No holdings found in the configured profiles.';
 }
 refresh();
