@@ -1,3 +1,4 @@
+import {genesisRecord,genesisPath} from './genesis-record.mjs';
 import {canaryRecord, canaryRecordPath} from './canary-record.mjs';
 import {activityPath,ecosystemActivity} from './ecosystem-activity.mjs';
 import {broadcastRequest,isBroadcastRequest} from './cutroom.mjs';
@@ -18,6 +19,7 @@ export function createWorker(assets) {
       const url = new URL(request.url);
       const path = url.pathname;
       if (isWorldPath(path)) return worldResponse(request);
+      if (path === genesisPath) return genesisRecord(request,env);
       if (path.startsWith(canaryRecordPath)) return canaryRecord(request);
       if (path.startsWith('/api/')) {
         try {
