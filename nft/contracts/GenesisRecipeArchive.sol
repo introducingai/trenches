@@ -31,6 +31,9 @@ contract GenesisRecipeArchive is GenesisCustodyPrototype {
     function recipeDigest(uint256 id,bytes32 previous,uint256 nonce,bytes32 roundId,bytes32 receipt,bytes32 recipeHash,uint64 epoch) public view returns(bytes32){
         return _hashTypedDataV4(keccak256(abi.encode(RECIPE_TYPEHASH,id,previous,nonce,roundId,receipt,recipeHash,epoch,ownerOf(id),pressHash)));
     }
+    function contextDigest(bytes32 baseDigest,Context calldata context) public view returns(bytes32){
+        return _hashTypedDataV4(keccak256(abi.encode(CONTEXT_TYPEHASH,baseDigest,sha256(context.brief),sha256(context.rule),context.maker,context.originEdition,context.role,context.makerKind)));
+    }
     function archiveRecipe(uint256 id,bytes32 previous,uint256 nonce,bytes32 roundId,bytes32 receipt,bytes calldata recipe,uint64 epoch,Context calldata context,bytes calldata makerSignature,FieldWitnesses.Approval[] calldata approvals) external nonReentrant {
         address holder=ownerOf(id);
         if(msg.sender!=holder){Grant storage g=grants[id];require(msg.sender==g.runner&&block.timestamp<=g.expires&&g.remaining>0,"runner grant");--g.remaining;}
@@ -39,7 +42,7 @@ contract GenesisRecipeArchive is GenesisCustodyPrototype {
         require(address(press).codehash==pressHash,"press changed");
         bytes32 digest=recipeDigest(id,previous,nonce,roundId,receipt,sha256(recipe),epoch);
         checkText(context.brief);checkText(context.rule);
-        digest=_hashTypedDataV4(keccak256(abi.encode(CONTEXT_TYPEHASH,digest,sha256(context.brief),sha256(context.rule),context.maker,context.originEdition,context.role,context.makerKind)));
+        digest=contextDigest(digest,context);
         if(context.makerKind==0){
             require(context.maker==address(0)&&context.originEdition>0&&context.originEdition<=4000&&context.role==(context.originEdition-1)%4&&makerSignature.length==0,"agent credit");
         }else{
