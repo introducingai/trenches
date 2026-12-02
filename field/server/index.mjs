@@ -1,3 +1,5 @@
+import {configuredOwnership,ownershipHttp,ownershipPath} from './ownership-http.mjs';
+import {localOwnershipStore} from './ownership-store.mjs';
 import {genesisRecord,genesisPath} from './genesis-record.mjs';
 import {canaryRecord, canaryRecordPath} from './canary-record.mjs';
 import {activityPath,ecosystemActivity} from './ecosystem-activity.mjs';
@@ -61,7 +63,9 @@ const server = http.createServer(async (input, output) => {
       if (origin && new URL(origin).host === target.host) target.protocol = new URL(origin).protocol;
       const req = new Request(target, {method:input.method,headers:input.headers,body:chunks.length ? Buffer.concat(chunks) : undefined});
       let result;
-      if (target.pathname === genesisPath) {
+      if (target.pathname === ownershipPath || target.pathname === ownershipPath+'/health') {
+        result = await ownershipHttp(req,configuredOwnership(process.env,localOwnershipStore(database)));
+      } else if (target.pathname === genesisPath) {
         result = await genesisRecord(req,process.env);
       } else if (target.pathname.startsWith(canaryRecordPath)) {
         result = await canaryRecord(req);
