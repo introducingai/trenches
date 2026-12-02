@@ -62,6 +62,7 @@ html[data-theme] .hero-copy .actions .text-button {background:#334039;color:#f4f
 html[data-theme] .hero-copy .actions .text-button:hover {background:#445349;color:#fff}
 html[data-theme] .hero-copy .actions .text-button:focus-visible {outline:2px solid #eef3e9}
 
+
 html[data-theme] .edition-plate #layers {background:var(--well);border:1px solid var(--rule);box-shadow:inset 0 1px var(--rim)}
 html[data-theme] .edition-plate #layers a {color:var(--ink);background:transparent;border-color:transparent;box-shadow:none}
 html[data-theme] .edition-plate #layers a:hover {background:var(--surface)}
@@ -71,15 +72,3 @@ html[data-theme] #roles .role-card {background:var(--surface);color:var(--soft);
 html[data-theme] #roles .role-card strong {color:var(--ink)}
 html[data-theme] #roles .role-card:hover {background:var(--well);border-color:var(--soft)}
 html[data-theme] :is(#layers a,.role-card):focus-visible {outline:2px solid currentColor;outline-offset:2px}
-
-.scroll-glass-page.scroll-glass {--glass-depth:clamp(32px,5vh,56px)}
-.scroll-glass-page.scroll-glass::before,.scroll-glass-page.scroll-glass::after {
-  background:
-    linear-gradient(var(--glass-direction),#fffd,transparent 5%,#ffffff24 11%,transparent 24%),
-    linear-gradient(112deg,#fb6aa880 2%,#ffca5c88 16%,#8bf19c88 29%,#56dfe7aa 40%,#ad83fc99 51%,#f7a0ca88 62%,#e4e6a377 76%,#6adad890 90%,#b782ff88);
-  backdrop-filter:blur(5px) saturate(1.45);
-  -webkit-backdrop-filter:blur(5px) saturate(1.45);
-  mask-image:linear-gradient(var(--glass-direction),#000 0%,#000e 9%,#0007 30%,#0002 65%,transparent);
-  -webkit-mask-image:linear-gradient(var(--glass-direction),#000 0%,#000e 9%,#0007 30%,#0002 65%,transparent);
-}
-.scroll-glass-page.scroll-glass::after {background-position:right center;background-size:135% 100%}
