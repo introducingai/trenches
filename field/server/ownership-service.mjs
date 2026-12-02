@@ -39,20 +39,22 @@ export function ownershipService({store,registrations,rpcFor}){
      const row=await store.load(r.chainId,r.address);
      const block=row?.index.block??null;
      let lag=null;
-     let observedAt=null;
+     let observedAt=null, observationSource=null;
      if(block!==null){
       try{
        const tip=BigInt(await rpcFor(r)('eth_blockNumber',[]));
-       if(tip>=BigInt(block))lag=(tip-BigInt(block)).toString();
+       if(tip>=BigInt(block)){lag=(tip-BigInt(block)).toString();observedAt=Date.now();observationSource='live-rpc';}
       }catch{
        const observed=row?.index.proof?.block;
        if(observed && BigInt(observed)>=BigInt(block)){
         lag=(BigInt(observed)-BigInt(block)).toString();
-        observedAt=row.index.observedAt;
+        observedAt=row.index.observedAt??null;
+        observationSource='authenticated-cache';
        }
       }
      }
-     return {id,chainId:r.chainId,contract:r.address,state:row?.index.state??'not-indexed',block,lag,observedAt};
+     const freshness=lag===null?'unknown':BigInt(lag)>=300n?'stale':observationSource==='live-rpc'?'fresh':!Number.isFinite(observedAt)?'unknown':Date.now()-observedAt>=900000?'stale':'unknown';
+     return {id,chainId:r.chainId,contract:r.address,state:row?.index.state??'not-indexed',block,lag,observedAt,observationSource,freshness};
     }
     catch{return {id,chainId:r.chainId,state:'unavailable',block:null};}
    }));
