@@ -1,0 +1,26 @@
+name: Genesis prototype verification
+on:
+  pull_request:
+    paths:
+      - 'nft/**'
+      - 'field/**'
+      - '.github/workflows/genesis-prototype.yml'
+permissions:
+  contents: read
+jobs:
+  local-evm:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    defaults:
+      run:
+        working-directory: nft
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --no-audit --no-fund
+      - run: npm run check
+      - run: node --test test/genesis-custody.mjs test/genesis-recipe.mjs
+      - run: npm test
+      - run: npm run build
