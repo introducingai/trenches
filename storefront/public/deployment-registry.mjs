@@ -1,6 +1,12 @@
 // Only independently reviewed deployment identities belong in this manifest.
-// The Genesis reference is not registered until its public deployment is verified.
-export const genesisDeployments=Object.freeze([]);
+export const genesisDeployments=Object.freeze([Object.freeze({
+  chainId:46630,
+  trench:'0x972B71B5A59053062C95E9219ED1E9DA0b97Efbc',
+  resident:'0x6929cE7795E35Ac50141288F24599C597FA25518',
+  deploymentTx:'0xbb5dd0bf22d2ed0b48d30a3c10f70433047c559f8a8a90e4446c2027f7566c07',
+  deploymentBlock:160006337,
+  openingTx:'0x629afad33d6e1a8283102aa35b42f510c896eeb5b39be16a089fe430998f4809'
+})]);
 const address=v=>typeof v==='string'&&/^0x[0-9a-f]{40}$/i.test(v)&&!/^0x0{40}$/i.test(v);
 export function genesisProfiles(fieldOrigin, deployments=genesisDeployments){
  if(!deployments.length)return [{id:'genesis',name:'Genesis trench-bound profile'}];

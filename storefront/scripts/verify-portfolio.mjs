@@ -35,7 +35,7 @@ console.log('Paired custody and verification state checks passed.');
 
 const {genesisProfiles}=await import('../public/deployment-registry.mjs');
 const origin='https://field.example.invalid';
-assert.equal(genesisProfiles(origin)[0].trench,undefined);
+assert.equal(genesisProfiles(origin,[])[0].trench,undefined);
 const deployment={chainId:46630,trench:addr(3),resident:addr(4),deploymentTx:'0x'+'a'.repeat(64)};
 const [registered]=genesisProfiles(origin,[deployment]);
 assert.equal(registered.readUrl,origin+'/api/ecosystem/genesis');

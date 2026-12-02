@@ -1,0 +1,15 @@
+name: Genesis testnet receipts
+on:
+  pull_request:
+    paths: ['storefront/public/deployment-registry.mjs', 'field/server/verify-genesis-deployment.mjs']
+permissions:
+  contents: read
+jobs:
+  receipts:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node field/server/verify-genesis-deployment.mjs
