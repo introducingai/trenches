@@ -55,3 +55,21 @@ export async function readProfile(profile, holder, read) {
     return {state:'confirmed',record,registration:profile.registration,image};
   } catch{return {state:'invalid'};}
 }
+
+// Resolve only candidates supported by an explicitly registered custody adapter.
+// The reference pair supports token 1; collection adapters must supply their own resolver.
+export async function resolveDiscoveredPairs(snapshot, registration, holder, adapter, read) {
+ if(!address(holder)||snapshot?.state!=='candidate-only'||!Array.isArray(snapshot.assets)||!/^\\d+$/.test(String(snapshot.block))||!/^0x[0-9a-f]{64}$/i.test(snapshot.blockHash||''))throw Error('Invalid discovery snapshot');
+ const seen=new Set(), results=[];
+ for(const asset of snapshot.assets){
+  if(asset.state!=='candidate'||asset.chainId!==registration.chainId||!same(asset.contract,registration.address)||!same(asset.owner,holder)||String(asset.block)!==String(snapshot.block)||! /^(0|[1-9]\\d*)$/.test(String(asset.tokenId)))throw Error('Invalid candidate');
+  const id=String(asset.tokenId);
+  if(seen.has(id))throw Error('Duplicate candidate');
+  seen.add(id);
+  const profile=adapter(id);
+  if(!profile){results.push({tokenId:id,state:'not-configured'});continue;}
+  if(profile.custody!=='trench'||profile.trench?.chainId!==registration.chainId||!same(profile.trench.address,registration.address)||String(profile.trench.tokenId)!==id)throw Error('Adapter identity mismatch');
+  results.push({tokenId:id,profile,...await readProfile(profile,holder,read)});
+ }
+ return results;
+}
