@@ -132,5 +132,14 @@ async function tick() {
 }
 await tick();
 const timer = setInterval(tick,10000);
+let indexing=false;
+async function indexTick(){
+ if(indexing||process.env.STRATA_INDEX_ENABLED!=='true')return;
+ indexing=true;
+ try{await configuredOwnership(process.env,localOwnershipStore(database)).refresh('genesis',{maxBlocks:1000,chunkSize:500,maxLogs:1000});}
+ catch{console.error('Strata index refresh unavailable');}
+ finally{indexing=false;}
+}
+const indexTimer=setInterval(indexTick,60000);
 server.listen(port,host,() => console.log('Field rehearsal listening on ' + host + ':' + port));
-for (const signal of ['SIGTERM','SIGINT']) process.on(signal,()=>{clearInterval(timer);server.close(()=>database.close());});
+for (const signal of ['SIGTERM','SIGINT']) process.on(signal,()=>{clearInterval(timer);clearInterval(indexTimer);server.close(()=>database.close());});
