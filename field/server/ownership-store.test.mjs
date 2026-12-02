@@ -20,3 +20,15 @@ test('isolated migration preserves existing archive and guards stale writers',as
   assert.equal(db.prepare('PRAGMA user_version').get().user_version,3);
  }finally{db.close();}
 });
+
+test('rejects inconsistent persisted checkpoint columns',async()=>{
+ const db=new DatabaseSync(':memory:');
+ try{
+  await localStore(db).load({});
+  const store=localOwnershipStore(db);
+  const index={state:'projected',chainId:46630,contract:'0x'+'1'.repeat(40),block:'42',blockHash:'0x'+'a'.repeat(64),assets:[]};
+  assert.equal(await store.commit(index),true);
+  db.prepare('UPDATE strata_ownership_snapshot SET block_height=?').run('43');
+  await assert.rejects(()=>store.load(index.chainId,index.contract),/Checkpoint column mismatch/);
+ }finally{db.close();}
+});
