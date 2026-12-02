@@ -1,3 +1,5 @@
+import {configuredOwnership,ownershipHttp,ownershipPath} from './ownership-http.mjs';
+import {d1OwnershipStore} from './ownership-store.mjs';
 import {genesisRecord,genesisPath} from './genesis-record.mjs';
 import {canaryRecord, canaryRecordPath} from './canary-record.mjs';
 import {activityPath,ecosystemActivity} from './ecosystem-activity.mjs';
@@ -19,6 +21,7 @@ export function createWorker(assets) {
       const url = new URL(request.url);
       const path = url.pathname;
       if (isWorldPath(path)) return worldResponse(request);
+      if (path === ownershipPath || path === ownershipPath+'/health') return ownershipHttp(request,configuredOwnership(env,d1OwnershipStore(env.DB)));
       if (path === genesisPath) return genesisRecord(request,env);
       if (path.startsWith(canaryRecordPath)) return canaryRecord(request);
       if (path.startsWith('/api/')) {
