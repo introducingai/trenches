@@ -30,7 +30,16 @@ async function refreshIndex(holder, current) {
       indexPanel.append(node('p', 'Index status: ' + collection.state));
       return;
     }
-    indexPanel.append(node('p', 'Indexed block ' + collection.block + (collection.lag == null ? ' · chain-tip lag unavailable' : ' · ' + collection.lag + ' blocks behind tip')));
+    indexPanel.append(node('p', 'Indexed block ' + collection.block + (collection.lag == null ? ' · chain-tip lag unavailable' : ' · ' + collection.lag + ' blocks behind observed tip')));
+    if (Number.isFinite(collection.observedAt)) {
+      const age = Date.now() - collection.observedAt;
+      const time = new Date(collection.observedAt);
+      const stamp = node('time', time.toLocaleString());
+      stamp.dateTime = time.toISOString();
+      const observation = node('p', age >= 900000 ? 'Snapshot overdue · last chain observation ' : 'Last chain observation ');
+      observation.append(stamp);
+      indexPanel.append(observation);
+    }
     if (!holder) return;
     const query = new URLSearchParams({collection:'genesis', holder});
     const snapshot = await read(base + '?' + query);
