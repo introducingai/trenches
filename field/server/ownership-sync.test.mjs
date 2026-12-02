@@ -21,5 +21,15 @@ test('bounded canonical scan produces candidate projection',async()=>{
 });
 test('reject wrong chain, foreign logs, removed logs, reorg and scan budget',async()=>{
  for(const opts of [{wrongChain:true},{foreign:true},{removed:true},{reorg:true}])await assert.rejects(()=>syncOwnership(reg,fixture(opts)));
- await assert.rejects(()=>syncOwnership(reg,fixture(),{maxBlocks:1}));
+ assert.equal((await syncOwnership(reg,fixture(),{maxBlocks:1})).block,'10');
+});
+
+test('incremental catch-up preserves ownership and rejects orphan checkpoint',async()=>{
+ const first=await syncOwnership(reg,fixture(),{maxBlocks:1});
+ const next=await syncOwnership(reg,fixture(),{previous:first,maxBlocks:1});
+ assert.equal(next.block,'11');assert.deepEqual(next.assets,first.assets);
+ const last=await syncOwnership(reg,fixture(),{previous:next,maxBlocks:1});
+ assert.equal(last.block,'12');assert.deepEqual(last.assets,first.assets);
+ assert.equal(await syncOwnership(reg,fixture(),{previous:last}),last);
+ await assert.rejects(()=>syncOwnership(reg,fixture(),{previous:{...first,blockHash:h(9)}}),/Checkpoint reorganized/);
 });
