@@ -31,6 +31,7 @@ async function refreshIndex(holder, current) {
       return;
     }
     indexPanel.append(node('p', 'Indexed block ' + collection.block + (collection.lag == null ? ' · chain-tip lag unavailable' : ' · ' + collection.lag + ' blocks behind observed tip')));
+    indexPanel.append(node('p', 'Index freshness: ' + (collection.freshness ?? 'unknown') + (collection.observationSource ? ' · ' + collection.observationSource : '')));
     if (Number.isFinite(collection.observedAt)) {
       const age = Date.now() - collection.observedAt;
       const time = new Date(collection.observedAt);
@@ -102,7 +103,7 @@ async function refresh(){
     if(result.profile.custody==='trench'){
       count+=2;
       const card=node('article','');card.className='card holding';
-      card.append(node('h3',result.profile.name||result.profile.id),node('p','Verified paired custody at block '+result.block),node('p','Resident custodian: '+result.custodian),node('p','Effective collector: '+result.effectiveHolder),node('p','Trench transferable; Resident cannot transfer independently'),node('p','Artwork unverified; historical replay pending'));
+      card.append(node('h3',result.profile.name||result.profile.id),node('p','Robinhood testnet · Verified paired custody at block '+result.block),node('p','Resident custodian: '+result.custodian),node('p','Effective collector: '+result.effectiveHolder),node('p','Trench transferable; Resident cannot transfer independently'),node('p','Artwork unverified; historical replay pending'));
       $('holdings').append(card);continue;
     }
     count++;
@@ -110,7 +111,7 @@ async function refresh(){
     const card=node('article','');card.className='card holding';
     if(image){verified++;const img=node('img','');img.src=image;img.alt=registration.name;img.className='card-img';card.append(img);}
     else card.append(node('p','Artwork needs verification.'));
-    card.append(node('h3',registration.name),node('p',record.locked?'Wallet-bound resident':'Transferable trench'),node('p','Ownership read at block '+record.block),node('p',image?'Registered artwork hash matched':'Artwork hash unconfirmed'),node('p','Historical replay certification pending'));
+    card.append(node('h3',registration.name),node('p','Robinhood mainnet · Chain '+registration.chainId),node('p',record.locked?'Wallet-bound resident':'Transferable trench'),node('p','Ownership read at block '+record.block),node('p',image?'Registered artwork hash matched':'Artwork hash unconfirmed'),node('p','Historical replay certification pending'));
     const details=node('details','');details.append(node('summary','Inspect provenance'));
     for(const paragraph of [...card.querySelectorAll('p')].slice(image?1:2))details.append(paragraph);
     card.append(details);
