@@ -464,3 +464,21 @@
 @media (prefers-reduced-motion: reduce) {
   .market-rail-panel,.market-rail nav a span,.market-rail-toggle .rail-label-desktop {transition: none}
 }
+
+/* Collector gallery */
+body[data-account-page="portfolio"] .route-banner{background:linear-gradient(90deg,#101345ee,#17184c33),url("./assets/cobalt-atlas.webp") center 46%/cover;color:#fff7e6;padding:clamp(24px,5vw,72px);border-radius:14px;overflow-wrap:anywhere}
+body[data-account-page="portfolio"] .route-banner :is(h1,p){color:inherit}
+#portfolio-panel .holding-state-grid{display:flex;gap:1.5rem;flex-wrap:wrap;margin:1rem 0}
+#portfolio-panel .holding-state-grid>div{background:transparent;border:0;border-left:2px solid #777ac3;padding:0 .8rem;border-radius:0}
+#portfolio-panel .holding-state-grid strong{font-size:1.5rem}
+#portfolio-panel #holdings{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:clamp(12px,2vw,28px);align-items:start;margin:1rem 0}
+#portfolio-panel #holdings>.holding{width:auto;max-width:none;min-width:0;background:#171846;color:#faf1de;display:flex;flex-direction:column;gap:.65rem;border:0;border-radius:12px;padding:clamp(14px,2vw,25px);overflow-wrap:anywhere}
+#holdings .holding .card-img{width:100%;height:clamp(220px,28vw,390px);object-fit:contain;background:#262750;border-radius:5px;transition:transform .22s ease}
+@media(prefers-reduced-motion:no-preference){#holdings .holding:hover .card-img{transform:translateY(-3px)}}
+#portfolio-panel #holdings .holding :is(h3,p,summary,a){color:inherit;margin:0}
+#portfolio-panel #holdings .holding h3{font-size:clamp(1.6rem,3vw,3rem);line-height:1.02}
+#holdings details{border-top:1px solid #ffffff40;padding-top:.7rem}
+#holdings summary{cursor:pointer}#holdings details[open]>*+*{margin-top:.6rem!important}
+#read-issues .holding{display:flex;align-items:baseline;flex-wrap:wrap;gap:.75rem;background:transparent;border:0;border-left:3px solid #b47b30;padding:.6rem 1rem;margin:.8rem 0}
+#read-issues .holding>*{margin:0}
+#portfolio-panel>.card{padding:1rem;margin-top:.8rem}
