@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "build": "node scripts/build.mjs",
-    "check": "node --check public/storefront.mjs && node --check public/chain-record.mjs && node --check public/market-data.mjs && node --check public/wallet.mjs && node --check public/destinations.mjs && node --check public/edition-page.mjs && node --check scripts/build.mjs && node --check public/account-page.mjs && node --check public/portfolio-policy.mjs",
+    "check": "node --check public/storefront.mjs && node --check public/chain-record.mjs && node --check public/market-data.mjs && node --check public/wallet.mjs && node --check public/destinations.mjs && node --check public/edition-page.mjs && node --check scripts/build.mjs && node --check public/account-page.mjs && node --check public/portfolio-policy.mjs && node --check public/deployment-registry.mjs",
     "test": "node scripts/verify-catalogue.mjs && node scripts/verify-wallet.mjs && node scripts/verify-portfolio.mjs"
   }
 }
