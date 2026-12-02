@@ -1,0 +1,28 @@
+name: Strata portfolio
+on:
+  push:
+    paths: ['field/**', 'storefront/**', '.github/workflows/strata-portfolio.yml']
+  pull_request:
+    paths: ['field/**', 'storefront/**', '.github/workflows/strata-portfolio.yml']
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        app: [field, storefront]
+    defaults:
+      run:
+        working-directory: ${{ matrix.app }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm install --no-audit --no-fund
+      - if: matrix.app == 'field'
+        run: node --check server/index.mjs
+      - run: npm run check
+      - run: npm test
+      - run: npm run build

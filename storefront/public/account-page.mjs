@@ -5,6 +5,48 @@ import {genesisProfiles} from './deployment-registry.mjs';
 const profiles=registerProfiles(canaries,genesisProfiles(fieldOrigin));
 const $=id=>document.getElementById(id);
 const portfolio=document.body.dataset.accountPage==='portfolio';
+const indexPanel = document.createElement('section');
+indexPanel.className = 'card';
+indexPanel.setAttribute('aria-live', 'polite');
+if (portfolio) $('portfolio-panel').append(indexPanel);
+
+async function refreshIndex(holder, current) {
+  indexPanel.replaceChildren(node('h3', 'Genesis ownership index'));
+  const base = fieldOrigin + '/api/ecosystem/ownership';
+  async function read(url) {
+    const response = await fetch(url, {credentials:'omit', signal:AbortSignal.timeout(12000)});
+    if (!response.ok) throw Error('Unavailable');
+    return response.json();
+  }
+  try {
+    const {collections} = await read(base + '/health');
+    const collection = collections.find(item => item.id === 'genesis' && item.chainId === 46630);
+    if (current !== generation) return;
+    if (!collection) {
+      indexPanel.append(node('p', 'Genesis indexing is not configured.'));
+      return;
+    }
+    if (collection.state !== 'projected' || !/^\d+$/.test(String(collection.block))) {
+      indexPanel.append(node('p', 'Index status: ' + collection.state));
+      return;
+    }
+    indexPanel.append(node('p', 'Last indexed block: ' + collection.block));
+    if (!holder) return;
+    const query = new URLSearchParams({collection:'genesis', holder});
+    const snapshot = await read(base + '?' + query);
+    if (current !== generation) return;
+    if (snapshot.state !== 'candidate-only' || !Array.isArray(snapshot.assets)) throw Error('Invalid snapshot');
+    const candidates = snapshot.assets.map(asset => {
+      if (asset.chainId !== 46630 || asset.state !== 'candidate' || asset.owner?.toLowerCase() !== holder.toLowerCase() || !/^\d+$/.test(asset.tokenId)) throw Error('Invalid candidate');
+      return '#' + asset.tokenId;
+    });
+    indexPanel.append(node('p', candidates.length
+      ? 'Candidates at block ' + snapshot.block + ' (custody unverified): ' + candidates.join(', ')
+      : 'No candidates in the indexed snapshot at block ' + snapshot.block + '.'));
+  } catch {
+    if (current === generation) indexPanel.append(node('p', 'Index data unavailable.'));
+  }
+}
 let account='',generation=0;
 $('profile-panel').hidden=portfolio;
 $('portfolio-panel').hidden=!portfolio;
@@ -26,6 +68,7 @@ $('search').onkeydown=e=>{if(e.key==='Enter')location.assign('./collection.html?
 function node(tag,text){const e=document.createElement(tag);e.textContent=text;return e;}
 async function refresh(){
   const current=++generation,holder=account;
+  if (portfolio) void refreshIndex(holder, current);
   $('holdings').replaceChildren();
   for(const id of ['holdings-confirmed','holdings-verified','holdings-unavailable'])$(id).textContent='—';
   if(!holder){$('holdings-state').textContent='Connect your wallet to read its registered holdings.';return;}
