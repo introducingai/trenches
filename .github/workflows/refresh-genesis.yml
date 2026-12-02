@@ -20,8 +20,7 @@ jobs:
           set -euo pipefail
           token=$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=trenches-field-genesis-index" | jq -er .value)
           echo "::add-mask::$token"
-          python -c 'import sys,json,base64; t=sys.stdin.read().strip().split("."); d=lambda s:json.loads(base64.urlsafe_b64decode(s+"===")); print({k:d(t[1]).get(k) for k in ("iss","aud","repository_id","workflow_ref","ref","event_name","nbf","exp")}); print("key id", d(t[0])["kid"])' <<< "$token"
           base=https://the-trenches-field-rehearsal.z3c4.chatgpt.site/api/ecosystem
-          curl --fail-with-body -sS -X POST -H "Authorization: Bearer $token" "$base/ownership/refresh" | tee refresh.json
+          curl --fail-with-body -sS -X POST -H "X-Strata-Identity: Bearer $token" "$base/ownership/refresh" | tee refresh.json
           jq -e '.state == "updated" or .state == "unchanged" or .state == "rebuild-required" or .state == "conflict"' refresh.json
           curl -fsS "$base/ownership/health" | jq .
