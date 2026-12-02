@@ -1,5 +1,6 @@
 const select='SELECT revision, record FROM strata_ownership_snapshot WHERE chain_id=? AND contract=?';
 const insert='INSERT INTO strata_ownership_snapshot (chain_id,contract,revision,block_height,block_hash,record) VALUES (?,?,1,?,?,?) ON CONFLICT(chain_id,contract) DO NOTHING';
+const invalidate='UPDATE strata_ownership_snapshot SET revision=revision+1, record=? WHERE chain_id=? AND contract=? AND revision=?';
 const update='UPDATE strata_ownership_snapshot SET revision=revision+1,block_height=?,block_hash=?,record=? WHERE chain_id=? AND contract=? AND revision=?';
 function key(chainId,contract){
  if(!Number.isSafeInteger(chainId)||chainId<1||!/^0x[0-9a-f]{40}$/i.test(contract))throw Error('Invalid collection');
@@ -10,6 +11,9 @@ export function ownershipStore(driver){
   async load(chainId,contract){
    const row=await driver.first(select,key(chainId,contract));
    return row?{revision:row.revision,index:JSON.parse(row.record)}:null;
+  },
+  async invalidate(chainId,contract,revision){
+   return (await driver.changes(invalidate,[JSON.stringify({state:'invalidated'}),...key(chainId,contract),revision]))===1;
   },
   async commit(index,expectedRevision=0){
    const k=key(index.chainId,index.contract);
