@@ -3,6 +3,8 @@ pragma solidity 0.8.30;
 
 import {ERC721} from "@openzeppelin/contracts/token/ERC721/ERC721.sol";
 import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
+import {FieldWitnesses} from "./FieldWitnesses.sol";
+import {EIP712} from "@openzeppelin/contracts/utils/cryptography/EIP712.sol";
 import {CutAccount} from "./CutAccount.sol";
 import {IGenesisCustody} from "./IGenesisCustody.sol";
 
@@ -34,7 +36,7 @@ contract GenesisBoundResident is ERC721 {
 /// Custody-only prototype, not the production Strata replay or sale contract.
 /// Restricts recipients to code-free addresses as a conservative rehearsal policy.
 /// This is not a proof against future code deployment or all ownership cycles.
-contract GenesisCustodyPrototype is ERC721, ReentrancyGuard, IGenesisCustody {
+contract GenesisCustodyPrototype is ERC721, ReentrancyGuard, EIP712, IGenesisCustody {
     address public constant REGISTRY=0x000000006551c19487814612e58FE06813775758;
     address public immutable opener;
     CutAccount public immutable implementation;
@@ -49,11 +51,43 @@ contract GenesisCustodyPrototype is ERC721, ReentrancyGuard, IGenesisCustody {
     mapping(uint256=>uint256) public authorizationNonce;
     event PairOpened(uint256 indexed id,address indexed holder,address indexed desk,bytes32 birth);
 
-    constructor() ERC721("Genesis Custody Prototype","GEN-T") {
+    constructor(FieldWitnesses council_) ERC721("Genesis Custody Prototype","GEN-T") EIP712("Genesis Prototype Witness Log","1") {
+        require(address(council_).code.length>0&&council_.threshold()>=2,"council");
+        council=council_;
         require(block.chainid==31337||block.chainid==46630,"test network");
         opener=msg.sender;
         implementation=new CutAccount();
         residents=new GenesisBoundResident();
+    }
+    FieldWitnesses public immutable council;
+    struct Grant {address runner; uint64 expires; uint32 remaining;}
+    mapping(uint256=>Grant) public grants;
+    mapping(uint256=>bytes32[]) private witnessed;
+    bytes32 public constant WITNESS_TYPEHASH=keccak256("PrototypeWitness(uint256 tokenId,bytes32 previous,uint256 nonce,bytes32 evidence,uint64 epoch,address holder)");
+    event WitnessedPrototype(uint256 indexed id,uint256 indexed version,bytes32 digest,bytes32 commitment);
+    function permitRunner(uint256 id,address runner,uint64 expires,uint32 remaining) external {
+        require(msg.sender==ownerOf(id),"holder only");
+        require(runner!=address(0)&&expires>block.timestamp&&expires<=block.timestamp+30 days&&remaining>0&&remaining<=100,"grant bounds");
+        grants[id]=Grant(runner,expires,remaining);
+        ++authorizationNonce[id];
+    }
+    function revokeRunner(uint256 id) external {require(msg.sender==ownerOf(id),"holder only");delete grants[id];++authorizationNonce[id];}
+    function witnessedCount(uint256 id) external view returns(uint256){_requireOwned(id);return witnessed[id].length;}
+    function witnessedAt(uint256 id,uint256 version) external view returns(bytes32){_requireOwned(id);return witnessed[id][version];}
+    function witnessDigest(uint256 id,bytes32 previous,uint256 nonce,bytes32 evidence,uint64 epoch) public view returns(bytes32){
+        return _hashTypedDataV4(keccak256(abi.encode(WITNESS_TYPEHASH,id,previous,nonce,evidence,epoch,ownerOf(id))));
+    }
+    function appendWitnessedPrototype(uint256 id,bytes32 previous,uint256 nonce,bytes32 evidence,uint64 epoch,FieldWitnesses.Approval[] calldata approvals) external nonReentrant {
+        address holder=ownerOf(id);
+        if(msg.sender!=holder){Grant storage g=grants[id];require(msg.sender==g.runner&&block.timestamp<=g.expires&&g.remaining>0,"runner grant");--g.remaining;}
+        require(nonce==authorizationNonce[id]&&evidence!=bytes32(0),"authorization");
+        uint256 version=witnessed[id].length;
+        require(previous==(version==0?births[id]:witnessed[id][version-1]),"previous");
+        bytes32 digest=witnessDigest(id,previous,nonce,evidence,epoch);
+        council.verify(digest,epoch,approvals);
+        bytes32 commitment=keccak256(abi.encode("genesis-witness-prototype/1",digest,version,msg.sender));
+        witnessed[id].push(commitment);++authorizationNonce[id];
+        emit WitnessedPrototype(id,version,digest,commitment);
     }
     function resident() external view returns(address) { return address(residents); }
     function deskOf(uint256 id) external view returns(address) { _requireOwned(id); return desks[id]; }
@@ -97,7 +131,7 @@ contract GenesisCustodyPrototype is ERC721, ReentrancyGuard, IGenesisCustody {
     function _update(address to,uint256 id,address auth) internal override returns(address from) {
         require(to!=address(0)&&to.code.length==0&&!isDesk[to]&&to!=address(this)&&to!=address(residents),"prototype recipient");
         from=super._update(to,id,auth);
-        if(from!=address(0)) ++authorizationNonce[id];
+        if(from!=address(0)){delete grants[id];++authorizationNonce[id];}
     }
     function supportsInterface(bytes4 id) public view override returns(bool) {
         return id==type(IGenesisCustody).interfaceId||super.supportsInterface(id);
