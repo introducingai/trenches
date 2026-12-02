@@ -9,7 +9,7 @@ import {RecipePressV2, CutPageV2} from "./RecipePressV2.sol";
 contract GenesisRecipeArchive is GenesisCustodyPrototype {
     RecipePressV2 public immutable press;
     bytes32 public immutable pressHash;
-    struct Page { bytes32 commitment; bytes32 digest; bytes32 receipt; bytes32 roundId; address data; address holder; }
+    struct Page { bytes32 commitment; bytes32 digest; bytes32 receipt; bytes32 roundId; address data; address holder; address postedBy; }
     mapping(uint256=>Page[]) private pages;
     mapping(uint256=>mapping(bytes32=>bool)) public archivedRound;
     bytes32 public constant RECIPE_TYPEHASH=keccak256("GenesisRecipe(uint256 tokenId,bytes32 previous,uint256 nonce,bytes32 roundId,bytes32 receipt,bytes32 recipeHash,uint64 epoch,address holder,bytes32 pressHash)");
@@ -29,7 +29,7 @@ contract GenesisRecipeArchive is GenesisCustodyPrototype {
     }
     function archiveRecipe(uint256 id,bytes32 previous,uint256 nonce,bytes32 roundId,bytes32 receipt,bytes calldata recipe,uint64 epoch,FieldWitnesses.Approval[] calldata approvals) external nonReentrant {
         address holder=ownerOf(id);
-        require(msg.sender==holder,"holder only");
+        if(msg.sender!=holder){Grant storage g=grants[id];require(msg.sender==g.runner&&block.timestamp<=g.expires&&g.remaining>0,"runner grant");--g.remaining;}
         require(nonce==authorizationNonce[id]&&previous==recipeHead(id),"stale");
         require(roundId!=0&&receipt!=0&&!archivedRound[id][roundId],"round");
         require(address(press).codehash==pressHash,"press changed");
@@ -38,8 +38,8 @@ contract GenesisRecipeArchive is GenesisCustodyPrototype {
         press.render(recipe);
         address data=address(new CutPageV2(recipe));
         uint256 version=pages[id].length+1;
-        bytes32 commitment=keccak256(abi.encode("genesis-recipe/1",previous,version,digest,holder,pressHash));
-        pages[id].push(Page(commitment,digest,receipt,roundId,data,holder));
+        bytes32 commitment=keccak256(abi.encode("genesis-recipe/1",previous,version,digest,holder,msg.sender,pressHash));
+        pages[id].push(Page(commitment,digest,receipt,roundId,data,holder,msg.sender));
         archivedRound[id][roundId]=true;
         ++authorizationNonce[id];
         emit RecipeArchived(id,version,roundId,commitment,data);
