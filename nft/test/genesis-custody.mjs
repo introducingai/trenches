@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {BrowserProvider,ContractFactory,Contract,ZeroAddress} from 'ethers';
+import {BrowserProvider,ContractFactory,Contract,ZeroAddress,id} from 'ethers';
 import ganache from 'ganache';
 import {compile} from '../scripts/compile.mjs';
 import {registry,registryCode} from '../scripts/registry.mjs';
@@ -50,5 +50,19 @@ test('Genesis custody prototype isolates two pairs and transfers control atomica
  await assert.rejects(desk1.executeCall.staticCall(c,0,'0x'));
  await desk1.connect(buyer).executeCall.staticCall(c,0,'0x');
  await assert.rejects(pair.deskOf(3));
+ const evidence=id('prototype evidence');
+ await assert.rejects(pair.appendPrototypeCommitment.staticCall(1,h1,1,evidence));
+ await (await pair.connect(buyer).appendPrototypeCommitment(1,h1,1,evidence)).wait();
+ const head=await pair.matrixHead(1);
+ assert.notEqual(head,h1);
+ assert.equal(await pair.commitmentAt(1,0),h1);
+ assert.equal(await pair.commitmentAt(1,1),head);
+ assert.equal(await pair.stateCount(1),2n);
+ assert.equal(await pair.stateCount(2),1n);
+ assert.equal(await pair.matrixHead(2),h2);
+ assert.equal(await pair.authorizationNonce(2),0n);
+ await assert.rejects(pair.connect(buyer).appendPrototypeCommitment.staticCall(1,head,2,evidence));
+ await assert.rejects(pair.connect(buyer).appendPrototypeCommitment.staticCall(1,h1,2,id('new')));
+ await assert.rejects(pair.connect(buyer).appendPrototypeCommitment.staticCall(1,head,1,id('new')));
  assert.equal(await pair.nextId(),3n);
 });
