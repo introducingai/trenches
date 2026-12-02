@@ -13,10 +13,20 @@ permissions:
 jobs:
   refresh:
     runs-on: ubuntu-latest
-    timeout-minutes: 4
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 24
-      - run: node field/scripts/refresh-genesis.mjs
+      - name: Catch up within bounded batches
+        shell: bash
+        run: |
+          set -euo pipefail
+          for batch in {1..15}; do
+            node field/scripts/refresh-genesis.mjs
+            base=https://the-trenches-field-rehearsal.z3c4.chatgpt.site/api/ecosystem
+            indexed=$(curl -fsS "$base/ownership/refresh" | jq -er .checkpoint.block)
+            observed=$(curl -fsS "$base/genesis" | jq -er .block)
+            if (( observed - indexed < 300 )); then break; fi
+          done
