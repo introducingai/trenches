@@ -17,6 +17,10 @@ import { isWorldPath, worldResponse, toolDocument } from './world.mjs';
 // The build provides a static asset map. A fresh D1 session starts on the primary.
 export function createWorker(assets) {
   return {
+    async scheduled(event,env){
+      if(env.STRATA_INDEX_ENABLED!=='true')return;
+      await configuredOwnership(env,d1OwnershipStore(env.DB)).refresh('genesis',{maxBlocks:1000,chunkSize:500,maxLogs:1000});
+    },
     async fetch(request, env) {
       const url = new URL(request.url);
       const path = url.pathname;
