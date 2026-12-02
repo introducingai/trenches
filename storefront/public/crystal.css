@@ -50,3 +50,14 @@ html[data-theme] .account-tabs a[aria-current=page]{background:var(--well);color
 html[data-theme] .route-banner h1,html[data-theme] .route-banner p{background:transparent;padding:0}
 html[data-theme] :is(.card-tag,.tag,.chip){background:var(--well);color:var(--ink)}
 html[data-theme] :is(.hero-figure,.figure-head,.hero-figure figcaption){background:#242b28;color:#f3f5ef}
+
+html[data-theme] .market-rail { --nav-ink:var(--ink); --edge:var(--rule) }
+html[data-theme] .market-rail nav a:not([aria-current]),
+html[data-theme] .market-rail .market-rail-toggle {color:var(--ink)}
+html[data-theme] .market-rail nav a:not([aria-current]):hover,
+html[data-theme] .market-rail .market-rail-toggle:hover {background:var(--well);color:var(--ink);border-color:var(--rule);box-shadow:none}
+html[data-theme] .market-rail :is(button,a):focus-visible {outline:2px solid currentColor;outline-offset:-4px}
+html[data-theme] .card .card-chip {color:var(--ink);background:var(--well);border:1px solid var(--rule);box-shadow:none}
+html[data-theme] .hero-copy .actions .text-button {background:#334039;color:#f4f6ef;border-color:#7d8b81;box-shadow:none}
+html[data-theme] .hero-copy .actions .text-button:hover {background:#445349;color:#fff}
+html[data-theme] .hero-copy .actions .text-button:focus-visible {outline:2px solid #eef3e9}
