@@ -10,9 +10,9 @@ import {RecipePressV2, CutPageV2} from "./RecipePressV2.sol";
 contract GenesisRecipeArchive is GenesisCustodyPrototype {
     RecipePressV2 public immutable press;
     bytes32 public immutable pressHash;
-    struct Context {bytes brief; bytes rule; address maker;}
+    struct Context {bytes brief; bytes rule; address maker; uint32 originEdition; uint8 role; uint8 makerKind;}
     mapping(uint256=>mapping(uint256=>address)) public contextPage;
-    bytes32 public constant CONTEXT_TYPEHASH=keccak256("GenesisContext(bytes32 recipeDigest,bytes32 briefHash,bytes32 ruleHash,address maker)");
+    bytes32 public constant CONTEXT_TYPEHASH=keccak256("GenesisContext(bytes32 recipeDigest,bytes32 briefHash,bytes32 ruleHash,address maker,uint32 originEdition,uint8 role,uint8 makerKind)");
     struct Page { bytes32 commitment; bytes32 digest; bytes32 receipt; bytes32 roundId; address data; address holder; address postedBy; }
     mapping(uint256=>Page[]) private pages;
     mapping(uint256=>mapping(bytes32=>bool)) public archivedRound;
@@ -38,27 +38,45 @@ contract GenesisRecipeArchive is GenesisCustodyPrototype {
         require(roundId!=0&&receipt!=0&&!archivedRound[id][roundId],"round");
         require(address(press).codehash==pressHash,"press changed");
         bytes32 digest=recipeDigest(id,previous,nonce,roundId,receipt,sha256(recipe),epoch);
-        require(context.brief.length>0&&context.brief.length<=192&&context.rule.length>0&&context.rule.length<=192&&context.maker!=address(0),"context");
-        digest=_hashTypedDataV4(keccak256(abi.encode(CONTEXT_TYPEHASH,digest,sha256(context.brief),sha256(context.rule),context.maker)));
-        require(SignatureChecker.isValidSignatureNow(context.maker,digest,makerSignature),"maker consent");
+        checkText(context.brief);checkText(context.rule);
+        digest=_hashTypedDataV4(keccak256(abi.encode(CONTEXT_TYPEHASH,digest,sha256(context.brief),sha256(context.rule),context.maker,context.originEdition,context.role,context.makerKind)));
+        if(context.makerKind==0){
+            require(context.maker==address(0)&&context.originEdition>0&&context.originEdition<=4000&&context.role==(context.originEdition-1)%4&&makerSignature.length==0,"agent credit");
+        }else{
+            require(context.makerKind==1&&context.maker!=address(0)&&context.originEdition==0&&context.role==255,"human credit");
+            require(SignatureChecker.isValidSignatureNow(context.maker,digest,makerSignature),"maker consent");
+        }
         council.verify(digest,epoch,approvals);
         press.render(recipe);
         address data=address(new CutPageV2(recipe));
         uint256 version=pages[id].length+1;
         bytes32 commitment=keccak256(abi.encode("genesis-recipe/1",previous,version,digest,holder,msg.sender,pressHash));
-        contextPage[id][version]=address(new CutPageV2(abi.encode(context.brief,context.rule,context.maker)));
+        contextPage[id][version]=address(new CutPageV2(abi.encode(context)));
         pages[id].push(Page(commitment,digest,receipt,roundId,data,holder,msg.sender));
         archivedRound[id][roundId]=true;
         ++authorizationNonce[id];
         emit RecipeArchived(id,version,roundId,commitment,data);
     }
-    function contextAt(uint256 id,uint256 version) external view returns(bytes memory brief,bytes memory rule,address maker){
+    function contextAt(uint256 id,uint256 version) external view returns(Context memory){
         ownerOf(id);
         address page=contextPage[id][version];
         require(page!=address(0),"context missing");
         bytes memory data=new bytes(page.code.length-1);
         assembly ("memory-safe"){extcodecopy(page,add(data,32),1,mload(data))}
-        return abi.decode(data,(bytes,bytes,address));
+        return abi.decode(data,(Context));
+    }
+    function checkText(bytes calldata text) internal pure {
+        require(text.length>0&&text.length<=192,"instruction length");
+        for(uint256 i=0;i<text.length;){
+            uint8 first=uint8(text[i++]);
+            if(first<0x80)continue;
+            require(first>=0xc2&&first<=0xf4,"utf8 lead");
+            uint256 trailing=first<0xe0?1:first<0xf0?2:3;
+            require(i+trailing<=text.length,"utf8 truncated");
+            uint8 next=uint8(text[i]);
+            require((first!=0xe0||next>=0xa0)&&(first!=0xed||next<0xa0)&&(first!=0xf0||next>=0x90)&&(first!=0xf4||next<0x90),"utf8 scalar");
+            for(uint256 j;j<trailing;++j)require(uint8(text[i++])>>6==2,"utf8 continuation");
+        }
     }
     function recipePage(uint256 id,uint256 version) external view returns(Page memory){ownerOf(id);return pages[id][version-1];}
     function recipeAt(uint256 id,uint256 version) public view returns(bytes memory data){
