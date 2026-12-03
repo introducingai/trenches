@@ -1,3 +1,4 @@
+import {localGenesisArchiveStore} from './genesis-archive-store.mjs';
 import {genesisArchiveHttp,genesisArchivePath} from './genesis-archive-http.mjs';
 import {configuredOwnership,ownershipHttp,ownershipPath} from './ownership-http.mjs';
 import {localOwnershipStore} from './ownership-store.mjs';
@@ -69,7 +70,12 @@ const server = http.createServer(async (input, output) => {
       } else if (target.pathname === genesisArchivePath) {
         result=await genesisArchiveHttp(req,process.env,async pins=>{
           const {readGenesisRpc}=await import('../../nft/scripts/genesis-archive-rpc.mjs');
-          return readGenesisRpc(pins);
+          const profile=await readGenesisRpc(pins);
+          if(process.env.GENESIS_ARCHIVE_CACHE_ENABLED==='true'){
+            try{localGenesisArchiveStore(database).save(profile);}
+            catch{console.error('Genesis archive observation cache unavailable');}
+          }
+          return profile;
         });
       } else if (target.pathname === genesisPath) {
         result = await genesisRecord(req,process.env);
