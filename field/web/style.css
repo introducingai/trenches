@@ -404,3 +404,8 @@ body:has(.map-card.expanded) { overflow:hidden; }
 @media (forced-colors: active) {
   #gallery .mode-switch button[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -3px; }
 }
+
+/* The supplied rounded cut is bold. Use the Helvetica family for reading text. */
+:root { --reading-type: Helvetica, Arial, sans-serif; --rounded-type: "Helvetica Rounded Bold", "HelveticaRounded-Bold", "Arial Rounded MT Bold", Helvetica, Arial, sans-serif; }
+html body, html body :is(p, li, dd, input, select, textarea, small) { font-family: var(--reading-type); }
+html body :is(h1, h2, h3, h4, h5, h6, button, nav a, dt, strong, label) { font-family: var(--rounded-type); }
