@@ -1,0 +1,10 @@
+FROM node:24-bookworm-slim
+WORKDIR /app
+COPY field ./field
+COPY nft ./nft
+RUN cd nft && npm ci --omit=dev --no-audit --no-fund
+ENV HOST=0.0.0.0 PORT=3000 TRENCHES_DATA_DIR=/data
+RUN mkdir -p /data && chown node:node /data
+USER node
+EXPOSE 3000
+CMD ["node","field/server/index.mjs"]
