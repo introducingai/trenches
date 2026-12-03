@@ -1,0 +1,23 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {DatabaseSync} from 'node:sqlite';
+import {localGenesisArchiveStore} from './genesis-archive-store.mjs';
+const contract='0x'+'1'.repeat(40);
+const hash=n=>'0x'+n.toString(16).padStart(64,'0');
+const profile=(n,token='3')=>({schema:'strata/genesis-archive-prototype/1',verification:'commitment-and-render-consistency-only',identity:{chainId:'46630',contract,tokenId:token},observation:{block:String(n),blockHash:hash(n),finality:'unconfirmed'},layers:[]});
+test('archive migration preserves existing tables and bounds observations independently',t=>{
+ const db=new DatabaseSync(':memory:');t.after(()=>db.close());
+ db.exec("CREATE TABLE existing(value TEXT); INSERT INTO existing VALUES('preserve')");
+ const store=localGenesisArchiveStore(db);
+ store.save(profile(1,'2'),1);
+ for(let n=1;n<=6;n++)store.save(profile(n),n);
+ assert.equal(store.at(46630,contract,3,hash(1)),null);
+ assert.equal(store.at(46630,contract,3,hash(2)),null);
+ assert.equal(store.at(46630,contract,3,hash(3)).state,'cached-observation');
+ assert.deepEqual(store.at(46630,contract,3,hash(6)).profile,profile(6));
+ assert.equal(store.at(46630,contract,2,hash(1)).observedAt,1);
+ assert.equal(db.prepare('SELECT value FROM existing').get().value,'preserve');
+ assert.throws(()=>store.save({...profile(7),verification:'verified'}));
+ assert.equal(store.at(46630,contract,3,hash(7)),null);
+ localGenesisArchiveStore(db);
+});

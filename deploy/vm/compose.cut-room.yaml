@@ -1,0 +1,18 @@
+services:
+  cut-room:
+    build:
+      context: ../..
+      dockerfile: deploy/vm/Dockerfile.cut-room
+    restart: unless-stopped
+    environment:
+      CUT_ROOM_VM_STORAGE: "true"
+      CUT_ROOM_DATA_DIR: /data
+      NODE_OPTIONS: --max-old-space-size=768
+    volumes:
+      - cut-room-data:/data
+    mem_limit: 1200m
+    cpus: 1.0
+    ports:
+      - "127.0.0.1:3100:3000"
+volumes:
+  cut-room-data:

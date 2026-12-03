@@ -1,0 +1,6 @@
+FROM node:24-bookworm-slim AS build
+WORKDIR /app
+COPY storefront ./storefront
+RUN cd storefront && npm run build
+FROM caddy:2-alpine
+COPY --from=build /app/storefront/dist /usr/share/caddy

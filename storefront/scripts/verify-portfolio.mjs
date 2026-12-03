@@ -44,3 +44,14 @@ assert.equal(registered.trench.transferable,true);
 for(const bad of [{chainId:4663},{resident:deployment.trench},{deploymentTx:'bad'},{trench:addr(0)}])assert.throws(()=>genesisProfiles(origin,[{...deployment,...bad}]));
 assert.throws(()=>genesisProfiles(origin,[deployment,deployment]));
 console.log('Independent deployment registry checks passed.');
+
+const {resolveDiscoveredPairs}=await import('../public/portfolio-policy.mjs');
+const candidate=id=>({state:'candidate',chainId:46630,contract:trench.address,owner:holder,tokenId:id,block:'123'});
+const snapshot={state:'candidate-only',block:'123',blockHash:proof.blockHash,assets:[candidate('1'),candidate('2')]};
+const adapter=id=>id==='1'?profile:null;
+const discovered=await resolveDiscoveredPairs(snapshot,trench,holder,adapter,()=>proof);
+assert.deepEqual(discovered.map(r=>r.state),['confirmed','not-configured']);
+await assert.rejects(()=>resolveDiscoveredPairs({...snapshot,assets:[candidate('1'),candidate('1')]},trench,holder,adapter,()=>proof),/Duplicate/);
+await assert.rejects(()=>resolveDiscoveredPairs({...snapshot,assets:[{...candidate('1'),chainId:4663}]},trench,holder,adapter,()=>proof),/Invalid candidate/);
+assert.equal((await resolveDiscoveredPairs({...snapshot,assets:[candidate('1')]},trench,holder,adapter,()=>sold))[0].state,'not-owned');
+console.log('Discovery adapter and candidate identity checks passed.');

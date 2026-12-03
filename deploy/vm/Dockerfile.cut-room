@@ -1,0 +1,13 @@
+FROM node:24-bookworm-slim AS build
+WORKDIR /app
+COPY cut-room/ ./
+RUN npm ci --no-audit --no-fund
+RUN node public/print-styles/scene-prepare.mjs && npx --no-install next build
+FROM node:24-bookworm-slim
+WORKDIR /app
+ENV NODE_ENV=production CUT_ROOM_VM_STORAGE=true CUT_ROOM_DATA_DIR=/data NEXT_TELEMETRY_DISABLED=1
+COPY --from=build --chown=node:node /app /app
+RUN mkdir -p /data && chown node:node /data
+USER node
+EXPOSE 3000
+CMD ["node","node_modules/next/dist/bin/next","start","-H","0.0.0.0","-p","3000"]

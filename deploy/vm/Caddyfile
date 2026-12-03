@@ -1,0 +1,6 @@
+{$FIELD_DOMAIN} {
+ reverse_proxy field:3000
+}
+{$STRATA_DOMAIN} {
+ reverse_proxy storefront:80
+}

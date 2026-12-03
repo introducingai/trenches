@@ -1,4 +1,4 @@
-const select='SELECT revision, record FROM strata_ownership_snapshot WHERE chain_id=? AND contract=?';
+const select='SELECT revision, block_height, block_hash, record FROM strata_ownership_snapshot WHERE chain_id=? AND contract=?';
 const insert='INSERT INTO strata_ownership_snapshot (chain_id,contract,revision,block_height,block_hash,record) VALUES (?,?,1,?,?,?) ON CONFLICT(chain_id,contract) DO NOTHING';
 const invalidate='UPDATE strata_ownership_snapshot SET revision=revision+1, record=? WHERE chain_id=? AND contract=? AND revision=?';
 const update='UPDATE strata_ownership_snapshot SET revision=revision+1,block_height=?,block_hash=?,record=? WHERE chain_id=? AND contract=? AND revision=?';
@@ -10,7 +10,10 @@ export function ownershipStore(driver){
  return {
   async load(chainId,contract){
    const row=await driver.first(select,key(chainId,contract));
-   return row?{revision:row.revision,index:JSON.parse(row.record)}:null;
+   if(!row)return null;
+   const index=JSON.parse(row.record);
+   if(index.state==='projected' && (String(row.block_height)!==index.block || row.block_hash!==index.blockHash || index.chainId!==chainId || index.contract!==contract.toLowerCase()))throw Error('Checkpoint column mismatch');
+   return {revision:row.revision,index};
   },
   async invalidate(chainId,contract,revision){
    return (await driver.changes(invalidate,[JSON.stringify({state:'invalidated'}),...key(chainId,contract),revision]))===1;
