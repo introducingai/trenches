@@ -72,3 +72,14 @@ html[data-theme] #roles .role-card {background:var(--surface);color:var(--soft);
 html[data-theme] #roles .role-card strong {color:var(--ink)}
 html[data-theme] #roles .role-card:hover {background:var(--well);border-color:var(--soft)}
 html[data-theme] :is(#layers a,.role-card):focus-visible {outline:2px solid currentColor;outline-offset:2px}
+
+/* The supplied rounded cut is bold. Use the Helvetica family for reading text. */
+:root { --reading-type: Helvetica, Arial, sans-serif; --rounded-type: "Helvetica Rounded Bold", "HelveticaRounded-Bold", "Arial Rounded MT Bold", Helvetica, Arial, sans-serif; }
+html body, html body :is(p, li, dd, input, select, textarea, small) { font-family: var(--reading-type); }
+html body :is(h1, h2, h3, h4, h5, h6, button, nav a, dt, strong, label) { font-family: var(--rounded-type); }
+
+.protocol-guide .protocol-panel { margin-block: 1rem; padding: clamp(1rem, 3vw, 2rem); border: 1px solid var(--rule); border-radius: 1rem; background: var(--sheet); }
+.protocol-panel > h2 { margin-block: 0 .6em; font-size: clamp(1.35rem, 3vw, 2.2rem); }
+.protocol-panel p { max-width: 68ch; line-height: 1.6; }
+.protocol-panel audio { width: 100%; min-width: 0; }
+@media (max-width: 650px) { .protocol-panel .carrier-samples { display: grid; grid-template-columns: minmax(0,1fr); } }
