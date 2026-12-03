@@ -1,3 +1,4 @@
+import {archiveSources} from './genesis-archive-source.mjs';
 import {walletChooser} from './wallet.mjs';
 import {canaries,fieldOrigin} from './market-data.mjs';
 import {registerProfiles,readProfile,resolveDiscoveredPairs} from './portfolio-policy.mjs';
@@ -121,6 +122,9 @@ async function refresh(){
       count+=2;
       const card=node('article','');card.className='card holding';
       card.append(node('h3',result.profile.name||result.profile.id),node('p','Robinhood testnet · Pair #'+result.profile.trench.tokenId+' · Verified custody at block '+result.block),node('p','Resident custodian: '+result.custodian),node('p','Effective collector: '+result.effectiveHolder),node('p','Trench transferable; Resident cannot transfer independently'),node('p','Artwork unverified; historical replay pending'));
+      const source=archiveSources.find(s=>String(s.chainId)===String(result.profile.trench.chainId)&&s.contract.toLowerCase()===result.profile.trench.address.toLowerCase()&&String(s.tokenId)===String(result.profile.trench.tokenId));
+      if(source){const history=node('a','Explore historical archive');history.href='./edition.html?id='+encodeURIComponent(source.editionId);card.append(history);}
+      else card.append(node('p','Genesis archive not registered for this holding.'));
       $('holdings').append(card);continue;
     }
     count++;
