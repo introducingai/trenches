@@ -1,3 +1,4 @@
+import {genesisArchiveHttp,genesisArchivePath} from './genesis-archive-http.mjs';
 import {configuredOwnership,ownershipHttp,ownershipPath} from './ownership-http.mjs';
 import {localOwnershipStore} from './ownership-store.mjs';
 import {genesisRecord,genesisPath} from './genesis-record.mjs';
@@ -65,6 +66,11 @@ const server = http.createServer(async (input, output) => {
       let result;
       if (target.pathname === ownershipPath || target.pathname === ownershipPath+'/health' || target.pathname === ownershipPath+'/stats') {
         result = await ownershipHttp(req,configuredOwnership(process.env,localOwnershipStore(database)));
+      } else if (target.pathname === genesisArchivePath) {
+        result=await genesisArchiveHttp(req,process.env,async pins=>{
+          const {readGenesisRpc}=await import('../../nft/scripts/genesis-archive-rpc.mjs');
+          return readGenesisRpc(pins);
+        });
       } else if (target.pathname === genesisPath) {
         result = await genesisRecord(req,process.env);
       } else if (target.pathname.startsWith(canaryRecordPath)) {
