@@ -1,4 +1,5 @@
 import {archive,canaries,getEdition} from './market-data.mjs';
+import {archiveSourceForEdition,loadGenesisHistory} from './genesis-archive-source.mjs';
 import {walletChooser} from './wallet.mjs';
 const $=id=>document.getElementById(id);
 walletChooser(window,$('wallet'),()=>{});
@@ -39,12 +40,15 @@ function display(e) {
   ];
   if(e.id===archive.hostEdition) views.push({key:'1',label:'Stratum 1',src:archive.imageUrl,caption:'Signed local replay / Round '+archive.round+' / '+archive.role+' #'+String(archive.originEdition).padStart(4,'0'),ext:'svg'});
   let proofRead=false;
+  const archiveStatus=document.createElement('p');archiveStatus.setAttribute('aria-live','polite');$('layers').after(archiveStatus);
+  const context=document.createElement('p');$('caption').after(context);
   function paint(){
     const key=new URLSearchParams(location.search).get('layer');
     const view=views.find(v=>v.key===key)||views[0];
     $('plate').src=view.src;$('plate').alt=title+' / '+view.label+' / '+view.caption;
     $('plate').dataset.layer=view.key;
     $('caption').textContent=view.caption;
+    context.textContent=view.instructions ? [view.instructions.brief,view.instructions.rule,view.creator?.kind==='resident'?'Resident #'+view.creator.originEdition:'Creator '+view.creator?.address,view.commitment].join(' / ') : '';
     $('download').href=view.src;$('download').download='trench-'+number+'-'+view.key+'.'+view.ext;
     for(const link of $('layers').children) {
       if(link.dataset.key===view.key) link.setAttribute('aria-current','true');
@@ -53,7 +57,7 @@ function display(e) {
     $('witness').hidden=view.key!=='1';
     if(view.key==='1'&&!proofRead){proofRead=true;loadReceipt();}
   }
-  for(const view of views){
+  function addView(view){
     const link=document.createElement('a'),address=new URL(location.href);
     address.searchParams.set('layer',view.key);
     link.href=address;link.dataset.key=view.key;link.textContent=view.label;
@@ -63,7 +67,13 @@ function display(e) {
     };
     $('layers').append(link);
   }
+  for(const view of views)addView(view);
   paint();window.addEventListener('popstate',paint);
+  loadGenesisHistory(archiveSourceForEdition(e.id)).then(result=>{
+    archiveStatus.textContent=result.state==='not-configured'?'Genesis archive not registered for this edition.':result.state==='unavailable'?'Genesis archive unavailable.':result.views.length?'Genesis archive observed; finality unconfirmed.':'No archived recipes at observed block.';
+    for(const view of result.views){views.push(view);addView(view);}
+    paint();
+  });
 }
 
 async function loadReceipt(){
