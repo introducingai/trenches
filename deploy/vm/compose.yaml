@@ -1,0 +1,38 @@
+services:
+  field:
+    build:
+      context: ../..
+      dockerfile: deploy/vm/Dockerfile.field
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      HOST: 0.0.0.0
+      PORT: 3000
+      TRENCHES_DATA_DIR: /data
+    volumes:
+      - field-data:/data
+    mem_limit: 1200m
+    cpus: 1.0
+  storefront:
+    build:
+      context: ../..
+      dockerfile: deploy/vm/Dockerfile.storefront
+    restart: unless-stopped
+    mem_limit: 128m
+  proxy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    env_file: .env
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy-data:/data
+      - caddy-config:/config
+    mem_limit: 256m
+volumes:
+  field-data:
+  caddy-data:
+  caddy-config:
