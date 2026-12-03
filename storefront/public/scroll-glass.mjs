@@ -42,7 +42,7 @@ const rims = ['top','bottom'].map(edge => {
   filter.append(svg('feImage', {href:surfaceMap(edge === 'bottom'), x:'0%', y:'0%', width:'100%', height:'100%', preserveAspectRatio:'none', result:'curve'}));
   const channels = ['red','green','blue'];
   for (const [i, channel] of channels.entries()) {
-    filter.append(svg('feDisplacementMap', {in:'SourceGraphic', in2:'curve', scale:52-i*5, xChannelSelector:'R', yChannelSelector:'G', result:'bend'}));
+    filter.append(svg('feDisplacementMap', {in:'SourceGraphic', in2:'curve', scale:2-i*.2, xChannelSelector:'R', yChannelSelector:'G', result:'bend'}));
     const matrix = Array(20).fill(0);
     matrix[i*6] = 1;
     matrix[18] = 1;
