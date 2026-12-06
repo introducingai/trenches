@@ -1,4 +1,5 @@
-import {archive,canaries,getEdition,featuredEditions,groundImage} from './market-data.mjs';
+import {clearPreviews,watchPreview} from './gallery-preview.mjs';
+import {archive,canaries,getEdition,renderedEditions,groundImage} from './market-data.mjs';
 import {walletChooser} from './wallet.mjs';
 const $=id=>document.getElementById(id);
 walletChooser(window,$('wallet'),()=>{});
@@ -32,7 +33,7 @@ function display(e) {
   $('visit').href=e.fieldUrl;
   $('canary').href=canaries.find(item=>item.transferable).openseaUrl;
   const svg=s=>'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(s);
-  const photographic=featuredEditions.includes(e.id);
+  const photographic=renderedEditions.includes(e.id);
   const views=[
     {key:'ground',label:'Ground',src:groundImage(e),caption:e.family+' · '+e.pigment.name,ext:photographic?'webp':'svg'},
     {key:'plan',label:'Ground plan',src:svg(e.planSvg),caption:'Plan of '+e.site,ext:'svg'}
@@ -40,12 +41,16 @@ function display(e) {
   if(e.id===archive.hostEdition) views.push({key:'1',label:'Stratum 1',src:archive.imageUrl,caption:'Signed local replay / Round '+archive.round+' / '+archive.role+' #'+String(archive.originEdition).padStart(4,'0'),ext:'svg'});
   let proofRead=false;
   function paint(){
+    clearPreviews();
     const key=new URLSearchParams(location.search).get('layer');
     const view=views.find(v=>v.key===key)||views[0];
     $('plate').src=view.src;$('plate').alt=title+' / '+view.label+' / '+view.caption;
     $('plate').dataset.layer=view.key;
     $('caption').textContent=view.caption;
     $('download').href=view.src;$('download').download='trench-'+number+'-'+view.key+'.'+view.ext;
+    if(view.key==='ground')watchPreview($('plate'),e.id,true,url=>{
+      $('download').href=url;$('download').download='trench-'+number+'-ground.png';
+    });
     for(const link of $('layers').children) {
       if(link.dataset.key===view.key) link.setAttribute('aria-current','true');
       else link.removeAttribute('aria-current');

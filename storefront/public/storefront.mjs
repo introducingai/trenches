@@ -1,3 +1,4 @@
+import {clearPreviews,watchPreview} from './gallery-preview.mjs';
 import {walletChooser} from './wallet.mjs';
 import {validateHolding} from './portfolio-policy.mjs';
 import { getEdition, getEditions, canaries, featuredEditions, groundImage } from './market-data.mjs';
@@ -34,6 +35,7 @@ function edition(id) {
   return cache.get(id);
 }
 function renderCatalogue() {
+  clearPreviews();
   const q = normalize($('search').value);
   const numeric = /^(?:trench\s*)?#?\s*0*(\d+)$/i.exec(q);
   const family = $('family').value;
@@ -66,6 +68,7 @@ function renderCatalogue() {
     const e = edition(Number(row.id)), name='Trench #'+pad(e.id);
     return '<a class="card" href="./edition.html?id='+e.id+'" data-edition-link="'+e.id+'"><img class="card-img" loading="lazy" decoding="async" alt="'+escape(e.pigment.name+' '+e.family)+' relief" src="'+groundImage(e).replaceAll("'",'%27')+'"><div class="card-foot"><h3>#'+pad(e.id)+'</h3><span class="card-chip">'+escape(e.resident)+'</span></div><p class="card-family">'+escape(e.family)+' · '+escape(e.pigment.name)+'</p><div class="quotes"><span>Edition plan · Pre-mint</span><span aria-hidden="true">↗</span></div></a>';
   }).join('') : '<p class="empty">Try a different number, source, or room family.</p>';
+  for(const card of $('cards').querySelectorAll('[data-edition-link]'))watchPreview(card.querySelector('img'),Number(card.dataset.editionLink));
   $('paging').hidden = !rows.length;
   $('page-number').textContent = 'Page '+(page+1)+' / '+pages;
   $('back').disabled = page===0;

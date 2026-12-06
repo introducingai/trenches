@@ -499,3 +499,12 @@ export function createSculpture(canvas, callbacks = {}) {
     }
   };
 }
+
+// Catalogue stills use the same home orbit and framing as the navigable sculpture.
+export function galleryCamera(width,height) {
+  const fit=galleryFit(width/height);
+  const eye=orbitDirection(HOME_YAW,HOME_ELEVATION).map(n=>n*fit.distance);
+  const matrix=viewProjection(eye,[0,0,0],HOME_FOV,width/height,.045,90);
+  for(let i=0;i<16;i+=4) matrix[i+1]+=fit.shiftY*matrix[i+3];
+  return {eye,viewProjection:matrix,width,height,mode:'orbit'};
+}

@@ -311,3 +311,20 @@ export function createSoftwareRelief(canvas,mesh) {
   }
   return {draw,dispose,setVisible(on){visible=Boolean(on);adjustVisibility();}};
 }
+
+// Render one still without a DOM, animation loop, GPU context or texture fetch.
+let galleryGrain;
+export function galleryPixels(mesh,camera) {
+  const {width,height}=camera;
+  const model=indexed(mesh),atlas=shadowAtlas(model);
+  const buf={width,height,pixel:new Uint32Array(width*height),depth:new Float32Array(width*height)};
+  galleryGrain??=proceduralTexture();
+  illuminate(model,mesh,atlas,mesh.lamps);
+  studioFloor(buf,camera,atlas);
+  const weights=[1,1,1,1];
+  drawModel(model,camera,buf,galleryGrain,weights);
+  const fittings=propsFor(mesh,null,null),props=indexed(fittings,true);
+  illuminate(props,fittings,atlas,mesh.lamps,true);
+  drawModel(props,camera,buf,galleryGrain,weights);
+  return new Uint8ClampedArray(buf.pixel.buffer);
+}

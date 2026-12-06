@@ -5,8 +5,9 @@ import { edition, planSvg } from './field-catalogue/edition.mjs';
 export const fieldOrigin = 'https://the-trenches-field-rehearsal.z3c4.chatgpt.site';
 export const catalogueSize = 4000;
 export const featuredEditions = Object.freeze([3,852,3003,12,1024,240]);
+export const renderedEditions=Object.freeze([...new Set([...featuredEditions,...Array.from({length:14},(_,i)=>i+1)])]);
 export function groundImage(e) {
-  return featuredEditions.includes(e.id) ? './assets/relief-'+e.id+'.webp' :
+  return renderedEditions.includes(e.id) ? './assets/relief-'+e.id+'.webp' :
     'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(e.reliefSvg);
 }
 const explorer = 'https://robinhoodchain.blockscout.com';
