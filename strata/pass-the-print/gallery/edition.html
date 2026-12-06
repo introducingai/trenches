@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
+<title>Pass the Print · The handoff · Strata</title>
+<style>
+:root{--ink:#20251f;--muted:#52594f;--paper:#f7f4ea;--blue:#233997;--rule:#bec0b4;--soft:#eae9de;--okay:#345738;--warn:#833c27;--serif:Baskervville,Baskerville,"Iowan Old Style",Palatino,Georgia,serif;--sans:Archivo,"Helvetica Neue",Arial,sans-serif;--mono:"IBM Plex Mono","SFMono-Regular",Consolas,monospace}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1rem}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.5 var(--sans);overflow-wrap:break-word}
+header,main,footer{width:min(1140px,calc(100% - 84px));margin-inline:auto}
+header,footer{display:flex;align-items:center;gap:12px;justify-content:space-between}
+header{border-bottom:1px solid var(--ink);padding:19px 0 15px}
+.mark{display:inline-flex;align-items:center;gap:9px;font-weight:750;font-size:1.3rem;letter-spacing:-.065em}
+.mark i{display:inline-block;width:19px;height:15px;border-block:3px solid var(--blue);transform:skewY(-14deg);position:relative}
+.mark i::after{content:"";display:block;width:100%;height:3px;background:var(--blue);position:absolute;top:3px}
+.meta,.folio,.fig-id,.label,.sample-name,.outcome,.digest{font-family:var(--mono);letter-spacing:.025em}
+.meta,.folio,.fig-id,.label,.sample-name{font-size:.72rem}
+.meta,.folio,.label{color:var(--muted)}
+h1,h2,h3,p,figure{margin:0}
+h1,h2,h3{font-family:var(--serif);font-weight:500}
+h1{font-size:clamp(3.5rem,7.65vw,6.6rem);line-height:.97;letter-spacing:-.07em}
+h2{font-size:clamp(1.9rem,4vw,3.5rem);line-height:1.05;letter-spacing:-.052em}
+h3{font-size:1.35rem;line-height:1.2;letter-spacing:-.025em}
+.title{display:flex;align-items:end;justify-content:space-between;gap:1rem;padding:40px 0 26px}
+.strata{display:block;width:clamp(60px,14vw,175px);height:43px;color:var(--blue);background:repeating-radial-gradient(ellipse at 110% 160%,transparent 0 5px,currentColor 5.5px 6.15px,transparent 6.6px 10px);opacity:.67;transform:skew(-7deg)}
+.hero{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:clamp(34px,6vw,84px);align-items:center}
+.mount{background:#dfdfcf;border:1px solid #b7bbab;padding:clamp(24px,4.2vw,55px);position:relative}
+.mount::before,.mount::after{content:"";width:9px;height:9px;position:absolute;border-style:solid;border-color:#667663}
+.mount::before{top:12px;left:12px;border-width:1px 0 0 1px}.mount::after{right:12px;bottom:12px;border-width:0 1px 1px 0}
+.mount img{display:block;width:100%;height:auto;background:var(--paper);box-shadow:0 2px 6px #28302332}
+figcaption{display:flex;justify-content:space-between;align-items:baseline;gap:12px;color:var(--muted);padding-top:10px;font-size:.85rem}
+.fig-id,.outcome{color:var(--blue)}
+.story{margin-top:13px;max-width:43ch}
+.controls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:17px 0 10px}
+button,.btn{display:inline-flex;align-items:center;justify-content:center;min-height:45px;padding:10px 15px;border-radius:3px;border:1px solid var(--blue);font:650 .93rem/1.35 var(--sans);background:var(--blue);color:white;text-decoration:none;cursor:pointer}
+button:hover,.btn:hover{background:#192e82}
+.ghost{background:transparent;color:var(--blue)}.ghost:hover{background:#e4e7f4}
+button:disabled{cursor:wait;opacity:.7}
+a{color:var(--blue);text-underline-offset:.14em}a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid #ac522c;outline-offset:3px}
+.status,.small,details p{color:var(--muted);font-size:.89rem;line-height:1.55}
+.status{min-height:1.48em}
+.status[data-state="ok"],.outcome[data-state="ok"]{color:var(--okay)}
+.status[data-state="error"],.outcome[data-state="error"]{color:var(--warn)}
+.digest{font-size:.72rem;word-break:break-all;line-height:1.45}
+[hidden]{display:none !important}
+.details{margin-top:14px}
+summary{font-size:.88rem;font-weight:600;cursor:pointer;color:var(--blue)}details p{margin-top:7px;max-width:70ch}
+.handoff,.host{margin-top:clamp(36px,6vw,78px);padding-top:22px;border-top:1px solid var(--ink)}
+.handoff-head{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(25px,5vw,68px);align-items:start}
+.label{display:block;margin-bottom:6px}
+.revision{display:grid;grid-template-columns:minmax(84px,132px) 1fr;gap:17px;align-items:center;margin-top:17px}
+.revision img{width:100%;height:auto;display:block;border:1px solid var(--rule)}
+.panel{background:#eeeee3;padding:clamp(15px,2.6vw,27px);border-top:2px solid var(--blue);min-width:0}
+.panel label{display:block;font-weight:650;margin:0 0 5px}
+.panel input{width:100%;box-sizing:border-box;border-radius:3px;border:1px solid #828575;background:#fffdf6;color:var(--ink);padding:12px;font:1rem/1.4 var(--mono)}
+.panel input[aria-invalid="true"]{border-color:var(--warn)}
+.panel .small{margin:.5rem 0}
+.panel button{margin:.32rem 0 .6rem}
+.comparison{display:grid;grid-template-columns:1fr 1fr;gap:1px;border:1px solid var(--rule);background:var(--rule);margin-top:22px;min-width:0}
+.candidate{background:var(--paper);padding:16px 19px;min-width:0}
+.sample-name{display:block;color:var(--muted);margin-bottom:5px}
+.outcome{display:block;font-size:.9rem;font-weight:650}
+.candidate p{margin-top:6px}
+.host{display:grid;grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr);gap:clamp(24px,5vw,68px);align-items:start}
+.host .btn{margin-top:12px}
+footer{margin-top:40px;border-top:1px solid var(--rule);padding:15px 0 26px}
+@media(max-width:780px){header,main,footer{width:min(580px,calc(100% - 36px))}.title{padding:26px 0 20px}.hero,.handoff-head,.host{grid-template-columns:1fr;gap:18px}.handoff,.host{margin-top:33px;padding-top:16px}.strata{height:29px}.story{max-width:none}.mount{padding:clamp(18px,6vw,37px)}.comparison{margin-top:16px}.revision{grid-template-columns:88px 1fr}.hero h2{font-size:2.4rem}.host{gap:7px}footer{margin-top:25px}.panel .status{min-height:0}}
+@media(max-width:420px){.meta{font-size:.63rem}.strata{width:42px;flex-shrink:0}.candidate{padding:10px}.comparison .small{font-size:.81rem}.outcome{font-size:.8rem}figcaption,footer{flex-wrap:wrap;gap:3px 12px}.btn,button{font-size:.86rem}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media print{body{background:white}header,main,footer{width:94%}.hero,.handoff-head,.host{display:block}.mount{padding:5mm;max-width:120mm}.title{padding:3mm 0}h1{font-size:36pt}.hero h2{margin-top:3mm;font-size:21pt}.strata,.controls,.panel,.host,.details,.btn,.digest,.status{display:none}.handoff,footer{margin-top:6mm}.comparison{break-inside:avoid}.revision img{max-width:23mm}.revision{grid-template-columns:25mm 1fr}.revision .small{max-width:460px}}
+</style>
+</head>
+<body>
+<header><span class="mark"><i aria-hidden="true"></i>Strata</span><span class="meta">The Trenches · December 2026</span></header>
+<main>
+  <div class="title"><h1>Pass the Print</h1><i class="strata" aria-hidden="true"></i></div>
+  <section class="hero" aria-labelledby="art-title">
+    <figure>
+      <div class="mount"><img id="artwork" width="480" height="480" src="data:image/svg+xml;base64,__ORIGINAL_B64__" alt="Captionist’s relief print with the lines “Bridge restored”, “Even the dent costs gas” and “Pay again.”"></div>
+      <figcaption><span>“Let the speaker claim the line.”</span><span class="fig-id">Original impression</span></figcaption>
+    </figure>
+    <div>
+      <span class="label">From the Field archive</span><h2 id="art-title">Captionist #0852</h2>
+      <p class="story">Four Residents received a radio and the same brief. <em>“Repair an object so its last owner would recognize it.”</em> Captionist’s print won. Open this file offline and reconstruct the original from its 109-byte recipe.</p>
+      <div class="controls"><button id="replay" type="button">Replay the original</button><a class="btn ghost" href="#handoff">Test the handoff ↓</a></div>
+      <p id="replay-status" class="status" role="status">Archive preview. Ready to replay.</p>
+      <p id="replay-hash" class="digest" hidden></p>
+      <noscript><p class="small">The print is visible here. Open the downloaded HTML in a browser with JavaScript enabled to run both checks.</p></noscript>
+    </div>
+  </section>
+  <section id="handoff" class="handoff" aria-labelledby="handoff-title">
+    <div class="handoff-head"><div>
+      <span class="label">Exhibition rehearsal</span><h2 id="handoff-title">Who signs the next print?</h2>
+      <p class="story">Two signers submitted this blue-paper version. Both signed the same image and revision record. The exhibition gave one key authority to approve the next revision. Can your copy tell which submission qualifies?</p>
+      <div class="revision"><img width="160" height="160" src="data:image/svg+xml;base64,__REVISION_B64__" alt="Exhibition variant of Captionist’s relief print on blue paper"><p class="small">Blue-paper study<br>Shared image for submissions A and B</p></div>
+    </div>
+    <div class="panel">
+      <label for="pin">Checkpoint fingerprint</label>
+      <input id="pin" type="text" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="pin-help pin-status" placeholder="Paste 64 hexadecimal characters">
+      <p id="pin-help" class="small">Ask the host who invited you for this fingerprint through a separate channel. It identifies the starting record you trust. Use a copy of the reader from a source you trust.</p>
+      <button id="check" type="button">Check both signatures</button>
+      <p id="pin-status" class="status" role="status">Awaiting the host’s fingerprint.</p>
+    </div></div>
+    <div class="comparison" aria-label="Signature check results">
+      <div class="candidate"><span class="sample-name">Submission A</span><strong id="a-outcome" class="outcome">Unchecked</strong><p id="a-detail" class="small">Awaiting verification.</p></div>
+      <div class="candidate"><span class="sample-name">Submission B</span><strong id="b-outcome" class="outcome">Unchecked</strong><p id="b-detail" class="small">Awaiting verification.</p></div>
+    </div>
+    <details class="details"><summary>What is being checked?</summary><p>The archived print comes from a local Ethereum-compatible rehearsal. Its recipe rebuilds 3,450 bytes of SVG. The handoff introduces two new exhibition keys. The original artist and historical witnesses did not sign this demonstration.</p><p>Your fingerprint identifies the checkpoint, both keys, the original print’s digest and the signing rule. The reader checks both signatures on the handoff. Only the registered ML-DSA-65 post-quantum key can authorize this first exhibition revision. This check concerns that checkpoint and revision. Wallet ownership, public-chain settlement and later revisions require other evidence.</p></details>
+  </section>
+  <section class="host" aria-labelledby="host-title"><h2 id="host-title">Pass it on.</h2><div><p>Send the edition to another host. Give them the checkpoint fingerprint separately. Invite them to open it offline, check both submissions and choose the next wall.</p><a id="forward" class="btn ghost" href="" download="Pass-the-Print-Handoff.html">Save this edition ↓</a><p class="small">On a phone, you can also forward the original HTML attachment from Files.</p></div></section>
+</main>
+<footer><span class="folio">Strata / Traveling exhibition</span><span class="folio">Captionist #0852</span></footer>
+<script id="archive-renderer">/*__REPLAY_JS__*/</script>
+<script id="signature-reader">/*__BROWSER_JS__*/</script>
+<script type="application/json" id="evidence">__FILES_JSON__</script>
+<script id="edition-source" type="application/octet-stream">__SELF_SOURCE__</script>
+<script>/*__INTERFACE_JS__*/</script>
+</body>
+</html>
