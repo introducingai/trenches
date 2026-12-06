@@ -1,3 +1,4 @@
+import {createGenesisCache} from './genesis-cache.mjs';
 import {createRpcBudget} from './rpc-budget.mjs';
 import {localGenesisArchiveStore} from './genesis-archive-store.mjs';
 import {genesisArchiveHttp,genesisArchivePath} from './genesis-archive-http.mjs';
@@ -32,6 +33,7 @@ await mkdir(dataDir,{recursive:true});
 const database = new DatabaseSync(path.join(dataDir,'field.sqlite'));
 const store = localStore(database);
 const rpcBudget=createRpcBudget(database,process.env);
+const cachedGenesis=createGenesisCache(req=>genesisRecord(req,process.env,rpcBudget.fetch));
 const wall = localWallStore(database);
 const printStudy = localStudy(database);
 const pilot = process.env.TRENCHES_LOCAL === '1';
@@ -82,7 +84,7 @@ const server = http.createServer(async (input, output) => {
           return profile;
         });
       } else if (target.pathname === genesisPath) {
-        result = await genesisRecord(req,process.env,rpcBudget.fetch);
+        result = await cachedGenesis(req);
       } else if (target.pathname.startsWith(canaryRecordPath)) {
         result = await canaryRecord(req);
       } else if (target.pathname === activityPath) {
