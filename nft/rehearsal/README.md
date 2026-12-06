@@ -1,0 +1,4 @@
+# Local Genesis rehearsal
+Use Node 24 and the dependency versions in nft/package-lock.json and field/evm/package-lock.json. From the repository root run node nft/rehearsal/rehearse.mjs after installing both workspaces. The catalogue folder pins the eight Field modules needed to reconstruct the exhibited v3 designs. Freeze the 8,000 records by hashing each exact UTF-8 JSON serialization with SHA-256, then hash the tagged JSON array of both ordered hash lists. This commitment is rehearsal-specific.
+
+LocalDraw is restricted to chain 31337, one free reservation, and a public entropy fixture. The separate immutable draw contract binds the custody contract, original birth head, catalogue commitment and assigned design IDs. Read the NFT and draw together. This prototype does not implement marketplace tokenURI integration, paid sale or production entropy.

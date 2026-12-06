@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#201e20">
+<title>Gen 0 testnet rehearsal · The Trenches</title><link rel="stylesheet" href="./style.css">
+</head>
+<body>
+<header><nav aria-label="Project"><a href="../pairs" class="wordmark">The Trenches <span>by Mr G</span></a><a href="../pairs">Pair Press <span aria-hidden="true">↗</span></a></nav></header>
+<main>
+  <div class="intro"><p class="label">Robinhood testnet · Chain 46630</p><h1>Gen 0 pair rehearsal</h1><p>Mint a fixed Trench and Resident, then transfer the Trench to a second wallet and verify who controls the pair.</p></div>
+  <div class="desk">
+    <section aria-labelledby="pair-heading" class="pair"><h2 id="pair-heading">The test pair</h2>
+      <div class="plates">
+        <figure><div class="plate trench"><img id="trench-image" alt="Ground plan of Trench 3132" hidden></div><figcaption><strong>Trench #3132</strong><span>Returned enclosure · Acid Press</span></figcaption></figure>
+        <figure><div class="plate"><img id="resident-image" alt="Jade Captionist with brass mirror" hidden></div><figcaption><strong>Captionist #0744</strong><span>Jade · Distiller school</span></figcaption></figure>
+      </div>
+      <p class="custody">The Resident stays locked in the Trench’s token-bound account. When the Trench changes hands, its new owner controls that account.</p>
+      <div class="workflow"><h2>What you’ll sign</h2><ol class="stages"><li><span>Deploy the pair contract</span><small>1 transaction</small></li><li><span>Store the two artworks</span><small>10 transactions</small></li><li><span>Mint both NFTs together</span><small>1 transaction</small></li><li><span>Transfer the Trench</span><small>1 transaction</small></li></ol><p>The mint price is 0 ETH. Each of the 13 transactions uses test ETH for network fees. You review each one in your wallet.</p></div>
+    </section>
+    <section aria-labelledby="wallet-heading" class="wallet-panel">
+      <div class="panel-header"><h2 id="wallet-heading">Wallet rehearsal</h2><span id="chain-state">Disconnected</span></div>
+      <div id="wallet-picker"><label for="provider">Browser wallet</label><select id="provider" disabled><option>Checking wallets…</option></select></div>
+      <button id="connect" class="primary" type="button" disabled>Connect wallet</button>
+      <p id="wallet-help" class="helper">Open this page in the browser where your wallet is installed.</p>
+      <div id="account-box" hidden><span class="label">Connected account</span><div class="mono address" id="account"></div></div>
+      <button id="network" class="primary" type="button" hidden>Switch to Robinhood testnet</button>
+      <button id="retry" type="button" hidden>Check wallet and chain again</button>
+      <form id="setup" hidden><label for="recipient">Destination wallet</label><input type="text" id="recipient" spellcheck="false" autocomplete="off" placeholder="0x…" required><p class="helper">Use a second test account you control. It will receive the Trench in the final transaction.</p><button class="primary" id="start" type="submit">Prepare rehearsal</button></form>
+      <div id="active" hidden>
+        <dl class="addresses"><div><dt>Recipient</dt><dd id="dest" class="address"></dd></div><div><dt>Trench contract</dt><dd id="contract" class="address"></dd></div></dl>
+        <div class="progress-heading"><h3 id="action-heading">Next transaction</h3><span id="progress-label"></span></div><progress id="progress" max="13" value="0" aria-label="Confirmed transactions"></progress>
+        <p id="step-name"></p><dl id="fee-info" class="fees" hidden><div><dt>Est. network fee</dt><dd id="fee"></dd></div><div><dt>Wallet balance</dt><dd id="balance"></dd></div></dl>
+        <a id="last-tx" target="_blank" rel="noopener noreferrer" hidden></a>
+        <a id="pending-link" target="_blank" rel="noopener noreferrer" hidden>View transaction on explorer ↗</a>
+        <button id="send" class="primary" type="button" hidden></button><button id="refresh" type="button">Refresh from chain</button>
+        <div id="results" hidden><h3>Verified pair</h3><dl class="addresses" id="proof-details"></dl><button id="export-proof" type="button">Download verified proof</button></div>
+      </div>
+      <p id="status" role="status" aria-live="polite"></p>
+      <details id="recovery"><summary>Resume a rehearsal</summary><p>Reconnect the issuing wallet to resume in this browser. Save a checkpoint if you change devices or clear browser data.</p><div id="backup" hidden><button id="copy-checkpoint" type="button">Copy checkpoint</button><button id="export-checkpoint" type="button">Download checkpoint</button></div>
+        <label for="import-checkpoint">Import checkpoint JSON</label><input type="file" id="import-checkpoint" accept=".json,application/json" disabled>
+        <form id="reconcile" hidden><label for="recover-hash">Pending or replacement transaction hash</label><input type="text" id="recover-hash" placeholder="0x…" spellcheck="false" autocomplete="off" required><button id="recover" type="submit">Check transaction</button></form><button id="release" type="button" hidden>Clear unsubmitted request</button>
+      </details>
+      <noscript>Enable JavaScript to load the artwork and wallet rehearsal.</noscript>
+    </section>
+  </div>
+</main>
+<script type="module" src="./app.mjs"></script>
+</body></html>

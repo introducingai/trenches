@@ -1,0 +1,43 @@
+{
+  "environment": "local rehearsal",
+  "events": {
+    "deploy": "0xa68635c5be5b05766aa2140edc80e92666cc46ca1bcb53f71e5b6abc04fe1e17",
+    "page0-0": "0xe30ba7188e378b52f9385c4d982f0272caa25cedfc41151f699199cfce43dfda",
+    "page1-0": "0x9fdb3267405be53e46e055a3d0ff5eed3671f00ec2aac7dc5a450a3f1d54ed31",
+    "page1-1": "0xce2da62487fc12eb20a4c13303ceb9c56e64ed0dcea964299594e713cb01ac6a",
+    "page1-2": "0x58ee2ed8e8502997d2075699376fa85cd63a60d1841deca438fc446eeec0d451",
+    "page1-3": "0x3ba2a92207595d9d684d05b42acfbe515ff1e39600be42db86c7c24b96880a5c",
+    "page1-4": "0x560e54fe740d9627f97c47904fe4beea87d74eb1c8abf301915a5e62f7236797",
+    "page1-5": "0xbfc32ce675aad5d947f93f0d6dce564aaa1f4bb4e011cf6210c9e8ddd80c2fc7",
+    "page1-6": "0x5fb89a7d092cd52ac3593bf1e25118aaafb3c6a780b9f96e9c6a6780e37d9869",
+    "page1-7": "0x7de6f578682ee31b3ed8e1b6104eb60037145f0ef581b592657aded7ed2540d8",
+    "page1-8": "0x1c3089ebca6b4009ac37a909d9898f2d40291504bf73ad51a2b13e61b7cdc53a",
+    "mint": "0x6fce59915bd20288ca0aed8deea47c091c4ec7ea5e712f1bfd0d367ee5fbfa26",
+    "transfer": "0xb4ba0488166af4d24093a67136d87998bf546c051e5b7ec979711c2beca0e159"
+  },
+  "chain": "31337",
+  "block": 14,
+  "tokenId": 1,
+  "trench": "0xe78A0F7E598Cc8b0Bb87894B0F60dD2a88d6a8Ab",
+  "resident": "0xcC5f0a600fD9dC5Dd8964581607E5CC0d22C5A78",
+  "desk": "0x73cBC589D41E2ba292BA4fbe4065aC35ec99657E",
+  "controller": "0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0",
+  "records": [
+    {
+      "design": 3132,
+      "artworkVersion": 3,
+      "profile": "trenches/pair-study/1",
+      "name": "The Trenches / 3132",
+      "metadataHash": "0x59cbc5fb985d5de331d361ba1724ee522131b43f67de885d532cc94dd2f404b7",
+      "imageHash": "0x1f8d527371c7ab9e404351d4faf389a665a9df5960f3f40a84a8a4fdb42a7f83"
+    },
+    {
+      "design": 744,
+      "artworkVersion": 2,
+      "profile": "trenches/resident-anatomy-study/2",
+      "name": "Captionist / 0744",
+      "metadataHash": "0x9cb8886dcbec4dcd266be7bca840a8122e9140e5a54fb8a68bb2fedfb4559a05",
+      "imageHash": "0x7b1b1c005a9d6608f94c94ec29e6a660e88863a2265f4538a9d6753ff02b6635"
+    }
+  ]
+}
