@@ -1,9 +1,14 @@
 import { edition, planSvg } from './field-catalogue/edition.mjs';
 
-// The source modules are the Field catalogue v2 at introducingai/trenches 4b2171a.
+// Local copies of the Field catalogue are checked against the sibling Field source.
 // These catalogue IDs identify published designs. Ownership and market orders have their own sources.
 export const fieldOrigin = 'https://the-trenches-field-rehearsal.z3c4.chatgpt.site';
 export const catalogueSize = 4000;
+export const featuredEditions = Object.freeze([3,852,3003,12,1024,240]);
+export function groundImage(e) {
+  return featuredEditions.includes(e.id) ? './assets/relief-'+e.id+'.webp' :
+    'data:image/svg+xml;charset=utf-8,'+encodeURIComponent(e.reliefSvg);
+}
 const explorer = 'https://robinhoodchain.blockscout.com';
 const sourceCommit = '4b2171a7df966b611c0a963bef35d0c4e5b7dcb6';
 const gitBlob = 'https://github.com/introducingai/trenches/blob/' + sourceCommit;
@@ -33,7 +38,7 @@ export const canaries = Object.freeze([
 function summary(e) {
   const number = String(e.id).padStart(4, '0');
   return {
-    id: e.id, number, name: 'Trench ' + number, family: e.form, stone: e.stone, resident: e.resident.name,
+    id: e.id, number, name: 'Trench ' + number, family: e.form, stone: e.stone, pigment: e.pigment, resident: e.resident.name,
     tool: e.resident.tool, site: e.evidence.site, sourceUrl: e.evidence.url,
     sourceNote: e.evidence.observation, translation: e.evidence.translation,
     fitting: e.module, openings: e.windows.length, fittingUnits: e.pieces,
@@ -57,7 +62,9 @@ function reliefPlate(e) {
   const base = 12 + e.relief * 9;
   const top = outline.map(p => coord(p)).join(' ');
   const bottom = outline.map(p => coord(p, base)).join(' ');
-  const color = (factor, extra = 0) => 'rgb(' + e.color.map(c => Math.min(255, Math.round(c * 245 * factor + extra))).join(',') + ')';
+  const {surface,seam,edge,floor,ink} = e.pigment;
+  const shade = (hex,light) => 'rgb(' + [1,3,5].map(k =>
+    Math.round(parseInt(hex.slice(k,k+2),16)*light)).join(',') + ')';
   const pointList = points => points.map(([x,z]) => round(x) + ',' + round(z)).join(' ');
   const walk = pointList(e.path.map(p => [p.x, p.z]));
   const cuts = (ink, inset) => {
@@ -69,11 +76,11 @@ function reliefPlate(e) {
     const next = outline[(i+1)%outline.length];
     const norm = Math.hypot(next[0]-p[0],next[1]-p[1]) || 1;
     return {depth:(p[1]+next[1])*19-(p[0]+next[0])*14,
-      face:'<polygon points="'+[coord(p),coord(next),coord(next,base),coord(p,base)].join(' ')+'" fill="'+color(.58+(next[0]-p[0])/norm*.12)+'"/>' +
-      [0.26,0.53,0.74].map(k=>'<line x1="'+coord(p,base*k).replace(',','" y1="')+'" x2="'+coord(next,base*k).replace(',','" y2="')+'" stroke="'+color(.85)+'" stroke-opacity=".56" stroke-width=".7"/>').join('')};
+      face:'<polygon points="'+[coord(p),coord(next),coord(next,base),coord(p,base)].join(' ')+'" fill="'+shade(seam,.64+(next[0]-p[0])/norm*.18)+'"/>' +
+      [0.26,0.53,0.74].map((k,band)=>'<line x1="'+coord(p,base*k).replace(',','" y1="')+'" x2="'+coord(next,base*k).replace(',','" y2="')+'" stroke="'+(band===1?surface:edge)+'" stroke-opacity=".56" stroke-width=".7"/>').join('')};
   }).sort((a,b)=>a.depth-b.depth).map(o=>o.face).join('');
   const id = 'plate-' + e.id;
-  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 228" role="img" aria-label="Axonometric plate of trench '+e.id+'"><defs><clipPath id="'+id+'"><polygon points="'+top+'"/></clipPath></defs><polygon points="'+bottom+'" fill="#211f1e"/>'+faces+'<polygon points="'+top+'" fill="'+color(1,6)+'" stroke="'+color(.72)+'" stroke-width=".6"/><g clip-path="url(#'+id+')"><g transform="'+matrix+'">'+cuts(color(.39),0)+'</g><g transform="translate(0 '+round(2+e.depth*5)+') '+matrix+'">'+cuts(color(.63),.11)+'</g></g></svg>';
+  return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 228" role="img" aria-label="Axonometric plate of trench '+e.id+'"><defs><clipPath id="'+id+'"><polygon points="'+top+'"/></clipPath></defs><polygon points="'+bottom+'" fill="'+ink+'"/>'+faces+'<polygon points="'+top+'" fill="'+surface+'" stroke="'+edge+'" stroke-width=".6"/><g clip-path="url(#'+id+')"><g transform="'+matrix+'">'+cuts(ink,0)+'</g><g transform="translate(0 '+round(2+e.depth*5)+') '+matrix+'">'+cuts(floor,.11)+'</g></g></svg>';
 }
 export function getEdition(input) {
   const id = typeof input === 'number' ? input : typeof input === 'string' && /^\d{1,4}$/.test(input) ? Number(input) : NaN;

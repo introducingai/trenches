@@ -33,7 +33,7 @@ test('all 4000 births retain their family and resident, with distinct walks on t
 test('the founding cabinet changes only the 56 audited seed assignments',()=>{
   const changed=[];
   for(let id=1;id<=4000;id++){
-    const {catalogueVersion,...current}=edition(id),old=archivedEdition(id);
+    const {catalogueVersion,...current}=edition(id,2),old=archivedEdition(id);
     assert.equal(catalogueVersion,2);
     if(current.shapeSeed===old.shapeSeed){assert.deepEqual(current,old);continue;}
     changed.push([id,current.shapeSeed]);
@@ -43,10 +43,44 @@ test('the founding cabinet changes only the 56 audited seed assignments',()=>{
   }
   assert.equal(changed.length,56);
   assert.equal(createHash('sha256').update(JSON.stringify(changed)).digest('hex'),'9a9d203b86120ea3868bb3dc092f658a9a23d4803921b885624b7d1ef6fff64f');
-  const current=edition(1357),old=edition(1357,1);
+  const current=edition(1357,2),old=edition(1357,1);
   assert.equal(metadata(current).properties.catalogueVersion,2);
   assert.deepEqual(old,archivedEdition(1357));
-  assert.throws(()=>edition(1357,3),/catalogue version/);
+  assert.throws(()=>edition(1357,4),/catalogue version/);
+});
+test('each pigment catalogue record preserves its founding shape and identifies the plan and material',()=>{
+  const counts=new Map();
+  for(let id=1;id<=4000;id++){
+    const e=edition(id), {pigment,catalogueVersion,...identity}=e;
+    const {catalogueVersion:foundingVersion,...founding}=edition(id,2);
+    assert.equal(foundingVersion,2);assert.equal(catalogueVersion,3);
+    assert.deepEqual(identity,founding);
+    const record=metadata(e);
+    const plan=atob(record.image.split(',')[1]);
+    assert.equal(plan,planSvg(e));
+    assert.ok([pigment.surface,pigment.seam,pigment.edge,pigment.floor,pigment.ink].every(color=>plan.includes(color)));
+    assert.deepEqual(record.properties.pigment,pigment);
+    for(const [key,value] of [['Pigment',pigment.name],['Pigment origin',pigment.origin]])
+      assert.ok(record.attributes.some(attribute=>attribute.trait_type===key && attribute.value===value));
+    counts.set(pigment.name,1+(counts.get(pigment.name)??0));
+  }
+  assert.equal(edition(3).pigment.name,'Acid Press');
+  assert.deepEqual(Object.fromEntries(counts),{'Acid Press':1334,Ultraviolet:1333,'Solar Ink':1333});
+});
+test('all three pigments reach the sculpture mesh and portable GLB',()=>{
+  for(const id of [1,2,3]){
+    const e=edition(id),mesh=buildRelief(e),old=buildRelief(edition(id,2));
+    assert.deepEqual(mesh.positions,old.positions);assert.deepEqual(mesh.normals,old.normals);
+    assert.notDeepEqual(mesh.colors,old.colors);
+    assert.ok(mesh.colors.every(channel=>channel>=0 && channel<=1));
+    const crown=mesh.materials.indexOf(0)*3;
+    const rgb=[1,3,5].map(i=>parseInt(e.pigment.surface.slice(i,i+2),16));
+    const scale=mesh.colors[crown]/rgb[0];
+    for(let i=1;i<3;i++)assert.ok(Math.abs(mesh.colors[crown+i]-rgb[i]*scale)<1e-5);
+    const bytes=sculptureGlb(mesh,e),length=new DataView(bytes.buffer).getUint32(12,true);
+    const gltf=JSON.parse(new TextDecoder().decode(bytes.subarray(20,20+length)));
+    assert.deepEqual(gltf.extras.pigment,e.pigment);
+  }
 });
 test('both historical press versions replay four revised IDs against their original goldens',async()=>{
   const first=await import('../web/original-game.mjs'),second=await import('../web/original-game-v2.mjs');

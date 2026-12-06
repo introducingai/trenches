@@ -20,9 +20,11 @@ export function residentBirth(id) {
   return {id,craft,seed,habit:habits[habit],preferredMethod:methods[habit]};
 }
 export function trenchTraits(e) {
-  return [trait('Plan family',e.form),trait('Source study',e.evidence.site),trait('Stone',e.stone),
+  const traits = [trait('Plan family',e.form),trait('Source study',e.evidence.site),trait('Stone',e.stone),
     trait('Reading order',printSite(e).label),trait('Chamber openings',e.windows.length),
     trait('Widened cuts',e.slots.length),trait('Studio fitting',e.module),trait('Fitting units',e.pieces)];
+  if (e.pigment) traits.push(trait('Pigment',e.pigment.name),trait('Pigment origin',e.pigment.origin));
+  return traits;
 }
 export function residentTraits(r,plate) {
   return [...plate.attributes.filter(a=>!['Impression','Chamber'].includes(a.trait_type)),trait('Working habit',r.habit)];
@@ -32,7 +34,8 @@ export function trenchPlate(id,catalogueVersion) {
   return {name:'The Trenches / '+serial(id),svg:planSvg(e),attributes:trenchTraits(e),
     properties:{profile,kind:'trench',edition:id,...(e.catalogueVersion===undefined?{}:{catalogueVersion:e.catalogueVersion}),shapeSeed:e.shapeSeed,evidence:e.evidence,
       sourceSelection:e.sourceSelection??null,centerline:e.path.map(p=>[p.x,p.z]),silhouette:e.silhouette,
-      windows:e.windows,slots:e.slots,relief:e.relief,cutWidth:e.width,cutDepth:e.depth}};
+      windows:e.windows,slots:e.slots,relief:e.relief,cutWidth:e.width,cutDepth:e.depth,
+      ...(e.pigment ? {pigment:e.pigment} : {})}};
 }
 export function residentPlate(id) {
   const r=residentBirth(id),family=r.craft.name.toLowerCase(),plate=composePlate(family,r.seed);

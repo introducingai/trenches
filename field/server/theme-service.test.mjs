@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { DatabaseSync } from 'node:sqlite';
 import { localPress } from './press.mjs';
 import { themeRequest } from './theme-service.mjs';
-import { verifyThemeReceipt } from '../web/theme-replay-v1.mjs';
+import { verifyThemeReceipt } from '../archive/theme-v1/theme-replay-v1.mjs';
 import { makeThemeRegistry } from '../web/theme-registry.mjs';
 import { themeRegistry } from '../web/theme-catalogue.mjs';
 import {createHash} from 'node:crypto';

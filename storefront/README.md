@@ -14,7 +14,7 @@ Run `npm run check` and `npm test` in the Trenches repository's `storefront/` di
 
 ## Coordinating releases
 
-The Field owns the edition catalogue and the public activity API. The storefront pins three unmodified Field modules in `public/field-catalogue/` so browsing works if the Field is offline. For a geography change, copy `edition.mjs`, `source.mjs` and `kenan-study.mjs` from the revised `field/web/`, regenerate any affected featured renders, then rerun the comparison before shipping both sites.
+The Field owns the edition catalogue and the public activity API. The storefront pins four unmodified Field modules in `public/field-catalogue/` so browsing works if the Field is offline. For a geography or pigment change, copy `edition.mjs`, `edition-pigments.mjs`, `source.mjs` and `kenan-study.mjs` from the revised `field/web/`, regenerate any affected featured renders, then rerun the comparison before shipping both sites.
 
 Both sites display the same read-only activity service at `/api/ecosystem/activity` on the Field origin. The market reads that endpoint once a minute while visible. The Field channel refreshes every 30 seconds. Current ownership, lock status and token artwork are read on demand at `/api/ecosystem/canary/trench` or `/api/ecosystem/canary/resident`. It reads all three values at one Robinhood block. Stored images identify their original block and remain available when the RPC is down.
 

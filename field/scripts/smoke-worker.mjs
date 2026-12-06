@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {originalGameRound,originalResult,originalRoles,renderRecipe,resultVersion} from '../web/press-versions.mjs';
 import { readFile } from 'node:fs/promises';
 import worker from '../dist/server/index.js';
-import {verifyThemeReceipt} from '../web/theme-replay-v1.mjs';
+import {verifyThemeReceipt} from '../archive/theme-v1/theme-replay-v1.mjs';
 import { atlas } from '../web/atlas-records.mjs';
 import { studies } from '../web/characters-studies.mjs';
 

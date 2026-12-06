@@ -4,7 +4,7 @@ import {createHash} from 'node:crypto';
 import {existsSync,readFileSync,realpathSync,writeFileSync} from 'node:fs';
 import {fileURLToPath} from 'node:url';
 
-const web=new URL('../web/',import.meta.url);
+const web=new URL('../archive/theme-v1/',import.meta.url);
 const manifest='theme-runtime-v1.json';
 function snapshot(){
   const pending=['theme-replay-v1.mjs'],sources=new Map();

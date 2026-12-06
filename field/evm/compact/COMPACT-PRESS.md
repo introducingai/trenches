@@ -1,8 +1,10 @@
-# The Trenches compact press · catalogue revisions 1 and 2
+# The Trenches compact press · catalogue revisions 1, 2 and 3
 
 **Decision under test.** Derive one typed uint256 per NFT from its catalogue ID. Store shared drawings, credited observations, exceptional seeds and reference code once. Keep the transferable trench and resident collections independently selectable. A pairing is part of a particular mint, so its two IDs belong in the CSC birth record. Scarcity is determined by the published catalogue. Geometry, renderer rights and either collection's custody model can still change before release.
 
 **Archived catalogue 1.** Field checkout `2556352df26187d7cb5cbd0506b310ccd954a73f`. The reference test rebuilds all 4,000 stage plans and 4,000 resident plates from the encoded pages in Node and compares the SVG strings to the field. It also compares all edition objects and resident plate attributes and recipes. The native EVM drawing port, marketplace item, relief/eye-level fidelity and commercial asset clearance are outstanding.
+
+Catalogue 3 reuses catalogue 2’s shape word. The catalogue revision and the ID determine the pigment. Tag 6, key 4 carries the shared pigment program. The compact check replays every catalogue 3 color plan and verifies both archived corpus hashes.
 
 ## Word format
 
@@ -62,17 +64,17 @@ Proposed manifest payload = `TPM1 | pageCount:u16 | (address:20, EXTCODEHASH:32,
 
 ## Budget for both cabinets
 
-The art budget is **100,000 decimal bytes in aggregate**, including the complete set of native renderers and any immutable per-edition art data. Fixed code and data stored at multiple addresses count each time. Generating DNA by ID avoids storing 8,000 × 32 = 256,000 word bytes on chain. The initial archive-only pages occupied 42,107 bytes. The later archive-only package occupied 42,581 bytes and reproduced the same corpus. The current package carries both catalogues. Its two runtimes and manifest budget appear below.
+The art budget is **100,000 decimal bytes in aggregate**, including the complete set of native renderers and any immutable per-edition art data. Fixed code and data stored at multiple addresses count each time. Generating DNA by ID avoids storing 8,000 × 32 = 256,000 word bytes on chain. The initial archive-only pages occupied 42,107 bytes. The later archive-only package occupied 42,581 bytes and reproduced the same corpus. The current package carries all three catalogue revisions. Its two runtimes and manifest budget appear below.
 
 | Item | Bytes |
 |---|---:|
-| Shared page 0 including STOP | 21,743 |
-| Shared page 1 including STOP | 22,008 |
-| Total page runtime | **43,751** |
+| Shared page 0 including STOP | 22,699 |
+| Shared page 1 including STOP | 23,699 |
+| Total page runtime | **46,398** |
 | Two-entry manifest including STOP, format budget | 115 |
-| Available for all deployed native drawing/metadata code and any additional immutable lookup data | **56,134** |
+| Available for all deployed native drawing/metadata code and any additional immutable lookup data | **53,487** |
 | Illustration, two renderer modules filled to the EIP-170 limit, 24,576 bytes each | 49,152 |
-| Remaining allowance in that illustration | 6,982 |
+| Remaining allowance in that illustration | 4,335 |
 
 Each code/data contract must fit the portable 24,576-byte runtime limit. Budget initcode separately under 49,152 bytes including constructor arguments. Store pages separately from deployment of the executable renderer so aggregate constructor calldata cannot overrun the initcode limit. Source references for [EIP-170](https://eips.ethereum.org/EIPS/eip-170) and [EIP-3860](https://eips.ethereum.org/EIPS/eip-3860).
 
@@ -99,5 +101,6 @@ Run `node check-press.mjs PATH_TO_FIELD_WEB` next to the two modules. The no-dep
 | --- | --- |
 | 1 · archived | `1d67f02e6a0b3d71b778af76490f62bd74019e77e284cf721cffb325f05bf46d` |
 | 2 · prospective founding study | `3057d6ecaa392cc68e4794c69b88878081621effeb86198a7c274be89c0f1dc0` |
+| 3 · pigment catalogue | `df2137bc16efea5d0e27125396026e09c9bae0a1ee3413288efbf7b0f649ac70` |
 
 Both are reproducible research releases. A paid mint would require an explicit catalogue and renderer freeze.

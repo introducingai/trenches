@@ -1,4 +1,5 @@
 import { sourceTrace } from './source.mjs';
+import { pigmentForEdition } from './edition-pigments.mjs';
 
 // The paper theatre uses three coordinate systems: ground plan, relief projection,
 // and upright screen-printed figures. Surface marks stay attached to their plot.
@@ -6,7 +7,8 @@ const INK = '#171b19';
 const IVORY = '#e3debe';
 const ORANGE = '#fa8854';
 const PALE = '#bcbda1';
-const TERRAIN = '#515341';
+// The unnumbered Bend set wears the Foundry pigment of the displayed study, 0003.
+const bendPigment = pigmentForEdition(3);
 
 // The archivist's crop is drawn unprojected in source view. The inhabited
 // performance prints exactly the same polyline on the top of the stage.
@@ -100,7 +102,7 @@ function rubble(ctx,p,k,rnd) {
     const [x,y]=p(u,v);
     const h=surface(u,v);
     const w=(j%9===0?3.1:1.15)*k*(.4+rnd());
-    ctx.fillStyle = j%6===0 ? 'rgba(227,221,181,.39)' : h>0 ? 'rgba(20,24,19,.60)' : 'rgba(28,31,24,.43)';
+    ctx.fillStyle = j%6===0 ? bendPigment.edge+'74' : bendPigment.ink+(h>0?'69':'42');
     ctx.fillRect(x,y,w,Math.max(.5,k*.8));
   }
 }
@@ -110,30 +112,30 @@ function fieldPlate(ctx,p,k,tracks) {
   const bottom=top.map(([x,y],i)=>[x,y+cut+(i%5)*.55*k]);
   ctx.save();
   ctx.shadowBlur=12*k;ctx.shadowOffsetY=5*k;ctx.shadowColor='rgba(0,0,0,.65)';
-  path(ctx,bottom,{fill:'#252822',stroke:'#151915',width:3*k,close:true});
+  path(ctx,bottom,{fill:bendPigment.floor,stroke:bendPigment.ink,width:3*k,close:true});
   ctx.restore();
   for(let i=0;i<top.length;i++) {
     const j=(i+1)%top.length;
     if(top[j][0]>top[i][0])continue;
-    path(ctx,[top[i],top[j],bottom[j],bottom[i]],{fill:i%4===0?'#47493b':'#393c31'});
+    path(ctx,[top[i],top[j],bottom[j],bottom[i]],{fill:i%4===0?bendPigment.floor:bendPigment.ink});
     const [x,y]=top[i],[xx,yy]=top[j];
     for(let n=0;n<4;n++) {
       const t=(n+rnd()*.6)/4;
       const sx=x+(xx-x)*t,sy=y+(yy-y)*t;
-      line(ctx,[[sx,sy+k],[sx-k*rnd()*2,sy+cut*(.4+.6*rnd())]],n===1?'#77765b':'#242822',k*.87);
+      line(ctx,[[sx,sy+k],[sx-k*rnd()*2,sy+cut*(.4+.6*rnd())]],n===1?bendPigment.seam:bendPigment.floor,k*.87);
     }
   }
-  path(ctx,top,{fill:TERRAIN,stroke:'#9b9c78',width:k,close:true});
+  path(ctx,top,{fill:bendPigment.surface,stroke:bendPigment.edge,width:k,close:true});
   ctx.save();
   path(ctx,top,{close:true});ctx.clip();
   const hi=p(-1,-1),lo=p(1,1);
   const gradient=ctx.createLinearGradient(hi[0],hi[1],lo[0],lo[1]);
-  gradient.addColorStop(0,'#3d4437');gradient.addColorStop(.47,'#62634c');gradient.addColorStop(1,'#424838');
+  gradient.addColorStop(0,bendPigment.ink+'66');gradient.addColorStop(.47,bendPigment.surface);gradient.addColorStop(1,bendPigment.floor+'8a');
   ctx.fillStyle=gradient;ctx.fillRect(-2000,-2000,6000,6000);
   for(const band of contours) {
     ctx.beginPath();
     for(const [a,b] of band.lines){ctx.moveTo(...p(...a));ctx.lineTo(...p(...b));}
-    ctx.lineWidth=k*(band.heavy?1.1:.54);ctx.strokeStyle=band.heavy?'rgba(213,208,165,.52)':'rgba(219,213,173,.37)';ctx.stroke();
+    ctx.lineWidth=k*(band.heavy?1.1:.54);ctx.strokeStyle=band.heavy?bendPigment.ink+'83':bendPigment.ink+'44';ctx.stroke();
   }
   rubble(ctx,p,k,rnd);
   // Retaining timbers turn a narrow line on paper into a tangible cut in the set.
@@ -141,16 +143,16 @@ function fieldPlate(ctx,p,k,tracks) {
     const points=route.map(([u,v])=>p(u,v));
     const w=7;
     ctx.lineJoin='round';ctx.lineCap='round';
-    line(ctx,points,'#b4ad82',(w+3)*k);
-    line(ctx,points,'#262a21',w*k);
-    line(ctx,points.map(([x,y])=>[x,y+2*k]),'#70694e',(w-3.7)*k);
+    line(ctx,points,bendPigment.seam,(w+3)*k);
+    line(ctx,points,bendPigment.ink,w*k);
+    line(ctx,points.map(([x,y])=>[x,y+2*k]),bendPigment.floor,(w-3.7)*k);
     for(let m=1;m<points.length;m++) {
       const [x,y]=points[m-1],[xx,yy]=points[m];
       const length=Math.hypot(xx-x,yy-y);if(length===0)continue;
       const nx=-(yy-y)/length,ny=(xx-x)/length;
       for(let t=4*k;t<length-2*k;t+=5*k) {
         const sx=x+(xx-x)*t/length, sy=y+(yy-y)*t/length+1.6*k;
-        line(ctx,[[sx-nx*2.3*k,sy-ny*2.3*k],[sx+nx*2.3*k,sy+ny*2.3*k]],rnd()>.35?'#a79970':'#4d4a37',k*.82);
+        line(ctx,[[sx-nx*2.3*k,sy-ny*2.3*k],[sx+nx*2.3*k,sy+ny*2.3*k]],rnd()>.35?bendPigment.edge:bendPigment.ink,k*.82);
       }
     }
   }

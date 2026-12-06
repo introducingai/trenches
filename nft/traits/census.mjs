@@ -17,6 +17,7 @@ export function fieldBirth(id, catalogueVersion=currentCatalogueVersion) {
   const ground=indexed(trench.attributes), traits=indexed(resident.attributes), props=trench.properties;
   const source=props.sourceSelection, form=ground['Plan family'];
   return {id, ...(catalogueVersion===1?{}:{catalogueVersion}), shapeSeed:props.shapeSeed, form, study:ground['Source study'], stone:ground.Stone,
+    ...(props.pigment ? {pigment:props.pigment.name} : {}),
     fitting:ground['Studio fitting'], units:ground['Fitting units'], depth:props.cutDepth, width:props.cutWidth,
     depthBand:dimensionBand(props.cutDepth,.24,.34), widthBand:dimensionBand(props.cutWidth,.22,.27),
     cluster:source?.id, sourceUnits:source?.units, cropStart:source?.firstVertex, cropEnd:source?.lastVertex,
@@ -54,7 +55,7 @@ export function fieldCensus(rows) {
   }
   const crops = rows.filter(r => r.cropStart !== undefined);
   return {...(catalogueVersion===undefined?{}:{catalogueVersion}),editions:rows.length,form:counts(x=>x.form),study:counts(x=>x.study),
-    stone:counts(x=>x.stone),fitting:counts(x=>x.fitting),fittingUnits:counts(x=>x.units),
+    stone:counts(x=>x.stone),...(catalogueVersion>=3 ? {pigment:counts(x=>x.pigment)} : {}),fitting:counts(x=>x.fitting),fittingUnits:counts(x=>x.units),
     widthBand:counts(x=>x.widthBand),depthBand:counts(x=>x.depthBand),
     courtCluster:counts(x=>x.cluster),soundingUnitAppearances:frequencies(rows.flatMap(x=>x.sourceUnits??[])),
     enclosureWindows:counts(x=>x.sectionWindows),combSlots:counts(x=>x.combSlots),
@@ -68,7 +69,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     summary:{type:'boolean'}, records:{type:'boolean'}, catalogue:{type:'string',default:String(currentCatalogueVersion)}
   }});
   if(values.summary && values.records)throw Error('Choose --summary or --records');
-  if(!['1','2'].includes(values.catalogue))throw Error('Choose catalogue 1 or 2');
+  if(!['1','2','3'].includes(values.catalogue))throw Error('Choose catalogue 1, 2 or 3');
   const version=Number(values.catalogue);
   const births = Array.from({length:supply},(_,i)=>fieldBirth(i+1,version));
   if (values.records) {

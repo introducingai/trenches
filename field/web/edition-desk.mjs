@@ -3,7 +3,7 @@ import {buildRelief} from './relief-geometry.mjs';
 import {rehearsal} from './edition-run.mjs';
 import {siteRound} from './site-round.mjs';
 import {studioRound} from './studio-round.mjs';
-import {edition,metadata,planSvg,cast} from './edition.mjs';
+import {currentCatalogueVersion,edition,metadata,planSvg,cast} from './edition.mjs';
 import {composeScene,operationLabel,remember,chooseRevision,kitForBrief} from './cut-room-tools.mjs';
 import {printSite} from './print-room.mjs';
 import {materials,tile,columns} from './studio-kit.mjs';
@@ -48,7 +48,7 @@ function residentRecord(e){
   download($('resident-record'),data,'resident-'+e.id);
 }
 const params=new URLSearchParams(location.search);
-const catalogueVersion=params.get('catalogue')==='1'?1:2;
+const catalogueVersion=params.get('catalogue')==='1'?1:params.get('catalogue')==='2'?2:currentCatalogueVersion;
 if(/^[0-2]$/.test(params.get('brief')??''))$('brief-choice').value=params.get('brief');
 const guestId=Number(params.get('resident'));
 const guest=Number.isInteger(guestId)&&guestId>=1&&guestId<=4000?residentBirth(guestId):null;
@@ -186,7 +186,11 @@ async function refresh(v){
 function open(id){
   const e=edition(id,catalogueVersion),v=++version;const held=comparison;comparison=null;current=e;$('works').textContent='Reading this edition’s archive…';turn=0;rehearsalHistory=[];clearInterval(timer);remote=null;reflect();
   $('serial').textContent=String(id).padStart(4,'0');$('number').value=id;
-  $('stone').textContent=e.stone+(catalogueVersion===1?' / Archived catalogue 1':' / Founding study 2');$('module').textContent=e.module+' · '+e.pieces+' units';$('material').textContent=e.stone;$('tool').textContent=e.resident.tool;
+  $('stone').textContent=e.pigment ? e.pigment.name+' / '+e.stone : e.stone+' / Catalogue '+catalogueVersion;
+  $('module').textContent=e.module+' · '+e.pieces+' units';
+  $('material').textContent=e.pigment ? e.pigment.name+' · '+e.pigment.origin : e.stone;
+  $('pigment-story').textContent=e.pigment?.story??'';
+  $('tool').textContent=e.resident.tool;
   $('chamber').textContent=['Dr. Graft','Lobo','Avózinha','Console'][(id-1)%4];
   $('name').textContent=e.resident.name;$('face').src=file(e.resident.image);$('face').alt=e.resident.name;
   [$('specialty').textContent,$('voice').textContent]=voices[(id-1)%4];

@@ -4,7 +4,7 @@ Pair Press publishes two independent cabinets of 4,000 designs. A trench card de
 
 ## What the field actually generates
 
-Counts below cover all 4,000 trench card IDs in founding catalogue 2. It uses 84 alternate shape seeds. Archived catalogue 1 used 30. Both snapshots can be regenerated independently. The four forms each have 1,000 editions. A conditional count uses only the relevant family. The band names below are catalogue conventions; width and depth in the existing metadata remain continuous measurements in sculpture units.
+Counts below cover all 4,000 trench card IDs in catalogue 3. Each plan prints in its assigned Pigment, whose name is indexed in the marketplace attributes. The pigment recipe and fictional origin travel inside the trench metadata. It uses 84 alternate shape seeds. Archived catalogue 1 used 30. All three snapshots can be regenerated independently. The four forms each have 1,000 editions. A conditional count uses only the relevant family. The band names below are catalogue conventions; width and depth in the existing metadata remain continuous measurements in sculpture units.
 
 | Birth field | Values and measured supply | What a viewer can see |
 | --- | --- | --- |
@@ -13,7 +13,7 @@ Counts below cover all 4,000 trench card IDs in founding catalogue 2. It uses 84
 | Traverse crop | 846 distinct start/end pairs across 1,000 traverses from one 168-point trace | Crops can repeat at different orientations and scales. Preserve each pair of vertex indices in source metadata |
 | Enclosure section windows | Zero 233; one 255; two 264; three 248 | Transverse openings along the returning walk |
 | Comb slots | Three 205; four 197; five 190; six 200; seven 208 | The repeated narrow cuts and their arrangement |
-| Stone | Chalk 1,030; grey marl 987; ironstone 990; ochre shale 993 | Colour of the cast slab |
+| Stone | Chalk 1,030; grey marl 987; ironstone 990; ochre shale 993 | Underlying cast material |
 | Width bands | Below 0.22: 1,266; 0.22 to below 0.27: 1,393; 0.27 and above: 1,341 | Width of the cut |
 | Depth bands | Below 0.24: 1,198; 0.24 to below 0.34: 1,563; 0.34 and above: 1,239 | Drop from the local datum |
 | Studio fitting | Inking table, film rack, drying rack, type case, 1,000 each | Furniture stays with the architecture in the proposed draw |
@@ -38,7 +38,7 @@ Every craft has 1,000 distinct SVG byte strings. This measures the reproducibili
 
 ## Two different Billposter impressions
 
-The estate-bound proof fixes the earlier v11 bench specimen to make historical rendering reproducible. Its trench plan is byte-identical to the current trench card #0003. Its resident uses literal seed 3 with bronze ink `#a87639` and three paper layers. SHA-256 of its complete resident SVG is `48d23b5946a3cb9faee4763d21c9bad3dfaaa8b63dcb7546f3d7de6f80bd1a4c`.
+The estate-bound proof fixes the earlier v11 bench specimen to make historical rendering reproducible. Its trench plan is byte-identical to archived catalogue 2 trench card #0003. Its resident uses literal seed 3 with bronze ink `#a87639` and three paper layers. SHA-256 of its complete resident SVG is `48d23b5946a3cb9faee4763d21c9bad3dfaaa8b63dcb7546f3d7de6f80bd1a4c`.
 
 The independent cabinet's resident #0003 has seed 55960, ochre ink `#996833`, seven paper layers and the Palimpsest habit. SHA-256 of its complete SVG is `768c113d3877615eba6daac59f6a8655849bc7dd31e1e5f1f9fb8fff065a7041`. The tests pin the historical specimen’s plan, portrait and both ordered attribute arrays and check the two current cabinet reads. The two birth records may share a display number across profiles; identify them by chain, collection, token and renderer profile.
 
@@ -72,4 +72,4 @@ node nft/traits/census.mjs --summary --catalogue=1
 node --test nft/traits/traits.test.mjs
 ```
 
-The default CLI emits the [founding catalogue 2 summary](field-census.json). The [archived catalogue 1 summary](field-census-v1.json) retains its original serialized bytes and its 845 distinct traverse crops. `--catalogue=1` selects those exact historic records and `--catalogue=2` selects the founding issue. `--records` streams one JSON row per shared catalogue index, including applicable source indices or unit labels. Optional keys cover their relevant art families. The three tests check input artwork parity, all measured counts, unique deck allocation against the published cabinet births. Use `pilotArtwork()` in `artwork.mjs` for the two fixed v11 SVGs and their original attribute arrays. Use `previewPairs(entropyHex)` in `pairing.mjs` for a public, reproducible design rehearsal.
+The default CLI emits the [catalogue 3 pigment summary](field-census.json). The [archived catalogue 1 summary](field-census-v1.json) retains its original serialized bytes and its 845 distinct traverse crops. `--catalogue=1` selects those exact historic records and `--catalogue=2` selects the [founding catalogue 2 issue](field-census-v2.json). `--records` streams one JSON row per shared catalogue index, including applicable source indices or unit labels. Optional keys cover their relevant art families. The tests check input artwork parity, all measured counts, unique deck allocation against the published cabinet births. Use `pilotArtwork()` in `artwork.mjs` for the two fixed v11 SVGs and their original attribute arrays. Use `previewPairs(entropyHex)` in `pairing.mjs` for a public, reproducible design rehearsal.

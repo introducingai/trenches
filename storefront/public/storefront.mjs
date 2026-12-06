@@ -1,9 +1,9 @@
 import {walletChooser} from './wallet.mjs';
 import {validateHolding} from './portfolio-policy.mjs';
-import { getEdition, getEditions, canaries } from './market-data.mjs';
+import { getEdition, getEditions, canaries, featuredEditions, groundImage } from './market-data.mjs';
 
 const field = 'https://the-trenches-field-rehearsal.z3c4.chatgpt.site';
-const firstPicks = [3, 852, 3003, 12, 1024, 240];
+const firstPicks = featuredEditions;
 const featured = new Set(firstPicks);
 const size = 18;
 let tab = 'All plans', account = '';
@@ -44,7 +44,7 @@ function renderCatalogue() {
     if ($('min').value || $('max').value) return false;
     if (family && row.family !== family) return false;
     if (numeric) return Number(row.id) === Number(numeric[1]);
-    return !q || normalize([row.name,row.family,row.resident,row.stone,row.tool,row.site,row.fitting].join(' ')).includes(q);
+    return !q || normalize([row.name,row.family,row.resident,row.stone,row.pigment.name,row.tool,row.site,row.fitting].join(' ')).includes(q);
   });
   if (order === 'asc' || order === 'desc') rows = rows.sort((a,b) => (Number(a.id)-Number(b.id))*(order === 'desc' ? -1:1));
   const pages = Math.ceil(rows.length/size);
@@ -64,7 +64,7 @@ function renderCatalogue() {
   $('count').textContent = rows.length ? (page*size+1).toLocaleString()+'–'+(page*size+current.length).toLocaleString()+' of '+rows.length.toLocaleString()+' edition plans' : 'No matching edition plans';
   $('cards').innerHTML = current.length ? current.map(row => {
     const e = edition(Number(row.id)), name='Trench #'+pad(e.id);
-    return '<a class="card" href="./edition.html?id='+e.id+'" data-edition-link="'+e.id+'"><img class="card-img" loading="lazy" decoding="async" alt="'+escape(e.family)+' relief" src="'+asImage(e.reliefSvg).replaceAll("'",'%27')+'"><div class="card-foot"><h3>#'+pad(e.id)+'</h3><span class="card-chip">'+escape(e.resident)+'</span></div><p class="card-family">'+escape(e.family)+'</p><div class="quotes"><span>Edition plan · Pre-mint</span><span aria-hidden="true">↗</span></div></a>';
+    return '<a class="card" href="./edition.html?id='+e.id+'" data-edition-link="'+e.id+'"><img class="card-img" loading="lazy" decoding="async" alt="'+escape(e.pigment.name+' '+e.family)+' relief" src="'+groundImage(e).replaceAll("'",'%27')+'"><div class="card-foot"><h3>#'+pad(e.id)+'</h3><span class="card-chip">'+escape(e.resident)+'</span></div><p class="card-family">'+escape(e.family)+' · '+escape(e.pigment.name)+'</p><div class="quotes"><span>Edition plan · Pre-mint</span><span aria-hidden="true">↗</span></div></a>';
   }).join('') : '<p class="empty">Try a different number, source, or room family.</p>';
   $('paging').hidden = !rows.length;
   $('page-number').textContent = 'Page '+(page+1)+' / '+pages;
@@ -163,10 +163,12 @@ if(demo){$('wallet-status').textContent='Local design fixture: missing artwork a
 renderCatalogue();
 
 const heroData = {
-  relief:{src:'./assets/relief-3.webp',alt:'Trench 0003 in grey marl, seen from above the cut',text:'Grey marl · Billposter · Drying rack'},
+  relief:{src:'./assets/relief-3.webp',alt:'Trench 0003 in '+edition(3).pigment.name+', seen from above the cut',text:[edition(3).pigment.name,edition(3).resident,edition(3).fitting].join(' · ')},
   plan:{src:asImage(edition(3).planSvg),alt:'Plan of the returned enclosure for edition 0003',text:'Ground plan · Greater Cursus, Durrington'},
   print:{src:'./assets/captionist-0852.svg',alt:'Bridge Restored. Pay Again. Even the Dent Costs Gas.',text:'Local replay · Round 2 · Captionist from #0852'}
 };
+$('hero-caption').textContent=heroData.relief.text;
+$('hero-image').alt=heroData.relief.alt;
 for (const button of document.querySelectorAll('[data-hero]')) button.addEventListener('click',()=>{
   const mode=button.dataset.hero, selected=heroData[mode];
   for (const peer of document.querySelectorAll('[data-hero]')) peer.setAttribute('aria-pressed',String(peer===button));

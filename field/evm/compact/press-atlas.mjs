@@ -81,6 +81,7 @@ export async function buildAtlas(web) {
   records.push(makeRecord(6,0,edition),makeRecord(6,1,await moduleText('resident-plates.mjs')),
     makeRecord(6,2,await readFile(new URL('./press-codec.mjs',import.meta.url))),
     makeRecord(6,3,await readFile(new URL('./press-atlas.mjs',import.meta.url))));
+  if (edition.includes("'./edition-pigments.mjs'")) records.push(makeRecord(6,4,await moduleText('edition-pigments.mjs')));
   return encodePages(records);
 }
 const moduleURL=text=>'data:text/javascript;base64,'+Buffer.from(text).toString('base64');
@@ -103,6 +104,7 @@ export async function resolveReference(pages) {
       sourceGeometry:{paths:[{},...m.roles.map((role,j)=>({role,d:get(4,i*32+j+1).toString()}))]}}};
   });
   const moduleSources={
+    ...(editionSource.includes("'./edition-pigments.mjs'") ? {'edition-pigments.mjs':get(6,4).toString()} : {}),
     'source.mjs':'export const sourceTrace='+JSON.stringify(src),
     'overrides.mjs':'export const alternateShapeSeeds=new Map('+overrides(0)+')'+
       (editionSource.includes('{foundingShapeSeeds}')?',foundingShapeSeeds=new Map('+overrides(1)+')':''),

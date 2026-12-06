@@ -19,8 +19,19 @@ test('the proof keeps the four v11 specimen inputs byte-for-byte',()=>{
     'b18ca075cb47d9af822e02f23afbb10e73dcf6d0823139144c4b1c36ad26385f',
   ]);
   assert.equal(art.plan,trenchPlate(3,1).svg);
-  assert.equal(art.plan,trenchPlate(3,currentCatalogueVersion).svg);
+  assert.equal(art.plan,trenchPlate(3,2).svg);
+  assert.notEqual(art.plan,trenchPlate(3,currentCatalogueVersion).svg);
   assert.notEqual(art.resident,residentPlate(3).svg);
+});
+
+test('catalogues 1 and 2 preserve every original trench image and metadata byte',()=>{
+  const expected = ['6c325c5c647645485d9325ae30df9d6483a43f2c194d0e79b5cb9213cda155c1',
+    '466bbfe4439e080971173ef106889b2d2d66edd9ec60107c21bab0349db0cddf'];
+  for (const [index,hash] of expected.entries()) {
+    const digest=createHash('sha256');
+    for(let id=1;id<=4000;id++) digest.update(JSON.stringify(trenchPlate(id,index+1))+'\n');
+    assert.equal(digest.digest('hex'),hash);
+  }
 });
 
 test('the extended census reproduces the four real plate families and the published totals',()=>{
@@ -28,11 +39,15 @@ test('the extended census reproduces the four real plate families and the publis
   const old=fieldCensus(oldRows);
   assert.deepEqual(old,JSON.parse(readFileSync(new URL('./field-census-v1.json',import.meta.url),'utf8')));
   assert.equal(old.alternateShapeSeeds,30);assert.equal(old.distinctTraverseCrops,845);
+  const archived=fieldCensus(Array.from({length:4000},(_,i)=>fieldBirth(i+1,2)));
+  assert.deepEqual(archived,JSON.parse(readFileSync(new URL('./field-census-v2.json',import.meta.url),'utf8')));
   const rows=Array.from({length:4000},(_,i)=>fieldBirth(i+1));
   assert.throws(()=>fieldCensus([oldRows[0],rows[1]]),/catalogue version/);
   const report=fieldCensus(rows);
   assert.deepEqual(report,JSON.parse(readFileSync(new URL('./field-census.json',import.meta.url),'utf8')));
   assert.equal(report.catalogueVersion,currentCatalogueVersion);assert.equal(report.alternateShapeSeeds,84);assert.equal(report.distinctTraverseCrops,846);
+  assert.deepEqual(report.pigment,census.trench.Pigment);
+  assert.equal(Object.values(report.pigment).reduce((a,b)=>a+b,0),4000);
   assert.deepEqual(report.form,census.trench['Plan family']);
   for(const [role,counts] of Object.entries(report.characters)) {
     assert.equal(counts.count,census.resident.Role[role]);

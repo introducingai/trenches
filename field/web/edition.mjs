@@ -1,3 +1,4 @@
+import {pigmentForEdition} from './edition-pigments.mjs';
 import {kenanGroups,kenanSource,kenanUnits} from './kenan-study.mjs';
 import {sourceTrace} from './source.mjs';
 
@@ -68,7 +69,7 @@ const foundingShapeSeeds=new Map([
   [3715,8838], [3737,15466], [3783,7840], [3816,14168], [3823,7131],
   [3850,6962]
 ]);
-export const currentCatalogueVersion=2;
+export const currentCatalogueVersion=3;
 
 function stream(id, salt) {
   let state = (id ^ salt) >>> 0;
@@ -212,8 +213,9 @@ export function edition(id,catalogueVersion=currentCatalogueVersion){
   if(!Number.isInteger(id)||id<1||id>4000)throw RangeError('Choose an edition from 1 to 4000.');
   const oldSeed=alternateShapeSeeds.get(id)??id;
   if(catalogueVersion===1)return generateEdition(id,oldSeed);
-  if(catalogueVersion!==2)throw RangeError('Unknown edition catalogue version.');
-  return {...generateEdition(id,foundingShapeSeeds.get(id)??oldSeed),catalogueVersion:2};
+  if(catalogueVersion!==2 && catalogueVersion!==currentCatalogueVersion)throw RangeError('Unknown edition catalogue version.');
+  return {...generateEdition(id,foundingShapeSeeds.get(id)??oldSeed),catalogueVersion,
+    ...(catalogueVersion===3?{pigment:pigmentForEdition(id)}:{})};
 }
 
 // Historic press v1/v2 and frozen studies bind the 30-override catalogue.
@@ -253,11 +255,16 @@ export function planSvg(e){
   const points=e.path.map(p=>xy([p.x,p.z])).join(' '), rgb=e.color.map(v=>Math.round(v*240)).join(',');
   const windows=e.windows.map(r=>'<rect x="'+((r.x-r.w/2)*67+240)+'" y="'+((r.z-r.h/2)*67+170)+'" width="'+r.w*67+'" height="'+r.h*67+'"/>').join('');
   const slots=e.slots.map(s=>'<polyline stroke-linejoin="round" stroke-linecap="round" points="'+xy(s.a)+' '+xy(s.b)+'" stroke-width="'+(s.r*134)+'"/>').join('');
+  if(e.pigment){
+    const {surface,seam,edge,floor,ink}=e.pigment;
+    const outline=e.silhouette.map(xy).join(' ');
+    return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340"><rect width="480" height="340" fill="'+ink+'"/><polygon points="'+outline+'" fill="'+surface+'" stroke="'+edge+'" stroke-width="2"/><g fill="'+floor+'" stroke="'+seam+'" stroke-width="2">'+windows+'</g><g fill="none" stroke="'+floor+'" stroke-linejoin="round" stroke-linecap="round">'+slots+'<polyline points="'+points+'" stroke-width="'+(e.width*134)+'"/></g><polyline points="'+points+'" fill="none" stroke="'+seam+'" stroke-width="2" stroke-linejoin="round"/></svg>';
+  }
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 480 340"><rect width="480" height="340" fill="#e3d8bf"/><polygon points="'+e.silhouette.map(xy).join(' ')+'" fill="rgb('+rgb+')"/><g fill="#382f29">'+windows+'</g><g stroke="#382f29" fill="none" stroke-linecap="round" stroke-linejoin="round">'+slots+'<polyline stroke-linejoin="round" stroke-linecap="round" points="'+points+'" stroke-width="'+(e.width*134)+'"/></g><polyline stroke-linejoin="round" stroke-linecap="round" points="'+points+'" fill="none" stroke="#b9a992" stroke-width="2"/></svg>';
 }
 export function metadata(e){
   return {name:'The Trenches / '+String(e.id).padStart(4,'0'),image:'data:image/svg+xml;base64,'+btoa(planSvg(e)),
-    attributes:[['Form',e.form],['Study',e.evidence.site],['Stone',e.stone],['Studio fitting',e.module],['Fitting units',e.pieces],['Cut width',e.width],['Cut depth below datum',e.depth]].map(([trait_type,value])=>({trait_type,value})),
-    properties:{schema:'trenches/sculpture-study/3',...(e.catalogueVersion===undefined?{}:{catalogueVersion:e.catalogueVersion}),shapeSeed:e.shapeSeed,sourceSelection:e.sourceSelection,edition:e.id,collectionSize:4000,bends:e.bends,centerline:e.path,source:e.evidence.site,
+    attributes:[['Form',e.form],['Study',e.evidence.site],['Stone',e.stone],...(e.pigment?[['Pigment',e.pigment.name],['Pigment origin',e.pigment.origin]]:[]),['Studio fitting',e.module],['Fitting units',e.pieces],['Cut width',e.width],['Cut depth below datum',e.depth]].map(([trait_type,value])=>({trait_type,value})),
+    properties:{schema:'trenches/sculpture-study/3',...(e.pigment?{pigment:e.pigment}:{}),...(e.catalogueVersion===undefined?{}:{catalogueVersion:e.catalogueVersion}),shapeSeed:e.shapeSeed,sourceSelection:e.sourceSelection,edition:e.id,collectionSize:4000,bends:e.bends,centerline:e.path,source:e.evidence.site,
       evidence:e.evidence,silhouette:e.silhouette,windows:e.windows,slots:e.slots,relief:e.relief,inventory:['carved slab','sediment floor','entry steps','four recessed benches','caged lamps','picture board','resident figure',e.resident.tool,e.module]}};
 }

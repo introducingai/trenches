@@ -10,7 +10,7 @@ const out=JSON.parse(solc.compile(JSON.stringify({language:'Solidity',sources,se
   outputSelection:{'*':{'*':['abi','evm.bytecode.object','evm.deployedBytecode.object']}}}}),{import:p=>({contents:readFileSync(require.resolve(p),'utf8')})}));
 assert.deepEqual((out.errors??[]).filter(e=>e.severity==='error'),[]);
 const compiled=out.contracts['MarketplaceCanary.sol'],artifact=compiled.MarketplaceCanary,factory=new ContractFactory(artifact.abi,artifact.evm.bytecode.object);
-const args=[...catalogueParts(trenchPlate(1)),...catalogueParts(residentPlate(1))];
+const args=[...catalogueParts(trenchPlate(1,2)),...catalogueParts(residentPlate(1))];
 const {data}=await factory.getDeployTransaction(...args);
 const file={chainId:4663,deploy:data,keccak256:keccak256(data),bytes:(data.length-2)/2,
   selectors:Object.fromEntries(['trench','resident','mark'].map(n=>[n,factory.interface.getFunction(n).selector]))};

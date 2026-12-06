@@ -1,0 +1,19 @@
+{
+  "schema": "trenches/theme-runtime/1",
+  "engine": "trenches/theme-engine/1",
+  "recipe": "trenches/vector-press/2",
+  "sourceSha256": {
+    "edition.mjs": "9c3de2a1d1d3679503d91cacfeab52867e306b79bfc2e8e2a075499ab32221c8",
+    "kenan-study.mjs": "944b1b46da73e1d3fa06a0b8b1ecbec6e9a7d68f94a12948566ff70e09fa7313",
+    "original-kit-v2.mjs": "34b585e8c072bf374de8d487cf6f5974cd813197c144a0ef23052fc3dfad78df",
+    "original-kit.mjs": "86231f68d3d8b21bc65715e696134660908ce8fd34ce18a79de53edc0dd8749d",
+    "original-press-v2.mjs": "c88e8f2dc880a15c7457b473c2c8d38fa0e2b3ea50d6e1686cd403109e18105b",
+    "print-room.mjs": "39965a323bf736030270c4f43f67dde37256cec96877c5832d1b93105f8222e3",
+    "source.mjs": "743914c032ce377d841134b2db3871c98fcdb9d3b8f90c2ac5434dfd7137bf4e",
+    "theme-game.mjs": "ccb5c975bc5a1b77e23c53597d0ba90ea46636c463c857757e34aa2633d48a5a",
+    "theme-jury.mjs": "dd72ce26d8aa7de8aab01bce260b57d465d5314d0a68fe21dfd41b6cad1aafc4",
+    "theme-print.mjs": "21280b6e8ddadc95b3bad8fca5fdd22e771d777412155b4c4bd3b913afe819f1",
+    "theme-registry.mjs": "e8f0fcdb7aac5ff543b480b281050aefe48ca06b758f72fa54792423823cdb0e",
+    "theme-replay-v1.mjs": "2661fe883b5af978944d4fcf0bdba1d6d739f2be12979d0e42731aed52a53757"
+  }
+}

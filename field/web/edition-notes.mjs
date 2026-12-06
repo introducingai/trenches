@@ -1,17 +1,18 @@
-import {edition,planSvg} from './edition.mjs';
+import {currentCatalogueVersion,edition,planSvg} from './edition.mjs';
 
 const byId = id => document.getElementById(id);
 const compareInput = byId('compare-number');
 let compared = 3003;
 let selected = 3;
-const catalogueVersion=new URLSearchParams(location.search).get('catalogue')==='1'?1:2;
+const params=new URLSearchParams(location.search);
+const catalogueVersion=params.get('catalogue')==='1'?1:params.get('catalogue')==='2'?2:currentCatalogueVersion;
 
 function drawPlate(side, model) {
   const cell = part => byId('plate-' + side + '-' + part);
   const image = cell('image');
   image.src = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(planSvg(model));
-  image.alt = 'Plan of ' + model.form + ', edition ' + model.id;
-  cell('form').textContent = model.form;
+  image.alt = 'Plan of ' + model.form + ', edition ' + model.id + (model.pigment ? ', printed in ' + model.pigment.name : '');
+  cell('form').textContent = model.pigment ? model.form+' · '+model.pigment.name : model.form;
   cell('observation').textContent = model.evidence.observation;
   cell('translation').textContent = model.evidence.translation;
   const source = cell('source');
@@ -26,12 +27,18 @@ function render() {
   const model = edition(selected,catalogueVersion);
   byId('edition-form').textContent = model.form;
   const switcher=byId('catalogue-switch');
-  switcher.hidden=catalogueVersion===2 && model.shapeSeed===edition(selected,1).shapeSeed;
   const alternate=new URL(location.href);
-  if(catalogueVersion===1)alternate.searchParams.delete('catalogue');
-  else alternate.searchParams.set('catalogue','1');
+  const showFounding=catalogueVersion===currentCatalogueVersion;
+  if(showFounding)alternate.searchParams.set('catalogue','2');
+  else alternate.searchParams.delete('catalogue');
+  switcher.hidden=false;
   switcher.href=alternate.href;
-  switcher.textContent=catalogueVersion===1?'View founding study':'View archived shape';
+  switcher.textContent=showFounding?'View founding material':'View pigment edition';
+  const historic=byId('historic-shape');
+  historic.hidden=catalogueVersion===1 || model.shapeSeed===edition(selected,1).shapeSeed;
+  const older=new URL(location.href);
+  older.searchParams.set('catalogue','1');
+  historic.href=older.href;
   byId('plate-left-id').textContent = String(selected).padStart(4,'0');
   drawPlate('left', model);
   compareInput.value = compared;

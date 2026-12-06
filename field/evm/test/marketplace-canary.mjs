@@ -25,14 +25,14 @@ test('published wallet package issues both specimens and permits one owner-autho
     t.diagnostic(label+' read gas (local transaction, includes intrinsic gas) '+gas.gasUsed+', ABI bytes '+(raw.length-2)/2);
     return meta;
   }
-  for(const [c,plate,bound] of [[trench,trenchPlate(1),false],[resident,residentPlate(1),true]]){
+  for(const [c,plate,bound] of [[trench,trenchPlate(1,2),false],[resident,residentPlate(1),true]]){
     assert.equal(await c.ownerOf(1),owner);assert.equal(await c.supportsInterface('0x49064906'),true);
     assert.equal(await c.supportsInterface('0xb45a3c0e'),bound);assert.equal((await read(c,bound?'resident birth':'trench birth')).image,record(plate).image);
   }
   assert.equal(await resident.locked(1),true);await assert.rejects(resident.transferFrom.staticCall(owner,await other.getAddress(),1));
   await assert.rejects(pair.connect(other).mark.staticCall());const mark=await(await pair.mark()).wait();
   assert.equal(mark.logs.filter(l=>l.topics[0]===id('MetadataUpdate(uint256)')).length,2);
-  assert.notEqual((await read(trench,'trench marked')).image,record(trenchPlate(1)).image);
+  assert.notEqual((await read(trench,'trench marked')).image,record(trenchPlate(1,2)).image);
   assert.equal((await read(resident,'resident marked')).attributes.at(-1).value,1);await assert.rejects(pair.mark.staticCall());
   t.diagnostic('Local deployment gas '+deploy.gasUsed+', mark gas '+mark.gasUsed);
 });

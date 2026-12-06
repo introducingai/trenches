@@ -1,3 +1,4 @@
+import {pigmentForEdition} from './edition-pigments.mjs';
 import { installWallBoard } from './wall-mount.mjs';
 import {fitStudio} from './resident-sculpt.mjs';
 import { sourceTrace } from './source.mjs';
@@ -10,11 +11,23 @@ const HALF_Z = 2.3;
 const BOTTOM = -0.9;
 const CUT_WIDTH = edition?.width ?? 0.256;
 const STRATA = [0, .085, .16, .24, .28, .36, .45, .50, .60, .635, .655, .69, .735, .83, .89, .94, .976, 1];
-const ROCK = [.75,.663,.557];
-const CROWN = edition?.color ?? [.843,.775,.675];
-const SEDIMENT = [.335,.288,.234];
-const TIMBER = [.292,.237,.181];
-const IRON = [.245,.203,.159];
+const palette = edition ? edition.pigment : pigmentForEdition(3);
+const rgb = hex => [1,3,5].map(start => parseInt(hex.slice(start,start+2),16)/255);
+const ROCK = palette ? rgb(palette.seam) : [.75,.663,.557];
+const CROWN = palette ? rgb(palette.surface) : edition?.color ?? [.843,.775,.675];
+const SEDIMENT = palette ? rgb(palette.floor) : [.335,.288,.234];
+const EDGE = palette ? rgb(palette.edge) : ROCK;
+const INK = palette ? rgb(palette.ink) : [.48,.409,.337];
+const TIMBER = palette ? SEDIMENT : [.292,.237,.181];
+const IRON = palette ? EDGE : [.245,.203,.159];
+function bedColor(t) {
+  if (!palette) return ROCK;
+  if (t < .24) return SEDIMENT;
+  if (t < .36) return EDGE;
+  if (t < .45) return INK;
+  if (t < .735) return ROCK;
+  return t < .83 ? EDGE : CROWN;
+}
 const clamp = (x, lo=0, hi=1) => Math.max(lo, Math.min(hi,x));
 const lerp = (a,b,t) => a+(b-a)*t;
 const smooth = (a,b,x) => { const t=clamp((x-a)/(b-a)); return t*t*(3-2*t); };
@@ -180,7 +193,9 @@ function meshWriter() {
     const len=Math.hypot(nx,ny,nz);
     if(len<1e-9) return;
     p.push(...a,...b,...d);
-    for(let i=0;i<3;i++){n.push(nx/len,ny/len,nz/len);c.push(...rgb);m.push(material);}
+    // COLOR_0 must stay within the glTF unit interval, including bright pigment highlights.
+    const scale=palette ? 1/Math.max(1,rgb[0],rgb[1],rgb[2]) : 1;
+    for(let i=0;i<3;i++){n.push(nx/len,ny/len,nz/len);c.push(rgb[0]*scale,rgb[1]*scale,rgb[2]*scale);m.push(material);}
   }
   function quad(a,b,d,e,rgb,mat){tri(a,b,d,rgb,mat);tri(a,d,e,rgb,mat);}
   function slabBox(s, along, depth, y, w, d, h, rgb, mat) {
@@ -269,7 +284,7 @@ function drawWall(w,a,b,exterior,stations) {
     const patina=.054*(noise(sx*3+t*2.7,sz*3-t*.9,11)-.5);
     const value=(.82+.146*t-.15*joint+patina)*outside*(.974+shade);
     const shadow=exterior?1:(.72+.26*t)*(1-.6*cave*(1-smooth(.64,.72,t)));
-    face(A.points[i+1],B.points[i+1],B.points[i],A.points[i],pigment(ROCK,value*shadow),1);
+    face(A.points[i+1],B.points[i+1],B.points[i],A.points[i],pigment(bedColor(t),value*shadow),1);
   }
   face(A.points[0],B.points[0],toward(B.low,b),toward(A.low,a),pigment(SEDIMENT,.65),2);
 }
@@ -291,7 +306,7 @@ function baseWall(w,a,b) {
     const a0=ring(a,A,i),a1=ring(a,A,i+1),b0=ring(b,B,i),b1=ring(b,B,i+1);
     const t=(levels[i]+levels[i+1])*.5, x=(a.x+b.x)*.5,z=(a.z+b.z)*.5;
     const carbon=(smooth(.1,.28,t)-smooth(.39,.52,t))*(.70+.30*noise(x*1.4,z*1.8,92));
-    const rgb=pigment(ROCK,.725+.085*t-.17*carbon+.05*(noise(x*4+t*.72,z*4,99)-.5));
+    const rgb=pigment(bedColor(t),.725+.085*t-.17*carbon+.05*(noise(x*4+t*.72,z*4,99)-.5));
     // Clip polygon is wound upward and traverses the exterior clockwise in x/z.
     w.quad(a0,b0,b1,a1,rgb,1);
   }
@@ -358,7 +373,7 @@ function fractures(w) {
       if(Math.min(perimeter(x,z),cut(x,z),perimeter(nextX,nextZ),cut(nextX,nextZ))>.10) {
         const ox=-dz/distance*size,oz=dx/distance*size;
         const point=(u,v)=>[u,crownY(u,v)+.006,v];
-        w.quad(point(x-ox,z-oz),point(x+ox,z+oz),point(nextX+ox*.65,nextZ+oz*.65),point(nextX-ox*.65,nextZ-oz*.65),[.48,.409,.337],5);
+        w.quad(point(x-ox,z-oz),point(x+ox,z+oz),point(nextX+ox*.65,nextZ+oz*.65),point(nextX-ox*.65,nextZ-oz*.65),INK,5);
       }
       x=nextX;z=nextZ;
     }

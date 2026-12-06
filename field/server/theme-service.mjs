@@ -1,6 +1,6 @@
 import { themeRegistry } from '../web/theme-catalogue.mjs';
 import { fingerprint, canonicalJSON } from '../web/theme-registry.mjs';
-import { themeRef, themeRuleOptions, describeThemeRecord, restoreThemeBundle, themeRecord, sealThemeRecord, verifyThemeReceipt } from '../web/theme-replay-v1.mjs';
+import { themeRef, themeRuleOptions, describeThemeRecord, restoreThemeBundle, themeRecord, sealThemeRecord, verifyThemeReceipt } from '../archive/theme-v1/theme-replay-v1.mjs';
 import { buildThemeRound } from '../web/theme-game.mjs';
 
 const root = '/api/themes';

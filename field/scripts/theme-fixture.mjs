@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile,mkdir,writeFile} from 'node:fs/promises';
 import {resolve,join} from 'node:path';
 import {fileURLToPath} from 'node:url';
-import {verifyThemeReceipt} from '../web/theme-replay-v1.mjs';
+import {verifyThemeReceipt} from '../archive/theme-v1/theme-replay-v1.mjs';
 import {verifyThemeRuntime} from './theme-runtime.mjs';
 
 const fixture=new URL('../fixtures/themes/',import.meta.url);
