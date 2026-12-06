@@ -1,3 +1,4 @@
+import {createRpcBudget} from './rpc-budget.mjs';
 import {localGenesisArchiveStore} from './genesis-archive-store.mjs';
 import {genesisArchiveHttp,genesisArchivePath} from './genesis-archive-http.mjs';
 import {configuredOwnership,ownershipHttp,ownershipPath} from './ownership-http.mjs';
@@ -30,6 +31,7 @@ const dataDir = process.env.TRENCHES_DATA_DIR || path.join(project,'.trenches');
 await mkdir(dataDir,{recursive:true});
 const database = new DatabaseSync(path.join(dataDir,'field.sqlite'));
 const store = localStore(database);
+const rpcBudget=createRpcBudget(database,process.env);
 const wall = localWallStore(database);
 const printStudy = localStudy(database);
 const pilot = process.env.TRENCHES_LOCAL === '1';
@@ -65,8 +67,10 @@ const server = http.createServer(async (input, output) => {
       if (origin && new URL(origin).host === target.host) target.protocol = new URL(origin).protocol;
       const req = new Request(target, {method:input.method,headers:input.headers,body:chunks.length ? Buffer.concat(chunks) : undefined});
       let result;
-      if (target.pathname === ownershipPath || target.pathname === ownershipPath+'/health' || target.pathname === ownershipPath+'/stats') {
-        result = await ownershipHttp(req,configuredOwnership(process.env,localOwnershipStore(database)));
+      if (target.pathname === ownershipPath+'/rpc-budget') {
+        result = Response.json(rpcBudget.status(),{headers:{'cache-control':'no-store'}});
+      } else if (target.pathname === ownershipPath || target.pathname === ownershipPath+'/health' || target.pathname === ownershipPath+'/stats') {
+        result = await ownershipHttp(req,configuredOwnership(process.env,localOwnershipStore(database),rpcBudget.fetch));
       } else if (target.pathname === genesisArchivePath) {
         result=await genesisArchiveHttp(req,process.env,async pins=>{
           const {readGenesisRpc}=await import('../../nft/scripts/genesis-archive-rpc.mjs');
@@ -78,7 +82,7 @@ const server = http.createServer(async (input, output) => {
           return profile;
         });
       } else if (target.pathname === genesisPath) {
-        result = await genesisRecord(req,process.env);
+        result = await genesisRecord(req,process.env,rpcBudget.fetch);
       } else if (target.pathname.startsWith(canaryRecordPath)) {
         result = await canaryRecord(req);
       } else if (target.pathname === activityPath) {
@@ -148,7 +152,7 @@ let indexing=false;
 async function indexTick(){
  if(indexing||process.env.STRATA_INDEX_ENABLED!=='true')return;
  indexing=true;
- try{await configuredOwnership(process.env,localOwnershipStore(database)).refresh('genesis',{maxBlocks:1000,chunkSize:500,maxLogs:1000});}
+ try{await configuredOwnership(process.env,localOwnershipStore(database),rpcBudget.fetch).refresh('genesis',{maxBlocks:1000,chunkSize:500,maxLogs:1000});}
  catch{console.error('Strata index refresh unavailable');}
  finally{indexing=false;}
 }
