@@ -10,6 +10,7 @@ export function ownershipService({store,registrations,rpcFor}){
   },
   async discover(id,holder){
    const r=registry.get(id);if(!r)return {state:'not-configured'};
+   if(store.discover)return store.discover(r.chainId,r.address,holder);
    const row=await store.load(r.chainId,r.address);
    if(row?.index.state!=='projected')return {state:'unavailable'};
    return {state:'candidate-only',block:row.index.block,blockHash:row.index.blockHash,assets:discoverCandidates(row.index,holder)};

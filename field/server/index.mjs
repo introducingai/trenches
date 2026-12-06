@@ -1,6 +1,7 @@
 import {localGenesisArchiveStore} from './genesis-archive-store.mjs';
 import {genesisArchiveHttp,genesisArchivePath} from './genesis-archive-http.mjs';
 import {configuredOwnership,ownershipHttp,ownershipPath} from './ownership-http.mjs';
+import {ownershipObservations} from './ownership-observations.mjs';
 import {localOwnershipStore} from './ownership-store.mjs';
 import {genesisRecord,genesisPath} from './genesis-record.mjs';
 import {canaryRecord, canaryRecordPath} from './canary-record.mjs';
@@ -30,6 +31,8 @@ const dataDir = process.env.TRENCHES_DATA_DIR || path.join(project,'.trenches');
 await mkdir(dataDir,{recursive:true});
 const database = new DatabaseSync(path.join(dataDir,'field.sqlite'));
 const store = localStore(database);
+const observations=ownershipObservations(database,process.env);
+const ownership=configuredOwnership(process.env,localOwnershipStore(database),observations.rpcFetch);
 const wall = localWallStore(database);
 const printStudy = localStudy(database);
 const pilot = process.env.TRENCHES_LOCAL === '1';
@@ -66,7 +69,7 @@ const server = http.createServer(async (input, output) => {
       const req = new Request(target, {method:input.method,headers:input.headers,body:chunks.length ? Buffer.concat(chunks) : undefined});
       let result;
       if (target.pathname === ownershipPath || target.pathname === ownershipPath+'/health' || target.pathname === ownershipPath+'/stats') {
-        result = await ownershipHttp(req,configuredOwnership(process.env,localOwnershipStore(database)));
+        result = await ownershipHttp(req,ownership);
       } else if (target.pathname === genesisArchivePath) {
         result=await genesisArchiveHttp(req,process.env,async pins=>{
           const {readGenesisRpc}=await import('../../nft/scripts/genesis-archive-rpc.mjs');
@@ -78,7 +81,7 @@ const server = http.createServer(async (input, output) => {
           return profile;
         });
       } else if (target.pathname === genesisPath) {
-        result = await genesisRecord(req,process.env);
+        result = await genesisRecord(req,process.env,observations.rpcFetch,observations);
       } else if (target.pathname.startsWith(canaryRecordPath)) {
         result = await canaryRecord(req);
       } else if (target.pathname === activityPath) {
@@ -148,7 +151,7 @@ let indexing=false;
 async function indexTick(){
  if(indexing||process.env.STRATA_INDEX_ENABLED!=='true')return;
  indexing=true;
- try{await configuredOwnership(process.env,localOwnershipStore(database)).refresh('genesis',{maxBlocks:1000,chunkSize:500,maxLogs:1000});}
+ try{await ownership.refresh('genesis',{maxBlocks:1000,chunkSize:500,maxLogs:1000});}
  catch{console.error('Strata index refresh unavailable');}
  finally{indexing=false;}
 }

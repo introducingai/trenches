@@ -55,3 +55,11 @@ await assert.rejects(()=>resolveDiscoveredPairs({...snapshot,assets:[candidate('
 await assert.rejects(()=>resolveDiscoveredPairs({...snapshot,assets:[{...candidate('1'),chainId:4663}]},trench,holder,adapter,()=>proof),/Invalid candidate/);
 assert.equal((await resolveDiscoveredPairs({...snapshot,assets:[candidate('1')]},trench,holder,adapter,()=>sold))[0].state,'not-owned');
 console.log('Discovery adapter and candidate identity checks passed.');
+
+const {discoveredGenesisProfile}=await import('../public/deployment-registry.mjs');
+const collectionBase={...genesisProfiles('https://field.example')[0],custody:'trench'};
+assert.equal(discoveredGenesisProfile(collectionBase,'2'),null);
+const second=discoveredGenesisProfile({...collectionBase,custodyProfile:'collection'},'2');
+assert.equal(second.trench.tokenId,'2');
+assert.equal(second.resident.tokenId,'2');
+assert.equal(new URL(second.readUrl).searchParams.get('tokenId'),'2');

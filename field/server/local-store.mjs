@@ -1,4 +1,5 @@
 import { readFileSync } from 'node:fs';
+import {reconcileSnapshot} from './ownership-projection.mjs';
 import { checkpointStore } from './store.mjs';
 
 export function localStore(db) {
@@ -7,7 +8,7 @@ export function localStore(db) {
   db.exec('BEGIN IMMEDIATE');
   try {
     const version = db.prepare('PRAGMA user_version').get().user_version;
-    if (version > 3) throw new Error('This field archive needs a newer server.');
+    if (version > 4) throw new Error('This field archive needs a newer server.');
     if (version === 0) {
       db.exec(readFileSync(new URL('../drizzle/0000_field_archive.sql', import.meta.url), 'utf8'));
     }
@@ -18,6 +19,11 @@ export function localStore(db) {
     if (version < 3) {
       db.exec(readFileSync(new URL('../drizzle/0002_strata_index.sql', import.meta.url), 'utf8'));
       db.exec('PRAGMA user_version = 3');
+    }
+    if (version < 4) {
+      db.exec(readFileSync(new URL('../drizzle/0003_ownership_v2.sql', import.meta.url), 'utf8'));
+      for (const row of db.prepare('SELECT * FROM strata_ownership_snapshot').all()) reconcileSnapshot(db,row);
+      db.exec('PRAGMA user_version = 4');
     }
     db.exec('COMMIT');
   } catch (error) {

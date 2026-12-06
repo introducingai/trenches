@@ -2,7 +2,7 @@ import {archiveSources} from './genesis-archive-source.mjs';
 import {walletChooser} from './wallet.mjs';
 import {canaries,fieldOrigin} from './market-data.mjs';
 import {registerProfiles,readProfile,resolveDiscoveredPairs} from './portfolio-policy.mjs';
-import {genesisProfiles} from './deployment-registry.mjs';
+import {genesisProfiles,discoveredGenesisProfile} from './deployment-registry.mjs';
 const profiles=registerProfiles(canaries,genesisProfiles(fieldOrigin));
 const $=id=>document.getElementById(id);
 const portfolio=document.body.dataset.accountPage==='portfolio';
@@ -98,7 +98,7 @@ async function refresh(){
   const genesis=profiles.find(p=>p.id==='genesis'&&p.trench);
   if(snapshot&&genesis){
     try{
-      const resolved=await resolveDiscoveredPairs(snapshot,genesis.trench,holder,id=>String(genesis.trench.tokenId)===id?genesis:null,read);
+      const resolved=await resolveDiscoveredPairs(snapshot,genesis.trench,holder,id=>discoveredGenesisProfile(genesis,id),read);
       if(current!==generation)return;
       for(const item of resolved){
         if(item.profile){

@@ -29,7 +29,7 @@ export function createWorker(assets) {
       if (isWorldPath(path)) return worldResponse(request);
       if (path === ownershipPath || path === ownershipPath+'/health' || path === ownershipPath+'/stats') return ownershipHttp(request,configuredOwnership(env,d1OwnershipStore(env.DB)));
       if (path === genesisPath) {
-        if(request.method==='GET' && env.STRATA_INDEX_ENABLED==='true'){
+        if((url.searchParams.get('tokenId')??'1')==='1' && request.method==='GET' && env.STRATA_INDEX_ENABLED==='true'){
           const row=await d1OwnershipStore(env.DB).load(46630,env.STRATA_GENESIS_TRENCH);
           if(row?.index.state==='projected' && row.index.proof && Date.now()-row.index.observedAt < 900000)
             return Response.json({...row.index.proof,source:'scheduled-chain-read',observedAt:row.index.observedAt},{headers:{'access-control-allow-origin':'*','cache-control':'no-store'}});
