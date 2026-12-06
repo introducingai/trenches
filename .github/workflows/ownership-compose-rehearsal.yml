@@ -1,0 +1,81 @@
+name: Disposable ownership upgrade and rollback
+on:
+  push:
+    branches: [strata/rehearse-ownership-v2]
+permissions:
+  contents: read
+jobs:
+  rehearsal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ad94ef0eb8461b943f3f1157ed7d8c9e9166f032
+          path: baseline
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          ref: 339bae236b5a1d90ce237f4e8f010fc0ff8a0468
+          path: candidate
+          persist-credentials: false
+      - name: Rehearse with temporary containers and volume
+        shell: bash
+        run: |
+          set -euo pipefail
+          export COMPOSE_PROJECT_NAME="strata_drill_${GITHUB_RUN_ID}_${GITHUB_RUN_ATTEMPT}"
+          candidate="$PWD/candidate/deploy/vm"
+          backup="$RUNNER_TEMP/strata-backup-$GITHUB_RUN_ID"
+          cd baseline/deploy/vm
+          touch .env "$candidate/.env"
+          docker compose up -d --build --no-deps field storefront
+          ready() {
+            for i in {1..30}; do
+              if docker compose exec -T field node -e 'fetch("http://127.0.0.1:3000/api/state").then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))' &&
+                 docker compose exec -T storefront wget -q -O /dev/null http://127.0.0.1/portfolio.html; then return; fi
+              sleep 2
+            done
+            return 1
+          }
+          ready
+          image_id() { docker inspect --format '{{.Image}}' "$(docker compose ps -q "$1")"; }
+          old_field=$(image_id field)
+          old_store=$(image_id storefront)
+          docker compose exec -T field node --input-type=module <<'JS'
+          import {DatabaseSync} from 'node:sqlite';
+          const db=new DatabaseSync('/data/field.sqlite');
+          if(db.prepare('pragma user_version').get().user_version!==3)throw Error('v3 expected');
+          const contract='0x'+'1'.repeat(40),owner='0x'+'2'.repeat(40),blockHash='0x'+'a'.repeat(64);
+          const index={state:'projected',chainId:46630,contract,block:'42',blockHash,assets:[{tokenId:'2',owner}]};
+          db.prepare('INSERT INTO strata_ownership_snapshot VALUES(?,?,?,?,?,?)').run(46630,contract,7,'42',blockHash,JSON.stringify(index));
+          JS
+          snapshot() { docker compose exec -T field node --input-type=module -e "import {DatabaseSync} from 'node:sqlite';console.log(JSON.stringify(new DatabaseSync('/data/field.sqlite').prepare('SELECT * FROM strata_ownership_snapshot').all()))"; }
+          before=$(snapshot)
+          cd "$candidate"
+          sudo --preserve-env=COMPOSE_PROJECT_NAME ./ownership-v2-release.sh upgrade "$backup"
+          ready
+          test "$before" = "$(snapshot)"
+          docker compose exec -T field node --input-type=module <<'JS'
+          import {DatabaseSync} from 'node:sqlite';
+          import assert from 'node:assert/strict';
+          const db=new DatabaseSync('/data/field.sqlite');
+          assert.equal(db.prepare('pragma user_version').get().user_version,4);
+          const a=db.prepare('SELECT * FROM strata_asset_owner').get();
+          assert.equal(a.token_id,'2');assert.equal(a.owner,'0x'+'2'.repeat(40));
+          assert.equal(db.prepare('SELECT revision FROM strata_collection').get().revision,7);
+          db.exec('CREATE TABLE rehearsal_after_backup(id INTEGER)');
+          JS
+          sudo --preserve-env=COMPOSE_PROJECT_NAME ./ownership-v2-release.sh rollback "$backup"
+          ready
+          test "$old_field" = "$(image_id field)"
+          test "$old_store" = "$(image_id storefront)"
+          test "$before" = "$(snapshot)"
+          docker compose exec -T field node --input-type=module <<'JS'
+          import {DatabaseSync} from 'node:sqlite';
+          import assert from 'node:assert/strict';
+          const db=new DatabaseSync('/data/field.sqlite',{readOnly:true});
+          assert.equal(db.prepare('pragma user_version').get().user_version,3);
+          assert.equal(db.prepare('pragma integrity_check').get().integrity_check,'ok');
+          assert.equal(db.prepare("SELECT count(*) n FROM sqlite_master WHERE name IN ('strata_collection','rehearsal_after_backup')").get().n,0);
+          JS
+          echo 'PASS: v3 → v4 → v3, backfill, backup restoration, both original images and HTTP checks'
