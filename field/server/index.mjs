@@ -34,6 +34,8 @@ const database = new DatabaseSync(path.join(dataDir,'field.sqlite'));
 const store = localStore(database);
 const rpcBudget=createRpcBudget(database,process.env);
 const cachedGenesis=createGenesisCache(req=>genesisRecord(req,process.env,rpcBudget.fetch));
+const ownership= configuredOwnership(process.env,localOwnershipStore(database),rpcBudget.fetch);
+const cachedHealth=createGenesisCache(req=>ownershipHttp(req,ownership),Date.now,{ttl:60000,retry:15000});
 const wall = localWallStore(database);
 const printStudy = localStudy(database);
 const pilot = process.env.TRENCHES_LOCAL === '1';
@@ -72,7 +74,7 @@ const server = http.createServer(async (input, output) => {
       if (target.pathname === ownershipPath+'/rpc-budget') {
         result = Response.json(rpcBudget.status(),{headers:{'cache-control':'no-store'}});
       } else if (target.pathname === ownershipPath || target.pathname === ownershipPath+'/health' || target.pathname === ownershipPath+'/stats') {
-        result = await ownershipHttp(req,configuredOwnership(process.env,localOwnershipStore(database),rpcBudget.fetch));
+        result = target.pathname===ownershipPath+'/health'?await cachedHealth(req):await ownershipHttp(req,ownership);
       } else if (target.pathname === genesisArchivePath) {
         result=await genesisArchiveHttp(req,process.env,async pins=>{
           const {readGenesisRpc}=await import('../../nft/scripts/genesis-archive-rpc.mjs');
@@ -150,12 +152,15 @@ async function tick() {
 }
 await tick();
 const timer = setInterval(tick,10000);
-let indexing=false;
+let indexing=false,nextIndexAt=0;
 async function indexTick(){
- if(indexing||process.env.STRATA_INDEX_ENABLED!=='true')return;
+ if(indexing||process.env.STRATA_INDEX_ENABLED!=='true'||Date.now()<nextIndexAt)return;
  indexing=true;
- try{await configuredOwnership(process.env,localOwnershipStore(database),rpcBudget.fetch).refresh('genesis',{maxBlocks:1000,chunkSize:500,maxLogs:1000});}
- catch{console.error('Strata index refresh unavailable');}
+ try{
+ const result=await ownership.refresh('genesis',{maxBlocks:20000,chunkSize:2000,maxLogs:1000});
+ nextIndexAt=Date.now()+(result.state==='unchanged'?300000:60000);
+ }
+ catch{nextIndexAt=Date.now()+300000;console.error('Strata index refresh unavailable');}
  finally{indexing=false;}
 }
 const indexTimer=setInterval(indexTick,60000);
