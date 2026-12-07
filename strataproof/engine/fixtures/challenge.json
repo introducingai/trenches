@@ -1,0 +1,57 @@
+{
+  "schema": "strata.research.challenge/0.1",
+  "id": "press-rights/01",
+  "status": "draft-unfunded",
+  "assetProfile": "Strata Press Rights v2, Captionist #0852",
+  "target": "Reduce total gas for two delegations and three issuance transactions while maintaining ML-DSA-65 authorization, the resulting impressions and edition cap.",
+  "dependsOn": [
+    "press-rights/edition-conservation",
+    "ml-dsa-65/external-verification"
+  ],
+  "baseline": {
+    "receiptFile": "settlement-baseline.json",
+    "chainId": 46630,
+    "transactionIndices": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ],
+    "fullTraceGas": 87605498,
+    "medianTransactionGas": 17391674,
+    "profile": "Robinhood Chain Testnet release, 2026-12-03"
+  },
+  "evidence": [
+    {
+      "type": "formal-model",
+      "file": "PressRights.lean",
+      "symbol": "Strata.PressRights.edition_conserved",
+      "command": "lean PressRights.lean"
+    },
+    {
+      "type": "signature-conformance",
+      "command": "node acvp.mjs",
+      "fixture": "acvp-vectors.json",
+      "cases": 15
+    },
+    {
+      "type": "public-action-replay",
+      "command": "node verify-press.mjs",
+      "fixture": "press-vector.json",
+      "signedInstructions": 6,
+      "settledInstructions": 5
+    }
+  ],
+  "submission": {
+    "required": [
+      "candidate source and reproducible build",
+      "same-fork paired local baseline and candidate trace",
+      "per-action gas, total gas, calldata bytes and deployment cost",
+      "state and signature conformance report including held-out cases",
+      "dependency credits and independent reproduction"
+    ],
+    "acceptance": "Lower end-to-end gas on the paired trace with preserved trust assumptions and all required conformance checks. Review required before accepting a profile change.",
+    "decision": "No live bounty or settlement mechanism for this packet."
+  }
+}

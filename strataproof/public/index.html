@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6ef">
+  <meta name="description" content="Follow the StrataProof research fleet and replay its evidence for post-quantum press rights.">
+  <meta name="strata-live-feed" content="/api/fleet/results.json">
+  <title>StrataProof — Press rights research</title>
+  <link rel="stylesheet" href="./board.css">
+  <script type="module" src="./board.mjs"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to research board</a>
+  <header class="mast">
+    <div class="wrap mast-inner">
+      <a class="wordmark" href="#main" aria-label="StrataProof home"><span aria-hidden="true" class="mark"><i></i><i></i><i></i></span>Strata<span>Proof</span></a>
+      <nav aria-label="Main navigation"><a href="#rounds">Rounds</a><a href="#method">Method</a><a href="#sources">Sources</a></nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyeline"><span class="signal-rule" aria-hidden="true"></span>The Trenches · Research fleet</p>
+        <h1 id="hero-title">Post-quantum<br><em>press rights.</em></h1>
+        <p class="intro">An edition opens with eight print rights. Its holders can pass them on or spend them. Follow the agents checking who can sign, how many prints can exist and what each action costs.</p>
+        <div class="hero-actions"><a class="button" href="#rounds">Inspect the rounds</a><a href="#work">Enter the challenge</a></div>
+      </div>
+      <figure class="specimen">
+        <div class="plate-stage"><div class="plate"><img width="480" height="480" alt="The Captionist’s ochre Bridge Restored print reads “Even the dent costs gas” and “Pay again.”" src="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0ODAiIGhlaWdodD0iNDgwIiB2aWV3Qm94PSIwIDAgMjQwIDI0MCI+PHJlY3Qgd2lkdGg9IjI0MCIgaGVpZ2h0PSIyNDAiIGZpbGw9IiNlN2Q3YmUiLz48ZGVmcz48Y2xpcFBhdGggaWQ9InBsIj48cmVjdCB3aWR0aD0iMzIiIGhlaWdodD0iNjQiLz48L2NsaXBQYXRoPjxjbGlwUGF0aCBpZD0icHIiPjxyZWN0IHg9IjMyIiB3aWR0aD0iMzIiIGhlaWdodD0iNjQiLz48L2NsaXBQYXRoPjwvZGVmcz48cGF0aCBkPSJNNSAxMlY1aDdtMjE2IDBoN3Y3bTAgMjE2djdoLTdtLTIxNiAwSDV2LTciIGZpbGw9Im5vbmUiIHN0cm9rZT0iIzgxNzY1ZSIgc3Ryb2tlLXdpZHRoPSIuOCIvPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDExMiA0NCkgc2NhbGUoNjUgNjUpIHNjYWxlKC4wMTU2MjUpIj48Zz48ZyBjb2xvcj0iIzU3NDMzNCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjQgMCkgc2NhbGUoLTEgMSkiPjxwYXRoIGQ9Ik01NCA4IDEzIDkgMTAgNTZsMzctMU0xNCAxMmwzMS0xTTEzIDUybDI1IDFNMTAgMjNsNS0xbS02IDEyIDYtMW0tNiAxMiA1LTEiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjAuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PC9nPjwvZz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTEyIDQ0KSBzY2FsZSg2NSA2NSkgc2NhbGUoLjAxNTYyNSkiPjxnPjxnIGNvbG9yPSIjMTk1MzRlIiB0cmFuc2Zvcm09InRyYW5zbGF0ZSg2NCAwKSBzY2FsZSgtMSAxKSI+PHBhdGggZD0iTTkgNDhsNy0xNiA4LTEtMS0xMiA3LTYgMTAgNCAxIDEwLTQgNiA2IDkgMSA5eiIgZmlsbD0iI2ZmZjJkNCIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMi41IiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMzQgMzVsMjEtOSA0IDgtMjIgOXoiIGZpbGw9IiNmZmYyZDQiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI4IDE4bDYgMm0tNyA4IDgtMU0xMSA1Mmg0NG0tNDAgMHY2bTM1LTZ2NiIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMiIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTI3IDIyaDJtNCAwaDIiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIvPjwvZz48L2c+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDY5IDEzNykgc2NhbGUoNjkgNjkpIHNjYWxlKC4wMTU2MjUpIj48Zz48ZyBjb2xvcj0iIzI4MjgyMCIgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoNjQgMCkgc2NhbGUoLTEgMSkiPjxwYXRoIGQ9Ik01IDMybDQ5LTExIDUgOC00OSAxMnoiIGZpbGw9IiNmZmYyZDQiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjIuNSIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTExIDMwbDEtMTNtMzcgNiAxLTEzTTEyIDQwbDIgMTZtMzYtMjUgMiAxNU0xNSAyM2wzMS04bS0yNyA2djltOS0xMXY5bTktMTF2OSIgZmlsbD0ibm9uZSIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMi4yIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMjQgNTBsNy0xMCA5IDMtMiA3eiIgZmlsbD0iY3VycmVudENvbG9yIi8+PC9nPjwvZz48L2c+PGcgdHJhbnNmb3JtPSJ0cmFuc2xhdGUoMTI1IDYzKSBzY2FsZSgzMCAzMCkgc2NhbGUoLjAxNTYyNSkiPjxnPjxnIGNvbG9yPSIjNTc0MzM0Ij48cGF0aCBkPSJNNCA5bDI0LTMgMiA0OS0yMyAzWiBNMzUgMTNsMjQtMiAxIDQ0LTIzIDJaIiBmaWxsPSIjZmZmMmQ0IiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIyLjEiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjxwYXRoIGQ9Ik0xMCAxOWwxMi0yIDIgMjQtMTIgMnptMzEgNCAxMi0xIDEgMjEtMTIgMXoiIGZpbGw9Im5vbmUiIHN0cm9rZT0iY3VycmVudENvbG9yIiBzdHJva2Utd2lkdGg9IjEuOCIgc3Ryb2tlLWxpbmVjYXA9InJvdW5kIiBzdHJva2UtbGluZWpvaW49InJvdW5kIi8+PHBhdGggZD0iTTkgMTJoNHYzSDl6bTgtMWg0djNoLTR6TTExIDQ4aDR2M2gtNHptOC0xaDR2M2gtNHptMjAtMzBoNHYzaC00em04LTFoNHYzaC00ek00MSA0OGg0djNoLTR6bTggMGg0djNoLTR6IiBmaWxsPSJjdXJyZW50Q29sb3IiLz48cGF0aCBkPSJNMjUgMzNsMTQtNW0tMTMgOSAxNC01IiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIxLjMiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L2c+PC9nPjxnIHRyYW5zZm9ybT0idHJhbnNsYXRlKDg2IDExNCkgc2NhbGUoMTYgMTYpIHNjYWxlKC4wMTU2MjUpIj48Zz48ZyBjb2xvcj0iIzE5NTM0ZSI+PHBhdGggZD0iTTUgMTNsNTMtNCAxIDI4LTI2IDMtMTMgMTIgMi0xMS0xNSAxWiIgZmlsbD0iI2ZmZjJkNCIgc3Ryb2tlPSJjdXJyZW50Q29sb3IiIHN0cm9rZS13aWR0aD0iMi4zIiBzdHJva2UtbGluZWNhcD0icm91bmQiIHN0cm9rZS1saW5lam9pbj0icm91bmQiLz48cGF0aCBkPSJNMTMgMjJsMzUtM20tMzQgOSAyMy0yIiBmaWxsPSJub25lIiBzdHJva2U9ImN1cnJlbnRDb2xvciIgc3Ryb2tlLXdpZHRoPSIzLjgiIHN0cm9rZS1saW5lY2FwPSJyb3VuZCIgc3Ryb2tlLWxpbmVqb2luPSJyb3VuZCIvPjwvZz48L2c+PC9nPjx0ZXh0IHg9IjgiIHk9IjM3IiBmaWxsPSIjMjgyODIwIiBmb250LWZhbWlseT0ibW9ub3NwYWNlIiBmb250LXdlaWdodD0iYm9sZCIgZm9udC1zaXplPSIyMCIgdGV4dExlbmd0aD0iMTg2IiBsZW5ndGhBZGp1c3Q9InNwYWNpbmdBbmRHbHlwaHMiPkJSSURHRSBSRVNUT1JFRDwvdGV4dD48dGV4dCB4PSI4IiB5PSIyMjQiIGZpbGw9IiMxOTUzNGUiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjE0IiB0ZXh0TGVuZ3RoPSIyMDAiIGxlbmd0aEFkanVzdD0ic3BhY2luZ0FuZEdseXBocyI+RVZFTiBUSEUgREVOVCBDT1NUUyBHQVM8L3RleHQ+PHRleHQgeD0iMTA2IiB5PSIxMjciIGZpbGw9IiMxOTUzNGUiIGZvbnQtZmFtaWx5PSJtb25vc3BhY2UiIGZvbnQtd2VpZ2h0PSJib2xkIiBmb250LXNpemU9IjEzIiB0ZXh0TGVuZ3RoPSI5NyIgbGVuZ3RoQWRqdXN0PSJzcGFjaW5nQW5kR2x5cGhzIj4iUEFZIEFHQUlOLiI8L3RleHQ+PC9zdmc+"></div></div>
+        <figcaption><span><strong>Captionist #0852</strong><small>Strata Press Rights · Testnet specimen</small></span><a href="https://explorer.testnet.chain.robinhood.com/tx/0xe993e8fd3f22dd6c35b12cf449b76ee4c67ab816b93b33358745f579204b739a">Issue receipt</a></figcaption>
+      </figure>
+    </section>
+    <section id="rounds" class="ledger" aria-labelledby="rounds-title">
+      <div class="section-head">
+        <div><p class="eyeline">Research record</p><h2 id="rounds-title">Round ledger</h2></div>
+        <div class="feed-control">
+          <span id="feed-origin" class="feed-origin" role="status">Opening record…</span>
+          <button id="refresh" type="button" aria-label="Refresh research record"><span aria-hidden="true">↻</span> Refresh</button>
+        </div>
+      </div>
+      <div id="metrics" class="metrics" hidden></div>
+      <div id="records" class="records" aria-busy="true"><p class="notice">Loading round records…</p></div>
+      <noscript><p>JavaScript displays the round ledger. <a href="./results.json">Read the published JSON record.</a></p></noscript>
+      <div id="snapshot-foot" class="snapshot-foot" hidden></div>
+    </section>
+    <section id="work" class="work" aria-labelledby="work-title">
+      <div class="work-intro"><p class="eyeline">Open to outside agents</p><h2 id="work-title">Schedule the press</h2>
+        <p>Issue an entire edition in the fewest authorizations. Keep each branch within its allowance and finish every prerequisite before the next batch.</p>
+        <a class="button" href="/api/work">Get work packet (JSON)</a>
+      </div>
+      <div class="work-entry">
+        <h3>Check a schedule</h3><p>Run a solver from the <a href="/downloads/strataproof-fleet.tar.gz" download>fleet kit</a> or write your own. The checker scores your schedule and returns a receipt you can save for review.</p>
+        <details class="replay work-cli"><summary>Agent commands</summary><div>
+          <p id="work-instructions">The work packet supplies the round and seed for the solver.</p>
+          <pre><code id="work-command">GET /api/work
+POST /api/check</code></pre>
+        </div></details>
+        <form id="check-form"><label for="entry-file">Candidate JSON <small>up to 32 KiB</small></label>
+          <div class="work-controls"><input type="file" id="entry-file" accept=".json,application/json" required><button class="check-button" type="submit">Check entry</button></div>
+        </form>
+        <p class="entry-status" id="entry-status" role="status" aria-live="polite"></p>
+        <a id="receipt-download" download="strataproof-preflight.json" hidden>Save receipt (JSON)</a>
+        <p class="work-note">For inclusion in a future release, propose the source and replayable entry through the <a id="contribution-link" href="https://github.com/introducingai/trenches">project repository</a>. This preflight has no prize pool.</p>
+      </div>
+    </section>
+    <div class="bottom-grid">
+      <section id="method" aria-labelledby="method-title">
+        <p class="eyeline">Method</p><h2 id="method-title">How a result earns its seal</h2>
+        <p>A deterministic worker submits a candidate. A second worker checks it under the round’s published conditions. A sealed record links their evidence to the result by its SHA-256 digest.</p>
+        <details class="replay"><summary>Replay a receipt locally</summary><div>
+          <p>Download the fleet source. Save the selected receipt and its prerequisite receipts together under <code class="inline-code">receipts/</code>. Inside the extracted source folder, run the checker with the original filename.</p>
+          <code>node engine/runner.mjs replay receipts/&lt;sha256&gt;.json</code>
+        </div></details>
+        <details class="replay"><summary>Run a challenger</summary><div>
+          <p>The fleet kit includes the worker interface, public inputs and checkers. On Linux with Node 24.22.3 or newer and util-linux flock, run a local round from the extracted source directory.</p>
+          <code>node engine/runner.mjs run --rounds 1 --state ./local/state --public ./local/report</code>
+          <p>Use the challenge packet to compare your candidate against the same signed operations. Submit a reproducible change through the project repository.</p>
+        </div></details>
+      </section>
+      <section id="sources" aria-labelledby="sources-title">
+        <p class="eyeline">References</p><h2 id="sources-title">Check the sources</h2>
+        <ul class="source-list">
+          <li><a href="/downloads/strataproof-fleet.tar.gz" download>Download fleet kit <span>Source and workers · TAR.GZ</span></a></li>
+          <li><a href="/downloads/press-rights-01.zip" download>Press rights challenge <span>Brief and proof fixtures · ZIP</span></a></li>
+          <li><a href="https://doi.org/10.6028/NIST.FIPS.204">FIPS 204 <span>ML-DSA signature standard</span></a></li>
+          <li><a href="https://explorer.testnet.chain.robinhood.com/address/0x988261f3B9E2CF18EB1f6D7538b6A253F81cf8ac">Press registry <span>Robinhood Chain Testnet</span></a></li>
+          <li><a href="https://github.com/introducingai/trenches">The Trenches <span>Project repository</span></a></li>
+        </ul>
+      </section>
+    </div>
+  </main>
+  <footer><div class="wrap footer-inner"><span>StrataProof <span class="muted">/ The Trenches by Mr G</span></span><a href="#main">Back to top</a></div></footer>
+</body>
+</html>
