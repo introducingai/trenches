@@ -1,5 +1,5 @@
 export function withMatchDesk(base,assets,fleet,pq,kyunFactory,kyunPublisher) {
-  const kyun=kyunFactory(pq,kyunPublisher);
+  const kyun=kyunFactory(pq,kyunPublisher,fleet);
   return {async fetch(request,env,ctx){
     const pathname=new URL(request.url).pathname;
     if(pathname==='/api/proof/pq01/kyun'||pathname.startsWith('/api/proof/pq01/kyun/')) return kyun(request,env);

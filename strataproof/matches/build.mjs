@@ -5,7 +5,8 @@ import {fileURLToPath} from 'node:url';
 import path from 'node:path';
 import {publishPQAssets} from '../pq01/release.mjs';
 import {buildPQ01Expression} from '../pq01/host/pack.mjs';
-import {createKyunHandler} from '../pq01/kyun/handler.mjs';
+import {buildKyunHandlerExpression} from '../pq01/kyun/pack.mjs';
+import {buildReceiptArchive} from '../pq01/receipts/pack.mjs';
 import {buildFleetExpression} from './ops/pack.mjs';
 
 const here=fileURLToPath(new URL('./',import.meta.url));
@@ -76,5 +77,6 @@ export async function publishMatchAssets(output) {
   const pos=old.lastIndexOf(marker);if(pos<0)throw Error('Missing photography app');
   const rootApp=old.slice(0,pos)+old.slice(pos).replace(marker,'const studioBase = (()=>{');
   const runtime=(await read('router.mjs')).toString().replace('export function','function');
-  await writeFile(workerPath,rootApp+'\n'+runtime+'\nexport default withMatchDesk(studioBase,'+JSON.stringify(assets)+','+await buildFleetExpression(root)+','+await buildPQ01Expression()+','+createKyunHandler.toString()+','+JSON.stringify(JSON.parse(await readFile(path.join(root,'pq01/kyun/publisher.json'),'utf8')).publisherSpki)+');\n');
+  const archiveFactory=await buildReceiptArchive(root,assets,add);
+  await writeFile(workerPath,rootApp+'\n'+runtime+'\nconst matchApp=withMatchDesk(studioBase,'+JSON.stringify(assets)+','+await buildFleetExpression(root)+','+await buildPQ01Expression()+','+await buildKyunHandlerExpression(root)+','+JSON.stringify(JSON.parse(await readFile(path.join(root,'pq01/kyun/publisher.json'),'utf8')).publisherSpki)+');\nexport default '+archiveFactory+'(matchApp);\n');
 }

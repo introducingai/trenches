@@ -1,50 +1,30 @@
-# Run PQ-01 on the Kyun machine
+# Kyun, the studio's second machine
 
-This worker downloads the hosted PQ-01 scoring receipt, runs both frozen solvers locally, regenerates the exact signatures, and verifies the actions, paths, scores and negative controls. It can publish a signed assertion that it reproduced that exact receipt. The public signature identifies the publisher that holds the owner-enrolled Ed25519 key. Attribution to Kyun relies on the owner keeping that key on the intended machine. Ed25519 identifies the operator. The actions inside the receipt use ML-DSA-65.
+The Strata studio operates the hosted scorer and the Kyun replay machine. An accepted Kyun signature identifies a second machine under the same operator. A replay by a separately controlled operator remains a separate event.
 
-## Isolated enrollment on Kyun
+Kyun publishes ML-DSA-65 attestations using the pure FIPS 204 scheme with an empty context. The [live machine record](https://strataproof.z3c4.chatgpt.site/api/proof/pq01/kyun/ml-dsa-65) gives the enrolled fingerprint, the migration evidence, the receipt inventory and the public attestations that have arrived. An empty enrollment or missing attestation link means the corresponding step is pending.
 
-In Windows PowerShell, first connect to Kyun with SSH. A prompt beginning with `PS C:\` is Windows. Run the commands at the Linux `user@host:~$` or `root@host:~#` prompt.
+## Run from the Kyun Linux shell
 
-After downloading the kit below, from the Kyun shell, run the following once. It creates a dedicated Ed25519 key in `strataproof-pq01-isolated` under the current user's state directory and prints the public key. Subsequent calls reuse it.
-
-```bash
-bash pq01/kyun/install.sh identify
-```
-
-Read the [offline identification script](https://strataproof.z3c4.chatgpt.site/pq01/kyun/identify.sh) before running it. Send the single public `MCow…` line to the release owner. The owner pins that public SPKI in the PQ-01 release and publishes it. Once the [isolated status](https://strataproof.z3c4.chatgpt.site/api/proof/pq01/kyun/isolated) shows its enrolled fingerprint and a completed match, run this from the same account.
+Use the same Linux account that created the dedicated Ed25519 publisher. Check the release digest supplied with your reviewed release, download to a fresh temporary directory, and run the packaged worker. The following command uses the checksum from the release site. If you have an independently supplied digest, compare it before running the archive.
 
 ```bash
-bash pq01/kyun/install.sh attest-isolated
+( set -eu; umask 077; dir=$(mktemp -d); trap 'rm -rf -- "$dir"' EXIT; cd "$dir"; url=https://strataproof.z3c4.chatgpt.site/downloads/strata-pq01-kyun; curl -fsSLo kit.tar.gz "$url.tar.gz"; curl -fsSLo release.sha256 "$url.sha256"; read -r digest name <release.sha256; test "$name" = strata-pq01-kyun.tar.gz; printf '%s  kit.tar.gz\n' "$digest" | sha256sum -c -; tar --no-same-owner --no-same-permissions -xzf kit.tar.gz; bash pq01/kyun/pq65.sh )
 ```
 
-The worker reproduces both entries and verifies their signatures. Host OpenSSL signs a fixed statement identifying the public receipt and the Strata origin. The runner submits the public signature and verifies its readback. This mode needs no ticket. Its private key stays on the host even when Docker runs the solver as UID 1000. It uses only a temporary read-only mount of the public code and leaves the old publisher volume, wallet, databases, and Compose services untouched. The [key setup script](https://strataproof.z3c4.chatgpt.site/pq01/kyun/identify.sh) runs offline.
+The worker generates an ML-DSA-65 private key under the current user's state directory in `strataproof-kyun-ml-dsa-65/publisher.pk8`. Keep a private backup. It reads the existing Ed25519 key at `strataproof-pq01-isolated/publisher.pk8` for the initial migration. Both keys sign a fixed statement binding the Strata origin, operator, machine and two public-key fingerprints. The hosted verifier accepts the first valid binding from the pinned predecessor, and checks possession of the ML-DSA-65 successor. The classical predecessor continues to be part of the migration's historical trust.
 
-## Obtain and review the worker
+The signer uses OpenSSL with ML-DSA-65 support or the digest-pinned offline container included in the runner configuration. The public network client runs on Node 24+ or in a separate, unprivileged container. Docker may need to fetch its pinned image on the first run. The network client has access to public release inputs. Neither signer key is mounted in that client. The worker exits after completing the current inventory. Running it again verifies earlier public signatures and processes new receipts.
 
-On the intended VM, download the release into a fresh directory, verify its digest against the reviewed release, then unpack it. The release includes the verifier and its dependencies. Prefer an unprivileged account with Node 24+. On the existing Kyun Docker setup, the script uses a digest-pinned Node image, runs without root or capabilities, limits CPU and memory, and leaves the existing services running. It needs outbound HTTPS to Strata and may need to fetch the pinned image from the registry on first use.
+## What each signature means
 
-```bash
-mkdir -p ~/strata-pq01 && cd ~/strata-pq01
-curl -fsSLO https://strataproof.z3c4.chatgpt.site/downloads/strata-pq01-kyun.tar.gz
-curl -fsSLO https://strataproof.z3c4.chatgpt.site/downloads/strata-pq01-kyun.sha256
-sha256sum -c strata-pq01-kyun.sha256 &&
-  tar --no-same-owner --no-same-permissions -xzf strata-pq01-kyun.tar.gz &&
-  bash pq01/kyun/install.sh replay
-```
+| Problem | Checks performed on Kyun before signing |
+| --- | --- |
+| PQ-01 | Regenerate both frozen strategies, their ML-DSA-65 batch signatures and the published scores from the receipt. |
+| B-01 | Regenerate the press schedule, its optimum and each measured entrant from the pinned solver. |
+| A-01 | Decode all nine packets, compare the original RGB pixels and dimensions, and recompute entry byte counts and the winner. |
+| ARCHIVE-01 | Download an individual archive file and compare its exact bytes with the release's pinned SHA-256. This records a later examination of existing evidence. |
 
-The `replay` mode requires no enrollment or wallet. It emits a local verdict. To replay entirely offline after downloading a receipt, use `node pq01/host/replay.mjs receipt.json RECEIPT_SHA256`, with the digest pinned from the hosted ledger.
+Every signed statement fixes its origin, operator, machine, algorithm, enrolled key, problem ID, operation and receipt digest. The signing program and worker construct the same bytes independently. An additional round type requires a new registered message pattern and an executable local check. Missing rules, unknown digests and caller-supplied messages are rejected. An attestation records a research check. The key has no authority over editions, transfers, releases or rewards.
 
-## Legacy ticket-based publisher
-
-Run the following **on the intended Kyun machine**. Supply the existing private owner enrollment ticket at the hidden prompt. The worker first replays the receipt. It enrolls the local public key only when the relay is unclaimed, signs the receipt commitment, then fetches and checks its public acknowledgement. The server records one signed result per hosted receipt and rejects conflicting results. A retry reuses the same key.
-
-```bash
-bash pq01/kyun/install.sh enroll
-```
-
-For an existing enrollment with its key available, use `bash pq01/kyun/install.sh attest`. With Docker the existing `strataproof_publisher_v1` volume takes precedence. Without that volume, the protected identity lives in `~/.local/state/strataproof-pq01/publisher.pk8` or in the configured `STRATA_KYUN_STATE` directory. When running Node directly, `STRATA_KYUN_KEY` can identify an existing key file. Keep a private backup. A missing key for an enrolled identity requires owner recovery. A fresh PQ-01 enrollment uses the same single-publisher slot as the historical fleet. Keep using the same identity for both.
-
-The [historical enrollment](https://strataproof.z3c4.chatgpt.site/api/proof/pq01/kyun/legacy) uses its own key and receipt. View the [preferred enrollment and replay status](https://strataproof.z3c4.chatgpt.site/api/proof/pq01/kyun). Only a signed and accepted attestation records an operator replay. Hosting and Kyun can share an owner, so this replay supplies a second venue. Independent operation for A-01 requires a separate operator.
-
-The [original campaign installer](https://strataproof.z3c4.chatgpt.site/deploy/install.sh) deploys a separate press-rights fleet and needs root. The [PQ-01 runner](https://strataproof.z3c4.chatgpt.site/pq01/kyun/install.sh) executes one bounded match replay and exits.
+Historical Ed25519 evidence remains accessible through the [dedicated machine record](https://strataproof.z3c4.chatgpt.site/api/proof/pq01/kyun/isolated) and the [older ticket-based record](https://strataproof.z3c4.chatgpt.site/api/proof/pq01/kyun/legacy). These read-only records retain their original messages, keys, signatures and dates. For the new receipt, verify both migration signatures, reconstruct the problem-specific message, verify its ML-DSA-65 signature, and follow its source link to replay or inspect the evidence.

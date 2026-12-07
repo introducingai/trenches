@@ -13,7 +13,7 @@ const root=fileURLToPath(new URL('../../',import.meta.url));
 
 // Docker is replaced with a harness checking the public-only mount and invoking
 // the real packaged node program. Root sees root-only 0600 keys in its namespace.
-test('root shell signs on the host while both unprivileged container invocations receive public data only',async t=>{
+test('historical Ed25519 root shell signs on the host while both unprivileged container invocations receive public data only',async t=>{
   if(spawnSync('unshare',['-Ur','true']).status!==0)return t.skip('Linux user namespaces unavailable');
   const dir=await mkdtemp(join(tmpdir(),'strata-root-flow-'));
   try {
@@ -61,7 +61,7 @@ globalThis.fetch=async(url,init)=>{
     assert.equal(state.state,'complete');
     const receipt=await req('receipts/'+state.latest.receiptSha256+'.json');
     await writeFile(join(dir,'record.json'),JSON.stringify(receipt));
-    const script='bash pq01/kyun/install.sh identify >"$FIXTURE_DIR/spki"\nbash pq01/kyun/install.sh attest-isolated';
+    const script='sh pq01/kyun/identify.sh >"$FIXTURE_DIR/spki"\nbash pq01/kyun/isolated.sh';
     const result=execFileSync('unshare',['-Ur','bash','-ec',script],{cwd:root,encoding:'utf8',
       env:{...process.env,FIXTURE_DIR:dir,XDG_STATE_HOME:join(dir,'state'),PATH:join(dir,'bin')+':'+process.env.PATH}});
     assert.equal(JSON.parse(result).verified,true);

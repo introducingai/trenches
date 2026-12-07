@@ -2,6 +2,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
+import {buildSubmitAssets} from './submit/pack.mjs';
 import {buildKyunArchive} from './kyun/pack.mjs';
 
 const textType = 'text/plain; charset=utf-8';
@@ -15,7 +16,8 @@ export async function publishPQAssets(root,downloads,add) {
   }
   async function page(route,title,file,links='') {
     // Only tracked studio Markdown is rendered. The site enforces a same-origin CSP.
-    const body = execFileSync('pandoc',['--from=gfm-raw_html','--to=html5','--wrap=none',path.join(root,file)],{encoding:'utf8'});
+    let body = execFileSync('pandoc',['--from=gfm-raw_html','--to=html5','--wrap=none',path.join(root,file)],{encoding:'utf8'});
+    if(route==='/proof/pq-02')body=body.replaceAll('href="./','href="/proof/pq-02/');
     const document = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' · Strata Proof</title><link rel="stylesheet" href="/proof/matches/desk.css"></head><body><main class="wrap charter"><nav aria-label="Research"><a href="/proof/matches">Fleet matches</a><a href="/proof/pq-01">PQ-01</a><a href="/proof/pq-02">PQ-02</a><a href="/proof/matches/problems.json">Problem book</a></nav>'+body+links+'</main></body></html>';
     add(route,'text/html; charset=utf-8',document);
   }
@@ -43,7 +45,19 @@ export async function publishPQAssets(root,downloads,add) {
   await plain('/pq01/kyun/install.sh','pq01/kyun/install.sh');
   await plain('/pq01/kyun/identify.sh','pq01/kyun/identify.sh');
   await plain('/deploy/install.sh','deploy/install.sh');
+  await buildSubmitAssets(root,add);
+  await plain('/proof/pq-01/press/artifact.json','pq01/press/artifact.json',jsonType);
+  await plain('/proof/pq-01/kyun/ed25519.json','pq01/receipts/legacy-kyun.json',jsonType);
+  await plain('/proof/pq-01/press/local-rehearsal.json','pq01/press/local-rehearsal.json',jsonType);
+  await plain('/proof/pq-01/press/public-estimate.json','pq01/press/public-estimate.json',jsonType);
+  await page('/proof/pq-01/press','Expiring, revocable press batches','pq01/press/README.md','<p><a href="/proof/pq-01/submit">Open the two-impression transaction in your wallet</a> · <a href="/proof/pq-01/press/public-estimate.json">Public testnet gas estimate</a> · <a href="/proof/pq-01/press/local-rehearsal.json">Local rehearsal</a> · <a href="/downloads/strata-pq01-press.tar.gz">Download the source and verifier kit</a></p>');
+  await plain('/proof/pq-02/conformance.json','pq01/ownership/conformance.json',jsonType);
+  for(const file of ['OwnershipProfile.sol','marketplace/seaport.mjs','marketplace/MLDSA65Verifier.runtime.hex','historical-0.1.md']){
+    await plain('/proof/pq-02/'+file,'pq01/ownership/'+file);
+  }
+  await page('/proof/receipts','Verify a studio receipt','pq01/receipts/README.md');
   const selections = [
+    ['strata-pq01-press','press'],
     ['strata-pq01-reference','reference'],
     ['strata-pq01-evm','evm'],
     ['strata-pq02-ownership','ownership'],
@@ -52,6 +66,7 @@ export async function publishPQAssets(root,downloads,add) {
   for(const [name,folder] of selections) {
     const file = path.join(downloads,name+'.tar.gz');
     const include = ['pq01/'+folder];
+    if (folder === 'press') include.push('pq01/host/crypto/vendor.mjs',...['ciphers','curves','hashes','post-quantum'].map(lib=>'pq01/host/crypto/LICENSE-'+lib));
     if (folder === 'evm') include.push('pq01/reference/fixture-1207.json');
     execFileSync('tar',['--sort=name','--mtime=@0','--owner=0','--group=0','--numeric-owner','--exclude=node_modules','--exclude=__pycache__','--exclude=*.pyc','--exclude=.*','-czf',file,'-C',root,...include]);
     archive(name, await readFile(file));

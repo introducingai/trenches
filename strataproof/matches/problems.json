@@ -1,5 +1,5 @@
 {
-  "format": "strata.problem-book/0.2",
+  "format": "strata.problem-book/0.3",
   "pool": {
     "funded": false,
     "amount": "0",
@@ -17,26 +17,25 @@
       "judge": "match.py check: every action exactly once, under its controller's key, under the signed root; rejects altered output, altered action, wrong signer and dropped action.",
       "heldOut": "Hosted scoring uses a fresh seed drawn after the solver freeze is recorded.",
       "openQuestions": [
-        "A batch signed in advance authorizes future actions. What revocation or expiry must the leaf carry?",
-        "Does on-chain verification of a Merkle path plus one ML-DSA check beat per-action checks in gas on Robinhood Chain?"
+        "How does the cost per executed impression change with batch size and the number of revoked, unused leaves?"
       ],
       "whyItMatters": "Amortized post-quantum authorization is a primitive any collection or token can reuse. It also reuses Strata's existing layer trees.",
-      "state": "hosted research pilot",
-      "next": "Replay the frozen hosted solvers on the seed drawn by the service and inspect the gas comparison for identical input actions. Batch expiry and revocation are open for an edition-ready profile.",
+      "state": "hosted benchmark complete; finite press research profile",
+      "next": "Inspect the expiring batch, controller-signed epoch revocation and two-impression transaction on the finite press page.",
       "inputs": "/api/proof/pq01",
-      "entry": "/proof/pq-01"
+      "entry": "/proof/pq-01/press"
     },
     {
       "id": "PQ-02",
       "title": "Quantum escape hatch for an NFT",
       "module": "new: ownership",
-      "question": "Can an ERC-721 holder commit to a post-quantum key today so that, after a declared trigger, only an ML-DSA-signed transfer moves the token?",
+      "question": "How can a collection keep title transferable while establishing recoverable post-quantum control for the next holder?",
       "metric": "Gas to register the commitment per token; gas per post-quantum transfer; bytes stored per token.",
       "baseline": "Store a 32-byte hash of the ML-DSA-65 public key per token; reveal key and signature at transfer time.",
-      "judge": "Conformance suite: normal transfers work before the trigger; after it, ECDSA-only transfers fail and ML-DSA transfers succeed; marketplaces still read ownerOf.",
+      "judge": "Check protected mint, legacy grace and committed recovery, and ERC-721 title and buyer claims through a standard Seaport order.",
       "whyItMatters": "A candidate transfer-authorization hook for participating NFT contracts. Registration and trigger assumptions, custody and recovery constrain its coverage.",
-      "state": "priority standards draft",
-      "next": "Exercise key enrollment, ownership changes, the trigger and the first transfer to a successor. Independent implementations and a contract deployment are open.",
+      "state": "collection-integrated conformance profile 0.2",
+      "next": "Replay a paid Seaport 1.6 order through the approved conduit on a local EVM. A public marketplace pilot is open.",
       "inputs": "/proof/pq-02",
       "entry": "/downloads/strata-pq02-ownership.tar.gz"
     },

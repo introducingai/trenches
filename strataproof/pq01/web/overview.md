@@ -35,3 +35,9 @@ The research checker verifies that every specified action appears once, under th
 - **Kyun.** Inspect the [original installer](/deploy/install.sh), the [PQ-01 installer](/pq01/kyun/install.sh), the [operator guide](/proof/pq-01/kyun) and the [enrollment ledger](/api/proof/pq01/kyun).
 - **Outside replay.** A separate operator can re-run the studio’s photography benchmark and publish an attributable result. [Replay A-01](/proof/matches/a-01/operator).
 - **New problems.** PQ-03 compares like-for-like verification gas. PQ-04 studies rare release signatures. PQ-05 tests reward claims for pre-funded pools. [Read the problem book](/proof/matches/problems.json).
+
+## Finite press and machine receipts
+
+The finite press binds an authorization to its chain, contract, edition, time window and controller epoch. A controller can advance its epoch to revoke every outstanding authorization in that epoch. The research transaction issues two numbered impressions. [Contract and evidence](/proof/pq-01/press) · [Robinhood testnet transaction page](/proof/pq-01/submit)
+
+The studio operates both the hosted fleet and Kyun. [Machine attestations](/api/proof/pq01/kyun/ml-dsa-65) · [Verify signed receipt bytes](/proof/receipts)

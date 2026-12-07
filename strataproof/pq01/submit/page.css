@@ -1,0 +1,10 @@
+.charter{max-width:52rem}
+nav{margin-bottom:2rem}
+dl:not(:empty){display:grid;grid-template-columns:minmax(8rem,1fr) minmax(12rem,2fr);gap:.4rem 1rem;border-top:1px solid var(--line);padding-top:1rem}
+dt{color:var(--muted)}
+dd{margin:0}
+dd,code{overflow-wrap:anywhere}
+input{color:var(--ink);background:var(--surface);font:inherit;border:1px solid var(--line);border-radius:.4rem;max-width:100%;padding:.55rem}
+summary{padding:.5rem 0}
+#send:enabled{background:var(--lime);color:#17210d}
+@media(max-width:34rem){dl:not(:empty){display:block}dd{margin-bottom:.65rem}input{display:block;margin:.4rem 0}}

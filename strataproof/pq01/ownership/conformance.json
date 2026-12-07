@@ -1,0 +1,37 @@
+{
+  "status": "passed",
+  "environment": "disposable local Anvil EVM",
+  "chainId": 31337,
+  "compiler": "0.8.28+commit.7893614a.Emscripten.clang",
+  "signature": "ML-DSA-65, pure, empty context; newly generated research keys",
+  "verifier": {
+    "address": "0xB758993b30a4Ac00dDd45592551a6d35C33388d6",
+    "runtimeKeccak256": "0xdb5761606475baf94709e61efef0892cb673ce9269261f5590dc213167de2b8f"
+  },
+  "marketplace": {
+    "protocol": "Seaport 1.6",
+    "package": "@opensea/seaport-js@4.0.7",
+    "seaport": "0x9fE46736679d2D9a65F0992F2272dE9f3c7fa6e0",
+    "conduit": "0xf9Db896e0BA0f2325802e6196A3f5f429060ff96",
+    "collection": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "tokenId": 101,
+    "priceWei": "1000000000",
+    "seller": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8",
+    "buyer": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC",
+    "transactionHash": "0x93ef76ff530776bad948004c69b1bac37f24f5ad0646fcb742a1f01bf8d6c00f",
+    "block": 11,
+    "gasUsed": "151629",
+    "trace": "Conduit called ERC721.transferFrom(seller,buyer,101)"
+  },
+  "checks": [
+    "Trenches requires active and recovery key enrollment at mint",
+    "Signed paid Seaport 1.6 order settled through its approved conduit; exact ETH proceeds, ownership, order event and transfer calldata verified",
+    "Buyer with no prior PQ registration took ERC-721 title with both seller credentials removed",
+    "Unregistered buyer bootstrap required buyer wallet and fresh ML-DSA proof; stale seller and claim replay rejected",
+    "Prebound-only policy, signed cancellation, permit deadline, ordinary 3-argument safe transfer and relayed recipient claim",
+    "4-argument safe transfer honored ERC-721 receiver rejection, preserved permit and delivered callback data to an accepting receiver",
+    "Legacy grace allowed standard transfer and holder enrollment; cutoff rejected late wallet-only enrollment or a late recovery commitment",
+    "Unenrolled legacy holder recovered after grace via precommitted backup, cancellation, enforced delay and replacement-key possession; former backup rejected",
+    "Recovered PQ holder delivered through a relayer without the old wallet or operator approval; wrong callback bytes rejected"
+  ]
+}
