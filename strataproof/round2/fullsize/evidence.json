@@ -1,0 +1,322 @@
+{
+  "schema": "strata.full-photo-archive/1",
+  "scope": "Disposable local EVM; full published JPEG, including file metadata. This separate NFT tests file storage; it has no post-quantum signature gate.",
+  "chain": {
+    "id": 31337,
+    "hardfork": "shanghai",
+    "runtime": "Ganache 7.9.2",
+    "compiler": "0.8.30+commit.73712a01.Emscripten.clang",
+    "optimizerRuns": 200
+  },
+  "nft": {
+    "address": "0xa586074fa4fe3e546a132a16238abe37951d41fe",
+    "tokenId": 3001,
+    "erc721": true,
+    "fileInterface": "0x348d4e97",
+    "deployment": "0x6b1f8fb711ecc582be0bf035062e097717d835d874fe59d04cde0313ba09b7d2",
+    "runtimeBytes": 4444
+  },
+  "image": {
+    "width": 1607,
+    "height": 908,
+    "bytes": 739913,
+    "sha256": "11ef7f43ce834afe72ab77048876809a02010ad15ac3a0d9b9499ed4ed573fbc",
+    "mimeType": "image/jpeg"
+  },
+  "pageCount": 31,
+  "pagePayloadLimit": 24575,
+  "pages": [
+    {
+      "index": 0,
+      "address": "0xe78a0f7e598cc8b0bb87894b0f60dd2a88d6a8ab",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "8a3b9c1cfe057d8ca35408474a2f987204613e77a2de493640c15b28c1663ed2",
+      "gas": 5489367,
+      "transaction": "0xf8a1d8ede30ce9c6a734879adc8c54e4eb437f634146662262b50a2680143cc7"
+    },
+    {
+      "index": 1,
+      "address": "0x5b1869d9a4c187f2eaa108f3062412ecf0526b24",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "0c71c9850c9feb9ebfedc384937b70fa00e2a7bbb49aebd2e372a2254890fc03",
+      "gas": 5489691,
+      "transaction": "0x6668a1c883e16ab44c7416d9f557d1511ad8391357f27803f8c5c9b906a71215"
+    },
+    {
+      "index": 2,
+      "address": "0xcfeb869f69431e42cdb54a4f4f105c19c080a601",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "8dd086c0964f8a83f6721dd4c4d5a55679c011476385d4875f757fa764ac7180",
+      "gas": 5489583,
+      "transaction": "0x1e476d4cf179be99419c6e329b4364e96901486974b754dc7d099bf53bca5fe9"
+    },
+    {
+      "index": 3,
+      "address": "0x254dffcd3277c0b1660f6d42efbb754edababc2b",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "1910ef51b9415bb7b3dab0853021385cf02f731225c8119fc9c90c56b5e3bab6",
+      "gas": 5489559,
+      "transaction": "0x75a48b2b86cd9bba4c0686f260aaa9e3d7b8c4891e62d12268785656d66b8d90"
+    },
+    {
+      "index": 4,
+      "address": "0xc89ce4735882c9f0f0fe26686c53074e09b0d550",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "db8873b7796aa43bd6b90ef8804d8b1dc7acd5e3c4df29224afd5e360b93f24f",
+      "gas": 5489823,
+      "transaction": "0x4e942f1a442fac3f8f90d8c6b88bf8b3dfce5473e578ffd2eaa86f3b1b0e7566"
+    },
+    {
+      "index": 5,
+      "address": "0xd833215cbcc3f914bd1c9ece3ee7bf8b14f841bb",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "a26cbf918aea1f05ef7651de62b0ea0834771e9a1763c2a5ee0169bae50a7982",
+      "gas": 5489703,
+      "transaction": "0xf8622d9bdf85fefea3b77a9527b783ec126d425f92c253f70f520bf363f7ca43"
+    },
+    {
+      "index": 6,
+      "address": "0x9561c133dd8580860b6b7e504bc5aa500f0f06a7",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "776aeef4c9d3c330737cae04203d24129b4a21d7233d97c865006ac5902797fe",
+      "gas": 5490015,
+      "transaction": "0x887f51833d4579c5a16446417b6719631fb03e938d79e199c987edf7fdf92c88"
+    },
+    {
+      "index": 7,
+      "address": "0xe982e462b094850f12af94d21d470e21be9d0e9c",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "b8d342f825fede06425c9d6a82ae4be1d0d79ed8e3141dcaa0a9ac2ec812b31b",
+      "gas": 5489475,
+      "transaction": "0x6330b637f0dcf873b640b4c0835859a401dc8e4767af26b053b5ec95efb7fc15"
+    },
+    {
+      "index": 8,
+      "address": "0x59d3631c86bbe35ef041872d502f218a39fba150",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "98c509fd83bf227abdf30b8de07c3789a5712a5867e8b7d91e37e5d956219941",
+      "gas": 5489691,
+      "transaction": "0x288b93a837a08919f8f179e3db882cd1da70c295732a833d51faead4d225e278"
+    },
+    {
+      "index": 9,
+      "address": "0x0290fb167208af455bb137780163b7b7a9a10c16",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "0898336f760f8e8f299926ccd856c15b2c19d86db3b2955c9fad5587375888a5",
+      "gas": 5490075,
+      "transaction": "0xdb28e7502bd4ef9f9ae41911aad4bc85deb952b461a9f4eda652785c8b97453f"
+    },
+    {
+      "index": 10,
+      "address": "0x9b1f7f645351af3631a656421ed2e40f2802e6c0",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "8a6bfa3d43e03773d7e0177e8631f148f8fc4252115ba2cf405c7aff04eb84d8",
+      "gas": 5489907,
+      "transaction": "0x9be6193a0f558f8a1f1ac3361d0faf5b6c994e5245f75455a9ee9e9cb18506f8"
+    },
+    {
+      "index": 11,
+      "address": "0x67b5656d60a809915323bf2c40a8bef15a152e3e",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "7e1c9ef7af2253e6bcbe05e3a2dd1e9d419bc888ac463f0a61a0a82fef08891c",
+      "gas": 5489679,
+      "transaction": "0x6fa466a48cad127b211f55c48b94d04480b1818ccb7f644aaf35b07fd376b716"
+    },
+    {
+      "index": 12,
+      "address": "0x2612af3a521c2df9eaf28422ca335b04adf3ac66",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "cb3cca4dc0d110beab500ec809c9244737d690c1c0cce04a2d97fd906c470cc2",
+      "gas": 5489355,
+      "transaction": "0xed6b6e06654d395faf914265c1ffe5ae711f740c8566d409683d9339000a6b2d"
+    },
+    {
+      "index": 13,
+      "address": "0xa57b8a5584442b467b4689f1144d269d096a3daf",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "87a3f08d0ee9178170758465e5196edaa4c42eb3c45ddbc60728a1fe04627bdf",
+      "gas": 5489475,
+      "transaction": "0xffab40d5bae43be332772bbbce777295eac41654676bbe23a06ce92d1d7b2e10"
+    },
+    {
+      "index": 14,
+      "address": "0x26b4afb60d6c903165150c6f0aa14f8016be4aec",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "9be91a8405c8e4fa56a38ab5a03d68dea47ef5f639dd32dc493eb386d06cc657",
+      "gas": 5489679,
+      "transaction": "0xee044a1a2ff02ba1da04885bdbbff8853f0ab42068cb5b4f0fff4a8198917f58"
+    },
+    {
+      "index": 15,
+      "address": "0x630589690929e9cdefdef0734717a9ef3ec7fcfe",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "c0fb6aa52153f74a21065235097bbba4e566ee7dbce0d5cae860dc6dc71fb55d",
+      "gas": 5489619,
+      "transaction": "0x706e4a9cc4b615057f9d764979b9f5f4aa00e7c69da590a897e1e714ace9360b"
+    },
+    {
+      "index": 16,
+      "address": "0x0e696947a06550def604e82c26fd9e493e576337",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "801e946042052c62310d5d0fe5e55d6e2adf05573bef5178ed9ff676f7cea75f",
+      "gas": 5489883,
+      "transaction": "0x54edf247ebd838a2562ff47f0c50928cf6a0d45352c3ac0f7bb46d2c9f808396"
+    },
+    {
+      "index": 17,
+      "address": "0xdb56f2e9369e0d7bd191099125a3f6c370f8ed15",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "dead7424926ccb827fee43442bbe23e2f957391261710c96ed86bde40ad625c1",
+      "gas": 5490099,
+      "transaction": "0x9f884b7d19c60bc920ccf6c5e5a0ecd170a3c69e9e3841ade369842fa485e1ed"
+    },
+    {
+      "index": 18,
+      "address": "0xa94b7f0465e98609391c623d0560c5720a3f2d33",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "1ceb49be8b9f3690f65b499ba28cb8b547a50e4d731a91a92bf909a8160d969c",
+      "gas": 5489703,
+      "transaction": "0x31dcff9e405c863be5d4927033d8fc3b304c15660fddad84f153ad774185e97a"
+    },
+    {
+      "index": 19,
+      "address": "0x6ed79aa1c71fd7bdbc515efda3bd4e26394435cc",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "1b56b8230b0fbe4dee570aae7048fab20f5efb78b5826f59248c7ae2d3ec9f41",
+      "gas": 5489511,
+      "transaction": "0x36abcc041f339d64aa16a44145e90756a77c337e96bfbc9f1104c5440159d3e0"
+    },
+    {
+      "index": 20,
+      "address": "0xb09bcc172050fbd4562da8b229cf3e45dc3045a6",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "233a9375cac0a6b6b7bd2eee1556693c7cea69748042b553ffa95405a06238bb",
+      "gas": 5489727,
+      "transaction": "0x38f84c8573819b9ce170f05800327d9e4ccfac822d37b4742eda57b5fccc02c1"
+    },
+    {
+      "index": 21,
+      "address": "0xfc628dd79137395f3c9744e33b1c5de554d94882",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "dd67e224287427a1d0107fd6d08075f232697da3599dae5018e5a41f72d0e1ba",
+      "gas": 5489799,
+      "transaction": "0xef65fac9dc97c4b5992cff6dd09ed016a896b3828d2d1c7ecfe8a1193b1c12bf"
+    },
+    {
+      "index": 22,
+      "address": "0x5f8e26facc23fa4cbd87b8d9dbbd33d5047abde1",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "f5eea90a123723e3d1a341643f22b04b4f85d6552d9841f3f9022e3f47061d1a",
+      "gas": 5489883,
+      "transaction": "0xe8fe65c677cd25784127518e01acef0503aade97209f48ac08c95a0e86f8667e"
+    },
+    {
+      "index": 23,
+      "address": "0x21a59654176f2689d12e828b77a783072cd26680",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "76d62f984e3c54650bc92fd914a159bc2a1974585e0de73f30e45b99900efec7",
+      "gas": 5489655,
+      "transaction": "0x0b99b81b50685d6687b4470dd430ca78d1bd12051c995d2a3bffc3d784dad60b"
+    },
+    {
+      "index": 24,
+      "address": "0xd86c8f0327494034f60e25074420bccf560d5610",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "286d142239909b01d979ea82cb0c94b59ad96f90c40b7995090aea36fb8d28ea",
+      "gas": 5489787,
+      "transaction": "0x4f8fef146cddc3e29c8b8a580a9092a2798cf89905fd96dc5bc0d38852182511"
+    },
+    {
+      "index": 25,
+      "address": "0x4bf749ec68270027c5910220ceab30cc284c7ba2",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "1f18bf760ca1f3ea3a4e3be8f01a91ad9c8bcfb5d126e15fd876d698c55ed80d",
+      "gas": 5489667,
+      "transaction": "0x243ff051a68938e361e022bf8030b7f0160c70c6add3782f4c3432feaf98a593"
+    },
+    {
+      "index": 26,
+      "address": "0xad888d0ade988ebee74b8d4f39bf29a8d0fe8a8d",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "752b5d1447c91673d752e682c696713f956879b2ac9cdd114ecb711d3e8ddc21",
+      "gas": 5489595,
+      "transaction": "0xa0634cee0ec2ce31b20691dad23ad8a7ba6d5ccdb85d62b3d58fe0193b87a95c"
+    },
+    {
+      "index": 27,
+      "address": "0x7c728214be9a0049e6a86f2137ec61030d0aa964",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "b5fdb75a227c62644d7dca7f3cc89890d6f7b869cee883fa2d065c6908bd8a91",
+      "gas": 5489703,
+      "transaction": "0x3e9d9e60146f3998ab4d7cbb14b1642e2a41a153fb65547e7ef2fb4e51c10a38"
+    },
+    {
+      "index": 28,
+      "address": "0x5017a545b09ab9a30499de7f431df0855bcb7275",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "a683927bfd7ba2b5c35d5875d123aeb79fc63fe97042713e25f408e60f314f3f",
+      "gas": 5489739,
+      "transaction": "0x8ad9f39f55484b885eb32494f516e194390a060763641c604cb3f1a82aacd4fb"
+    },
+    {
+      "index": 29,
+      "address": "0x86072cbff48da3c1f01824a6761a03f105bcc697",
+      "bytes": 24575,
+      "runtimeBytes": 24576,
+      "sha256": "b0c0e7958477829a55f34ab9e4072d6a963c59dcd36a47d34bae04d9bb53ffc3",
+      "gas": 5489787,
+      "transaction": "0xd38642dbf277a5991615dccfc50befa7879bf6a4f6040b23fe76113109efbd00"
+    },
+    {
+      "index": 30,
+      "address": "0xff6049b87215476abf744eaa3a476cbad46fb1ca",
+      "bytes": 2663,
+      "runtimeBytes": 2664,
+      "sha256": "b0ae0bd2794b21acecdc376a007b87eb1e525814048ac380dc79bee264163e0b",
+      "gas": 647743,
+      "transaction": "0xdb5735db54714a411ca00a8c948293f10271ffba963bb93bd30240794f60c0ff"
+    }
+  ],
+  "gas": {
+    "pageDeploymentGas": 165338977,
+    "indexDeploymentAndMintGas": 1969104,
+    "totalPublicationGas": 167308081,
+    "separateTransferGas": 55056
+  },
+  "checks": {
+    "rawRuntimeMatchesEveryInputPage": true,
+    "contractPageReaderMatchesCode": true,
+    "exactFileRecovered": true,
+    "exactFileRecoveredAfterTransfer": true,
+    "digestAndPageCountReadFromToken": true
+  }
+}

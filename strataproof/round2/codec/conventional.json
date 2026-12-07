@@ -1,0 +1,28 @@
+{
+  "implementation": "Pillow 13.0.0",
+  "zlib": "1.3.1",
+  "webp": "1.6.0",
+  "clips": [
+    {
+      "id": "channel-islands",
+      "pngBytes": 13071,
+      "pngSha256": "f7776bf7ece012b40aa03511f263d2650e9f7a0d64dcbc0318c5dee1a1430c16",
+      "webpBytes": 9678,
+      "webpSha256": "e3fad6ca3af64ff76f9de09fe952bca9c9807ace1649c1ae5c3fa5bf42bedd08"
+    },
+    {
+      "id": "brallier-fold",
+      "pngBytes": 13917,
+      "pngSha256": "0533d4d0bff7f075c2b046c586b9e763408884e90c757f68aae8fa557957db7c",
+      "webpBytes": 10160,
+      "webpSha256": "b9e4f26f10892d54aa6aa909b096704375d02348c21c94d195abb39bdb23b2e4"
+    },
+    {
+      "id": "foredune",
+      "pngBytes": 12209,
+      "pngSha256": "d311b2d2e83d4365ea035ad7c46e2439c5b245d241a772482e61793213f3ff2f",
+      "webpBytes": 8956,
+      "webpSha256": "5497a39bffcccca6cf87bc57f97bbcd9f9b2f23d693253320a24a8e851d9849c"
+    }
+  ]
+}

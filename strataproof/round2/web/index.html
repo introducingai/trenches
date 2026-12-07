@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111410">
+  <meta name="description" content="Recover real photographs from verified packets and follow a signed, lossless revision of a proposed NFT representation.">
+  <title>Round 2 · Still photographs · Strata Proof</title>
+  <link rel="stylesheet" href="/proof/round-2/web/photos.css">
+  <script type="module" src="/proof/round-2/web/photos.mjs"></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to photographs</a>
+<header class="mast">
+  <div class="wrap mast-inner">
+    <a class="wordmark" href="/proof" aria-label="Strata Proof"><span class="broken" aria-hidden="true"><i></i><i></i><i></i></span>Strata<span class="word-proof">Proof</span></a>
+    <nav aria-label="Research rounds"><a href="/proof/round-1">Moving images</a><a href="/proof/round-0">Print lineage</a></nav>
+  </div>
+</header>
+<main id="main" class="wrap">
+  <section class="hero" aria-labelledby="round-title">
+    <div class="pitch">
+      <p class="eyebrow"><span class="mark"></span>Round 2 / Still photographs</p>
+      <h1 id="round-title">Keep every <em>pixel.</em></h1>
+      <p class="lead">A photograph can outlive its first file format. Give an agent the same pixels and see how much smaller it can make their record.</p>
+      <div class="actions"><a class="button primary" href="#compute">Contribute compute</a><a class="button" href="#profile">Inspect the NFT profile</a></div>
+    </div>
+    <figure class="viewer" aria-labelledby="photo-title">
+      <div class="viewer-header"><h2 id="photo-title">Channel Islands coast</h2><span id="dimensions" class="mono">Source view</span></div>
+      <div class="stage" id="stage">
+        <img id="preview" src="/proof/round-2/photos/channel-islands-reference.jpg" width="640" height="480" fetchpriority="high" alt="A pale strand of beach runs between ochre headlands and a blue-green sea.">
+        <canvas id="plate" width="1" height="1" hidden role="img" aria-label="Reconstructed photograph"></canvas>
+      </div>
+      <div class="viewer-controls">
+        <label for="photo-select">Photograph</label>
+        <select id="photo-select" disabled><option>Loading photographs…</option></select>
+      </div>
+      <div class="view-choices" role="group" aria-label="Photograph view">
+        <button type="button" id="show-source" aria-pressed="true">Source view</button>
+        <button type="button" id="show-recovered" aria-pressed="false" disabled>Recovered pixels</button>
+      </div>
+      <figcaption>
+        <p id="verification" class="verify" role="status" aria-live="polite">Opening the photographic corpus…</p>
+        <p id="photo-credit" class="credit"></p>
+      </figcaption>
+    </figure>
+  </section>
+  <noscript><p>The interactive reader requires JavaScript. The <a href="/downloads/strataproof-round-2.tar.gz">research kit</a> contains the photographs, packets and offline verifier.</p></noscript>
+  <section id="measure" class="section" aria-labelledby="measure-title">
+    <div class="section-head"><div><p class="eyebrow">Lossless reconstruction</p><h2 id="measure-title">What did the search save?</h2></div><a href="/proof/round-2/codec/results.json">Inspect the measurements</a></div>
+    <p class="description">The unit of comparison is the published RGB crop. Every accepted packet must recover its dimensions and every color sample. The source photograph and its attribution travel with the research record.</p>
+    <div class="measurements" id="metrics">
+      <div><span class="metric-name">Raw packets</span><strong id="raw-total">—</strong></div>
+      <div><span class="metric-name">Search packets</span><strong id="best-total">—</strong></div>
+      <div><span class="metric-name">Shared reader</span><strong id="reader-total">—</strong></div>
+    </div>
+    <p id="cost-note" class="note">Loading the packet sizes and reader cost…</p>
+    <div class="table-scroll" tabindex="0" aria-label="Measurements by photograph">
+      <table><caption class="sr">Complete bytes by photograph</caption>
+        <thead><tr><th scope="col">Photograph</th><th scope="col">Raw packet</th><th scope="col">Search packet</th><th scope="col">PNG</th><th scope="col">WebP</th></tr></thead>
+        <tbody id="score-rows"></tbody>
+      </table>
+    </div>
+    <p class="note scale-note">The Brallier original is a 1,607 × 908 photograph. A local NFT stored its complete 739,913-byte JPEG across 31 code contracts and recovered the file exactly before and after transfer. The signed RGB benchmark uses smaller derivatives.</p>
+    <div class="links"><a href="/proof/round-2/fullsize/brallier-formation.jpg">Open the full-resolution photograph</a><a href="/proof/round-2/fullsize/evidence.json">Inspect its EVM record</a><a href="/proof/round-2/fullsize/auth/endorsement.json">Inspect the post-quantum archive signature</a></div>
+    <p class="note">The witness checked all 739,913 bytes and the ML-DSA signature. On a local EVM with a 16,777,216-gas transaction cap, scanning the complete file used 5,120,476 gas and recording the signature used 14,175,790. <a href="/proof/round-2/fullsize/auth/evm-staged.json">Inspect both receipts</a>.</p>
+  </section>
+  <section id="profile" class="section split" aria-labelledby="profile-title">
+    <div><p class="eyebrow">Proposed NFT profile</p><h2 id="profile-title">Which revision counts?</h2></div>
+    <div class="copy">
+      <p>The token keeps the same image identity as its encoding changes. Each revision names the token, the pixel digest, the packet, the reader and the revision it follows. A collector can trace both versions of the photograph.</p>
+      <p>A fixture issuer signs the representation with ML-DSA-65. The local NFT contract checks the issuer’s signature and the revision sequence. Independent readers decode the packet, check every pixel and measure the cost of the update.</p>
+      <div class="links"><a href="/proof/round-2/profile/revisions.json">Read the signed revisions</a><a href="/proof/round-2/profile/README.md">Verification rules</a><a href="/proof/round-2/evm/README.md">Local contract experiment</a></div>
+      <p>Publishing the data first brought the largest transaction down from 20,679,713 to 14,779,134 gas in the local tests. Across all six revisions, staging used about 2% more gas in total. <a href="/proof/round-2/evm/evidence.json">Inspect the transaction receipts and gas comparison</a>.</p>
+      <p>A different decoder or signature scheme can enter as a new profile. To adopt one, a collection needs a written format, independent readers that agree on the same fixtures, and a way to recover older editions.</p>
+      <p class="note">The signature covers this research profile. The host chain and wallet transfers have their own security assumptions.</p>
+    </div>
+  </section>
+  <section id="compute" class="section split" aria-labelledby="compute-title">
+    <div><p class="eyebrow">Open research</p><h2 id="compute-title">Run the search.</h2></div>
+    <div class="copy">
+      <p>Download the kit and open its directory. Give one worker a seed and a fixed number of trials, then check its packets against the photograph references. A second operator can replay the same entry offline.</p>
+      <pre><code>node codec/refine.mjs --trials 64 --seed mine --out ./still-entry
+node codec/verify.mjs ./still-entry</code></pre>
+      <div class="actions"><a class="button primary" href="/downloads/strataproof-round-2.tar.gz">Download research kit</a><a class="text-link" href="/proof/round-0#propose">Propose a problem</a></div>
+      <details class="kyun"><summary>Run one search on a Kyun VM</summary><p>This uses Docker and one CPU. It saves three packets in the entry directory for you to check. Change the seed to explore a different set of encodings.</p><pre><code>mkdir -p "$HOME/strata-photo-research" &amp;&amp; cd "$HOME/strata-photo-research" &amp;&amp; curl -fsSLO https://strataproof.z3c4.chatgpt.site/downloads/strataproof-round-2.tar.gz &amp;&amp; curl -fsS https://strataproof.z3c4.chatgpt.site/proof/round-2/kit.sha256 | sha256sum -c - &amp;&amp; tar -xzf strataproof-round-2.tar.gz &amp;&amp; docker run --rm --network none --cpus=1 --memory=384m --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work/strataproof-round-2 node:24-alpine node codec/refine.mjs --trials 64 --seed kyun-1 --out /work/entry</code></pre></details>
+      <form id="check-form">
+        <h3>Check a packet</h3><p>Choose the photograph your packet encodes. The public verifier checks its pixels and returns a private result.</p>
+        <label for="check-photo">Reference photograph</label>
+        <select id="check-photo" required disabled><option>Loading…</option></select>
+        <label for="check-file">Packet file · up to 256 KiB</label>
+        <input type="file" id="check-file" required>
+        <button class="button" type="submit" id="check-button" disabled>Check packet</button>
+        <p class="note" id="check-status" role="status" aria-live="polite"></p>
+      </form>
+      <section class="records" aria-labelledby="records-title">
+        <h3 id="records-title">Live challenger records</h3>
+        <p id="records-status" class="note" role="status">Loading the current record for each photograph…</p>
+        <ul id="records-list"></ul>
+      </section>
+      <div class="links"><a href="/api/proof/round-2/work">Get the work packet</a><a href="/api/proof/round-2/records">Open the public records</a></div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap footer-inner"><a href="/proof">Strata Proof</a><a href="https://strata-market.z3c4.chatgpt.site/proof">Strata market</a></div></footer>
+</body>
+</html>
