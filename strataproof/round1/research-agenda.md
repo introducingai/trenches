@@ -24,4 +24,6 @@ A collector or issuer benefits from a smaller publication bill, offline recovery
 
 One possible future Strata token mechanism is budgeting and governance over these commissions. Ballots can choose which sponsored problem to fund and which compatible revision to adopt. A verified score remains reproducible independently of those votes. Model cash flows as actual sponsorship and agreed service fees; an improvement released openly creates no automatic project revenue or token demand.
 
-An optional ML-DSA attestation can bind the corpus, reader and rule hashes to a proposed release. This scopes the post-quantum activity to release authorization. Media compression, EVM consensus and the asset holder's wallet retain their own distinct properties. [NIST FIPS 204](https://csrc.nist.gov/pubs/fips/204/final)
+## Post-quantum research
+
+Round 1 ships a verifiable ML-DSA-65 release specimen. A suitable next cryptography round is to reduce the complete cost of checking a batch of signed press instructions while preserving the controller, replay and edition-cap checks for each instruction. Score total published bytes and verification cost against the current press verifier, and reproduce each candidate on withheld valid and invalid batches. See the [Strata cryptography guidelines](cryptography.md) for the scope of the claim and the evidence required for adoption.

@@ -2,6 +2,10 @@
 
 The question is whether a token can identify its entire work onchain and how much that guarantee costs. A reader with access to chain state should recover the expected frames and timing without a media URL, pinning provider, studio server, external font or secret dictionary. The corpus here is three original, unminted, silent 32 × 24 animations lasting 1.5 seconds each. Results apply to this workload.
 
+## Verify the post-quantum release specimen
+
+From the extracted kit, run `node attestation/verify.mjs` with Node 24.22.3 or later with ML-DSA support. The command checks a research signature, recomputes the digests of the named artifacts, and reports mismatches. The public fixture key identifies this experiment. The authority to issue a Trenches print belongs to a separate press policy. The signed scope, claim requirements and future key policy are described in [the cryptography guidelines](cryptography.md).
+
 ## What is open
 
 The fixed S1 language now has a byte minimum on these clips. You can reproduce it independently. The public research frontier compares two exact measurements: encoded asset bytes and the number of command dispatches required to decode them. A tradeoff improves on earlier results when it offers fewer bytes at a given dispatch count, or fewer dispatches at a given size. Command count is a proxy. Full EVM runtime and measured gas on a named fork are recorded separately.

@@ -12,6 +12,7 @@ const out=path.resolve(process.argv[2]||path.join(root,'dist'));
 const read=p=>readFile(path.join(here,p),'utf8');
 const json=async p=>JSON.parse(await read(p));
 const sha=b=>createHash('sha256').update(b).digest('hex');
+execFileSync(process.execPath,['attestation/verify.mjs'],{cwd:here,stdio:'inherit'});
 execFileSync(process.execPath,['round0/build.mjs',out],{cwd:root,stdio:'inherit'});
 const workerPath=path.join(out,'server/index.js');
 const old=await readFile(workerPath,'utf8');
@@ -33,10 +34,12 @@ const codes=await Promise.all([
  scoped('router.mjs','motionRoutes',['withMotionResearch'])
 ]);
 const files=Object.create(null);
-const types={'.mjs':'text/javascript; charset=utf-8','.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8'};
+const types={'.mjs':'text/javascript; charset=utf-8','.html':'text/html; charset=utf-8','.css':'text/css; charset=utf-8','.json':'application/json; charset=utf-8','.md':'text/plain; charset=utf-8'};
 function addJSON(url,value){files[url]={type:types['.json'],data:JSON.stringify(value)+'\n'};}
 async function asset(url,file){files[url]={type:types[path.extname(file)],data:await read(file)};}
 for (const ext of ['html','css','mjs']) await asset('/proof/round-one.'+ext,'web/round-one.'+ext);
+await asset('/proof/round-1/cryptography.md','cryptography.md');
+await asset('/proof/round-1/attestation.json','attestation/release-attestation.json');
 await asset('/proof/media-codec.mjs','science/round-one.mjs');
 for(const [url,file] of Object.entries({'evm':'evm/evidence.json','lab':'lab/lab.json','conventional':'bench/conventional.json',
   'work-fixtures':'bench/work-fixtures.json','token-reader':'adapter/evidence.json','optimum':'compute/in-house-entry.json',
@@ -64,7 +67,7 @@ const archive=path.join(out,'downloads/strataproof-round-1.tar.gz');
 await mkdir(path.dirname(archive),{recursive:true});
 execFileSync('tar',['--sort=name','--mtime=@0','--owner=0','--group=0','--numeric-owner',
  '--exclude=__pycache__','--exclude=node_modules','--transform=s,^,strataproof-round-1/,',
- '-czf',archive,'-C',here,'README.md','research-agenda.md','science','compute','bench','lab','evm','adapter']);
+ '-czf',archive,'-C',here,'README.md','research-agenda.md','cryptography.md','science','compute','bench','lab','evm','adapter','attestation']);
 const kit=await readFile(archive);
 files['/downloads/strataproof-round-1.tar.gz']={type:'application/gzip',data:kit.toString('base64'),binary:true,name:path.basename(archive)};
 files['/proof/round-1/kit.sha256']={type:'text/plain; charset=utf-8',data:sha(kit)+'  '+path.basename(archive)+'\n'};

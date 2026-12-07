@@ -48,7 +48,7 @@ async function mountPlayer() {
   const canvas = el('film'), context = canvas.getContext('2d',{alpha:false}), view = el('scrub');
   if (!context) throw Error('A canvas reader is unavailable on this device.');
   const films = new Map(), tabs = [...document.querySelectorAll('[data-clip]')];
-  let run = !window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let run = false;
   let visible = true, timer = null, current = null, index = 0, serial = 0;
   function draw() {
     const {width,height,frameCount,pixels} = current;
@@ -117,6 +117,9 @@ async function mountPlayer() {
     run = false; index = Number(view.value)-1; draw(); schedule();
   });
   document.addEventListener('visibilitychange',schedule);
+  window.matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',event => {
+    if (event.matches) { run = false; schedule(); }
+  });
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(entries => {visible=entries[0].isIntersecting; schedule();}).observe(canvas);
   }

@@ -13,3 +13,8 @@
 .decoder-result{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(1.2rem,4vw,3rem);padding:clamp(1.1rem,3vw,2.05rem);border:1px solid #5b6f59;background:linear-gradient(120deg,#203022 0%,#19251d 65%,#1b251e 100%);border-radius:.38rem;margin:0 0 1.25rem}.decoder-result h3{font-weight:530;font-size:clamp(1.75rem,3.4vw,2.7rem);line-height:1.03;letter-spacing:-.055em;margin:.4rem 0 .65rem}.decoder-result>div>p:not(.eyebrow,.read-saving),.predictor-note{color:var(--muted)}.decoder-result a{display:inline-block;margin-top:.65rem;font-size:.92rem}.read-saving{font-weight:550;font-size:clamp(1.2rem,2.5vw,1.65rem);color:var(--lime);line-height:1.2;letter-spacing:-.035em}.reader-table{border-collapse:collapse;width:100%;min-width:18rem;font-size:.88rem;margin-top:.6rem}.reader-table :is(th,td){padding:.38rem .32rem;border-bottom:1px solid #405342;text-align:right;font-variant-numeric:tabular-nums}.reader-table :is(th,td):first-child{text-align:left;padding-left:0}.reader-table th{font-size:.8rem;color:var(--muted)}.lab .predictor-note{font-size:.91rem;margin-top:.6rem}
 @media(max-width:700px){.decoder-result{grid-template-columns:1fr}.decoder-result h3 br{display:none}.decoder-result h3 br::after{content:' '}}
 .playback-origin{padding:.45rem .83rem .65rem;border-top:1px solid var(--line);font-size:.83rem;color:var(--muted)}
+
+/* The parent scrolls the embedded round. Keep its line widths constant while
+   the host applies a new height after an image, table, or disclosure loads. */
+html.embed{scrollbar-gutter:stable;scroll-behavior:auto}
+.decoder-result>div{min-width:0}
