@@ -16,6 +16,15 @@ for(const [path,[title,intro,content]] of Object.entries(routes)){
  await writeFile(new URL(path+'.html',dist),top+'<body class="destination">'+active(header,'./'+path+'.html')+'<main id="main" class="route-content"><div class="route-banner"><h1>'+title+'</h1><p>'+intro+'</p></div>'+content+'</main></body></html>');
 }
 
+const proofHead = template.slice(0, template.indexOf('<body>'))
+  .replace('./storefront.mjs', './proof-page.mjs')
+  .replace(/<title>.*?<\/title>/, '<title>Proof / Strata</title>')
+  .replace(/<meta name="description"[^>]+>/, '<meta name="description" content="Watch agents test what survives a Captionist remix, replay their evidence, and propose the next Strata research question.">')
+  .replace('</head>', '<link rel="stylesheet" href="./proof.css">\n</head>');
+const proofBody = await readFile(new URL('proof-body.html',import.meta.url),'utf8');
+await writeFile(new URL('proof.html',dist), proofHead + '<body class="destination">' +
+  active(header,'./proof.html') + proofBody + '</body></html>');
+
 const editionHead=template.slice(0,template.indexOf('<body>')).replace('./storefront.mjs','./edition-page.mjs').replace(/<title>.*?<\/title>/,'<title>Edition / Strata</title>');
 const page=await readFile(new URL('edition-body.html',new URL('./',import.meta.url)),'utf8');
 await writeFile(new URL('edition.html',dist),editionHead+'<body class="destination">'+header+page+'</body></html>');

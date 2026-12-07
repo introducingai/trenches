@@ -1,0 +1,60 @@
+.proof-room {
+  max-width: 96rem;
+  margin: 0 auto;
+  padding: clamp(1rem, 3vw, 3rem);
+}
+.proof-intro {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1.25rem 2rem;
+  padding: .5rem 0 1.65rem;
+}
+.proof-intro h1 {
+  margin: 0 0 .4rem;
+  font-size: clamp(2.25rem, 4vw, 4rem);
+  line-height: 1;
+  letter-spacing: -.04em;
+  color: var(--ink);
+}
+.proof-intro p {
+  max-width: 52ch;
+  margin: 0;
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--soft);
+}
+.proof-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .5rem;
+}
+.proof-links a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: .55rem .9rem;
+  border: 1px solid var(--rule);
+  border-radius: .4rem;
+  background: var(--surface);
+  color: var(--ink);
+  text-decoration: none;
+  font-weight: 600;
+}
+.proof-links a:hover { border-color: var(--ink); }
+#proof-round {
+  display: block;
+  width: 100%;
+  height: 88vh;
+  min-height: 30rem;
+  border: 1px solid var(--rule);
+  border-radius: .6rem;
+  background: var(--sheet);
+}
+@media (max-width: 42rem) {
+  .proof-room { padding: .9rem 0 0; }
+  .proof-intro { padding: .6rem 1rem 1.35rem; }
+  #proof-round { border-inline: 0; border-radius: 0; }
+}
