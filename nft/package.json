@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test test/*.mjs traits/traits.test.mjs rehearsal/testnet/*.test.mjs",
+    "test": "node --test test/*.mjs traits/traits.test.mjs rehearsal/testnet/*.test.mjs rehearsal/batch/*.test.mjs",
+    "rehearse:batch": "node rehearsal/batch/rehearse.mjs",
     "test:canary": "node --test rehearsal/testnet/*.test.mjs",
     "check": "node scripts/check.mjs",
     "deploy:testnet": "node scripts/deploy-strata.mjs",

@@ -1,0 +1,20 @@
+{
+  "poolSize": 32,
+  "pools": 125,
+  "cabinets": [
+    {
+      "kind": "trench",
+      "recordsMatched": 4000,
+      "distinctSVGHashes": 4000,
+      "maxSVGBytes": 6174,
+      "maxRecipeReferences": 9
+    },
+    {
+      "kind": "resident",
+      "recordsMatched": 4000,
+      "distinctSVGHashes": 4000,
+      "maxSVGBytes": 115293,
+      "maxRecipeReferences": 19
+    }
+  ]
+}

@@ -1,0 +1,322 @@
+{
+  "schema": "trenches/matched-full-media-baseline/1",
+  "environment": "disposable local EVM",
+  "chainId": 31337,
+  "pairs": [
+    {
+      "id": 1,
+      "trench": 2071,
+      "resident": 19,
+      "deployment": 3149676,
+      "uploads": 30208329,
+      "pages": 9,
+      "mint": 679911,
+      "transfer": 57204
+    },
+    {
+      "id": 2,
+      "trench": 2754,
+      "resident": 2745,
+      "deployment": 3149688,
+      "uploads": 31599314,
+      "pages": 9,
+      "mint": 711022,
+      "transfer": 0
+    },
+    {
+      "id": 3,
+      "trench": 2575,
+      "resident": 2334,
+      "deployment": 3149688,
+      "uploads": 27401696,
+      "pages": 8,
+      "mint": 618365,
+      "transfer": 0
+    },
+    {
+      "id": 4,
+      "trench": 308,
+      "resident": 3799,
+      "deployment": 3149688,
+      "uploads": 32831897,
+      "pages": 10,
+      "mint": 739585,
+      "transfer": 0
+    }
+  ],
+  "gas": 137446063,
+  "batch": 114350189,
+  "difference": 23095874,
+  "transactions": [
+    {
+      "tokenId": 1,
+      "step": "deploy",
+      "gasUsed": 3149676,
+      "hash": "0x1479b1b43763f3364113af9fd44a0d9b943544c89c8b7d726b6a0df5706ab614"
+    },
+    {
+      "tokenId": 1,
+      "step": "upload",
+      "gasUsed": 2983300,
+      "hash": "0x93b340a4febb1b77fa4fada2c5de30c575d2812546337b4a9c8b10f3fd6ce176"
+    },
+    {
+      "tokenId": 1,
+      "step": "upload",
+      "gasUsed": 3639146,
+      "hash": "0x21813fa6099d0e019697bcc5e45e3d55730d38a9504ce6be497b6d6f6659a0ab"
+    },
+    {
+      "tokenId": 1,
+      "step": "upload",
+      "gasUsed": 3622058,
+      "hash": "0x0f2181be29674d182572cdc1c1dba70f073b010b01d511841a78dd2d39bf7fac"
+    },
+    {
+      "tokenId": 1,
+      "step": "upload",
+      "gasUsed": 3622058,
+      "hash": "0x30086ba89add5ca5700ae4a50f6d52aad5b75f87917ab91cf8f3ad5fd162347a"
+    },
+    {
+      "tokenId": 1,
+      "step": "upload",
+      "gasUsed": 3622058,
+      "hash": "0x48335a012bdf98424e32fe926499e3469a7bae5549c55c2c8eb5299d5b1b4161"
+    },
+    {
+      "tokenId": 1,
+      "step": "upload",
+      "gasUsed": 3622058,
+      "hash": "0xeba2d198e62ea7687b1fe750b3b943459dc6e4e52dc855fad802915507c7113b"
+    },
+    {
+      "tokenId": 1,
+      "step": "upload",
+      "gasUsed": 3622058,
+      "hash": "0x5ab738d57c43b4d954354b698b880b7ae50177ff9f8248bb936ae100a7f7c565"
+    },
+    {
+      "tokenId": 1,
+      "step": "upload",
+      "gasUsed": 3622058,
+      "hash": "0x5baf0a359bc7941563ec8b6b9ce843f90c01eb88b3777454cd3e7bd08acebe5b"
+    },
+    {
+      "tokenId": 1,
+      "step": "upload",
+      "gasUsed": 1853535,
+      "hash": "0x422d04019167b8974fdaf259b5419588ea75e5cb47be58163cde2ec4cdd04e52"
+    },
+    {
+      "tokenId": 1,
+      "step": "mint",
+      "gasUsed": 679911,
+      "hash": "0xf579b5b3adb81fc6382a12262edcb452fd6c0e16fa6bef36d758937e01cf9cca"
+    },
+    {
+      "tokenId": 1,
+      "step": "transfer",
+      "gasUsed": 57204,
+      "hash": "0xc00137babbcf798a7dc86429b1443aecfe34dce2a191506a2543feef9453cc94"
+    },
+    {
+      "tokenId": 2,
+      "step": "deploy",
+      "gasUsed": 3149688,
+      "hash": "0x3b0ab3e807b92455950b5cd8aa9252ef9de8737eac40d4b92dfb50322e084308"
+    },
+    {
+      "tokenId": 2,
+      "step": "upload",
+      "gasUsed": 2737710,
+      "hash": "0x5698360bb9f73da38f6cc6b1a1f5289c66a52be84c65abdbfa1b41b4547c86b0"
+    },
+    {
+      "tokenId": 2,
+      "step": "upload",
+      "gasUsed": 3639146,
+      "hash": "0xe02e1fa7de4bb423b2cc7d0731cd31a32183c22994146b3684323f1ac2a8b430"
+    },
+    {
+      "tokenId": 2,
+      "step": "upload",
+      "gasUsed": 3622058,
+      "hash": "0x3f430865a530c901e8bb0b06e02c90f51c12a79c69d0ecc6cdd3130192043d25"
+    },
+    {
+      "tokenId": 2,
+      "step": "upload",
+      "gasUsed": 3622058,
+      "hash": "0xcba7adc184a25d7ea236fd988c87f7185562f9e5e8979a670fa747dbf66c9448"
+    },
+    {
+      "tokenId": 2,
+      "step": "upload",
+      "gasUsed": 3622058,
+      "hash": "0x571b7741170035c00c01a95d93707142297ac1da050a25d69aa5b2e5ee8ed8ad"
+    },
+    {
+      "tokenId": 2,
+      "step": "upload",
+      "gasUsed": 3622058,
+      "hash": "0xfcfc15add785d8373681eeaedf2611f6a4512c0b1ecfde779f295701f074ae23"
+    },
+    {
+      "tokenId": 2,
+      "step": "upload",
+      "gasUsed": 3622058,
+      "hash": "0x15c6fc970f3241253feacb71e604160980b4e6b33bfa9c1f4c8e3d1d6e1ca9b6"
+    },
+    {
+      "tokenId": 2,
+      "step": "upload",
+      "gasUsed": 3622058,
+      "hash": "0x299bb14e467e0e38963a17b56dea5fa87220e9bf74a0ae281075ddf5e7881351"
+    },
+    {
+      "tokenId": 2,
+      "step": "upload",
+      "gasUsed": 3490110,
+      "hash": "0x2b5c12081c5f7c44a977db45f2952ce9bb40554c3f400b428215ca6a1607c7b7"
+    },
+    {
+      "tokenId": 2,
+      "step": "mint",
+      "gasUsed": 711022,
+      "hash": "0x68ea2f55e61e988db896ca11ad0cc91b70396fdfa3db14017049876295c35651"
+    },
+    {
+      "tokenId": 3,
+      "step": "deploy",
+      "gasUsed": 3149688,
+      "hash": "0x9ae4f4826a565aeb17058e970a65082f53702f8cc68a6a96b76942933a8fd46f"
+    },
+    {
+      "tokenId": 3,
+      "step": "upload",
+      "gasUsed": 2806147,
+      "hash": "0x60300b59edbb7c4e5d9e1c82eafc6829dacc6e52f79ebb4f4e0accd35eb200b6"
+    },
+    {
+      "tokenId": 3,
+      "step": "upload",
+      "gasUsed": 3639146,
+      "hash": "0x7dd4625b8dfd36845c6b3f69b3208f9eecd3a52f617697d925ba716f2c7a742d"
+    },
+    {
+      "tokenId": 3,
+      "step": "upload",
+      "gasUsed": 3622058,
+      "hash": "0xdd80f1d1516693d2729399c26f3bda59da999ab52598d95fb7afef8e3f8fede7"
+    },
+    {
+      "tokenId": 3,
+      "step": "upload",
+      "gasUsed": 3622058,
+      "hash": "0x1356a82baf7163c91e53def1529be09179125a112fdb427a17e67120a6666181"
+    },
+    {
+      "tokenId": 3,
+      "step": "upload",
+      "gasUsed": 3622058,
+      "hash": "0xee361b79516e63c229c9359f4763739b8c0898f922f23312cec0f1089ada5e41"
+    },
+    {
+      "tokenId": 3,
+      "step": "upload",
+      "gasUsed": 3622058,
+      "hash": "0x4f52d38e74a2523acee1e8864ee4bdf5b2326e838aff9e6fa9bf1c1857ea12f2"
+    },
+    {
+      "tokenId": 3,
+      "step": "upload",
+      "gasUsed": 3622058,
+      "hash": "0x49d35779f4f8cfc3184183b845ed5fe74a2caaa6b09940e7270fa0e97620dc3d"
+    },
+    {
+      "tokenId": 3,
+      "step": "upload",
+      "gasUsed": 2846113,
+      "hash": "0xa4829e96ad560a04959f94a14e21ba8ca8cb1f02d45f8a3bb4f0f24f579107bd"
+    },
+    {
+      "tokenId": 3,
+      "step": "mint",
+      "gasUsed": 618365,
+      "hash": "0x7bceb89020756499925d7931e5bf08888253a3cc78b32cef3e5ca0d1e3d2adea"
+    },
+    {
+      "tokenId": 4,
+      "step": "deploy",
+      "gasUsed": 3149688,
+      "hash": "0x81b669ec04f1e6428822a8151bd411b91843996a7cbbd644fed10f7af466f41a"
+    },
+    {
+      "tokenId": 4,
+      "step": "upload",
+      "gasUsed": 3126990,
+      "hash": "0xe545739093a8163c22c357c589c0b35058588895991a4ab0b55e58b04cafdf83"
+    },
+    {
+      "tokenId": 4,
+      "step": "upload",
+      "gasUsed": 3639146,
+      "hash": "0xbe59a1fb0c557d3b17a8d084660ed4ed953895addea5a3abb3dae0e310bc7e5e"
+    },
+    {
+      "tokenId": 4,
+      "step": "upload",
+      "gasUsed": 3622058,
+      "hash": "0xb8cf4ae4761b55bfaaf4b8012d943111b65a7730e9a28c091d6e8e3cd68241f9"
+    },
+    {
+      "tokenId": 4,
+      "step": "upload",
+      "gasUsed": 3622058,
+      "hash": "0xe62b51971fafea0210b897172feb6595329c6faacdcc8e6dca7b08533142d990"
+    },
+    {
+      "tokenId": 4,
+      "step": "upload",
+      "gasUsed": 3622058,
+      "hash": "0xa6b36090a1d2009a4541205cb7f30e945c539db4780867369bc7dfbae76826c8"
+    },
+    {
+      "tokenId": 4,
+      "step": "upload",
+      "gasUsed": 3622058,
+      "hash": "0xabefbc04168d9e11481b3602d11ef3153a2b4928586cad16769f7f39502a8808"
+    },
+    {
+      "tokenId": 4,
+      "step": "upload",
+      "gasUsed": 3622058,
+      "hash": "0x9360dd34b1b036d1b1b2560dafb0862e1e471e92d0fd36a011da6c673b653c47"
+    },
+    {
+      "tokenId": 4,
+      "step": "upload",
+      "gasUsed": 3622058,
+      "hash": "0x8b86275a21bf2fd367079181b0bb92cbb7899689096dc6ff68af4dcf3d5b852a"
+    },
+    {
+      "tokenId": 4,
+      "step": "upload",
+      "gasUsed": 3622058,
+      "hash": "0xa11237f09bf2cc7161629cac20cd66505fe722f0956defef858bda93c581eacf"
+    },
+    {
+      "tokenId": 4,
+      "step": "upload",
+      "gasUsed": 711355,
+      "hash": "0x2866d16eb681297b32f4a928da93a333a742b54150a2a68eb11b5be92dd02129"
+    },
+    {
+      "tokenId": 4,
+      "step": "mint",
+      "gasUsed": 739585,
+      "hash": "0xcec477534217c61291c51ae51f1d326b50cce4e90071f3e813fb65a5b5bcf114"
+    }
+  ]
+}

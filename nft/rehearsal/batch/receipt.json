@@ -1,0 +1,444 @@
+{
+  "schema": "trenches/shared-atlas-rehearsal/1",
+  "environment": "disposable local EVM",
+  "chainId": 31337,
+  "compiler": "0.8.30+commit.73712a01.Emscripten.clang",
+  "evmVersion": "shanghai",
+  "trenchContract": "0xe78A0F7E598Cc8b0Bb87894B0F60dD2a88d6a8Ab",
+  "residentContract": "0xcC5f0a600fD9dC5Dd8964581607E5CC0d22C5A78",
+  "catalogue": {
+    "sampleSeed": "The Trenches / first shared atlas / sample 1",
+    "supply": 4000,
+    "trenchIds": [
+      2071,
+      2754,
+      2575,
+      308
+    ],
+    "residentIds": [
+      19,
+      2334,
+      3799,
+      2745
+    ],
+    "hash": "0x7166a3b631396cdde9be72ee67fe6cad2d197feb2bc872e7bf49875353c06a33"
+  },
+  "draw": {
+    "seed": "0x1899765d8ee1e49736a251a0a1c88e0b41fe07daf378083b5e638c7fbaeccaf8",
+    "targetBlock": 38,
+    "targetBlockHash": "0x080a0adfc73c7b5edffc81db4d9b083fe190c0da6870f21434945a37ba80f4c9"
+  },
+  "atlas": {
+    "uniqueFragments": 59,
+    "storedBytes": 306890,
+    "referencedBytes": 409514,
+    "pages": 22
+  },
+  "gas": {
+    "setup": 112856455,
+    "reservations": 316188,
+    "reveal": 107462,
+    "totalMint": 1012896,
+    "transfer": 57188,
+    "total": 114350189,
+    "publicCanary": 36225501,
+    "publicCanaryMint": 728582
+  },
+  "pairs": [
+    {
+      "tokenId": 1,
+      "holder": "0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0",
+      "desk": "0x73cBC589D41E2ba292BA4fbe4065aC35ec99657E",
+      "controllerAfterTransfer": "0x95cED938F7991cd0dFcb48F0a06a40FA1aF46EBC",
+      "mintGas": 253224,
+      "trench": {
+        "design": 2071,
+        "name": "The Trenches / 2071",
+        "metadataHash": "0x0f6fdad71a9f9501395de8786f272b4fcdc4b56b3ffb4c59ff895d88e448b074",
+        "imageHash": "0x148b4fa1e1694137f186a831a6185ddec7a46e627aa93d925740f14c44ff8009",
+        "metadataBytes": 13035,
+        "imageBytes": 5579
+      },
+      "resident": {
+        "design": 19,
+        "name": "Billposter / 0019",
+        "metadataHash": "0x1352af6064c7bf3845b82b02ccca61472f414e80ca11b8cde7c6ac3b674daf33",
+        "imageHash": "0x6443941b32f9fbbc604f28c9be5c06b235749375fadf8a046161842705b5d78d",
+        "metadataBytes": 120002,
+        "imageBytes": 89408
+      }
+    },
+    {
+      "tokenId": 2,
+      "holder": "0x22d491Bde2303f2f43325b2108D26f1eAbA1e32b",
+      "desk": "0xA0fa909F10aEBe746CE3e806966aA6DF834B99ff",
+      "controllerAfterTransfer": "0x22d491Bde2303f2f43325b2108D26f1eAbA1e32b",
+      "mintGas": 253224,
+      "trench": {
+        "design": 2754,
+        "name": "The Trenches / 2754",
+        "metadataHash": "0x5537d918076dd91643e28706bd1ba347a9ef82e47513715bed56e1ad0f2ac81e",
+        "imageHash": "0x249877aacbe3b53eddfa92b0030cfeb5b1c4bc3a426b1ffbb19b144ecca5eeb8",
+        "metadataBytes": 11925,
+        "imageBytes": 5170
+      },
+      "resident": {
+        "design": 2745,
+        "name": "Vandal / 2745",
+        "metadataHash": "0x7b403790f84778f36f5e4656b6adeaa2e20e750fc5b930e02aa15b9ec9678fa3",
+        "imageHash": "0xd9c0f01600364b5c41b9e52df3d2833d7a4bd6b76a527438aba3c57f47215fb3",
+        "metadataBytes": 127403,
+        "imageBytes": 94980
+      }
+    },
+    {
+      "tokenId": 3,
+      "holder": "0xE11BA2b4D45Eaed5996Cd0823791E0C93114882d",
+      "desk": "0x9a244006e121A073f1906703364Fa287A8338eB6",
+      "controllerAfterTransfer": "0xE11BA2b4D45Eaed5996Cd0823791E0C93114882d",
+      "mintGas": 253224,
+      "trench": {
+        "design": 2575,
+        "name": "The Trenches / 2575",
+        "metadataHash": "0x98019a88b93e9f1761adcf6fb98b0ee8e37b43d99739a2a7993d287e8ec3d610",
+        "imageHash": "0x3084f0bdc813b122f589a33a2f704638eed11ece9d09a3507fd923fe1e84a176",
+        "metadataBytes": 12234,
+        "imageBytes": 5209
+      },
+      "resident": {
+        "design": 2334,
+        "name": "Splicer / 2334",
+        "metadataHash": "0xae0fd4fdcb68f4a3e27080d714f4ce7a83ea9897997d9ec1732d90193058379b",
+        "imageHash": "0xa522b38e218e9263ae76fb772a531642636e0b6f81962f65e199a44106541d6e",
+        "metadataBytes": 108492,
+        "imageBytes": 80749
+      }
+    },
+    {
+      "tokenId": 4,
+      "holder": "0xd03ea8624C8C5987235048901fB614fDcA89b117",
+      "desk": "0xcBB9BAe597B0637Ef84B05768E741fa511c16A48",
+      "controllerAfterTransfer": "0xd03ea8624C8C5987235048901fB614fDcA89b117",
+      "mintGas": 253224,
+      "trench": {
+        "design": 308,
+        "name": "The Trenches / 0308",
+        "metadataHash": "0x42eb6e96f145d74912771370c693412f439d6e709bf2df5a6d215a22f583cc0e",
+        "imageHash": "0xd8c77ae5c3c06b1966c4a97befd6a77405320048e7396f582ced04ab874cdaa8",
+        "metadataBytes": 13685,
+        "imageBytes": 5612
+      },
+      "resident": {
+        "design": 3799,
+        "name": "Billposter / 3799",
+        "metadataHash": "0xb2ef95a7cb9328ece8e6d155e9e26693a46f4e3f04503c71477d8d78bddcdaf1",
+        "imageHash": "0xe63895f2406503de61da61939ffce00bbc2d788390f43b4be3ba6b7fc9458729",
+        "metadataBytes": 130832,
+        "imageBytes": 97531
+      }
+    }
+  ],
+  "transfer": {
+    "tokenId": 1,
+    "from": "0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0",
+    "to": "0x95cED938F7991cd0dFcb48F0a06a40FA1aF46EBC",
+    "blockNumber": 44,
+    "isolationVerified": true
+  },
+  "transactions": [
+    {
+      "step": "deploy",
+      "group": "setup",
+      "hash": "0xa90696274c4640ee9daae7ad87d0f2f8ff4bb51c550a6c5ee19feb63700dfe07",
+      "blockNumber": 2,
+      "gasUsed": 4253513
+    },
+    {
+      "step": "atlas-page-0",
+      "group": "setup",
+      "hash": "0x05c1e0fb53e074fa654b7fe56376565d4437ce14734d1ebe15d42a7e45c5b59f",
+      "blockNumber": 3,
+      "gasUsed": 4262150
+    },
+    {
+      "step": "atlas-page-1",
+      "group": "setup",
+      "hash": "0x9331513f84fbf2b0259a170d196adcc191e073fec260c2042dc8c224b43e258a",
+      "blockNumber": 4,
+      "gasUsed": 4833985
+    },
+    {
+      "step": "atlas-page-2",
+      "group": "setup",
+      "hash": "0xe14547c3b97deda8f72077d1a1575443969c13cca468eed353fd721a653d0f3b",
+      "blockNumber": 5,
+      "gasUsed": 3650348
+    },
+    {
+      "step": "atlas-page-3",
+      "group": "setup",
+      "hash": "0xb7207de2669d619691e9d44458431511a8f57c2d409f17e06d8fe866779b7068",
+      "blockNumber": 6,
+      "gasUsed": 1889478
+    },
+    {
+      "step": "atlas-page-4",
+      "group": "setup",
+      "hash": "0xf8797faa64f676c46fa53aaf5ec84d496f5d0a5cfd308976859bf1036bc9eacb",
+      "blockNumber": 7,
+      "gasUsed": 3650348
+    },
+    {
+      "step": "atlas-page-5",
+      "group": "setup",
+      "hash": "0xf5aa7bdca53fd3e685954b71ab8f73d71f2664c8667539963d12b0e9d5f7a17b",
+      "blockNumber": 8,
+      "gasUsed": 3308605
+    },
+    {
+      "step": "atlas-page-6",
+      "group": "setup",
+      "hash": "0xf48d282532e4513bd37ef780aecb31dbc7fc74f50189bad64159ae53fbcadd14",
+      "blockNumber": 9,
+      "gasUsed": 2599518
+    },
+    {
+      "step": "atlas-page-7",
+      "group": "setup",
+      "hash": "0xf83ee1b4ae4353f686d16d2384897a879ce8697b87807d0a2bb7e0be91525891",
+      "blockNumber": 10,
+      "gasUsed": 2825319
+    },
+    {
+      "step": "atlas-page-8",
+      "group": "setup",
+      "hash": "0x6bb73f28cd774c4316e1309cb398dca4f38bc225541cbb274887ce00fba974d6",
+      "blockNumber": 11,
+      "gasUsed": 3035890
+    },
+    {
+      "step": "atlas-page-9",
+      "group": "setup",
+      "hash": "0x64f347edf318c297bb6b6a42096043e5d4771cc4804bf0bfd6ce9f6d007d90e3",
+      "blockNumber": 12,
+      "gasUsed": 3650348
+    },
+    {
+      "step": "atlas-page-10",
+      "group": "setup",
+      "hash": "0xe383c5abc2d38742525cfa32716d642a0f664482484f404fff964c63acee7629",
+      "blockNumber": 13,
+      "gasUsed": 2654415
+    },
+    {
+      "step": "atlas-page-11",
+      "group": "setup",
+      "hash": "0xfe09b815c6857220e27c05187e6049d9159a7df4959dc6fa199e4a8d7f5a6ff6",
+      "blockNumber": 14,
+      "gasUsed": 4259908
+    },
+    {
+      "step": "atlas-page-12",
+      "group": "setup",
+      "hash": "0xea110737c213f3ecac82c05cf5bf1fc82bb0f1b605b941dcfcdc9c8d1d1f3656",
+      "blockNumber": 15,
+      "gasUsed": 2731174
+    },
+    {
+      "step": "atlas-page-13",
+      "group": "setup",
+      "hash": "0xe0135d08f38c4035652d1b5edfdc51d187191c815a049007a33023ee59d0103c",
+      "blockNumber": 16,
+      "gasUsed": 3650348
+    },
+    {
+      "step": "atlas-page-14",
+      "group": "setup",
+      "hash": "0x3ac2157d676bb6ce2f739cd0da141361670b500d2b2197ffb05a1d4caeb9d912",
+      "blockNumber": 17,
+      "gasUsed": 1648705
+    },
+    {
+      "step": "atlas-page-15",
+      "group": "setup",
+      "hash": "0xc111abb72248892f3aa421e0ed5d3f6d0fad6891fcf8e02b1c850b21b18ce4bc",
+      "blockNumber": 18,
+      "gasUsed": 3650348
+    },
+    {
+      "step": "atlas-page-16",
+      "group": "setup",
+      "hash": "0x3c7bb0091396f0f87a8190c9919ac626f29185e270439a89d15f9d69d809aeb9",
+      "blockNumber": 19,
+      "gasUsed": 3770519
+    },
+    {
+      "step": "atlas-page-17",
+      "group": "setup",
+      "hash": "0x861aaaa36226eebf7d7e233a4abb944f63bbda56156c2504436ebf07594981e2",
+      "blockNumber": 20,
+      "gasUsed": 3442812
+    },
+    {
+      "step": "atlas-page-18",
+      "group": "setup",
+      "hash": "0x1123ab21aedb83d94d5b10c03c7e4b6f47ddb644d226b787c05f24a96227fa21",
+      "blockNumber": 21,
+      "gasUsed": 3574584
+    },
+    {
+      "step": "atlas-page-19",
+      "group": "setup",
+      "hash": "0xa484c05b30e45edaee37edefd2f9e6c5ca9f171fb81e9c79af12e16469d05023",
+      "blockNumber": 22,
+      "gasUsed": 3246506
+    },
+    {
+      "step": "atlas-page-20",
+      "group": "setup",
+      "hash": "0xb06d12a40a95d2d8cbfcc787d175ddfb17ca12ae83a0433a9080a6c38b878e63",
+      "blockNumber": 23,
+      "gasUsed": 3145579
+    },
+    {
+      "step": "atlas-page-21",
+      "group": "setup",
+      "hash": "0x78a738581d16d0696966beed2873c5ae697511939b8950a02f4ae13aa3b7b3c0",
+      "blockNumber": 24,
+      "gasUsed": 2582716
+    },
+    {
+      "step": "recipe-0-2071",
+      "group": "setup",
+      "hash": "0x379058cf4481921eb1c24e845e568b9d969436f9388d236edb59e4f90e565304",
+      "blockNumber": 25,
+      "gasUsed": 755688
+    },
+    {
+      "step": "recipe-0-2754",
+      "group": "setup",
+      "hash": "0xeee32865d0665e27ec7b3ae3190fff89b6083ff8fa4794e3c72134f8ea709765",
+      "blockNumber": 26,
+      "gasUsed": 700605
+    },
+    {
+      "step": "recipe-0-2575",
+      "group": "setup",
+      "hash": "0x53087beca828edcc57d93b77a0436f7a1ead6a8e3f0c05eb3cdcadd289359268",
+      "blockNumber": 27,
+      "gasUsed": 707867
+    },
+    {
+      "step": "recipe-0-308",
+      "group": "setup",
+      "hash": "0x8442f6ac6ff1d1a6831e80eddeb4613721fde838d642ef328fe90a71c4546e8f",
+      "blockNumber": 28,
+      "gasUsed": 747163
+    },
+    {
+      "step": "recipe-1-19",
+      "group": "setup",
+      "hash": "0xe3e59772c0411f1cc5fa55a70768f8edf135f98a5e9a6051a8f528b5828a3dda",
+      "blockNumber": 29,
+      "gasUsed": 8278233
+    },
+    {
+      "step": "recipe-1-2334",
+      "group": "setup",
+      "hash": "0x50a03e7db430f35696c6f883388cd673967df60a8b8276ccce5ace95dff9d612",
+      "blockNumber": 30,
+      "gasUsed": 7453068
+    },
+    {
+      "step": "recipe-1-3799",
+      "group": "setup",
+      "hash": "0x3109815a0a484e703d68de10cb0e67d844bb6584d832acecaa9cd371f147e5a7",
+      "blockNumber": 31,
+      "gasUsed": 9061603
+    },
+    {
+      "step": "recipe-1-2745",
+      "group": "setup",
+      "hash": "0x2bb15777e29ac353ebd4f08cc2f5210221d39f5b324ae73d7edfa14ab65268f5",
+      "blockNumber": 32,
+      "gasUsed": 8783721
+    },
+    {
+      "step": "seal",
+      "group": "setup",
+      "hash": "0x0bdfbca4b90a9abb0c2350acd2fc1df77f1710f4fc235c6ae5d79c80af44d982",
+      "blockNumber": 33,
+      "gasUsed": 51391
+    },
+    {
+      "step": "reserve-1",
+      "group": "reservations",
+      "hash": "0x801bac0b8f7aafbd1c37d216277158edef6062b0af2b78aece4ef85a22bc6f90",
+      "blockNumber": 34,
+      "gasUsed": 73511
+    },
+    {
+      "step": "reserve-2",
+      "group": "reservations",
+      "hash": "0x695baf0ab517237205a58e7d0ba4c16bab6bfbbb38e3606120daef74e598701a",
+      "blockNumber": 35,
+      "gasUsed": 73511
+    },
+    {
+      "step": "reserve-3",
+      "group": "reservations",
+      "hash": "0x003218ed742d8d6e57a09aeb277df05e28a1631c0c439a93910376b843d3b657",
+      "blockNumber": 36,
+      "gasUsed": 73511
+    },
+    {
+      "step": "reserve-4",
+      "group": "reservations",
+      "hash": "0x4daa529711661f9791bbd76c02ae37908f4c12eb6ed6e44f485ace15f132b289",
+      "blockNumber": 37,
+      "gasUsed": 95655
+    },
+    {
+      "step": "reveal",
+      "group": "reveal",
+      "hash": "0x94110d458e35c9304dfcda85d98da2e640982bfb6e64fa372ae06df02610e7c3",
+      "blockNumber": 39,
+      "gasUsed": 107462
+    },
+    {
+      "step": "mint-4",
+      "group": "totalMint",
+      "hash": "0x13f5deacbe6f8b382b2c3db741a36b919082e18edb680a686ef134973b9ff2db",
+      "blockNumber": 40,
+      "gasUsed": 253224
+    },
+    {
+      "step": "mint-3",
+      "group": "totalMint",
+      "hash": "0xe1656272c40f3ee597dbfba24828e5336f4bf3ad799408e361808db2dad26e58",
+      "blockNumber": 41,
+      "gasUsed": 253224
+    },
+    {
+      "step": "mint-2",
+      "group": "totalMint",
+      "hash": "0xe8159b700e3f64988b7a2d962de2d74a69766e2ec8166475a106e4f23c3987a4",
+      "blockNumber": 42,
+      "gasUsed": 253224
+    },
+    {
+      "step": "mint-1",
+      "group": "totalMint",
+      "hash": "0xb68d14054bd7db690509324451b64071b29222dad6e5b2809e2ddab2f9efc016",
+      "blockNumber": 43,
+      "gasUsed": 253224
+    },
+    {
+      "step": "transfer-1",
+      "group": "transfer",
+      "hash": "0x6dc238f0dff2b15b556d0427c2fb30737173641e96edb250c96fe484d0992e7b",
+      "blockNumber": 44,
+      "gasUsed": 57188
+    }
+  ]
+}
