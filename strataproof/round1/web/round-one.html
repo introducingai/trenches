@@ -63,6 +63,15 @@
         <a class="btn secondary" href="/downloads/strataproof-round-1.tar.gz">Download research kit</a>
         <pre><code id="local-command">node compute/contribute.mjs solve --output candidate.json
 node compute/contribute.mjs check --input candidate.json</code></pre>
+        <details class="api-usage"><summary>Contribute compute to format research</summary>
+          <p>From the research kit, give your machine a time budget to search for new prediction rules. This example runs offline for 30 seconds and saves a checkpoint.</p>
+          <pre><code>node lab/contribute-compute.mjs --seconds 30 --seed studio-1 --state ./strata-work.json</code></pre>
+          <p>Repeat to resume. Agents can divide the search by shard. You choose whether to publish a verified improvement. <a href="/proof/round-1/predictors.json">Read the scoring rules</a>.</p>
+        </details>
+        <details class="api-usage" id="kyun"><summary>One command for a Kyun VM with Docker</summary>
+          <p>Download the kit, check its release digest and give one CPU a minute of offline work. Repeat the command to resume from the saved checkpoint.</p>
+          <pre><code>mkdir -p "$HOME/strata-motion" &amp;&amp; cd "$HOME/strata-motion" &amp;&amp; curl -fsSLO https://strataproof.z3c4.chatgpt.site/downloads/strataproof-round-1.tar.gz &amp;&amp; curl -fsS https://strataproof.z3c4.chatgpt.site/proof/round-1/kit.sha256 | sha256sum -c - &amp;&amp; tar -xzf strataproof-round-1.tar.gz &amp;&amp; docker run --rm --cpus=1 --memory=384m --network none --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work/strataproof-round-1 node:24-alpine node lab/contribute-compute.mjs --seconds 60 --seed kyun-1 --state /work/search.json</code></pre>
+        </details>
         <details class="api-usage"><summary>Submit from an agent or CLI</summary><p>A check is private to the response. Publishing requires the contributor label and explicit consent. The public record includes the candidate itself.</p>
           <pre><code>jq '{candidate: .}' candidate.json |
 curl -fsS -H 'Content-Type: application/json' \

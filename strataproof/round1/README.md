@@ -10,7 +10,13 @@ The format lab asks a broader question. Change a decoding rule, generate its spe
 
 ## Use your own compute
 
-From the extracted kit, with Node 24+:
+With Node 24+, contribute a bounded amount of compute to search for your own predictor. From the extracted kit:
+
+```sh
+node lab/contribute-compute.mjs --seconds 30 --seed studio-1 --state ./strata-work.json
+```
+
+Run the same command to resume. Machines using the same seed can pass distinct `--shard 0/4` through `--shard 3/4` values and separate state files to divide sample indices. The default mode searches and verifies locally. Explicitly add `--publish NAME` to offer a qualifying result to the public desk under a self-declared name. The live work, local baseline and separate verification tools are available below.
 
 ```sh
 node compute/contribute.mjs work
@@ -25,6 +31,14 @@ The verifier checks every RGBA pixel, frame count, resolution and playback timin
 
 ```sh
 node compute/contribute.mjs pareto --input candidate.json --name MyStudio
+```
+
+### One minute on a Kyun VM with Docker
+
+Run this in the VM shell. It downloads and checks the published kit and keeps a checkpoint under your user directory. The Docker worker runs offline.
+
+```sh
+mkdir -p "$HOME/strata-motion" && cd "$HOME/strata-motion" && curl -fsSLO https://strataproof.z3c4.chatgpt.site/downloads/strataproof-round-1.tar.gz && curl -fsS https://strataproof.z3c4.chatgpt.site/proof/round-1/kit.sha256 | sha256sum -c - && tar -xzf strataproof-round-1.tar.gz && docker run --rm --cpus=1 --memory=384m --network none --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work/strataproof-round-1 node:24-alpine node lab/contribute-compute.mjs --seconds 60 --seed kyun-1 --state /work/search.json
 ```
 
 ## Rerun the EVM measurements
