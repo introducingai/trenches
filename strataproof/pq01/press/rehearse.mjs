@@ -4,6 +4,7 @@ import {readFile,writeFile} from 'node:fs/promises';
 import {createServer} from 'node:net';
 import {setTimeout as sleep} from 'node:timers/promises';
 import {Interface, getBytes, hexlify, keccak256, toQuantity, ZeroAddress} from 'ethers';
+import {checkLocalCap} from './local-cap-control.mjs';
 import {pqCrypto} from '../host/crypto/vendor.mjs';
 import {prepareIssue,confirmReceipt,identifyIssue,edition,leaf,node,openingDigest,revocationDigest} from './core.mjs';
 
@@ -53,6 +54,11 @@ try {
   assert.deepEqual(decoded,first.expected);
   const stored=await confirmReceipt(rpc,hash,decoded);
   assert.equal(stored.issued,2);assert.equal(stored.mlDsa65Checks,1);
+  if(process.argv[2]==='--check-cap'){
+    if(!process.argv[3])throw Error('Supply an output path after --check-cap');
+    const control=await checkLocalCap({rpc,send,iface,owner,signerSeed:signerKey,stored});
+    await writeFile(process.argv[3],JSON.stringify(control,null,2)+'\n');
+  }
   const cap=6;
   const caseKey=pqCrypto.keygen(Uint8Array.from({length:32},()=>7));
   const key=hexlify(caseKey.publicKey),kh=keccak256(key);
@@ -105,6 +111,6 @@ try {
   caseKey.secretKey.fill(0);
   const result={schema:'strata.finite-press-rehearsal/1',venue:'private loopback Anvil, chain ID 46630; no public inclusion',
     pinnedVerifierCode:keccak256(runtime),trial:stored,policyNegativeControls:rejected};
-  if(process.argv[2])await writeFile(process.argv[2],JSON.stringify(result,null,2)+'\n');
+  if(process.argv[2]&&process.argv[2]!=='--check-cap')await writeFile(process.argv[2],JSON.stringify(result,null,2)+'\n');
   console.log(JSON.stringify(result));
 } finally {proc.kill();}

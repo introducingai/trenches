@@ -1,6 +1,46 @@
 # PQ-01 finite press
 
-The testnet operation uses one zero-value transaction to create a finite research edition, verify a single ML-DSA-65 authorization, and record impression numbers 1 and 2. Each number consumes one right out of a cap of two. The edition creates research records and conveys no rights over a Trenches artwork. Its two-leaf workload extends the earlier 49-action gas comparison with a settlement policy.
+The studio issued a two-impression research edition under one ML-DSA-65 authorization. Each numbered impression consumes one press right.
+
+## Robinhood testnet receipt
+
+One transaction created the press and issued both impressions to the studio wallet on December 7, 2026 at 23:44:25 UTC.
+
+| Receipt field | Recorded value |
+| --- | --- |
+| Status | Success (`0x1`) |
+| Block on chain 46630 | [162,338,748](https://explorer.testnet.chain.robinhood.com/block/162338748) |
+| Impressions issued | **#1 and #2** of 2 |
+| Gas used | **15,490,618** |
+| Published gas estimate | 15,621,217 |
+| Difference | 130,599 gas below estimate (0.84%) |
+
+The receipt contains one batch opening and two impression events. The published estimate used the same two-impression workload with a separately generated research key and signing window.
+
+[Transaction on the explorer](https://explorer.testnet.chain.robinhood.com/tx/0x8733a3aad8ceb6a3793888de290e65d0dbc4f12fc9b4e89d59384fb317ecbaed) · [Machine-readable receipt](/proof/pq-01/press/robinhood-receipt.json) · [ML-DSA-65 receipt seal](/api/proof/receipts/seal/proof/pq-01/press/robinhood-receipt.json) · [Original estimate](/proof/pq-01/press/public-estimate.json)
+
+## Edition cap after settlement
+
+At the end of block 162,338,748, the new press reported `issued = cap = 2`. Both signed positions were spent and impression #3 had no recipient. Read-only calls at that block returned `claimed` for a spent position and `position` for a third position outside the signed batch. A local test of the same bytecode isolated the cap rule. It supplied a fresh valid batch signature and an unused position for #3. The call reverted with `impression` and the count stayed at two.
+
+The original Captionist #0852 edition has eight rights. At the same block, a read-only replay of its validly signed ninth impression returned `InsufficientCapacity()`. The cap and refusal checks on Robinhood used read-only calls.
+
+[Public two-impression cap check](/proof/pq-01/press/batch-cap.json) · [Local cap-rule test](/proof/pq-01/press/local-cap-control.json) · [Original signed ninth-impression check](/proof/pq-01/press/historical-cap.json)
+
+## Kyun machine attestations
+
+Kyun, the studio’s second machine, signed all **42 of 42** jobs under its new ML-DSA-65 key. The worker checked and submitted one job at a time. The live ledger adds a job’s attestation link after the hosted verifier accepts and stores its signature.
+
+| Event on December 7, 2026 | Received at (UTC) |
+| --- | --- |
+| Key rotation recorded | 23:43:54.292 |
+| 12th attestation | 23:45:33.433 |
+| 13th attestation | 23:45:41.131 |
+| 42nd and final attestation | 23:49:19.460 |
+
+Three jobs replayed the PQ-01 authorization match, the B-01 schedule and the A-01 image packets. The other 39 checked archived files against their pinned hashes. Each of the 42 signatures passed verification.
+
+[All 42 attestations and timestamps](/proof/pq-01/press/kyun-run.json) · [Live Kyun ledger](/api/proof/pq01/kyun/ml-dsa-65)
 
 ## What the controller signs
 
@@ -33,10 +73,11 @@ node compile.cjs
 node rehearse.mjs replay.json
 ```
 
-`local-rehearsal.json` records the two impressions in a private block and 14 rejected policy cases. Its hash identifies only that local replay. An RPC gas estimate is also a preflight. To establish a public result, use the transaction hash returned by the submitting wallet and run the command below. Set `RH_TESTNET_RPC` to choose a read-only Robinhood testnet RPC.
+`local-rehearsal.json` records the two impressions in a private block and 14 rejected policy cases. Its hash identifies only that local replay. An RPC gas estimate is also a preflight. To reproduce the public receipt checks, run the command below. Set `RH_TESTNET_RPC` to choose a read-only Robinhood testnet RPC.
 
 ```sh
-node inspect.mjs 0xTRANSACTION_HASH
+node inspect.mjs 0x8733a3aad8ceb6a3793888de290e65d0dbc4f12fc9b4e89d59384fb317ecbaed
+node check-batch-cap.mjs 0x8733a3aad8ceb6a3793888de290e65d0dbc4f12fc9b4e89d59384fb317ecbaed
 ```
 
 The checker reconstructs the exact signed intent from public transaction input, verifies the ML-DSA-65 signature independently in JavaScript, confirms that the successful contract creation appears in its canonical block, checks the exact deployed bytecode, verifies one batch event and two impression events, then reads the recorded cap, two recipients, controller and consumed bitmap. Its output reports inclusion and the receipt's gas used. Later checks can detect a reorganization. For a specific studio run, also compare its sender to the authorized studio wallet.

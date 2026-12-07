@@ -38,6 +38,6 @@ The research checker verifies that every specified action appears once, under th
 
 ## Finite press and machine receipts
 
-The finite press binds an authorization to its chain, contract, edition, time window and controller epoch. A controller can advance its epoch to revoke every outstanding authorization in that epoch. The research transaction issues two numbered impressions. [Contract and evidence](/proof/pq-01/press) · [Robinhood testnet transaction page](/proof/pq-01/submit)
+The finite press binds an authorization to its chain, contract, edition, time window and controller epoch. A controller can advance its epoch to revoke every outstanding authorization in that epoch. One Robinhood testnet transaction issued impressions #1 and #2 in block 162,338,748. It used 15,490,618 gas with one ML-DSA-65 signature. [Mined receipt and edition cap](/proof/pq-01/press)
 
 The studio operates both the hosted fleet and Kyun. [Machine attestations](/api/proof/pq01/kyun/ml-dsa-65) · [Verify signed receipt bytes](/proof/receipts)

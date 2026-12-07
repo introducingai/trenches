@@ -1,0 +1,22 @@
+{
+  "schema": "strata.finite-press-local-cap-control/1",
+  "venue": "private loopback Anvil",
+  "publicNetworkTransaction": false,
+  "runtimeKeccak256": "0x295295c89155f3829deabdf58e75b5af2af7db537e063077883486ee02d48fdb",
+  "cap": 2,
+  "issuedBefore": 2,
+  "issuedAfter": 2,
+  "attemptedNumber": 3,
+  "recipientBefore": "0x0000000000000000000000000000000000000000",
+  "recipientRequested": "0xf39fd6e51aad88f6f4ce6ab8827279cfffb92266",
+  "localOpeningTransactionHash": "0x2ce33736a4a44de6df16fe9db88312917bad6d78871120cb709a063edab63ddf",
+  "epoch": 1,
+  "batchNonce": 2,
+  "signedRoot": "0x4fd2e97932445ed752a3c888a7c9f8acbceb459d83b601e2c5ddca6fbbf4f0b2",
+  "unusedPosition": 0,
+  "usedMaskBefore": 0,
+  "merklePath": [],
+  "matchingControllerSignatureVerified": true,
+  "returnedReason": "impression",
+  "claim": "A correctly signed one-leaf batch for the third number opened. Its first and only issue call reverted on the numbered-impression guard. The recipient was nonzero and the requested number had no prior recipient."
+}

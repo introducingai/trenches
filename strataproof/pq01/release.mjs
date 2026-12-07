@@ -50,7 +50,10 @@ export async function publishPQAssets(root,downloads,add) {
   await plain('/proof/pq-01/kyun/ed25519.json','pq01/receipts/legacy-kyun.json',jsonType);
   await plain('/proof/pq-01/press/local-rehearsal.json','pq01/press/local-rehearsal.json',jsonType);
   await plain('/proof/pq-01/press/public-estimate.json','pq01/press/public-estimate.json',jsonType);
-  await page('/proof/pq-01/press','Expiring, revocable press batches','pq01/press/README.md','<p><a href="/proof/pq-01/submit">Open the two-impression transaction in your wallet</a> · <a href="/proof/pq-01/press/public-estimate.json">Public testnet gas estimate</a> · <a href="/proof/pq-01/press/local-rehearsal.json">Local rehearsal</a> · <a href="/downloads/strata-pq01-press.tar.gz">Download the source and verifier kit</a></p>');
+  for(const name of ['robinhood-receipt','batch-cap','local-cap-control','historical-cap','kyun-run']){
+    await plain('/proof/pq-01/press/'+name+'.json','pq01/press/'+name+'.json',jsonType);
+  }
+  await page('/proof/pq-01/press','Mined press receipt and edition cap','pq01/press/README.md','<p><a href="/proof/pq-01/submit">Verify the mined receipt with a wallet</a> · <a href="/downloads/strata-pq01-press.tar.gz">Download the source and verifier kit</a></p>');
   await plain('/proof/pq-02/conformance.json','pq01/ownership/conformance.json',jsonType);
   for(const file of ['OwnershipProfile.sol','marketplace/seaport.mjs','marketplace/MLDSA65Verifier.runtime.hex','historical-0.1.md']){
     await plain('/proof/pq-02/'+file,'pq01/ownership/'+file);

@@ -1,8 +1,13 @@
+import {summarizeKyunStatus} from './kyun-status.mjs';
 export function withMatchDesk(base,assets,fleet,pq,kyunFactory,kyunPublisher) {
   const kyun=kyunFactory(pq,kyunPublisher,fleet);
   return {async fetch(request,env,ctx){
     const pathname=new URL(request.url).pathname;
-    if(pathname==='/api/proof/pq01/kyun'||pathname.startsWith('/api/proof/pq01/kyun/')) return kyun(request,env);
+    if(pathname==='/api/proof/pq01/kyun'||pathname.startsWith('/api/proof/pq01/kyun/')) {
+      const response=await kyun(request,env);
+      const isStatus=pathname==='/api/proof/pq01/kyun'||pathname==='/api/proof/pq01/kyun/ml-dsa-65';
+      return request.method==='GET'&&isStatus?summarizeKyunStatus(response):response;
+    }
     if(pathname==='/api/proof/pq01'||pathname.startsWith('/api/proof/pq01/')) return pq(request,env);
     if(pathname==='/api/proof/fleet'||pathname.startsWith('/api/proof/fleet/')) return fleet(request,env);
     const route=pathname==='/proof/matches/'?'/proof/matches':pathname;

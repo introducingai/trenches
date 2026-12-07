@@ -1,0 +1,428 @@
+{
+  "schema": "strata.kyun.machine-readback/1",
+  "observedAt": "2026-12-07T23:51:37.511Z",
+  "operator": "Strata studio",
+  "machine": "kyun",
+  "independentOperator": false,
+  "ledger": "/api/proof/pq01/kyun/ml-dsa-65",
+  "operatorKit": "/downloads/strata-pq01-kyun.tar.gz",
+  "operatorKitSha256": "be6b5ef9e0d3b23a07bdd51a1939960efc0f080b960ae3ed528113ef4ec4f2bf",
+  "signatureSuite": "ML-DSA-65",
+  "signatureBytes": 3309,
+  "verifier": "Node crypto with OpenSSL 3.5.9",
+  "migration": {
+    "predecessorSuite": "Ed25519",
+    "successorSuite": "ML-DSA-65",
+    "pinnedPredecessorSpkiSha256": "13670381a6f45977beaae2999c8c1dcbaa73dcbcf12fec6fd06ab852f1be9686",
+    "successorSpkiSha256": "b397d32a58f8d14de098d9b83d68a78510cbbadb644a19e91086a7861d7e46f5",
+    "verifiedSignatures": 2,
+    "receivedAt": "2026-12-07T23:43:54.292Z"
+  },
+  "summary": {
+    "total": 42,
+    "signed": 42,
+    "verified": 42,
+    "pending": 0,
+    "byProblem": {
+      "PQ-01": 1,
+      "B-01": 1,
+      "A-01": 1,
+      "ARCHIVE-01": 39
+    }
+  },
+  "timeline": {
+    "twelfth": "2026-12-07T23:45:33.433Z",
+    "thirteenth": "2026-12-07T23:45:41.131Z",
+    "completed": "2026-12-07T23:49:19.460Z",
+    "clock": "UTC receipt timestamps assigned by the hosted verifier."
+  },
+  "verification": {
+    "canonicalMessages": 42,
+    "acceptedSignatures": 42,
+    "alteredMessagesRejected": 42,
+    "pinnedArchiveFiles": 39,
+    "photoPacketsDecoded": 9,
+    "pressSchedulesReplayed": 1,
+    "pqAuthorizationMatchesReplayed": 1
+  },
+  "records": [
+    {
+      "ordinal": 1,
+      "problem": "PQ-01",
+      "source": "/api/proof/pq01/receipts/8424e6178447086aaeb49d54acd832cbc61782d4b66f1d5037f4eb5c073d95af.json",
+      "receiptSha256": "8424e6178447086aaeb49d54acd832cbc61782d4b66f1d5037f4eb5c073d95af",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/PQ-01/8424e6178447086aaeb49d54acd832cbc61782d4b66f1d5037f4eb5c073d95af.json",
+      "receivedAt": "2026-12-07T23:44:09.273Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 2,
+      "problem": "B-01",
+      "source": "/api/proof/fleet/receipts/708ddbe2ab8992755d531a015baf0fb6342e5bae3f66b0d5345f3b5512882575.json",
+      "receiptSha256": "708ddbe2ab8992755d531a015baf0fb6342e5bae3f66b0d5345f3b5512882575",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/B-01/708ddbe2ab8992755d531a015baf0fb6342e5bae3f66b0d5345f3b5512882575.json",
+      "receivedAt": "2026-12-07T23:44:16.923Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 3,
+      "problem": "A-01",
+      "source": "/proof/matches/result.json",
+      "receiptSha256": "323e4aae92f26eb00f602fd74354145036c68672b150143fcbd1c8690254bc3b",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/A-01/323e4aae92f26eb00f602fd74354145036c68672b150143fcbd1c8690254bc3b.json",
+      "receivedAt": "2026-12-07T23:44:24.350Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 4,
+      "problem": "ARCHIVE-01",
+      "source": "/proof/matches/replay.json",
+      "receiptSha256": "af958cfd4d271d214fdfee2df88034fbeca7b03d735d43421429704f4244e644",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/af958cfd4d271d214fdfee2df88034fbeca7b03d735d43421429704f4244e644.json",
+      "receivedAt": "2026-12-07T23:44:31.991Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 5,
+      "problem": "ARCHIVE-01",
+      "source": "/proof/matches/result.json",
+      "receiptSha256": "323e4aae92f26eb00f602fd74354145036c68672b150143fcbd1c8690254bc3b",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/323e4aae92f26eb00f602fd74354145036c68672b150143fcbd1c8690254bc3b.json",
+      "receivedAt": "2026-12-07T23:44:39.591Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 6,
+      "problem": "ARCHIVE-01",
+      "source": "/proof/pq-01/gas/local.json",
+      "receiptSha256": "a6ec7b21a442f19f22b7e182295f1d151e1f26105a261077f57280feec67e6f0",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/a6ec7b21a442f19f22b7e182295f1d151e1f26105a261077f57280feec67e6f0.json",
+      "receivedAt": "2026-12-07T23:44:47.657Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 7,
+      "problem": "ARCHIVE-01",
+      "source": "/proof/pq-01/gas/robinhood.json",
+      "receiptSha256": "e9709a46d2ceb68d81172211bb76b55d9d97d08afe9773b6a603142855383d27",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/e9709a46d2ceb68d81172211bb76b55d9d97d08afe9773b6a603142855383d27.json",
+      "receivedAt": "2026-12-07T23:44:55.640Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 8,
+      "problem": "ARCHIVE-01",
+      "source": "/proof/pq-01/hosted-crosscheck.json",
+      "receiptSha256": "40c010dfa25b7a1ceee1eb337de406cc8edc74c0190be06af2477ef378b0f9e2",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/40c010dfa25b7a1ceee1eb337de406cc8edc74c0190be06af2477ef378b0f9e2.json",
+      "receivedAt": "2026-12-07T23:45:03.417Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 9,
+      "problem": "ARCHIVE-01",
+      "source": "/proof/pq-01/kyun/ed25519.json",
+      "receiptSha256": "a5f79d0e9cdc1356860e3c9b8941af54583a40febf680f4c2e9891d43210d6e8",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/a5f79d0e9cdc1356860e3c9b8941af54583a40febf680f4c2e9891d43210d6e8.json",
+      "receivedAt": "2026-12-07T23:45:10.639Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 10,
+      "problem": "ARCHIVE-01",
+      "source": "/proof/pq-01/press/local-rehearsal.json",
+      "receiptSha256": "f399371d3468fca33fe1df982b9be0d26d4cbe3d6aa9bc027acf0b61ce13144a",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/f399371d3468fca33fe1df982b9be0d26d4cbe3d6aa9bc027acf0b61ce13144a.json",
+      "receivedAt": "2026-12-07T23:45:18.306Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 11,
+      "problem": "ARCHIVE-01",
+      "source": "/proof/pq-01/press/public-estimate.json",
+      "receiptSha256": "6ebf414f7ea865c18d489fd3c90ffcbc19b1398e2541d367d6e50ab2d2a2e46e",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/6ebf414f7ea865c18d489fd3c90ffcbc19b1398e2541d367d6e50ab2d2a2e46e.json",
+      "receivedAt": "2026-12-07T23:45:25.857Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 12,
+      "problem": "ARCHIVE-01",
+      "source": "/proof/pq-01/reference.json",
+      "receiptSha256": "b79f9883233c701d657d7ca05f85584d2ba5f29f590608799c8f47c3f81f7d40",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/b79f9883233c701d657d7ca05f85584d2ba5f29f590608799c8f47c3f81f7d40.json",
+      "receivedAt": "2026-12-07T23:45:33.433Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 13,
+      "problem": "ARCHIVE-01",
+      "source": "/proof/pq-02/conformance.json",
+      "receiptSha256": "fa71b85e27f06d3fe8b437c7e41e9b794643c205996387aa7ec6a889ba3eb75e",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/fa71b85e27f06d3fe8b437c7e41e9b794643c205996387aa7ec6a889ba3eb75e.json",
+      "receivedAt": "2026-12-07T23:45:41.131Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 14,
+      "problem": "ARCHIVE-01",
+      "source": "/proof/round-1/attestation.json",
+      "receiptSha256": "c7dca7517c12a206dfd7bc5912e97f8628b9729ca930b8b78fd656f2b28e0985",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/c7dca7517c12a206dfd7bc5912e97f8628b9729ca930b8b78fd656f2b28e0985.json",
+      "receivedAt": "2026-12-07T23:45:48.454Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 15,
+      "problem": "ARCHIVE-01",
+      "source": "/proof/round-1/conventional.json",
+      "receiptSha256": "efed887c03263d0c459605d40a28a51ee93dda3dd554cb5e708132579d8a2187",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/efed887c03263d0c459605d40a28a51ee93dda3dd554cb5e708132579d8a2187.json",
+      "receivedAt": "2026-12-07T23:45:55.859Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 16,
+      "problem": "ARCHIVE-01",
+      "source": "/proof/round-1/deployments.json",
+      "receiptSha256": "b89ddb32ad39fdaf191a14de467e054e4610bcced1f6965eef549710afefda37",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/b89ddb32ad39fdaf191a14de467e054e4610bcced1f6965eef549710afefda37.json",
+      "receivedAt": "2026-12-07T23:46:03.690Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 17,
+      "problem": "ARCHIVE-01",
+      "source": "/proof/round-1/evm.json",
+      "receiptSha256": "1de949b4e2f288494e76ffdc27849aa4b6bcf2adb8f55febdfd61b7313c3f35a",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/1de949b4e2f288494e76ffdc27849aa4b6bcf2adb8f55febdfd61b7313c3f35a.json",
+      "receivedAt": "2026-12-07T23:46:11.232Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 18,
+      "problem": "ARCHIVE-01",
+      "source": "/proof/round-1/fused-deployments.json",
+      "receiptSha256": "f1153661cf1d70e2928c691f44dc47c896bb6712f33c923128a80228111ba448",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/f1153661cf1d70e2928c691f44dc47c896bb6712f33c923128a80228111ba448.json",
+      "receivedAt": "2026-12-07T23:46:18.717Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 19,
+      "problem": "ARCHIVE-01",
+      "source": "/proof/round-1/fused.json",
+      "receiptSha256": "f30ea2e1cd89d60468d630067ee0a029e0e35b32b6bd25afaa61f433213d8d1e",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/f30ea2e1cd89d60468d630067ee0a029e0e35b32b6bd25afaa61f433213d8d1e.json",
+      "receivedAt": "2026-12-07T23:46:26.026Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 20,
+      "problem": "ARCHIVE-01",
+      "source": "/proof/round-1/lab.json",
+      "receiptSha256": "dec49a00a6783e4e5334e460c6034c1896c9d70cfdf1ea0f842ca2d085a27761",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/dec49a00a6783e4e5334e460c6034c1896c9d70cfdf1ea0f842ca2d085a27761.json",
+      "receivedAt": "2026-12-07T23:46:33.670Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 21,
+      "problem": "ARCHIVE-01",
+      "source": "/proof/round-1/minimum.json",
+      "receiptSha256": "d29f9ea4d76677d081d1da3d2dd71d4b9f9fae894be381a2ff8213aa7b4e631a",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/d29f9ea4d76677d081d1da3d2dd71d4b9f9fae894be381a2ff8213aa7b4e631a.json",
+      "receivedAt": "2026-12-07T23:46:41.121Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 22,
+      "problem": "ARCHIVE-01",
+      "source": "/proof/round-1/predictor-example.json",
+      "receiptSha256": "a2a547e3e133e5d6053fc67ea87e6e044a2b6dfde663de3158cd427934c9858d",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/a2a547e3e133e5d6053fc67ea87e6e044a2b6dfde663de3158cd427934c9858d.json",
+      "receivedAt": "2026-12-07T23:46:48.567Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 23,
+      "problem": "ARCHIVE-01",
+      "source": "/proof/round-1/token-reader.json",
+      "receiptSha256": "9dd9a284f82cb7754babff36ef92ec1cc98b48bccaff1219b59a36007d0dd87a",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/9dd9a284f82cb7754babff36ef92ec1cc98b48bccaff1219b59a36007d0dd87a.json",
+      "receivedAt": "2026-12-07T23:46:55.991Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 24,
+      "problem": "ARCHIVE-01",
+      "source": "/proof/round-2/challenger/result.json",
+      "receiptSha256": "627f4288a5c468896be9d42868518749db632dbeaac429440ceb12c4a68fa7f1",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/627f4288a5c468896be9d42868518749db632dbeaac429440ceb12c4a68fa7f1.json",
+      "receivedAt": "2026-12-07T23:47:03.646Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 25,
+      "problem": "ARCHIVE-01",
+      "source": "/proof/round-2/codec/results.json",
+      "receiptSha256": "6e4a8af70919f11f46f3942dbb73e4547035ba93b1b708ff3971d0fcb250e7aa",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/6e4a8af70919f11f46f3942dbb73e4547035ba93b1b708ff3971d0fcb250e7aa.json",
+      "receivedAt": "2026-12-07T23:47:10.948Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 26,
+      "problem": "ARCHIVE-01",
+      "source": "/proof/round-2/continuity/compute/result.json",
+      "receiptSha256": "acf1f34520bc7ad0a1286a28615bd373f360156033cb9e6d0fe8a26919810dac",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/acf1f34520bc7ad0a1286a28615bd373f360156033cb9e6d0fe8a26919810dac.json",
+      "receivedAt": "2026-12-07T23:47:18.487Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 27,
+      "problem": "ARCHIVE-01",
+      "source": "/proof/round-2/continuity/release.json",
+      "receiptSha256": "af582e5764260b5124c72fc176ad7560da800ccc2e9f8ac37b28f350b9c03a7f",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/af582e5764260b5124c72fc176ad7560da800ccc2e9f8ac37b28f350b9c03a7f.json",
+      "receivedAt": "2026-12-07T23:47:26.029Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 28,
+      "problem": "ARCHIVE-01",
+      "source": "/proof/round-2/evm/evidence.json",
+      "receiptSha256": "6e313ec7036000ad44417e559161c24c131775d09f27a17739896d124e867954",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/6e313ec7036000ad44417e559161c24c131775d09f27a17739896d124e867954.json",
+      "receivedAt": "2026-12-07T23:47:33.420Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 29,
+      "problem": "ARCHIVE-01",
+      "source": "/proof/round-2/fullsize/auth/evm-evidence.json",
+      "receiptSha256": "93539a539fa26093cb913c5ac1e734a5b2a9385b50608043fa9577dbe021e868",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/93539a539fa26093cb913c5ac1e734a5b2a9385b50608043fa9577dbe021e868.json",
+      "receivedAt": "2026-12-07T23:47:41.116Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 30,
+      "problem": "ARCHIVE-01",
+      "source": "/proof/round-2/fullsize/evidence.json",
+      "receiptSha256": "f166e3f66b6bb3bf6a4386adc730cd8a320c4f2dcea53320471d247ab09dfa35",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/f166e3f66b6bb3bf6a4386adc730cd8a320c4f2dcea53320471d247ab09dfa35.json",
+      "receivedAt": "2026-12-07T23:47:48.794Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 31,
+      "problem": "ARCHIVE-01",
+      "source": "/receipts/1747ea8eb86c6bc354abf4e39783bfb9db5bf28962eb79730d8dbeed37690aad.json",
+      "receiptSha256": "1747ea8eb86c6bc354abf4e39783bfb9db5bf28962eb79730d8dbeed37690aad",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/1747ea8eb86c6bc354abf4e39783bfb9db5bf28962eb79730d8dbeed37690aad.json",
+      "receivedAt": "2026-12-07T23:47:56.424Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 32,
+      "problem": "ARCHIVE-01",
+      "source": "/receipts/2ed7e0c98ffc7d80935c7f97314bf51d42df33c0ed0165f3e99f8bc830a212b1.json",
+      "receiptSha256": "2ed7e0c98ffc7d80935c7f97314bf51d42df33c0ed0165f3e99f8bc830a212b1",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/2ed7e0c98ffc7d80935c7f97314bf51d42df33c0ed0165f3e99f8bc830a212b1.json",
+      "receivedAt": "2026-12-07T23:48:03.867Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 33,
+      "problem": "ARCHIVE-01",
+      "source": "/receipts/324a2c9cb3342f73833428c7d9c170db6b6ba54c51665fb735d3ca5bf9214c35.json",
+      "receiptSha256": "324a2c9cb3342f73833428c7d9c170db6b6ba54c51665fb735d3ca5bf9214c35",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/324a2c9cb3342f73833428c7d9c170db6b6ba54c51665fb735d3ca5bf9214c35.json",
+      "receivedAt": "2026-12-07T23:48:11.408Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 34,
+      "problem": "ARCHIVE-01",
+      "source": "/receipts/41a6c812cc9a7d9328ee3bff9a53c24ea7f9d6ff89a65127bcd1436b721e91ff.json",
+      "receiptSha256": "41a6c812cc9a7d9328ee3bff9a53c24ea7f9d6ff89a65127bcd1436b721e91ff",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/41a6c812cc9a7d9328ee3bff9a53c24ea7f9d6ff89a65127bcd1436b721e91ff.json",
+      "receivedAt": "2026-12-07T23:48:18.853Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 35,
+      "problem": "ARCHIVE-01",
+      "source": "/receipts/541be9ebbfd20d8be90267d5bdc0b61d4e232c02291ce1cc18a712f739642dd4.json",
+      "receiptSha256": "541be9ebbfd20d8be90267d5bdc0b61d4e232c02291ce1cc18a712f739642dd4",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/541be9ebbfd20d8be90267d5bdc0b61d4e232c02291ce1cc18a712f739642dd4.json",
+      "receivedAt": "2026-12-07T23:48:26.323Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 36,
+      "problem": "ARCHIVE-01",
+      "source": "/receipts/64e7a961d81faf76ee3af4933c99fe509a731e4fc55577fcead1fa980704453b.json",
+      "receiptSha256": "64e7a961d81faf76ee3af4933c99fe509a731e4fc55577fcead1fa980704453b",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/64e7a961d81faf76ee3af4933c99fe509a731e4fc55577fcead1fa980704453b.json",
+      "receivedAt": "2026-12-07T23:48:33.785Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 37,
+      "problem": "ARCHIVE-01",
+      "source": "/receipts/9df62b94bb8581f16207e479656fbe79d2edd0a1374bddc58164e3123d1ef19f.json",
+      "receiptSha256": "9df62b94bb8581f16207e479656fbe79d2edd0a1374bddc58164e3123d1ef19f",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/9df62b94bb8581f16207e479656fbe79d2edd0a1374bddc58164e3123d1ef19f.json",
+      "receivedAt": "2026-12-07T23:48:41.954Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 38,
+      "problem": "ARCHIVE-01",
+      "source": "/receipts/9ed7516761e2e538886aa40e3f5a486d9017042615d419bf109940e4230500e7.json",
+      "receiptSha256": "9ed7516761e2e538886aa40e3f5a486d9017042615d419bf109940e4230500e7",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/9ed7516761e2e538886aa40e3f5a486d9017042615d419bf109940e4230500e7.json",
+      "receivedAt": "2026-12-07T23:48:49.398Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 39,
+      "problem": "ARCHIVE-01",
+      "source": "/receipts/a835e634aab7b70268eaca493d4ac4206bcd0e7839be576baf4d8510b4d19832.json",
+      "receiptSha256": "a835e634aab7b70268eaca493d4ac4206bcd0e7839be576baf4d8510b4d19832",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/a835e634aab7b70268eaca493d4ac4206bcd0e7839be576baf4d8510b4d19832.json",
+      "receivedAt": "2026-12-07T23:48:56.813Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 40,
+      "problem": "ARCHIVE-01",
+      "source": "/receipts/b5aa3a1441844844cc67d1bd877370eaad4d2e7550bb7852fc47f8d68fdbe842.json",
+      "receiptSha256": "b5aa3a1441844844cc67d1bd877370eaad4d2e7550bb7852fc47f8d68fdbe842",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/b5aa3a1441844844cc67d1bd877370eaad4d2e7550bb7852fc47f8d68fdbe842.json",
+      "receivedAt": "2026-12-07T23:49:04.312Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 41,
+      "problem": "ARCHIVE-01",
+      "source": "/receipts/d347953cf051af853cf30f8b20a72020e9c522b8e87b14242477b83ea529af29.json",
+      "receiptSha256": "d347953cf051af853cf30f8b20a72020e9c522b8e87b14242477b83ea529af29",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/d347953cf051af853cf30f8b20a72020e9c522b8e87b14242477b83ea529af29.json",
+      "receivedAt": "2026-12-07T23:49:11.824Z",
+      "state": "signed-and-verified"
+    },
+    {
+      "ordinal": 42,
+      "problem": "ARCHIVE-01",
+      "source": "/receipts/f2d9d0389278c75e51cd4a6553e7c846ecf66369c991e2ac6dd6cc3e2c57cd8c.json",
+      "receiptSha256": "f2d9d0389278c75e51cd4a6553e7c846ecf66369c991e2ac6dd6cc3e2c57cd8c",
+      "attestationUrl": "/api/proof/pq01/kyun/ml-dsa-65/receipts/ARCHIVE-01/f2d9d0389278c75e51cd4a6553e7c846ecf66369c991e2ac6dd6cc3e2c57cd8c.json",
+      "receivedAt": "2026-12-07T23:49:19.460Z",
+      "state": "signed-and-verified"
+    }
+  ]
+}
