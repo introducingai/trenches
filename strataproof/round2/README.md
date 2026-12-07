@@ -50,3 +50,7 @@ For a v1 revision the collection, token ID, dimensions, RGB digest and decoder i
 A new codec or signature scheme is a proposed new profile. A proposal should supply a domain identifier, readable specification, independently implemented verifier, compatibility vectors, unchanged-art comparisons and a migration path preserving historical readers and signatures. An outside collection can implement the draft and choose its own issuer policy. The current prototype uses one pinned research issuer. Key rotation, production governance, real-world deployment and broader interoperability remain open.
 
 [USGS reference photographs](photos/README.md) · [Proposed NFT profile and exact signed fields](profile/README.md) · [NIST FIPS 204](https://csrc.nist.gov/pubs/fips/204/final) · [ERC-721](https://eips.ethereum.org/EIPS/eip-721)
+
+## Research key succession
+
+The [continuity experiment](continuity/README.md) follows the existing Channel Islands token through a planned research-key handover. Two keys sign the change, and the successor signs a new measurement of the reference pixels and JPEG preview. Verifiers check a separately pinned root and expected head. The original collection issuer and press right retain their existing authority.

@@ -76,12 +76,23 @@
       <p class="note">The signature covers this research profile. The host chain and wallet transfers have their own security assumptions.</p>
     </div>
   </section>
+  <section id="continuity" class="section split" aria-labelledby="continuity-title">
+    <div><p class="eyebrow">Signing key succession</p><h2 id="continuity-title">Same photograph, new signing key.</h2></div>
+    <div class="copy">
+      <p>The Channel Islands photograph is the reference for token 2001. In this experiment, a research key signs a handover and the incoming key countersigns it. The incoming key then renews the evidence for the 96 × 72 pixel image and its accompanying JPEG preview using SHA-384.</p>
+      <p>The handover starts with a separate research key. Its authority covers evidence about this photograph. The edition’s original issuer, its owner and the controller of its press right retain their respective roles.</p>
+      <button class="button" id="continuity-check" type="button">Check the image bytes</button>
+      <p id="continuity-status" class="note" role="status" aria-live="polite">Compare both files with the published SHA-384 digests in your browser. The offline kit also checks the signatures and key history.</p>
+      <div class="links"><a href="/proof/round-2/continuity/release.json">Evidence receipt</a><a href="/proof/round-2/continuity/README.md">Replay instructions and trust assumptions</a><a href="/downloads/strataproof-round-2.tar.gz">Download the research kit</a></div>
+    </div>
+  </section>
   <section id="compute" class="section split" aria-labelledby="compute-title">
     <div><p class="eyebrow">Open research</p><h2 id="compute-title">Run the search.</h2></div>
     <div class="copy">
       <p>Download the kit and open its directory. Give one worker a seed and a fixed number of trials, then check its packets against the photograph references. A second operator can replay the same entry offline.</p>
       <pre><code>node codec/refine.mjs --trials 64 --seed mine --out ./still-entry
 node codec/verify.mjs ./still-entry</code></pre>
+      <p>A second search improved all three studio packets, from 30,112 to 30,095 bytes in total. The same reader recovers every reference pixel. These are unsigned proposals for the issuer to consider. <a href="/proof/round-2/continuity/compute/result.json">Inspect the three candidate measurements</a>.</p>
       <div class="actions"><a class="button primary" href="/downloads/strataproof-round-2.tar.gz">Download research kit</a><a class="text-link" href="/proof/round-0#propose">Propose a problem</a></div>
       <details class="kyun"><summary>Run one search on a Kyun VM</summary><p>This uses Docker and one CPU. It saves three packets in the entry directory for you to check. Change the seed to explore a different set of encodings.</p><pre><code>mkdir -p "$HOME/strata-photo-research" &amp;&amp; cd "$HOME/strata-photo-research" &amp;&amp; curl -fsSLO https://strataproof.z3c4.chatgpt.site/downloads/strataproof-round-2.tar.gz &amp;&amp; curl -fsS https://strataproof.z3c4.chatgpt.site/proof/round-2/kit.sha256 | sha256sum -c - &amp;&amp; tar -xzf strataproof-round-2.tar.gz &amp;&amp; docker run --rm --network none --cpus=1 --memory=384m --user "$(id -u):$(id -g)" -v "$PWD:/work" -w /work/strataproof-round-2 node:24-alpine node codec/refine.mjs --trials 64 --seed kyun-1 --out /work/entry</code></pre></details>
       <form id="check-form">

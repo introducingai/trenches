@@ -1,0 +1,38 @@
+{
+  "schema": "strata.photo-compute-replay/1",
+  "status": "unsigned-candidates",
+  "baseline": "published Round 2 studio challenger",
+  "zlib": "1.3.2",
+  "assets": [
+    {
+      "asset": "channel-islands",
+      "pixelSha256": "08ab056048c63957e649ff43027cd2194828486c4c74b8f4960f8ae5034a480b",
+      "baselinePacketSha256": "248ddaa2ab321e13ee24b139c8191eb9ac7257438f778258831529d272152e3c",
+      "baselineBytes": 10702,
+      "packetSha256": "e76769feaada10d71d052d30dec3e927e8667eb5454fb8c3b0a341355d2dc1d2",
+      "packetBytes": 10693,
+      "savedBytes": 9,
+      "evaluations": 1327
+    },
+    {
+      "asset": "brallier-fold",
+      "pixelSha256": "00d3bfed22c6e800c54943c96d328219d3dbf72db6a4e9727cc46863691c2cec",
+      "baselinePacketSha256": "49acf60897498794652e4809827fa5d4f49c6f01d02e4bb8408dbaf15363736d",
+      "baselineBytes": 10050,
+      "packetSha256": "f76074f301a83fb543c473aa91a58ebc133e2a5cc126c3fd365dbfa5edb41629",
+      "packetBytes": 10046,
+      "savedBytes": 4,
+      "evaluations": 984
+    },
+    {
+      "asset": "foredune",
+      "pixelSha256": "7ced5188295aa6cb071d066d84b91c6f716b8f64f7d0836ab74fbde0f5f91b0c",
+      "baselinePacketSha256": "33d2c18968a5773bc33d2ecea2dd2a8cb757f3ffab2aacf08ed1143e35cbb053",
+      "baselineBytes": 9360,
+      "packetSha256": "3f04536ff310b028c7f99d5a14a8106509550ad868e62d47d2850fc053cd9ef2",
+      "packetBytes": 9356,
+      "savedBytes": 4,
+      "evaluations": 1424
+    }
+  ]
+}

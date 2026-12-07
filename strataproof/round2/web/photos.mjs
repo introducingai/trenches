@@ -292,6 +292,34 @@ function mountCheck(clips) {
   });
 }
 
+async function checkContinuityMedia() {
+  const button = element('continuity-check');
+  const status = element('continuity-status');
+  button.disabled = true;
+  status.textContent = 'Reading the reference pixels and the JPEG preview…';
+  try {
+    const receipt = await (await get(bundled('continuity', 'release.json'))).json();
+    const names = ['channel-islands.rgb', 'channel-islands-reference.jpg'];
+    for (const name of names) {
+      const expected = receipt.files[name];
+      if (!expected || !/^[0-9a-f]{96}$/.test(expected.sha384)) throw Error('Invalid reference.');
+      const data = await (await get(bundled('photos', name))).arrayBuffer();
+      const digest = new Uint8Array(await crypto.subtle.digest('SHA-384', data));
+      const actual = Array.from(digest, byte => byte.toString(16).padStart(2, '0')).join('');
+      if (actual !== expected.sha384 || data.byteLength !== expected.bytes) {
+        status.textContent = 'The downloaded bytes differ from the receipt for ' + name + '.';
+        return;
+      }
+    }
+    status.textContent = 'Both SHA-384 digests match. This browser checked the RGB pixels and JPEG preview. Use either offline verifier to check signing authority.';
+  } catch {
+    status.textContent = 'The browser could not complete the check. Retry or use the offline verifier.';
+  } finally {
+    button.disabled = false;
+  }
+}
+element('continuity-check').addEventListener('click', checkContinuityMedia);
+
 async function start() {
   setEmbedHeight();
   const manifest = await (await get(bundled('photos','manifest.json'))).json();
