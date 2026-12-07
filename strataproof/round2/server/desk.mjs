@@ -46,7 +46,13 @@ function pack64(data) {
   for (let i=0;i<data.length;i+=8192) encoded+=String.fromCharCode(...data.subarray(i,i+8192));
   return btoa(encoded);
 }
-export function createPhotoDesk({work, decodeStill, clock=Date.now}) {
+// A previously credited entry wins a tie, including across a rules-compatible release.
+function bestRecord(stored, studio) {
+  if (!stored) return studio;
+  if (!studio || stored.receipt.packetBytes <= studio.receipt.packetBytes) return stored;
+  return studio;
+}
+export function createPhotoDesk({work, decodeStill, studioRecords={}, clock=Date.now}) {
   const assets = new Map(work.assets.map(asset=>[asset.id,asset]));
   const root = 'strataproof/still-records/' + work.rulesSha256 + '/';
   const key = asset => root+asset.id;
@@ -58,24 +64,31 @@ export function createPhotoDesk({work, decodeStill, clock=Date.now}) {
         return request.method === 'GET' ? reply(work) : reply({error:'Use GET.'},405,{allow:'GET'});
       }
       const bucket = env?.BUCKET;
-      if (!bucket) throw new Rejection(503,'Hosted photo records are temporarily unavailable.');
       if (part === '/records' && request.method === 'GET') {
         const entries = await Promise.all(work.assets.map(async asset=>{
-          const obj = await bucket.get(key(asset));
-          return obj ? (await obj.json()).receipt : null;
+          const obj = bucket && await bucket.get(key(asset));
+          const best=bestRecord(obj && await obj.json(),studioRecords[asset.id]);
+          return best?.receipt ?? null;
         }));
-        return reply({scope:'Current independently replayable encodings by asset. NFT adoption is a separate signed action.',entries:entries.filter(Boolean)});
+        return reply({scope:bucket?'Current independently replayable encodings by asset. NFT adoption is a separate signed action.':'Published research entries. Live record storage is unavailable.',
+          liveStorage:Boolean(bucket),entries:entries.filter(Boolean)});
       }
       if (part === '/packet' && request.method === 'GET') {
         const asset = assets.get(url.searchParams.get('asset'));
-        const obj = asset && await bucket.get(key(asset));
-        if (!obj) throw new Rejection(404,'No public challenger for this photograph.');
-        const record = await obj.json();
-        if (url.searchParams.get('sha256') !== record.receipt.packetSha256) throw new Rejection(410,'This packet is no longer the current record.');
+        if (!asset) throw new Rejection(404,'Unknown photograph.');
+        const wanted=url.searchParams.get('sha256'),studio=studioRecords[asset.id];
+        let record=studio;
+        if (!studio || wanted!==studio.receipt.packetSha256) {
+          const obj=bucket && await bucket.get(key(asset));
+          record=obj && await obj.json();
+          if (!record && !studio) throw new Rejection(404,'No public challenger for this photograph.');
+          if (wanted!==record?.receipt.packetSha256) throw new Rejection(410,'This packet is no longer the current record.');
+        }
         return new Response(Uint8Array.from(atob(record.packet),c=>c.charCodeAt(0)),{headers:{'content-type':'application/octet-stream','content-disposition':'attachment; filename="candidate.ssp"','cache-control':'no-store','x-content-type-options':'nosniff'}});
       }
       if (!['/check','/submit'].includes(part)) throw new Rejection(404,'Unknown photo research endpoint.');
       if (request.method !== 'POST') return reply({error:'Use POST.'},405,{allow:'POST'});
+      if (!bucket) throw new Rejection(503,'Hosted photo checks and submissions are temporarily unavailable.');
       const origin=request.headers.get('origin');
       if (origin && origin!==url.origin) throw new Rejection(403,'Submit from the photo desk or a direct client.');
       const asset = assets.get(url.searchParams.get('asset'));
@@ -97,11 +110,13 @@ export function createPhotoDesk({work, decodeStill, clock=Date.now}) {
       const storageKey = key(asset);
       for (let i=0;i<5;i++) {
         const old = await bucket.get(storageKey);
-        const previous = old && (await old.json()).receipt;
-        if (previous?.packetSha256===packetSha256) return reply({...result,accepted:false,duplicate:true,entry:previous});
+        const stored=old && await old.json(), studio=studioRecords[asset.id];
+        const previous=bestRecord(stored,studio)?.receipt;
+        const duplicate=[stored,studio].find(entry=>entry?.receipt.packetSha256===packetSha256);
+        if (duplicate) return reply({...result,accepted:false,duplicate:true,entry:duplicate.receipt});
         if (packet.length>=Math.min(asset.referenceBytes,previous?.packetBytes??Infinity))
           return reply({...result,accepted:false,reason:'A public entry must beat the release and the current record for this photo.'});
-        const receipt = {...result,contributor:name,submittedAt:new Date(clock()).toISOString(),packetUrl:base+'/packet?asset='+encodeURIComponent(asset.id)+'&sha256='+packetSha256};
+        const receipt = {...result,provenance:'public-submission',contributor:name,submittedAt:new Date(clock()).toISOString(),packetUrl:base+'/packet?asset='+encodeURIComponent(asset.id)+'&sha256='+packetSha256};
         if (await bucket.put(storageKey,JSON.stringify({receipt,packet:pack64(packet)}),{onlyIf:condition(old)})) return reply({...result,accepted:true,entry:receipt},201);
       }
       throw new Rejection(503,'Another result arrived concurrently. Retry the same packet.');

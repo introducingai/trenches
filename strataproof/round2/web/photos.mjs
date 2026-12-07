@@ -190,41 +190,105 @@ async function showRecords(clips) {
 function mountCheck(clips) {
   const form = element('check-form'), select = element('check-photo'), file = element('check-file');
   const status = element('check-status'), button = element('check-button');
+  const publishForm = element('publish-form'), publishButton = element('publish-button');
+  const publicName = element('public-name'), consent = element('publish-consent'), publishStatus = element('publish-status');
+  let checked = null, generation = 0, busy = false;
   select.replaceChildren(...clips.map(makeOption));
-  select.disabled = false;
-  button.disabled = false;
-  form.addEventListener('change', () => { status.textContent = ''; });
+  function lock(value) {
+    busy = select.disabled = file.disabled = button.disabled = value;
+    publishButton.disabled = publicName.disabled = consent.disabled = value;
+  }
+  function clear() {
+    generation++;
+    checked = null;
+    publishForm.hidden = true;
+    publishForm.reset();
+    publicName.setCustomValidity('');
+    status.textContent = publishStatus.textContent = '';
+  }
+  function current(packet, clip, token) {
+    return generation === token && select.value === clip.id && file.files[0] === packet;
+  }
+  async function request(route, packet, clip, extraHeaders = {}) {
+    const response = await fetch(api + '/' + route + '?asset=' + encodeURIComponent(clip.id), {
+      method:'POST', headers:{'Content-Type':'application/octet-stream',...extraHeaders}, body:packet
+    });
+    let data;
+    try { data = await response.json(); } catch { throw Error('The verifier returned an unreadable response.'); }
+    if (!response.ok || !data.verified) throw Error(typeof data.error === 'string' ? data.error.slice(0,240) : 'This packet did not pass the verifier.');
+    if (data.asset !== clip.id || data.pixelSha256 !== clip.sha256 || data.packetSha256 !== await sha256(await packet.arrayBuffer()) ||
+        !validBytes(data.referenceBytes) || data.packetBytes !== packet.size ||
+        data.improvementBytes !== data.referenceBytes - data.packetBytes) {
+      throw Error('The response did not match this photograph and packet.');
+    }
+    return data;
+  }
+  lock(false);
+  file.addEventListener('change', clear);
+  select.addEventListener('change', clear);
+  publicName.addEventListener('input', () => publicName.setCustomValidity(''));
   form.addEventListener('submit', async event => {
     event.preventDefault();
+    if (busy) return;
+    clear();
     const packet = file.files[0];
-    if (!packet || button.disabled) return;
+    if (!packet) return;
     if (packet.size > 256 * 1024 || !packet.size) {
       status.textContent = 'Choose a nonempty packet no larger than 256 KiB.'; return;
     }
     const clip = clips.find(row => row.id === select.value);
     if (!clip) return;
-    button.disabled = select.disabled = file.disabled = true;
+    const token = generation;
+    lock(true);
     status.textContent = 'Checking the uploaded packet…';
     try {
-      const response = await fetch(api + '/check?asset=' + encodeURIComponent(clip.id), {
-        method:'POST', headers:{'Content-Type':'application/octet-stream'}, body:packet
-      });
-      const data = await response.json();
-      if (!response.ok || !data.verified) throw Error(typeof data.error === 'string' ? data.error.slice(0,240) : 'This packet did not pass the verifier.');
-      if (data.asset !== clip.id || data.pixelSha256 !== clip.sha256 || data.packetSha256 !== await sha256(await packet.arrayBuffer()) ||
-          !validBytes(data.referenceBytes) || data.packetBytes !== packet.size ||
-          data.improvementBytes !== data.referenceBytes - data.packetBytes) {
-        throw Error('The response did not match this photograph and packet.');
-      }
+      const data = await request('check', packet, clip);
+      if (!current(packet,clip,token)) return;
       const change = data.improvementBytes;
       const comparison = change > 0 ? bytes(change) + ' smaller than the reference.'
         : change < 0 ? bytes(-change) + ' larger than the reference.' : 'Same size as the reference.';
       status.textContent = 'Verified ' + clip.title + '. Packet ' + bytes(data.packetBytes) + '. ' + comparison;
+      if (change > 0) {
+        checked = {packet,clip,token};
+        element('publish-info').textContent = clip.title + ' · ' + bytes(packet.size) + '. The public desk accepts a packet when it also beats the current record.';
+        publishForm.hidden = false;
+      }
     } catch (error) {
-      status.textContent = error instanceof Error ? error.message : 'The verifier could not complete this check.';
-    } finally {
-      button.disabled = select.disabled = file.disabled = false;
+      if (generation === token) status.textContent = error instanceof Error ? error.message : 'The verifier could not complete this check.';
+    } finally { lock(false); }
+  });
+  publishForm.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (busy || !checked || publishForm.hidden) return;
+    const {packet,clip,token} = checked;
+    if (!current(packet,clip,token)) { clear(); return; }
+    const name = publicName.value.trim();
+    if (!/^[a-zA-Z0-9][a-zA-Z0-9 ._-]{0,39}$/.test(name)) {
+      publicName.setCustomValidity('Enter a valid public contributor label.');
+      publicName.reportValidity();
+      return;
     }
+    if (!consent.checked) { consent.reportValidity(); return; }
+    lock(true);
+    publishStatus.textContent = 'Submitting the verified packet…';
+    try {
+      const data = await request('submit', packet, clip, {'x-strata-publish':'yes','x-strata-contributor':name});
+      if (!current(packet,clip,token)) return;
+      if (data.accepted === true || data.duplicate === true) {
+        if (data.entry?.packetSha256 !== data.packetSha256 || data.entry?.asset !== clip.id ||
+            typeof data.entry?.contributor !== 'string') throw Error('The public record did not match this submission.');
+        publishStatus.textContent = data.duplicate
+          ? 'This packet is already public under ' + data.entry.contributor + '.'
+          : 'Published ' + clip.title + ' under ' + data.entry.contributor + '.';
+      } else if (data.accepted === false) {
+        publishStatus.textContent = typeof data.reason === 'string' ? data.reason : 'Another packet holds the current record.';
+      } else { throw Error('The desk did not return a publication decision.'); }
+      checked = null;
+      publishForm.hidden = true;
+      await showRecords(clips);
+    } catch (error) {
+      if (generation === token) publishStatus.textContent = error instanceof Error ? error.message : 'The desk could not complete this submission.';
+    } finally { lock(false); }
   });
 }
 

@@ -55,3 +55,57 @@ test('records accept strictly smaller verified bytes and retain the exact replay
   assert.equal(list.entries[0].packetSha256,row.packetSha256);
   assert.equal(list.entries[0].contributor,'Studio test');
 });
+
+import {stageStudioRecords} from './stage.mjs';
+import {createHash} from 'node:crypto';
+const sha=bytes=>createHash('sha256').update(bytes).digest('hex');
+const report=JSON.parse(await file('challenger/result.json'));
+const allAssets=results.clips.map(c=>({id:c.id,width:c.width,height:c.height,pixelSha256:c.pixelSha256,referenceBytes:c.bestPacketBytes}));
+const readStudio=id=>file('challenger/packets/'+id+'.ssp');
+test('published studio results replay without R2 and establish the opening score with an empty store',async()=>{
+  const frozen=await stageStudioRecords(allAssets,report,readStudio);
+  const desk=createPhotoDesk({work:{...work,assets:allAssets},decodeStill,studioRecords:frozen});
+  for(const env of [{},{BUCKET:new Bucket()}]) {
+    const rows=await (await desk(new Request(url+'/records'),env)).json();
+    assert.equal(rows.entries.length,3); assert.equal(rows.liveStorage,Boolean(env.BUCKET));
+    for(const row of rows.entries) {
+      assert.equal(row.provenance,'published-research');assert.equal(row.contributor,'Strata Research');
+      assert.equal(Object.hasOwn(row,'submittedAt'),false);
+      const r=await desk(new Request(new URL(row.packetUrl,url)),env);assert.equal(r.status,200);
+      assert.deepEqual(Buffer.from(await r.arrayBuffer()),await readStudio(row.asset));
+    }
+  }
+  const env={BUCKET:new Bucket()},headers={'x-strata-publish':'yes','x-strata-contributor':'Replay'};
+  const copy=await desk(post('/submit',await readStudio(anchor.id),headers),env);
+  const duplicate=await copy.json();
+  assert.equal(duplicate.duplicate,true);assert.equal(duplicate.entry.contributor,'Strata Research');
+  const slower=await desk(post('/submit',await file('codec/'+anchor.bestPacket),headers),env);
+  assert.equal((await slower.json()).accepted,false);
+  assert.equal(env.BUCKET.objects.has('strataproof/still-records/test/'+anchor.id),false);
+});
+test('a stronger external record displaces a studio record while its exact published packet stays accessible',async()=>{
+  // Use an independently valid earlier release and the frozen challenger as its improvement.
+  const original=await file('codec/'+anchor.bestPacket),rawAnchor={...assets[0],referenceBytes:anchor.baselinePacketBytes};
+  const seedReport={schema:report.schema,referenceBytes:rawAnchor.referenceBytes,packetBytes:original.length,
+    clips:[{id:anchor.id,referenceBytes:rawAnchor.referenceBytes,packetBytes:original.length,packetSha256:sha(original),pixelSha256:anchor.pixelSha256}]};
+  const frozen=await stageStudioRecords([rawAnchor],seedReport,async()=>original);
+  const desk=createPhotoDesk({work:{...work,assets:[rawAnchor]},decodeStill,studioRecords:frozen});
+  const bucket=new Bucket(),env={BUCKET:bucket}, headers={'x-strata-publish':'yes','x-strata-contributor':'Outside test'};
+  const external=await readStudio(anchor.id);
+  const [first,second]=await Promise.all([desk(post('/submit',external,headers),env),desk(post('/submit',external,headers),env)]);
+  assert.deepEqual([first.status,second.status].sort(),[200,201]);
+  const rows=await (await desk(new Request(url+'/records'),env)).json();
+  assert.equal(rows.entries[0].packetSha256,sha(external));assert.equal(rows.entries[0].provenance,'public-submission');
+  const released=await desk(new Request('https://unit.test'+frozen[anchor.id].receipt.packetUrl),env);
+  assert.deepEqual(Buffer.from(await released.arrayBuffer()),original);
+});
+test('build staging refuses changed packet hashes, wrong pixels or dimensions and misreported totals',async()=>{
+  const readWrong=async id=>{const b=Buffer.from(await readStudio(id));b[16]^=1;return b;};
+  await assert.rejects(stageStudioRecords(allAssets,report,readWrong),/digest/);
+  const changed=allAssets.map((a,i)=>i===0?{...a,width:a.width+1}:a);
+  await assert.rejects(stageStudioRecords(changed,report,readStudio),/pixels/);
+  const forged=structuredClone(report); forged.clips[0].pixelSha256='ff'.repeat(32);
+  const wrong=allAssets.map((a,i)=>i===0?{...a,pixelSha256:forged.clips[0].pixelSha256}:a);
+  await assert.rejects(stageStudioRecords(wrong,forged,readStudio),/pixels/);
+  await assert.rejects(stageStudioRecords(allAssets,{...report,packetBytes:1},readStudio),/totals/);
+});

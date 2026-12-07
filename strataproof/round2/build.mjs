@@ -3,6 +3,7 @@ import {readFile,writeFile,readdir,mkdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
+import {stageStudioRecords} from './server/stage.mjs';
 
 const here=path.dirname(fileURLToPath(import.meta.url)), root=path.dirname(here);
 const output=path.resolve(process.argv[2]||path.join(root,'dist'));
@@ -24,10 +25,11 @@ const assets=media.clips.map(photo=>{
   return {id:photo.id,title:photo.title,width:photo.width,height:photo.height,pixelSha256:photo.sha256,referenceBytes:scored.bestPacketBytes,
     referencePacket:prefix+'/codec/'+scored.bestPacket,referencePacketSha256:scored.bestPacketSha256,rawPacketBytes:scored.baselinePacketBytes};
 });
+const studioRecords=await stageStudioRecords(assets,await json('challenger/result.json'),id=>file('challenger/packets/'+id+'.ssp'));
 const rules={format:'strata/still-work/1',assets,readerSha256:scores.readerSha256,score:'Bytes in the complete SSP1 packet, with exact RGB8 dimensions and pixels. All submissions run the same released reader.'};
-const work={...rules,rulesSha256:sha(JSON.stringify(rules)),maxPacketBytes:262144,privateCheck:'/api/proof/round-2/check?asset=ID',
+const work={...rules,releasedChallengers:assets.map(asset=>studioRecords[asset.id].receipt),rulesSha256:sha(JSON.stringify(rules)),maxPacketBytes:262144,privateCheck:'/api/proof/round-2/check?asset=ID',
   publicSubmit:'/api/proof/round-2/submit?asset=ID',records:'/api/proof/round-2/records',kit:'/downloads/strataproof-round-2.tar.gz',
-  policy:'POST application/octet-stream. To publish a strictly smaller packet send x-strata-publish: yes and x-strata-contributor: NAME. The challenger desk retains the current best per photograph. A public result confers no signing authority or token payout.'};
+  policy:'POST application/octet-stream. To publish a strictly smaller packet send x-strata-publish: yes and x-strata-contributor: NAME. Published studio challengers set the opening scores. A smaller verified packet becomes the current record for its photograph. A public result confers no signing authority or token payout.'};
 
 const types={'.mjs':'text/javascript; charset=utf-8','.css':'text/css; charset=utf-8','.html':'text/html; charset=utf-8','.json':'application/json; charset=utf-8',
  '.md':'text/plain; charset=utf-8','.sol':'text/plain; charset=utf-8','.jpg':'image/jpeg','.jpeg':'image/jpeg','.png':'image/png','.rgb':'application/octet-stream','.ssp':'application/octet-stream'};
@@ -67,7 +69,7 @@ if(old.split(token).length!==2) throw Error('Missing previous-round application.
 const scoped=(source,name)=>'(()=>{\n'+source.replace(/^export /gm,'')+'\nreturn '+name+';\n})()';
 const application=old.replace(token,'const motionApp=motionRoutes.withMotionResearch(')+'\n'+
   'const stillReader='+scoped(readerSource,'decodeStill')+';\n'+
-  'const photoDesk='+scoped((await file('server/desk.mjs')).toString(),'createPhotoDesk')+'({work:'+JSON.stringify(work)+',decodeStill:stillReader});\n'+
+  'const photoDesk='+scoped((await file('server/desk.mjs')).toString(),'createPhotoDesk')+'({work:'+JSON.stringify(work)+',studioRecords:'+JSON.stringify(studioRecords)+',decodeStill:stillReader});\n'+
   'export default '+scoped((await file('router.mjs')).toString(),'withPhotography')+'({base:motionApp,desk:photoDesk,files:'+JSON.stringify(files)+'});\n';
 await writeFile(worker,application);
 console.log('Round 2 release',sha(kit),'kit bytes',kit.length,'worker bytes',Buffer.byteLength(application));

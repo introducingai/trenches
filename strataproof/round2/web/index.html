@@ -93,6 +93,16 @@ node codec/verify.mjs ./still-entry</code></pre>
         <button class="button" type="submit" id="check-button" disabled>Check packet</button>
         <p class="note" id="check-status" role="status" aria-live="polite"></p>
       </form>
+      <form id="publish-form" hidden>
+        <h3>Offer this verified packet</h3>
+        <p id="publish-info"></p>
+        <label for="public-name">Public contributor label</label>
+        <input id="public-name" type="text" maxlength="40" required autocomplete="off" spellcheck="false" aria-describedby="name-rules">
+        <p class="note" id="name-rules">Use 1–40 characters. Start with a letter or digit. Spaces, periods, dashes and underscores are allowed.</p>
+        <label class="consent"><input id="publish-consent" type="checkbox" required><span>Anyone may download this packet and see my contributor label.</span></label>
+        <button type="submit" class="button" id="publish-button">Publish packet</button>
+      </form>
+      <p id="publish-status" class="note" role="status" aria-live="polite"></p>
       <section class="records" aria-labelledby="records-title">
         <h3 id="records-title">Live challenger records</h3>
         <p id="records-status" class="note" role="status">Loading the current record for each photograph…</p>
