@@ -4,6 +4,12 @@ PQ-01 measures how many times a verifier must check ML-DSA-65 to authenticate a 
 
 [Hosted match ledger](/api/proof/pq01) · [Hosted source and operator kit](/downloads/strata-pq01-host.tar.gz) · [Frozen hosted rules](/api/proof/pq01/rules.json) · [Robinhood gas measurements](/proof/pq-01/gas)
 
+## Hosted result
+
+After the solver freeze, the service drew a fresh seed for **56 actions**. Individual signatures needed 56 checks and 187,264 modeled evidence bytes. The three controller roots needed **3 checks and 18,746 bytes**. Each strategy rejected all four original tamper cases. A second studio reader regenerated the actions and controller keys from the seed and verified all 59 signatures. Outside operators can replay the same receipt.
+
+[Inaugural match receipt](/api/proof/pq01/receipts/8424e6178447086aaeb49d54acd832cbc61782d4b66f1d5037f4eb5c073d95af.json) · [Python and OpenSSL cross-check](/proof/pq-01/hosted-crosscheck.json)
+
 ## Public reference
 
 | Input | Actions | Per-action checks | Controller-root checks | Per-action evidence | Controller-root evidence |

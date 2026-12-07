@@ -31,6 +31,12 @@ export async function publishPQAssets(root,downloads,add) {
   await page('/proof/matches/a-01/operator','Outside A-01 replay','pq01/outside/README.md');
   await plain('/downloads/a-01-operator-replay.py','pq01/outside/replay.py',textType,'a-01-operator-replay.py');
   await plain('/proof/matches/proposal-0.2.json','pq01/proposal-0.2.json',jsonType);
+  const postRun = JSON.parse(await read('pq01/reference/hosted-crosscheck.json'));
+  if (postRun.result.receiptSha256 !== '8424e6178447086aaeb49d54acd832cbc61782d4b66f1d5037f4eb5c073d95af' ||
+      postRun.result.rulesSha256 !== '3ceeee610599a2e6beb0ee807dc8eaedc7ad2d71a3df64e24b1a3d909f33cb70') {
+    throw Error('Inaugural replay must refer to the published draw and frozen programs.');
+  }
+  await plain('/proof/pq-01/hosted-crosscheck.json','pq01/reference/hosted-crosscheck.json',jsonType);
   await plain('/proof/pq-01/reference.json','pq01/reference/summary.json',jsonType);
   await plain('/proof/pq-01/gas/robinhood.json','pq01/evm/robinhood-result.json',jsonType);
   await plain('/proof/pq-01/gas/local.json','pq01/evm/local-result.json',jsonType);

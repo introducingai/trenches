@@ -32,3 +32,18 @@ The script regenerates both traces and public keys, signs both strategies again,
 ## Reading the measurements
 
 The original score charges 3,309 bytes for a signature, 32 per root, one per signer tag, two per item and 32 per sibling. These are modeled byte counts. The transport JSON also contains keys, action values, labels and hexadecimal encodings. The reference domain and compact, sorted action JSON are hashed with FIPS SHA3-256. Interior nodes duplicate the last hash at an odd-width level. Each root signature covers the raw 32-byte digest. This packet measures authorization binding and exact coverage of a single fixed trace. It contains no persisted spent-action state, expiry, cancellation, rights balance, chain or contract binding, gas measurement, payout or release adoption. Those properties require separate rules and evidence.
+
+## Replay the first hosted draw
+
+Use the isolated environment above, OpenSSL 3.5+ and the two published SHA-256 pins. The first pin covers the serialized evidence object inside the receipt envelope. The second covers the serialized rules before their own digest field. The checker verifies both, derives every action and public key from the published seed and scores both entries with the original Python judge and the OpenSSL reader.
+
+```sh
+RECEIPT_SHA=8424e6178447086aaeb49d54acd832cbc61782d4b66f1d5037f4eb5c073d95af
+RULES_SHA=3ceeee610599a2e6beb0ee807dc8eaedc7ad2d71a3df64e24b1a3d909f33cb70
+curl -fsS "https://strataproof.z3c4.chatgpt.site/api/proof/pq01/receipts/$RECEIPT_SHA.json" -o receipt.json
+curl -fsS https://strataproof.z3c4.chatgpt.site/api/proof/pq01/rules.json -o rules.json
+.venv/bin/python -I -B check_hosted.py receipt.json rules.json \
+  --receipt-sha256 "$RECEIPT_SHA" --rules-sha256 "$RULES_SHA"
+```
+
+The studio observed 56 actions, 56 versus 3 signatures, and 187,264 versus 18,746 modeled bytes. `hosted-crosscheck.json` records its machine-readable result, time, source URLs and operator scope. An outside operator can run the same check and identify its own observation. [Published receipt](https://strataproof.z3c4.chatgpt.site/api/proof/pq01/receipts/8424e6178447086aaeb49d54acd832cbc61782d4b66f1d5037f4eb5c073d95af.json) · [Frozen rules](https://strataproof.z3c4.chatgpt.site/api/proof/pq01/rules.json)
