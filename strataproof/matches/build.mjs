@@ -3,6 +3,9 @@ import {execFileSync} from 'node:child_process';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
+import {publishPQAssets} from '../pq01/release.mjs';
+import {buildPQ01Expression} from '../pq01/host/pack.mjs';
+import {createKyunHandler} from '../pq01/kyun/handler.mjs';
 import {buildFleetExpression} from './ops/pack.mjs';
 
 const here=fileURLToPath(new URL('./',import.meta.url));
@@ -67,10 +70,11 @@ export async function publishMatchAssets(output) {
     execFileSync('tar',[...tarOptions,'-czf',dest,'-C',cwd,...files]);
     add('/downloads/'+name,'application/gzip',await readFile(dest),name);
   }
+  await publishPQAssets(root,downloadDir,add);
   const workerPath=path.join(output,'server/index.js');
   const old=await readFile(workerPath,'utf8'), marker='export default (()=>{';
   const pos=old.lastIndexOf(marker);if(pos<0)throw Error('Missing photography app');
   const rootApp=old.slice(0,pos)+old.slice(pos).replace(marker,'const studioBase = (()=>{');
   const runtime=(await read('router.mjs')).toString().replace('export function','function');
-  await writeFile(workerPath,rootApp+'\n'+runtime+'\nexport default withMatchDesk(studioBase,'+JSON.stringify(assets)+','+await buildFleetExpression(root)+');\n');
+  await writeFile(workerPath,rootApp+'\n'+runtime+'\nexport default withMatchDesk(studioBase,'+JSON.stringify(assets)+','+await buildFleetExpression(root)+','+await buildPQ01Expression()+','+createKyunHandler.toString()+','+JSON.stringify(JSON.parse(await readFile(path.join(root,'pq01/kyun/publisher.json'),'utf8')).publisherSpki)+');\n');
 }

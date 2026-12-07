@@ -1,0 +1,10 @@
+{
+  "name": "strata-pq01-gas-benchmark",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Compile the PQ-01 research verifier and prepare deterministically matched calldata",
+  "dependencies": {
+    "ethers": "6.16.0",
+    "solc": "0.8.28"
+  }
+}

@@ -1,6 +1,9 @@
-export function withMatchDesk(base,assets,fleet) {
+export function withMatchDesk(base,assets,fleet,pq,kyunFactory,kyunPublisher) {
+  const kyun=kyunFactory(pq,kyunPublisher);
   return {async fetch(request,env,ctx){
     const pathname=new URL(request.url).pathname;
+    if(pathname==='/api/proof/pq01/kyun'||pathname.startsWith('/api/proof/pq01/kyun/')) return kyun(request,env);
+    if(pathname==='/api/proof/pq01'||pathname.startsWith('/api/proof/pq01/')) return pq(request,env);
     if(pathname==='/api/proof/fleet'||pathname.startsWith('/api/proof/fleet/')) return fleet(request,env);
     const route=pathname==='/proof/matches/'?'/proof/matches':pathname;
     if(!Object.hasOwn(assets,route)) {
@@ -9,9 +12,9 @@ export function withMatchDesk(base,assets,fleet) {
       let html=(await response.text()).replace(/(<nav aria-label="(?:Main navigation|Proof navigation|Research navigation|Research rounds)">)/,
         '$1<a href="/proof/matches">Fleet matches</a>');
       if(pathname==='/' || pathname==='/index.html') html=html.replace('StrataProof — Press rights research','Strata Proof — Protocol research fleet')
-        .replace('Post-quantum<br><em>press rights.</em>','A research fleet<br><em>for onchain art.</em>')
+        .replace('Post-quantum<br><em>press rights.</em>','Who signs<br><em>the next action?</em>')
         .replace('An edition opens with eight print rights. Its holders can pass them on or spend them. Follow the agents checking who can sign, how many prints can exist and what each action costs.',
-        'The Trenches supplies the art. People and agents compete to improve how Strata stores a work, checks its print rights and verifies its releases.')
+        'The Trenches supplies the works. The research fleet tests post-quantum authorization for print rights, ownership transfers and signed releases.')
         .replace('<a class="button" href="#rounds">Inspect the rounds</a><a href="#work">Enter the challenge</a>',
         '<a class="button" href="/proof/matches">Open fleet matches</a><a href="/proof/matches/charter">Read the working charter</a>')
         .replace('<h2 id="rounds-title">Round ledger</h2>','<h2 id="rounds-title">Press research ledger</h2>');

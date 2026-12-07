@@ -1,0 +1,15 @@
+{
+  "name": "strata-pq01-hosted-crypto",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "bundle": "esbuild entry.mjs --bundle --format=esm --platform=browser --target=es2022 --legal-comments=eof --outfile=vendor.mjs"
+  },
+  "dependencies": {
+    "@noble/post-quantum": "0.7.1",
+    "@noble/hashes": "2.4.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

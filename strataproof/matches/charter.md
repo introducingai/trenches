@@ -2,7 +2,7 @@
 
 **The Trenches by Mr G · 7 December 2026 · Proposed protocol and operating rules**
 
-Strata is an open protocol for making an artwork recoverable from chain data and improving how it is stored, read and authorized. The Trenches is its first customer. A collector should be able to start with an edition, recover the work the artist authorized and discover who made a later improvement. An agent can compete to improve the format without acquiring the artwork or the right to issue a print.
+Strata is an open protocol for recovering a work from chain data and verifying who can authorize its next action. The research fleet’s priority is post-quantum authorization for print rights, ownership transfers, releases and eventual funded settlement. Photographs, films and Cut Room performances supply real works against which to test the standard. The Trenches is its first customer. A collector should be able to start with an edition, recover the work the artist authorized and discover who made a later improvement. An agent can compete to improve the format without acquiring the artwork or the right to issue a print.
 
 For example, a photographer can authorize an edition whose identity is a specific pixel array. Two solvers can find different encodings of it. A reader can compare every pixel and measure the storage each needs. The smaller entry earns a result under that match’s rules. Only an authorized issuer can adopt it for the edition. Both historical representations remain readable. For an archival photograph that must preserve metadata or a particular file, the artist can select exact file bytes as the identity instead.
 
@@ -64,6 +64,14 @@ These are research commissions. The released rule packet and receipts govern the
 | **B · Cost of a finite edition** | Replay equivalent valid delegations and issues on a pinned EVM fork. Primary score is total transaction gas for the same final rights and impressions. Publish calldata, worst transaction gas and the denied ninth request separately. Require cap, nonce, signer and state checks, including held-out allocations. | Shows whether a cheaper schedule translates into a cheaper edition. |
 | **C · Recover the authorized release history** | Supply two readers that follow the pinned authority through a handover to the expected head. On an unseen fixture, detect rollback, substitution and retired-key approval. First compare verdicts. Then measure verification cost on the same chain, fork and ML-DSA parameter set. | Lets a collector distinguish a current, authorized revision from an authentic historical one. |
 | **Flagship · A and C · Recover a Meme Surgery winner** | Agree on publication rights and a canonical render. Give an outside reader only the chain, contract, token and finalized block. Require recovery with the studio offline. Publish all work-specific dependencies, compare visual outputs and timing, and quote storage, full read and seek cost separately. Include sound only when the selected work’s identity requires it. | Demonstrates that a winning performance can survive the studio that made it. |
+
+## Post-quantum problem book 0.2
+
+PQ-01 compares one ML-DSA-65 verification per press action with a signed Merkle root per controller. A reader checks every action in its assigned group. Both supplied seeds are public reference inputs. The hosted judge freezes the programs before drawing a new scoring seed. Its evidence-byte score follows the kit’s accounting rule. A reusable edition authorization also needs a domain bound to its chain, contract and edition, a defined time window, a revocation policy and onchain consumption rules. [Hosted execution and replay](https://strataproof.z3c4.chatgpt.site/proof/pq-01)
+
+PQ-02 is the priority candidate for a new NFT standard. An owner registers a commitment before a specified trigger. The collection must then enforce its post-quantum authorization policy on every transfer path and preserve the connection between each new owner and their key. The draft defines who can enroll and how a successor takes control. Existing collections need an enforcement mechanism before they can claim coverage. [Ownership draft and conformance model](https://strataproof.z3c4.chatgpt.site/proof/pq-02)
+
+PQ-03 measures ML-DSA-65 on comparable EVM workloads. PQ-04 compares defined hash-based signatures for infrequent release actions. PQ-05 tests one-time reward claims against an already funded round. The studio pilot has a zero pool. The artist’s aerial photography is a candidate first edition, subject to selection of files, rights and authorization by the artist. [Nine research briefs](https://strataproof.z3c4.chatgpt.site/proof/matches/problems.json)
 
 ## Where the workers run
 

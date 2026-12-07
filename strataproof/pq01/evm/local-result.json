@@ -1,0 +1,433 @@
+{
+  "format": "strata.pq01-evm-local/1",
+  "evidence": "locally mined transactions with both strategies starting from the same snapshot",
+  "environment": [
+    "anvil Version: 1.7.1",
+    "Commit SHA: 4072e48705af9d93e3c0f6e29e93b5e9a40caed8"
+  ],
+  "fork": "cancun",
+  "chainId": 31337,
+  "fixtureSha256": "1e3b09301b6406924241548e55bd198b8a28b0b40e24a23d6c9b120883ddaf2d",
+  "verifierCodeKeccak256": "0xdb5761606475baf94709e61efef0892cb673ce9269261f5590dc213167de2b8f",
+  "adapterCodeKeccak256": "0x1f973f17eb44d8c76982ad4c9eee16950fe77888341ae900926a08a0acbbc49d",
+  "groups": {
+    "per-action": {
+      "actionsConsumed": 49,
+      "totalTransactionGasUsed": 707742321,
+      "rejected": [
+        "tampered ML-DSA signature",
+        "altered Merkle sibling",
+        "substituted canonical action",
+        "consumed singleton replay"
+      ],
+      "rows": [
+        {
+          "ordinal": 0,
+          "gasUsed": 14445328
+        },
+        {
+          "ordinal": 1,
+          "gasUsed": 14440556
+        },
+        {
+          "ordinal": 2,
+          "gasUsed": 14444770
+        },
+        {
+          "ordinal": 3,
+          "gasUsed": 14443306
+        },
+        {
+          "ordinal": 4,
+          "gasUsed": 14442208
+        },
+        {
+          "ordinal": 5,
+          "gasUsed": 14441826
+        },
+        {
+          "ordinal": 6,
+          "gasUsed": 14438912
+        },
+        {
+          "ordinal": 7,
+          "gasUsed": 14444800
+        },
+        {
+          "ordinal": 8,
+          "gasUsed": 14444246
+        },
+        {
+          "ordinal": 9,
+          "gasUsed": 14443587
+        },
+        {
+          "ordinal": 10,
+          "gasUsed": 14442965
+        },
+        {
+          "ordinal": 11,
+          "gasUsed": 14443374
+        },
+        {
+          "ordinal": 12,
+          "gasUsed": 14443110
+        },
+        {
+          "ordinal": 13,
+          "gasUsed": 14444930
+        },
+        {
+          "ordinal": 14,
+          "gasUsed": 14446167
+        },
+        {
+          "ordinal": 15,
+          "gasUsed": 14441755
+        },
+        {
+          "ordinal": 16,
+          "gasUsed": 14444299
+        },
+        {
+          "ordinal": 17,
+          "gasUsed": 14445383
+        },
+        {
+          "ordinal": 18,
+          "gasUsed": 14444466
+        },
+        {
+          "ordinal": 19,
+          "gasUsed": 14445086
+        },
+        {
+          "ordinal": 20,
+          "gasUsed": 14442045
+        },
+        {
+          "ordinal": 21,
+          "gasUsed": 14442897
+        },
+        {
+          "ordinal": 22,
+          "gasUsed": 14442219
+        },
+        {
+          "ordinal": 23,
+          "gasUsed": 14440325
+        },
+        {
+          "ordinal": 24,
+          "gasUsed": 14446451
+        },
+        {
+          "ordinal": 25,
+          "gasUsed": 14444455
+        },
+        {
+          "ordinal": 26,
+          "gasUsed": 14448648
+        },
+        {
+          "ordinal": 27,
+          "gasUsed": 14444426
+        },
+        {
+          "ordinal": 28,
+          "gasUsed": 14443147
+        },
+        {
+          "ordinal": 29,
+          "gasUsed": 14444553
+        },
+        {
+          "ordinal": 30,
+          "gasUsed": 14443228
+        },
+        {
+          "ordinal": 31,
+          "gasUsed": 14444351
+        },
+        {
+          "ordinal": 32,
+          "gasUsed": 14445499
+        },
+        {
+          "ordinal": 33,
+          "gasUsed": 14444681
+        },
+        {
+          "ordinal": 34,
+          "gasUsed": 14440675
+        },
+        {
+          "ordinal": 35,
+          "gasUsed": 14443004
+        },
+        {
+          "ordinal": 36,
+          "gasUsed": 14444206
+        },
+        {
+          "ordinal": 37,
+          "gasUsed": 14442196
+        },
+        {
+          "ordinal": 38,
+          "gasUsed": 14442486
+        },
+        {
+          "ordinal": 39,
+          "gasUsed": 14440452
+        },
+        {
+          "ordinal": 40,
+          "gasUsed": 14444886
+        },
+        {
+          "ordinal": 41,
+          "gasUsed": 14439924
+        },
+        {
+          "ordinal": 42,
+          "gasUsed": 14445717
+        },
+        {
+          "ordinal": 43,
+          "gasUsed": 14443094
+        },
+        {
+          "ordinal": 44,
+          "gasUsed": 14443934
+        },
+        {
+          "ordinal": 45,
+          "gasUsed": 14445004
+        },
+        {
+          "ordinal": 46,
+          "gasUsed": 14446366
+        },
+        {
+          "ordinal": 47,
+          "gasUsed": 14446211
+        },
+        {
+          "ordinal": 48,
+          "gasUsed": 14446167
+        }
+      ]
+    },
+    "merkle": {
+      "actionsConsumed": 49,
+      "totalTransactionGasUsed": 117762473,
+      "rejected": [
+        "tampered ML-DSA signature",
+        "altered Merkle sibling",
+        "substituted canonical action",
+        "consumed membership replay",
+        "duplicate root opening",
+        "unopened root"
+      ],
+      "rows": [
+        {
+          "ordinal": 0,
+          "gasUsed": 15799408
+        },
+        {
+          "ordinal": 1,
+          "gasUsed": 1657278
+        },
+        {
+          "ordinal": 2,
+          "gasUsed": 15532866
+        },
+        {
+          "ordinal": 3,
+          "gasUsed": 1657278
+        },
+        {
+          "ordinal": 4,
+          "gasUsed": 1657293
+        },
+        {
+          "ordinal": 5,
+          "gasUsed": 1657254
+        },
+        {
+          "ordinal": 6,
+          "gasUsed": 15529520
+        },
+        {
+          "ordinal": 7,
+          "gasUsed": 1657281
+        },
+        {
+          "ordinal": 8,
+          "gasUsed": 1390329
+        },
+        {
+          "ordinal": 9,
+          "gasUsed": 1390317
+        },
+        {
+          "ordinal": 10,
+          "gasUsed": 1657293
+        },
+        {
+          "ordinal": 11,
+          "gasUsed": 1657296
+        },
+        {
+          "ordinal": 12,
+          "gasUsed": 1657290
+        },
+        {
+          "ordinal": 13,
+          "gasUsed": 1390317
+        },
+        {
+          "ordinal": 14,
+          "gasUsed": 1657847
+        },
+        {
+          "ordinal": 15,
+          "gasUsed": 1657317
+        },
+        {
+          "ordinal": 16,
+          "gasUsed": 1390341
+        },
+        {
+          "ordinal": 17,
+          "gasUsed": 1657332
+        },
+        {
+          "ordinal": 18,
+          "gasUsed": 1657847
+        },
+        {
+          "ordinal": 19,
+          "gasUsed": 1390885
+        },
+        {
+          "ordinal": 20,
+          "gasUsed": 1657308
+        },
+        {
+          "ordinal": 21,
+          "gasUsed": 1390341
+        },
+        {
+          "ordinal": 22,
+          "gasUsed": 1390344
+        },
+        {
+          "ordinal": 23,
+          "gasUsed": 1390329
+        },
+        {
+          "ordinal": 24,
+          "gasUsed": 1657862
+        },
+        {
+          "ordinal": 25,
+          "gasUsed": 1657335
+        },
+        {
+          "ordinal": 26,
+          "gasUsed": 1657302
+        },
+        {
+          "ordinal": 27,
+          "gasUsed": 1390356
+        },
+        {
+          "ordinal": 28,
+          "gasUsed": 1657317
+        },
+        {
+          "ordinal": 29,
+          "gasUsed": 1657317
+        },
+        {
+          "ordinal": 30,
+          "gasUsed": 1657332
+        },
+        {
+          "ordinal": 31,
+          "gasUsed": 1657317
+        },
+        {
+          "ordinal": 32,
+          "gasUsed": 1657332
+        },
+        {
+          "ordinal": 33,
+          "gasUsed": 1657332
+        },
+        {
+          "ordinal": 34,
+          "gasUsed": 1390885
+        },
+        {
+          "ordinal": 35,
+          "gasUsed": 1390371
+        },
+        {
+          "ordinal": 36,
+          "gasUsed": 1390341
+        },
+        {
+          "ordinal": 37,
+          "gasUsed": 1390344
+        },
+        {
+          "ordinal": 38,
+          "gasUsed": 1390344
+        },
+        {
+          "ordinal": 39,
+          "gasUsed": 1390359
+        },
+        {
+          "ordinal": 40,
+          "gasUsed": 1390329
+        },
+        {
+          "ordinal": 41,
+          "gasUsed": 1390356
+        },
+        {
+          "ordinal": 42,
+          "gasUsed": 1657877
+        },
+        {
+          "ordinal": 43,
+          "gasUsed": 1657305
+        },
+        {
+          "ordinal": 44,
+          "gasUsed": 1390344
+        },
+        {
+          "ordinal": 45,
+          "gasUsed": 1657320
+        },
+        {
+          "ordinal": 46,
+          "gasUsed": 1657332
+        },
+        {
+          "ordinal": 47,
+          "gasUsed": 1390897
+        },
+        {
+          "ordinal": 48,
+          "gasUsed": 1390356
+        }
+      ]
+    }
+  }
+}

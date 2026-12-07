@@ -1,0 +1,54 @@
+import {execFileSync} from 'node:child_process';
+import {createHash} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
+import path from 'node:path';
+import {buildKyunArchive} from './kyun/pack.mjs';
+
+const textType = 'text/plain; charset=utf-8';
+const jsonType = 'application/json; charset=utf-8';
+const digest = bytes => createHash('sha256').update(bytes).digest('hex');
+
+export async function publishPQAssets(root,downloads,add) {
+  const read = relative => readFile(path.join(root,relative));
+  async function plain(route,file,type=textType,download) {
+    add(route,type,(await read(file)).toString('utf8'),download);
+  }
+  async function page(route,title,file,links='') {
+    // Only tracked studio Markdown is rendered. The site enforces a same-origin CSP.
+    const body = execFileSync('pandoc',['--from=gfm-raw_html','--to=html5','--wrap=none',path.join(root,file)],{encoding:'utf8'});
+    const document = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' · Strata Proof</title><link rel="stylesheet" href="/proof/matches/desk.css"></head><body><main class="wrap charter"><nav aria-label="Research"><a href="/proof/matches">Fleet matches</a><a href="/proof/pq-01">PQ-01</a><a href="/proof/pq-02">PQ-02</a><a href="/proof/matches/problems.json">Problem book</a></nav>'+body+links+'</main></body></html>';
+    add(route,'text/html; charset=utf-8',document);
+  }
+  function archive(name,bytes) {
+    add('/downloads/'+name+'.tar.gz','application/gzip',bytes,name+'.tar.gz');
+    add('/downloads/'+name+'.sha256',textType,digest(bytes)+'  '+name+'.tar.gz\n');
+  }
+  await page('/proof/pq-01','One signature, many actions','pq01/web/overview.md');
+  await page('/proof/pq-01/reference','Public reference replay','pq01/reference/README.md');
+  await page('/proof/pq-01/gas','Robinhood verification gas','pq01/evm/README.md','<p><a href="/proof/pq-01/gas/robinhood.json">Read the Robinhood measurements</a> · <a href="/proof/pq-01/gas/local.json">Read the local receipts</a> · <a href="/downloads/strata-pq01-evm.tar.gz">Download the benchmark and fixture</a></p>');
+  await page('/proof/pq-02','Ownership escape hatch','pq01/ownership/README.md','<p><a href="/downloads/strata-pq02-ownership.tar.gz">Download the ABI, model and tests</a></p>');
+  await page('/proof/pq-01/kyun','Kyun operator guide','pq01/kyun/README.md');
+  await page('/proof/matches/a-01/operator','Outside A-01 replay','pq01/outside/README.md');
+  await plain('/downloads/a-01-operator-replay.py','pq01/outside/replay.py',textType,'a-01-operator-replay.py');
+  await plain('/proof/matches/proposal-0.2.json','pq01/proposal-0.2.json',jsonType);
+  await plain('/proof/pq-01/reference.json','pq01/reference/summary.json',jsonType);
+  await plain('/proof/pq-01/gas/robinhood.json','pq01/evm/robinhood-result.json',jsonType);
+  await plain('/proof/pq-01/gas/local.json','pq01/evm/local-result.json',jsonType);
+  await plain('/pq01/kyun/install.sh','pq01/kyun/install.sh');
+  await plain('/pq01/kyun/identify.sh','pq01/kyun/identify.sh');
+  await plain('/deploy/install.sh','deploy/install.sh');
+  const selections = [
+    ['strata-pq01-reference','reference'],
+    ['strata-pq01-evm','evm'],
+    ['strata-pq02-ownership','ownership'],
+    ['strata-pq01-host','host']
+  ];
+  for(const [name,folder] of selections) {
+    const file = path.join(downloads,name+'.tar.gz');
+    const include = ['pq01/'+folder];
+    if (folder === 'evm') include.push('pq01/reference/fixture-1207.json');
+    execFileSync('tar',['--sort=name','--mtime=@0','--owner=0','--group=0','--numeric-owner','--exclude=node_modules','--exclude=__pycache__','--exclude=*.pyc','--exclude=.*','-czf',file,'-C',root,...include]);
+    archive(name, await readFile(file));
+  }
+  archive('strata-pq01-kyun',(await buildKyunArchive(root,downloads)).bytes);
+}
