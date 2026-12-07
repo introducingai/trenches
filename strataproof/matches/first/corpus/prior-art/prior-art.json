@@ -1,0 +1,85 @@
+{
+  "format": "strata.image-prior-art/1",
+  "corpusSha256": "2d5b2c9f49b2aabf80195b9b430186ae1cdeb7d8c06c62087037fa9ca2fbb272",
+  "units": "Complete encoded file bytes, using external decoders. Decoder size and EVM gas excluded.",
+  "runtime": {
+    "pillow": "13.0.0",
+    "webp": "1.6.0",
+    "ffmpeg": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "settings": {
+    "png": "Pillow optimize=True",
+    "webp": "Pillow lossless=True, quality=100, method=6",
+    "jxl": "FFmpeg libjxl distance=0 effort=7 threads=1, codestream"
+  },
+  "assets": [
+    {
+      "id": "astronaut",
+      "pixelSha256": "2eb25cc073d66df922225f79fca2518e20a09096db5f967409fb9b64cae72e04",
+      "outputs": {
+        "png": {
+          "file": "astronaut.png",
+          "bytes": 17808,
+          "sha256": "aa3c889264726ad867376eea024c1e26c0517f118222f43358a8971fea8503d8"
+        },
+        "webp": {
+          "file": "astronaut.webp",
+          "bytes": 14968,
+          "sha256": "45ebb76674d6dadf050ba5164b6c6928d45662b2868a12a9c8b5caa84bde0383"
+        },
+        "jxl": {
+          "file": "astronaut.jxl",
+          "bytes": 15001,
+          "sha256": "cf67ec9a37cdf469b48bc93d198ba62d13a193227880abe4b17e3ba2710c306b"
+        }
+      }
+    },
+    {
+      "id": "chelsea",
+      "pixelSha256": "b629f88fd6852691671638cdef13f6fefe4feba710541e135a5b340d827b9bfa",
+      "outputs": {
+        "png": {
+          "file": "chelsea.png",
+          "bytes": 17818,
+          "sha256": "7168e581404e9912863503e9d866a03066dc245717bcd5c600266a598e68180b"
+        },
+        "webp": {
+          "file": "chelsea.webp",
+          "bytes": 14046,
+          "sha256": "45c8fa0d5350d193f14a8c5e825ae57fcd1ac9b74e8eb969e452b903c6ab6a61"
+        },
+        "jxl": {
+          "file": "chelsea.jxl",
+          "bytes": 13635,
+          "sha256": "566a6b455f1bd515c431ff1ee6f56e1eb307844334bbf91e780e8c4be83ab30a"
+        }
+      }
+    },
+    {
+      "id": "coffee",
+      "pixelSha256": "6d60a6c54e086e534457b6e522c7157447d220b33302ca91f23c11fda232f03e",
+      "outputs": {
+        "png": {
+          "file": "coffee.png",
+          "bytes": 18738,
+          "sha256": "df61fff119e4bec45b3478c99f57398b79aeabb26891fa4ab3024095e8960d3b"
+        },
+        "webp": {
+          "file": "coffee.webp",
+          "bytes": 14942,
+          "sha256": "6c5a261e8fae933fc6d32f74368440bbed425f766ad76e1524d645ba17a754ee"
+        },
+        "jxl": {
+          "file": "coffee.jxl",
+          "bytes": 14984,
+          "sha256": "9aa65ddd5268cefd71b1ced0e0b79b01cb55bbcc1dc00c6131bbb317da806f10"
+        }
+      }
+    }
+  ],
+  "totals": {
+    "png": 54364,
+    "webp": 43956,
+    "jxl": 43620
+  }
+}

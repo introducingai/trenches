@@ -1,0 +1,277 @@
+{
+  "schema": "strata.studio-match/1",
+  "matchId": "studio-001",
+  "status": "completed",
+  "started": "2026-12-07T21:12:13.947756+00:00",
+  "finished": "2026-12-07T21:12:19.456616+00:00",
+  "freezeSha256": "4ef28af928c548de1a02d0a75f4ab793e87deb661c0a152e1443434d5920db38",
+  "corpusSha256": "2d5b2c9f49b2aabf80195b9b430186ae1cdeb7d8c06c62087037fa9ca2fbb272",
+  "reader": {
+    "path": "entries/reader.mjs",
+    "bytes": 3753,
+    "sha256": "79365d5ff110bcf994d9ed8696ead0668767157925b09f9b46166a9bcd446e0c"
+  },
+  "entries": [
+    {
+      "id": "reference-grid",
+      "role": "baseline",
+      "assets": [
+        {
+          "id": "astronaut",
+          "packet": "packets/reference-grid/astronaut.ssp",
+          "packetBytes": 15984,
+          "packetSha256": "ea50c234df9efd8cef04a6d81ba53b68d46b7706c484e9167a0781d5786cb606",
+          "pixelSha256": "2eb25cc073d66df922225f79fca2518e20a09096db5f967409fb9b64cae72e04"
+        },
+        {
+          "id": "chelsea",
+          "packet": "packets/reference-grid/chelsea.ssp",
+          "packetBytes": 14908,
+          "packetSha256": "28d247719c6a7d4a5cc9eb0bcd397b49dda629d847aa1d802c2d47a5e6383d95",
+          "pixelSha256": "b629f88fd6852691671638cdef13f6fefe4feba710541e135a5b340d827b9bfa"
+        },
+        {
+          "id": "coffee",
+          "packet": "packets/reference-grid/coffee.ssp",
+          "packetBytes": 17119,
+          "packetSha256": "b3cdccdd37b89a09ff8ee1b49e07b06a035521562c54652d0a8afc4c06382613",
+          "pixelSha256": "6d60a6c54e086e534457b6e522c7157447d220b33302ca91f23c11fda232f03e"
+        }
+      ],
+      "packetBytes": 48011,
+      "scoreBytes": 51764,
+      "allPixelsExact": true
+    },
+    {
+      "id": "studio-refine",
+      "role": "entrant",
+      "assets": [
+        {
+          "id": "astronaut",
+          "packet": "packets/studio-refine/astronaut.ssp",
+          "packetBytes": 15984,
+          "packetSha256": "ea50c234df9efd8cef04a6d81ba53b68d46b7706c484e9167a0781d5786cb606",
+          "pixelSha256": "2eb25cc073d66df922225f79fca2518e20a09096db5f967409fb9b64cae72e04"
+        },
+        {
+          "id": "chelsea",
+          "packet": "packets/studio-refine/chelsea.ssp",
+          "packetBytes": 14426,
+          "packetSha256": "95d01200d3be3ab5dc676fa2702b3e1841218f13698bc4127e24763fe83c1109",
+          "pixelSha256": "b629f88fd6852691671638cdef13f6fefe4feba710541e135a5b340d827b9bfa"
+        },
+        {
+          "id": "coffee",
+          "packet": "packets/studio-refine/coffee.ssp",
+          "packetBytes": 17023,
+          "packetSha256": "971098c21989a53a816c0ba8c66ae7ab662e5cae0f9c09ba4aae63bd54b762ba",
+          "pixelSha256": "6d60a6c54e086e534457b6e522c7157447d220b33302ca91f23c11fda232f03e"
+        }
+      ],
+      "packetBytes": 47433,
+      "scoreBytes": 51186,
+      "allPixelsExact": true
+    },
+    {
+      "id": "plane-search",
+      "role": "entrant",
+      "assets": [
+        {
+          "id": "astronaut",
+          "packet": "packets/plane-search/astronaut.ssp",
+          "packetBytes": 15984,
+          "packetSha256": "ea50c234df9efd8cef04a6d81ba53b68d46b7706c484e9167a0781d5786cb606",
+          "pixelSha256": "2eb25cc073d66df922225f79fca2518e20a09096db5f967409fb9b64cae72e04"
+        },
+        {
+          "id": "chelsea",
+          "packet": "packets/plane-search/chelsea.ssp",
+          "packetBytes": 14435,
+          "packetSha256": "c1d18d83f4d20cfe0add261cac51cb9f9022fb2c03946716afbe8238bdb3ee2e",
+          "pixelSha256": "b629f88fd6852691671638cdef13f6fefe4feba710541e135a5b340d827b9bfa"
+        },
+        {
+          "id": "coffee",
+          "packet": "packets/plane-search/coffee.ssp",
+          "packetBytes": 17026,
+          "packetSha256": "aadba82ba299ce6e848aa3061b1a9d4ab81a5b4d22fa5b4a25efff78f54bc5ec",
+          "pixelSha256": "6d60a6c54e086e534457b6e522c7157447d220b33302ca91f23c11fda232f03e"
+        }
+      ],
+      "packetBytes": 47445,
+      "scoreBytes": 51198,
+      "allPixelsExact": true
+    }
+  ],
+  "baselineScoreBytes": 51764,
+  "eligibleIds": [
+    "studio-refine",
+    "plane-search"
+  ],
+  "winnerIds": [
+    "studio-refine"
+  ],
+  "rewardPool": 0,
+  "adoption": "unsigned",
+  "runner": "one local studio operator, two CPU entrant lanes",
+  "measurements": [
+    {
+      "id": "reference-grid",
+      "asset": "astronaut",
+      "started": "2026-12-07T21:12:13.948138+00:00",
+      "elapsedSeconds": 0.337726,
+      "evaluated": 324,
+      "technique": "published complete SSP1 profile grid",
+      "node": "24.22.3",
+      "zlib": "1.3.2.1-motley-285e94b"
+    },
+    {
+      "id": "studio-refine",
+      "asset": "astronaut",
+      "started": "2026-12-07T21:12:14.400636+00:00",
+      "elapsedSeconds": 0.299852,
+      "evaluated": 710,
+      "processCpuSeconds": 0.266492,
+      "zlib": "1.3.2"
+    },
+    {
+      "id": "plane-search",
+      "asset": "astronaut",
+      "started": "2026-12-07T21:12:14.400941+00:00",
+      "elapsedSeconds": 0.384055,
+      "evaluated": 252,
+      "processCpuSeconds": 0.349016,
+      "zlib": "1.3.2"
+    },
+    {
+      "id": "reference-grid",
+      "asset": "chelsea",
+      "started": "2026-12-07T21:12:15.801524+00:00",
+      "elapsedSeconds": 0.261514,
+      "evaluated": 324,
+      "technique": "published complete SSP1 profile grid",
+      "node": "24.22.3",
+      "zlib": "1.3.2.1-motley-285e94b"
+    },
+    {
+      "id": "studio-refine",
+      "asset": "chelsea",
+      "started": "2026-12-07T21:12:16.177854+00:00",
+      "elapsedSeconds": 0.636204,
+      "evaluated": 2082,
+      "processCpuSeconds": 0.600906,
+      "zlib": "1.3.2"
+    },
+    {
+      "id": "plane-search",
+      "asset": "chelsea",
+      "started": "2026-12-07T21:12:16.177929+00:00",
+      "elapsedSeconds": 0.397036,
+      "evaluated": 288,
+      "processCpuSeconds": 0.365368,
+      "zlib": "1.3.2"
+    },
+    {
+      "id": "reference-grid",
+      "asset": "coffee",
+      "started": "2026-12-07T21:12:17.485391+00:00",
+      "elapsedSeconds": 0.324971,
+      "evaluated": 324,
+      "technique": "published complete SSP1 profile grid",
+      "node": "24.22.3",
+      "zlib": "1.3.2.1-motley-285e94b"
+    },
+    {
+      "id": "studio-refine",
+      "asset": "coffee",
+      "started": "2026-12-07T21:12:17.924932+00:00",
+      "elapsedSeconds": 0.654254,
+      "evaluated": 1532,
+      "processCpuSeconds": 0.622218,
+      "zlib": "1.3.2"
+    },
+    {
+      "id": "plane-search",
+      "asset": "coffee",
+      "started": "2026-12-07T21:12:17.925080+00:00",
+      "elapsedSeconds": 0.566206,
+      "evaluated": 288,
+      "processCpuSeconds": 0.53496,
+      "zlib": "1.3.2"
+    }
+  ],
+  "conventional": {
+    "astronaut": {
+      "PNG": {
+        "bytes": 17808,
+        "sha256": "aa3c889264726ad867376eea024c1e26c0517f118222f43358a8971fea8503d8",
+        "exact": true,
+        "encoder": "Pillow 13.0.0",
+        "library": "1.3.1"
+      },
+      "WEBP": {
+        "bytes": 14968,
+        "sha256": "45ebb76674d6dadf050ba5164b6c6928d45662b2868a12a9c8b5caa84bde0383",
+        "exact": true,
+        "encoder": "Pillow 13.0.0",
+        "library": "1.6.0"
+      },
+      "JXL": {
+        "bytes": 15001,
+        "sha256": "cf67ec9a37cdf469b48bc93d198ba62d13a193227880abe4b17e3ba2710c306b",
+        "exact": true,
+        "encoder": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+        "effort": 7,
+        "distance": 0
+      }
+    },
+    "chelsea": {
+      "PNG": {
+        "bytes": 17818,
+        "sha256": "7168e581404e9912863503e9d866a03066dc245717bcd5c600266a598e68180b",
+        "exact": true,
+        "encoder": "Pillow 13.0.0",
+        "library": "1.3.1"
+      },
+      "WEBP": {
+        "bytes": 14046,
+        "sha256": "45c8fa0d5350d193f14a8c5e825ae57fcd1ac9b74e8eb969e452b903c6ab6a61",
+        "exact": true,
+        "encoder": "Pillow 13.0.0",
+        "library": "1.6.0"
+      },
+      "JXL": {
+        "bytes": 13635,
+        "sha256": "566a6b455f1bd515c431ff1ee6f56e1eb307844334bbf91e780e8c4be83ab30a",
+        "exact": true,
+        "encoder": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+        "effort": 7,
+        "distance": 0
+      }
+    },
+    "coffee": {
+      "PNG": {
+        "bytes": 18738,
+        "sha256": "df61fff119e4bec45b3478c99f57398b79aeabb26891fa4ab3024095e8960d3b",
+        "exact": true,
+        "encoder": "Pillow 13.0.0",
+        "library": "1.3.1"
+      },
+      "WEBP": {
+        "bytes": 14942,
+        "sha256": "6c5a261e8fae933fc6d32f74368440bbed425f766ad76e1524d645ba17a754ee",
+        "exact": true,
+        "encoder": "Pillow 13.0.0",
+        "library": "1.6.0"
+      },
+      "JXL": {
+        "bytes": 14984,
+        "sha256": "9aa65ddd5268cefd71b1ced0e0b79b01cb55bbcc1dc00c6131bbb317da806f10",
+        "exact": true,
+        "encoder": "ffmpeg version 7.1.5-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+        "effort": 7,
+        "distance": 0
+      }
+    }
+  }
+}

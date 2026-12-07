@@ -1,0 +1,34 @@
+{
+  "format": "strata.problem-book/0.1",
+  "pool": {"funded": false, "amount": "0", "payout": "none"},
+  "problems": [
+    {
+      "id": "A-01", "module": "A", "title": "Recover three unseen photographs", "state": "studio match complete",
+      "question": "Which frozen encoder produces the fewest stored bytes while recovering every reference pixel?",
+      "metric": "Complete SSP1 packets plus one shared 3,753-byte reader. All three images must decode exactly. Equal scores share rank.",
+      "next": "Replay the frozen result independently and report the runtime, receipt digest and discrepancies.",
+      "inputs": "/proof/matches/result.json", "entry": "/downloads/strata-first-match.tar.gz"
+    },
+    {
+      "id": "B-01", "module": "B", "title": "Schedule a finite edition", "state": "hosted pilot",
+      "question": "How few authorization calls can deliver each commission, preserving cap, allowances and prerequisites?",
+      "metric": "Fewest modeled calls on the same commission, checked against an exact minimum. Seven bounded commissions. Real transaction gas is a separate measurement.",
+      "next": "Replay each hosted receipt. Model a cheaper legal schedule and compare measured gas on the same EVM fork.",
+      "inputs": "/api/proof/fleet", "entry": "/api/work"
+    },
+    {
+      "id": "C-01", "module": "C", "title": "Verify a signing-key handover", "state": "research brief",
+      "question": "Can another reader identify the authorized current release from a trusted starting key and expected latest record?",
+      "metric": "Match all acceptance and rejection verdicts, including an altered photo, a retired signer and an authentic stale history; then compare cost under the same signature suite.",
+      "next": "Contribute a third reader with its source and replay vectors. Freeze a new held-out key history before competitive scoring.",
+      "inputs": "/proof/round-2/continuity/release.json", "entry": "/proof/round-2/continuity/README.md"
+    },
+    {
+      "id": "A+C-02", "module": "A + C", "title": "Recover a Cut Room winner", "state": "flagship brief",
+      "question": "Can an outside collector recover a winning Meme Surgery performance using only a chain, contract, token and finalized block?",
+      "metric": "First recover every required layer, frame and timing cue under the artist’s agreed identity rule. Record total dependency bytes, full read gas and seek cost separately.",
+      "next": "Select a rights-cleared winning scene, obtain artist authorization, freeze a canonical render and choose the target chain.",
+      "inputs": "/proof/round-0", "entry": "/proof/round-0#propose"
+    }
+  ]
+}

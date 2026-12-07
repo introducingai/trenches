@@ -1,0 +1,15 @@
+{
+  "schema": "strata.match-rules/1",
+  "id": "studio-001",
+  "module": "A",
+  "metric": "Sum of complete SSP1 packet bytes over three previously withheld RGB8 photographs plus the 3753-byte pinned JavaScript reader once per corpus. All entries use the same host Web Streams DEFLATE implementation; its runtime bytes are excluded and disclosed.",
+  "input": "Exactly three 1..128 by 1..128 RGB8 references. Corpus manifest SHA-256 was committed by the separate curator before the strategy lock. Read every pixel in row-major RGB order.",
+  "baseline": "reference-grid uses every legal profile in the released Round 2 profile grid and an uncompressed fallback. A fixed extra green-difference planar seed initializes the published solver on unseen photographs.",
+  "entrants": {"studio-refine":"Port the published studio entropy optimizer and continuity row/block refiner to each unseen input. Accept a baseline fallback.","plane-search":"Search three reversible colour transforms, five entropy-refined tag configurations and bounded block/DEFLATE settings. Accept a baseline fallback."},
+  "lineage": "studio-refine is the historical studio defending algorithm. An entrant beating the fixed grid alone is not a new record against that defender. Both entrants reuse earlier SSP1 research.",
+  "resources": "One isolated Python worker process per entrant/image, at most two concurrently, 120 elapsed seconds per worker, no network needed, maximum 128×128. Worker paths execute only frozen studio code. Up to 540 deflates per source for plane-search; studio-refine uses the bounded loops in the frozen prior sources.",
+  "outcome": "All three reconstructions must equal exact reference dimensions and pixels, verified by the pinned reader. Only scores strictly smaller than the baseline qualify. Lowest eligible aggregate wins; all exact integer ties share first. Empty eligible set means no winner. An error in the official run invalidates adjudication until disclosed. Independent code must reproduce scores before publishing a replayed result.",
+  "comparisons": "Report complete optimized PNG, method-6 lossless WebP, effort-7 lossless JPEG XL file bytes after exact RGB decode. Their platform decoders are external and uncharged. These reference counts are separate from the judged SSP1 metric and do not establish lowest total deployment cost.",
+  "entryClose": "One-shot studio calibration: submissions locked by the freeze digest before revealing input identities; no late entries. Receipt and media become public after scoring.",
+  "economy": {"rewardPool":0,"payout":"none","adoption":"unsigned research result","operators":"two studio solver processes under one operator; no claim to separate infrastructure or Residents"}
+}

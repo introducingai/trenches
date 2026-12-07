@@ -3,6 +3,7 @@ import {readFile,writeFile,readdir,mkdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
+import {publishMatchAssets} from '../matches/build.mjs';
 import {stageStudioRecords} from './server/stage.mjs';
 import {referenceFiles} from './continuity/verify.mjs';
 import {decodeStill} from './codec/reader.mjs';
@@ -104,3 +105,5 @@ const application=old.replace(token,'const motionApp=motionRoutes.withMotionRese
   'export default '+scoped((await file('router.mjs')).toString(),'withPhotography')+'({base:motionApp,desk:photoDesk,files:'+JSON.stringify(files)+'});\n';
 await writeFile(worker,application);
 console.log('Round 2 release',sha(kit),'kit bytes',kit.length,'worker bytes',Buffer.byteLength(application));
+
+await publishMatchAssets(output);

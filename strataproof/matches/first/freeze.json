@@ -1,0 +1,17 @@
+{
+  "schema": "strata.match-freeze/1",
+  "matchId": "studio-001",
+  "lockedAt": "2026-12-07T21:11:38.418489+00:00",
+  "files": {
+    "compare.py": "5e41c0704781acdcd245dad60d2108c6af13d1e11fe26aaea70caa4747bed20b",
+    "entries/encode.mjs": "843eacbfea3099d31bab8f0a6f19d55cc4fed43f5106677fb988014ff4271516",
+    "entries/entrants.py": "6abc91eef6c2b4dafaa50af878a193a9c800d9876cedfbb546d9f0a936f9f145",
+    "entries/prior_refine.py": "072863ae8c6233fe9ef45c2bbf42721f7047f14924510bc41f1da883fa468928",
+    "entries/reader.mjs": "79365d5ff110bcf994d9ed8696ead0668767157925b09f9b46166a9bcd446e0c",
+    "entries/reference-grid.mjs": "36b244d8eb674a929bcc0d3d0ce85f76c42c0a6dd230cd6fe69770aedcbc2373",
+    "entries/search.py": "d8193180f73e15080196c28117f9916fb7c581cf9de4e52f1cc5a2d25ab31f05",
+    "judge.mjs": "581b6314d853277f9b53539685ce18962c42891a49859998c460d595f2f6b275",
+    "rules.json": "ba4a09fd73da448e649c797345ce7961dd421fb71e6d7b00397572b7cab26aa2",
+    "run.py": "aa356af35ac483632e91e07dce8e2af24fc1b83885c6797e38270a6b0d176c09"
+  }
+}
