@@ -1,0 +1,6 @@
+{
+  "name": "strataproof-round-1-token-adapter",
+  "private": true,
+  "scripts": {"test": "node verify.cjs"},
+  "dependencies": {"@openzeppelin/contracts": "5.0.2", "ethers": "6.15.0", "ganache": "7.9.2", "solc": "0.8.30"}
+}

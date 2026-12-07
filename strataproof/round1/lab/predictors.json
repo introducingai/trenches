@@ -1,0 +1,80 @@
+{
+  "schema": "strata.predictors/1",
+  "submit": {
+    "program": [
+      "frame"
+    ]
+  },
+  "tokens": {
+    "firstFrame": "1 in the first frame, 0 in later frames",
+    "zero": "0",
+    "left": "left pixel",
+    "up": "pixel above",
+    "frame": "same pixel one frame earlier",
+    "corner": "upper-left pixel",
+    "frameLeft": "left neighbor in prior frame",
+    "frameUp": "upper neighbor in prior frame",
+    "frameCorner": "upper-left neighbor in prior frame",
+    "min": "a b → min(a,b)",
+    "max": "a b → max(a,b)",
+    "xor": "a b → a XOR b",
+    "add": "a b → (a+b) modulo palette bit range",
+    "sub": "a b → (a-b) modulo palette bit range",
+    "avg": "a b → floor((a+b)/2)",
+    "median": "a b c → median(a,b,c)",
+    "ifEq": "a b c d → if a equals b select c, otherwise d"
+  },
+  "limits": {
+    "tokens": 15,
+    "stack": 8
+  },
+  "baseline": {
+    "program": [
+      "frame"
+    ]
+  },
+  "rules": "Use postfix order; leave exactly one value. Unavailable neighbors are zero. The predicted palette index is XORed with the true value; a fixed zero-run packer encodes the residual. All programs use the same, fully charged standalone JS decoder.",
+  "acceptance": "Reproduce dimensions, timing, palettes and original frame indices exactly. Compare bytes of the complete encoded training and fourth public replay corpus separately with the previous-frame baseline. Replaying exact source indices + palettes implies byte-exact RGBA. A future independently hidden corpus is needed to generalize.",
+  "costs": "Each corpus includes the interpreter source once, one byte per opcode, dimensions, timing, IDs, palettes and payloads. Execution is local JavaScript or bounded hosted verification. EVM gas is unmeasured.",
+  "example": {
+    "program": [
+      "firstFrame",
+      "zero",
+      "frame",
+      "left",
+      "ifEq"
+    ]
+  },
+  "referenceCorpus": "bbfcb715e384136cb87c061a64b9c2dd97e378aeeac059188616361321264fdf",
+  "exampleReceipt": {
+    "schema": "strata.predictor-receipt/1",
+    "candidate": {
+      "program": [
+        "firstFrame",
+        "zero",
+        "frame",
+        "left",
+        "ifEq"
+      ]
+    },
+    "programSha256": "0bf5e52dae416b2b19287b7397072dd7aa089a2fd6439ca766bfccd3b2ba155d",
+    "readerSha256": "1ab5c2ceadb47cc4eeedfc5d5678262476c8fa5fa72ba103e0791f09f3b901f0",
+    "readerBytes": 3603,
+    "training": {
+      "bytes": 7572,
+      "bundleSha256": "0ef94a24ce9ae1765bf3fa737f1d42db60fd276333f07dde98d9e109fd53b454",
+      "exactClips": 3,
+      "baselineBytes": 7578,
+      "savedBytes": 6
+    },
+    "holdout": {
+      "bytes": 4938,
+      "bundleSha256": "bb9410eccdcaf3a66baa6fc244cd1c030c7d378f5a40f1b9e73665b93a436b1e",
+      "exactClips": 1,
+      "baselineBytes": 4940,
+      "savedBytes": 2
+    },
+    "beatsBaselineOnBoth": true,
+    "scope": "Exact playback under the SXP1 decoder. Fourth clip is public. Each archive charges the entire reader and program. EVM costs are unmeasured."
+  }
+}

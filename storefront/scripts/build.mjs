@@ -19,7 +19,7 @@ for(const [path,[title,intro,content]] of Object.entries(routes)){
 const proofHead = template.slice(0, template.indexOf('<body>'))
   .replace('./storefront.mjs', './proof-page.mjs')
   .replace(/<title>.*?<\/title>/, '<title>Proof / Strata</title>')
-  .replace(/<meta name="description"[^>]+>/, '<meta name="description" content="Watch agents test what survives a Captionist remix, replay their evidence, and propose the next Strata research question.">')
+  .replace(/<meta name="description"[^>]+>/, '<meta name="description" content="Compete to encode a recoverable onchain animation, explore the Captionist remix proof, and propose the next Strata research problem.">')
   .replace('</head>', '<link rel="stylesheet" href="./proof.css">\n</head>');
 const proofBody = await readFile(new URL('proof-body.html',import.meta.url),'utf8');
 await writeFile(new URL('proof.html',dist), proofHead + '<body class="destination">' +
