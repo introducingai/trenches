@@ -1,0 +1,24 @@
+{
+  "schema": "trenches/public-beacon-preview/1",
+  "purpose": "Publicly precommitted preview only. No reservation or token is created by this witness.",
+  "chainId": 46630,
+  "catalogueRoot": "0x7166a3b631396cdde9be72ee67fe6cad2d197feb2bc872e7bf49875353c06a33",
+  "trenchIds": [
+    2071,
+    2754,
+    2575,
+    308
+  ],
+  "residentIds": [
+    19,
+    2334,
+    3799,
+    2745
+  ],
+  "networkHash": "04f1e9062b8a81f848fded9c12306733282b2727ecced50032187751166ec8c3",
+  "round": 23027500,
+  "scheduledUTC": "2026-12-07T00:32:52Z",
+  "seedDomain": "Trenches public draw witness v1",
+  "seedRule": "keccak256(abi.encode(keccak256(utf8(seedDomain)), uint256(chainId), bytes32(catalogueRoot), uint64(round), sha256(raw64Signature)))",
+  "shuffleRule": "For each cabinet (Trench=0, Resident=1), Fisher-Yates in descending order. For each upper index i take uint256(keccak256(abi.encode(bytes32(seed), uint8(cabinet), uint256(i)))) % (i+1) and swap the element at that index with i."
+}
