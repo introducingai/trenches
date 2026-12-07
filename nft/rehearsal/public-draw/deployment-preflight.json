@@ -1,0 +1,17 @@
+{
+  "schema": "trenches/public-draw-preflight/1",
+  "network": "Robinhood Chain testnet",
+  "chainId": 46630,
+  "block": 161932280,
+  "blockHash": "0xb5e6afb12503958abfff59648d29f64a869bc366782e47af63f96aebb29181e4",
+  "blockTimestamp": 1796603230,
+  "creationHash": "0x4b112a409c60b3d2f28147344fe2a16eec13f7ff5af51ea3cb285758b81e8131",
+  "runtimeHashExcludingImmutables": "0x7d0901df99a83bb8798fea721c605650236d34fb4095d37f809825c50fe3af1c",
+  "runtimeBytes": 15130,
+  "registry": {
+    "address": "0x000000006551c19487814612e58FE06813775758",
+    "codeHash": "0xda1d5b06e579f9e42e59b00fbc22939896ecb38dc8830d40de0a2508fecd6735"
+  },
+  "estimatedDeploymentGas": 8895412,
+  "broadcastTransactions": 0
+}

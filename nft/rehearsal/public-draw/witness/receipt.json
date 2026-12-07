@@ -1,0 +1,41 @@
+{
+  "schema": "trenches/public-beacon-observation/1",
+  "scope": "Published preview, read-only Robinhood testnet verification; no minted NFTs",
+  "commitmentSha256": "0x855e71c2f0326c454fda4c770ba6fee7925b96d3810e84b73f2043f0cc771421",
+  "chainId": 46630,
+  "round": 23027500,
+  "networkHash": "04f1e9062b8a81f848fded9c12306733282b2727ecced50032187751166ec8c3",
+  "signature": "0x2dc7ee8d1b57a60bd94a472f6b0a437cdb03a5cab7241884632503472c5dc99005f42e2c872dd7749aeda7ba161b8191dc173614412bd5b3a7c5c7fb9b17e3cb",
+  "randomness": "0x930b242fc1bcbe6e9da8e4be524e1c1a771bd23a9d9231c5226aa89ecb7da879",
+  "verification": {
+    "rpc": "https://rpc.testnet.chain.robinhood.com",
+    "method": "eth_call",
+    "block": 161934109,
+    "blockHash": "0x1b419c8a827836447f05a1d0a317e8aed9acdbd527b2b55aa458e21d4ecaf5bd",
+    "timestampUTC": "2026-12-07T00:33:11.000Z",
+    "callDataKeccak256": "0xf88da16cd4b8aafaacca413ea66ea14cd7cb3caa14bfd191fd83865f306ce753"
+  },
+  "seed": "0x74d91821702b90ea3ac0cd39c5f08867de319e370f292a2403791100366aa9dc",
+  "pairs": [
+    {
+      "seat": 1,
+      "trench": 2575,
+      "resident": 19
+    },
+    {
+      "seat": 2,
+      "trench": 2754,
+      "resident": 2334
+    },
+    {
+      "seat": 3,
+      "trench": 308,
+      "resident": 2745
+    },
+    {
+      "seat": 4,
+      "trench": 2071,
+      "resident": 3799
+    }
+  ]
+}

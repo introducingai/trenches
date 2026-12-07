@@ -1,0 +1,50 @@
+:root {
+  color-scheme: dark;
+  --ink: #211f20;
+  --panel: #282627;
+  --bone: #f4eee1;
+  --muted: #c8c0b7;
+  --rule: #514d48;
+  --acid: #e0e6b3;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--ink); color: var(--bone); font: 16px/1.5 "Trenches Rounded","Helvetica Rounded",system-ui,sans-serif; }
+main,nav { width: min(100%,1160px); margin: auto; padding-inline: clamp(14px,4vw,50px); }
+header { border-bottom: 1px solid var(--rule); }
+nav,.head { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+nav { min-height: 58px; }
+a { color: var(--acid); text-underline-offset: .2em; }
+a:focus-visible,summary:focus-visible { outline: 2px solid var(--acid); outline-offset: 3px; }
+.wordmark { color: var(--bone); font-weight: 750; text-decoration: none; }
+.wordmark span { color: var(--muted); font-weight: 450; }
+.intro { margin: clamp(30px,4.5vw,60px) 0 clamp(20px,3vw,36px); }
+.eyebrow { font: .8rem/1.3 ui-monospace,monospace; color: var(--acid); }
+h1,h2,p { margin: 0; }
+h1 { font-size: clamp(2.65rem,5.8vw,4.9rem); letter-spacing: -.063em; line-height: 1.02; margin: 8px 0 14px; }
+.intro p:last-child,.record p { color: var(--muted); max-width: 71ch; }
+.cabinet { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(14px,2vw,22px); }
+article { min-width: 0; background: var(--panel); border: 1px solid var(--rule); border-radius: 10px; padding: clamp(12px,1.5vw,18px); }
+.head { margin-bottom: 10px; }
+.head h2 { font-size: 1.15rem; letter-spacing: -.025em; }
+.head a,nav a:last-child { font-size: .9rem; }
+.diptych { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: clamp(8px,1vw,13px); }
+figure { margin: 0; min-width: 0; }
+.frame { display: grid; place-items: center; aspect-ratio: 1; overflow: hidden; background: #1e1a18; border-radius: 3px; }
+img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.resident .frame { background: #1b191b; }
+figcaption { padding: 7px 0 6px; }
+figcaption strong,figcaption span { display: block; }
+figcaption strong { line-height: 1.3; font-size: clamp(.9rem,1.5vw,1rem); }
+figcaption span { margin-top: .25em; font-size: .83rem; line-height: 1.4; color: var(--muted); }
+details { border-top: 1px solid var(--rule); margin-top: 10px; }
+summary { cursor: pointer; padding: 10px 0; color: var(--muted); font-size: .85rem; }
+details[open] summary { color: var(--acid); }
+dl { margin: 0 0 12px; display: grid; gap: 8px; min-width: 0; }
+dt { color: var(--muted); font-size: .8rem; }
+dd { margin: 0; font: .82rem/1.45 ui-monospace,monospace; overflow-wrap: anywhere; }
+details a { font-size: .88rem; }
+.record { margin: clamp(28px,5vw,60px) 0; padding-top: clamp(18px,2.5vw,30px); border-top: 1px solid var(--rule); }
+.record h2 { font-size: clamp(1.5rem,3vw,2.4rem); line-height: 1.2; letter-spacing: -.045em; margin-bottom: 12px; }
+.links { list-style: none; padding: 0; display: flex; flex-wrap: wrap; gap: 6px 22px; }
+@media(max-width:720px) { .cabinet { grid-template-columns: minmax(0,1fr); } }
+@media(max-width:360px) { .wordmark span { display: none; } }

@@ -1,0 +1,29 @@
+{
+  "chainId": 46630,
+  "rpc": "https://rpc.testnet.chain.robinhood.com",
+  "block": 161931416,
+  "blockHash": "0x898aac5e33803a35d90acab789202f5e4628cd70dbdf670e1369db501c78c4b3",
+  "blockTimestamp": 1796603046,
+  "beaconId": "04f1e9062b8a81f848fded9c12306733282b2727ecced50032187751166ec8c3",
+  "scheme": "bls-bn254-unchained-on-g1",
+  "genesisTime": 1727521075,
+  "period": 3,
+  "relay": "https://api.drand.sh/04f1e9062b8a81f848fded9c12306733282b2727ecced50032187751166ec8c3",
+  "verifiedRounds": [
+    {
+      "round": 1000,
+      "signature": "06fd5996329504d3a56b482d9222bf7205857d0a9559ddd216ca31a286f6a8cc0a120f021aac2f13553fb164f62bc3a5ca32c76dea88a777b39bcf3cac5fdbd6",
+      "randomness": "0e6745667465a6f9dce5d5f994656955080be14c469ff17fc4fc588c925a8504"
+    },
+    {
+      "round": 23027304,
+      "randomness": "63e1f3d0f4ad4644c2b3d3e9483a6fe25982951096d2f8f395d8fa30e112d8ce",
+      "signature": "2e09ef17787e0d712be0221d270f925aa09b2012af9c1ff3b5f2009e9b65ec372eaa9277739cab0956eb88e6b2d1ded08c648c7e189da045e1a7f86b83304594"
+    }
+  ],
+  "probe": "constructor eth_call",
+  "comparisonRouter": "0x29FF07D37ad8920f52f09A91A19979fBb841f6eb",
+  "comparisonRuntimeHash": "0xba49e13547b2a9df26ead3a039df18a9823c300bd1f9ccc8dd79fdaad953904a",
+  "wrongRoundRejected": true,
+  "tamperedProofRejected": true
+}

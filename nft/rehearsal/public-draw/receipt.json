@@ -1,0 +1,269 @@
+{
+  "schema": "trenches/public-draw-rehearsal/1",
+  "environment": "disposable local EVM using Robinhood testnet chain ID",
+  "chainId": 46630,
+  "contract": "0xe78A0F7E598Cc8b0Bb87894B0F60dD2a88d6a8Ab",
+  "resident": "0xcC5f0a600fD9dC5Dd8964581607E5CC0d22C5A78",
+  "verificationBlock": 321,
+  "manifestHash": "0xd3e8636e17069f2e636b582074027f9d2a2e3fcfb4e0f742697a622514a43ec9",
+  "catalogueHash": "0x7166a3b631396cdde9be72ee67fe6cad2d197feb2bc872e7bf49875353c06a33",
+  "beacon": {
+    "round": 1000000,
+    "chainHash": "04f1e9062b8a81f848fded9c12306733282b2727ecced50032187751166ec8c3",
+    "signature": "0x139a803860ff6d842b822b8b37eaeccc4e278dd44440535a976530a1a503e85e11d84b824f18e608a85e627e6b1b08322060cbcf7eca1ea78489252907e8473a",
+    "randomness": "0x4da14d73e62d0c909d143e61a2adce866f6be3e7a9d58b1e32a95c87e780569c",
+    "releaseUnix": 1730521072
+  },
+  "draw": {
+    "seed": "0x34565b18ce36608e628f8d203cf3d553c128f985599d5b4e873ffc22b4293754",
+    "closeBlock": 17,
+    "onTimeBlock": 19,
+    "onTimeGas": 344780,
+    "onTimeIds": [
+      [
+        2754,
+        3799
+      ],
+      [
+        2071,
+        2334
+      ],
+      [
+        2575,
+        19
+      ],
+      [
+        308,
+        2745
+      ]
+    ],
+    "lateBlock": 319,
+    "lateTimestamp": 1731125873,
+    "delaySeconds": 604801,
+    "blocksAfterClose": 302,
+    "lateGas": 344780,
+    "lateIds": [
+      [
+        2754,
+        3799
+      ],
+      [
+        2071,
+        2334
+      ],
+      [
+        2575,
+        19
+      ],
+      [
+        308,
+        2745
+      ]
+    ]
+  },
+  "tests": {
+    "earlyProofRejected": true,
+    "wrongRoundRejected": true,
+    "damagedProofRejected": true,
+    "duplicateRevealRejected": true,
+    "timelyEqualsLate": true,
+    "artworksRecovered": 8,
+    "custodyIsolated": true
+  },
+  "pairs": [
+    {
+      "tokenId": 1,
+      "controller": "0xE11BA2b4D45Eaed5996Cd0823791E0C93114882d",
+      "desk": "0x8C867d535A4AE6B5C710878Fae18A7a07B45B02a",
+      "trench": {
+        "design": 2754,
+        "name": "The Trenches / 2754",
+        "metadataHash": "0x5537d918076dd91643e28706bd1ba347a9ef82e47513715bed56e1ad0f2ac81e",
+        "imageHash": "0x249877aacbe3b53eddfa92b0030cfeb5b1c4bc3a426b1ffbb19b144ecca5eeb8",
+        "metadataBytes": 11925,
+        "imageBytes": 5170
+      },
+      "resident": {
+        "design": 3799,
+        "name": "Billposter / 3799",
+        "metadataHash": "0xb2ef95a7cb9328ece8e6d155e9e26693a46f4e3f04503c71477d8d78bddcdaf1",
+        "imageHash": "0xe63895f2406503de61da61939ffce00bbc2d788390f43b4be3ba6b7fc9458729",
+        "metadataBytes": 130832,
+        "imageBytes": 97531
+      }
+    },
+    {
+      "tokenId": 2,
+      "controller": "0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0",
+      "desk": "0xb4D0A6Ede16100CDd9409434d9F82211769ec09D",
+      "trench": {
+        "design": 2071,
+        "name": "The Trenches / 2071",
+        "metadataHash": "0x0f6fdad71a9f9501395de8786f272b4fcdc4b56b3ffb4c59ff895d88e448b074",
+        "imageHash": "0x148b4fa1e1694137f186a831a6185ddec7a46e627aa93d925740f14c44ff8009",
+        "metadataBytes": 13035,
+        "imageBytes": 5579
+      },
+      "resident": {
+        "design": 2334,
+        "name": "Splicer / 2334",
+        "metadataHash": "0xae0fd4fdcb68f4a3e27080d714f4ce7a83ea9897997d9ec1732d90193058379b",
+        "imageHash": "0xa522b38e218e9263ae76fb772a531642636e0b6f81962f65e199a44106541d6e",
+        "metadataBytes": 108492,
+        "imageBytes": 80749
+      }
+    },
+    {
+      "tokenId": 3,
+      "controller": "0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0",
+      "desk": "0x8c4aA1Aaa360b9945818c9F5Efd94316233788c9",
+      "trench": {
+        "design": 2575,
+        "name": "The Trenches / 2575",
+        "metadataHash": "0x98019a88b93e9f1761adcf6fb98b0ee8e37b43d99739a2a7993d287e8ec3d610",
+        "imageHash": "0x3084f0bdc813b122f589a33a2f704638eed11ece9d09a3507fd923fe1e84a176",
+        "metadataBytes": 12234,
+        "imageBytes": 5209
+      },
+      "resident": {
+        "design": 19,
+        "name": "Billposter / 0019",
+        "metadataHash": "0x1352af6064c7bf3845b82b02ccca61472f414e80ca11b8cde7c6ac3b674daf33",
+        "imageHash": "0x6443941b32f9fbbc604f28c9be5c06b235749375fadf8a046161842705b5d78d",
+        "metadataBytes": 120002,
+        "imageBytes": 89408
+      }
+    },
+    {
+      "tokenId": 4,
+      "controller": "0xFFcf8FDEE72ac11b5c542428B35EEF5769C409f0",
+      "desk": "0xEc0e7266A3c83cc2034Ba9F72C8cbe4397aA2ef5",
+      "trench": {
+        "design": 308,
+        "name": "The Trenches / 0308",
+        "metadataHash": "0x42eb6e96f145d74912771370c693412f439d6e709bf2df5a6d215a22f583cc0e",
+        "imageHash": "0xd8c77ae5c3c06b1966c4a97befd6a77405320048e7396f582ced04ab874cdaa8",
+        "metadataBytes": 13685,
+        "imageBytes": 5612
+      },
+      "resident": {
+        "design": 2745,
+        "name": "Vandal / 2745",
+        "metadataHash": "0x7b403790f84778f36f5e4656b6adeaa2e20e750fc5b930e02aa15b9ec9678fa3",
+        "imageHash": "0xd9c0f01600364b5c41b9e52df3d2833d7a4bd6b76a527438aba3c57f47215fb3",
+        "metadataBytes": 127403,
+        "imageBytes": 94980
+      }
+    }
+  ],
+  "transactions": [
+    {
+      "label": "deploy",
+      "block": 2,
+      "hash": "0xbb52dfb9c8cc8a365ded77cf3c310149dbc8711fe3e9fb8b5eecdf6bc2c42bae",
+      "gasUsed": 8824211
+    },
+    {
+      "label": "pages-0-3",
+      "block": 3,
+      "hash": "0x37150e9e175fbfa1811ddd134e7500d1335cd077d885dd1c6d998d9fe1db2e66",
+      "gasUsed": 12825966
+    },
+    {
+      "label": "pages-3-3",
+      "block": 4,
+      "hash": "0x86eb5cee4320a34c20f37da4bfd851b34f22b88b9560d9f452ef153df8fec7c1",
+      "gasUsed": 8892844
+    },
+    {
+      "label": "pages-6-3",
+      "block": 5,
+      "hash": "0xbcd37aff3a9e21a521b0abf6debefb3eb52d9022a810308736d86927177c9948",
+      "gasUsed": 8503682
+    },
+    {
+      "label": "pages-9-3",
+      "block": 6,
+      "hash": "0x044daa935d058dc990d51f2320e5dbd22c6ca7c30badfa125d7ce002b792c60b",
+      "gasUsed": 10616622
+    },
+    {
+      "label": "pages-12-3",
+      "block": 7,
+      "hash": "0x7b933f3fc2e5c4ac3a17e9e4ac35bf4d2195627208d810f635d4f2781aa23776",
+      "gasUsed": 8071356
+    },
+    {
+      "label": "pages-15-3",
+      "block": 8,
+      "hash": "0x4ee0c5ffa0cc96e7a9375bedfe3cf701455b921eeaac56be940349848392beee",
+      "gasUsed": 10917044
+    },
+    {
+      "label": "pages-18-3",
+      "block": 9,
+      "hash": "0x8b80aef251d09447e3579ed982a0aae16ae876196c0d6c4194eccb3b79d42017",
+      "gasUsed": 10016034
+    },
+    {
+      "label": "pages-21-1",
+      "block": 10,
+      "hash": "0xcd954df4f906d5ca08ccc07eb373920551513a77db0efe33708f21ee1110c49f",
+      "gasUsed": 2617551
+    },
+    {
+      "label": "records-0-2",
+      "block": 11,
+      "hash": "0x2cfd35c5d65bacfe3d542a7d55341106d7b02fad2cee50c8392e80a06431335b",
+      "gasUsed": 1415110
+    },
+    {
+      "label": "records-2-2",
+      "block": 12,
+      "hash": "0xbef68bc884b33fbf85aaf442239f73d53d1b9ecd2ee39ebc24d5abb0ef3e5c7f",
+      "gasUsed": 1412023
+    },
+    {
+      "label": "records-4-2",
+      "block": 13,
+      "hash": "0x4164e8c96a1824a2c66859a04c1ac9c478deff097bbf51889391425aaac414e6",
+      "gasUsed": 15992734
+    },
+    {
+      "label": "records-6-2",
+      "block": 14,
+      "hash": "0x683ee78620d043e1dc66de4c7a7643a0c2a4233878f25a6a77b1694c5bcae833",
+      "gasUsed": 18218203
+    },
+    {
+      "label": "freeze",
+      "block": 15,
+      "hash": "0xf277f5901d22c1c6be99a16e20227bce8be091a187a6d6631b3c0f126acf9394",
+      "gasUsed": 51452
+    },
+    {
+      "label": "reserve-four",
+      "block": 17,
+      "hash": "0x6f9cf5039827ee4363c0ee888ac0520f04793e06efcae3fa22ca3582029fcebb",
+      "gasUsed": 149961
+    },
+    {
+      "label": "late-reveal",
+      "block": 319,
+      "hash": "0xa273221f9dd5b0ab30f6f03d6da5928eec14c17b5d0977f0c6cc6cb77349268a",
+      "gasUsed": 344780
+    },
+    {
+      "label": "mint-all",
+      "block": 320,
+      "hash": "0x1917aa7d949d58225bd9ab6ae90bb746fee529efafc2cca4b94f21d4baf9ce1e",
+      "gasUsed": 808169
+    },
+    {
+      "label": "transfer-1",
+      "block": 321,
+      "hash": "0x18fe17df9d7ae89bde0413bab1c7e693555353996d100d7d7f756d574062d845",
+      "gasUsed": 62005
+    }
+  ]
+}

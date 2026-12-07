@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#211f20"><base href="/gen0-draw/"><title>Public Gen 0 draw · The Trenches</title><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="/rounded-type.css">
+</head>
+<body>
+<header><nav><a class="brand" href="/">The Trenches <span>by Mr G</span></a><a href="/pairs">Pair Press</a></nav></header>
+<main>
+<p class="eyebrow">Robinhood testnet · Chain 46630</p>
+<h1>Gen 0 public draw</h1>
+<p class="intro">Reserve a seat in a four-pair draw. When the last seat fills, the contract fixes a drand round at least five minutes ahead. Anyone can deliver its signed result, even after a delay.</p>
+<p class="references"><a href="/gen0-draw/witness">View the witnessed draw</a><a href="/gen0-batch.html">See the four-pair cabinet</a></p>
+<div class="workspace">
+<section class="panel">
+<h2>Draw contract</h2>
+<form id="lookup"><label for="batch">Trench contract address</label><input id="batch" placeholder="0x…" spellcheck="false" autocomplete="off" required>
+<details id="origin-details"><summary>Deployment transaction</summary><label for="birth">Transaction hash, if available</label><input id="birth" placeholder="0x…" spellcheck="false" autocomplete="off"><p class="help">The creation receipt identifies the released contract. Its hash also speeds up a first visit.</p></details>
+<button id="inspect" type="submit" disabled>Inspect draw</button></form>
+<p class="help">Read artwork registration, the fixed round and seat ownership without a wallet.</p>
+<details id="pool"><summary>Eligible Trench and Resident designs</summary><div id="catalogue"></div></details>
+</section>
+<section class="panel">
+<h2>Wallet</h2><div id="provider-field"><label for="provider">Browser wallet</label><select id="provider" disabled><option>No wallet detected</option></select></div>
+<button id="connect" type="button" disabled>Connect wallet</button><button id="network" type="button" hidden>Switch to Robinhood testnet</button>
+<p id="wallet-status" class="help">Open in a browser with Rabby or another EVM wallet to issue or reserve.</p>
+<div id="wallet-actions" hidden><p class="address" id="account"></p>
+<button id="prepare" type="button">Prepare a new draw or resume mine</button>
+<p class="help">Preparation reads the network. Minting is free. Each transaction uses test ETH for gas.</p>
+<details><summary>How many approvals?</summary><p class="help">A full run takes 17 approvals when the network accepts the largest groups. The issuer deploys once, uploads 22 artwork pages in eight groups, registers eight designs in four groups and seals the catalogue. One wallet can then reserve all four seats, relay the signed round and mint all pairs in three more approvals. Smaller groups and separate reservations take additional approvals.</p></details></div>
+</section>
+</div>
+<p id="status" role="status" aria-live="polite">Checking the published artwork package…</p>
+<section id="working" hidden class="run">
+<div class="row"><h2 id="stage">Draw status</h2><button id="refresh" type="button">Refresh from chain</button></div>
+<dl id="facts"></dl><a id="share" hidden>Open this draw by address</a>
+<div id="seats"></div>
+<div id="operate" hidden>
+<div id="seat-control" hidden><label for="seat-count">Seats for the connected wallet</label><select id="seat-count"></select></div>
+<details id="proof-control" hidden><summary>Deliver a signed round manually</summary><label for="signature">64-byte evmnet signature</label><input id="signature" placeholder="0x…" autocomplete="off" spellcheck="false"><p class="help">Leave this empty to retrieve the fixed round from the public archives.</p></details>
+<button id="next" type="button">Estimate next transaction</button>
+<p id="quote" class="help"></p><button id="send" type="button" class="primary" hidden></button>
+<a id="last" target="_blank" rel="noreferrer noopener" hidden></a>
+<div id="pending" hidden><label for="tx-hash">Pending or replacement transaction hash</label><input id="tx-hash" placeholder="0x…" spellcheck="false"><button id="reconcile" type="button">Reconcile request</button><button id="release" type="button">Clear unsubmitted request</button></div>
+<button id="recover-deploy" type="button" hidden>Prepare a replacement deployment</button></div>
+<button id="download" type="button" hidden>Verify artworks and download proof</button>
+</section>
+<noscript>Enable JavaScript to inspect a contract or connect a wallet.</noscript>
+</main><script type="module" src="./app.mjs"></script></body></html>

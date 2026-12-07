@@ -1,0 +1,18 @@
+import {mkdir,copyFile,readFile,writeFile} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
+import {createRequire} from 'node:module';
+import {fileURLToPath} from 'node:url';
+import {resolve,join} from 'node:path';
+import {buildPublicManifest} from '../manifest.mjs';
+const dest=process.argv[2];
+if(!dest) throw Error('Pass the destination directory, optionally followed by a generated manifest path.');
+const field=createRequire(new URL('../../../../field/package.json',import.meta.url));
+const {build}=field('esbuild');
+const dir=resolve(dest), source=fileURLToPath(new URL('./',import.meta.url));
+await mkdir(dir,{recursive:true});
+const bytes=process.argv[3]?await readFile(resolve(process.argv[3])):Buffer.from(JSON.stringify(await buildPublicManifest())+'\n');
+const hash=createHash('sha256').update(bytes).digest('hex');
+await writeFile(join(dir,'manifest.json'),bytes);
+for (const file of ['index.html','style.css']) await copyFile(join(source,file),join(dir,file));
+await build({entryPoints:[join(source,'app.mjs')],outfile:join(dir,'app.mjs'),bundle:true,platform:'browser',format:'esm',target:'es2022',minify:true,legalComments:'inline',define:{PUBLIC_DRAW_MANIFEST_SHA256:JSON.stringify(hash)}});
+console.log('Verified draw operator in '+dir+' · release '+hash);
