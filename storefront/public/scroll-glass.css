@@ -38,10 +38,10 @@
 .scroll-glass-page { --glass-tint: 193 203 240 }
 
 .liquid-rim {
-  position:fixed;inset-inline:0;height:clamp(38px,6.5vh,76px);z-index:3;pointer-events:none;
+  position:fixed;inset-inline:0;height:clamp(4px,.65vh,7px);z-index:3;pointer-events:none;
   background:linear-gradient(var(--into-page),#fff5,transparent 3%,#a6f8f51a 8%,transparent 24%);
-  backdrop-filter:blur(1.5px) saturate(1.12);
-  mask-image:linear-gradient(var(--into-page),black 0 48%,transparent 98%);
+  backdrop-filter:blur(.35px) saturate(1.05);
+  mask-image:linear-gradient(var(--into-page),#0009,transparent 96%);
 }
 .liquid-top {top:0;--into-page:to bottom}
 .liquid-bottom {bottom:0;--into-page:to top}
