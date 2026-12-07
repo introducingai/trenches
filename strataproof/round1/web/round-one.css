@@ -18,3 +18,10 @@
    the host applies a new height after an image, table, or disclosure loads. */
 html.embed{scrollbar-gutter:stable;scroll-behavior:auto}
 .decoder-result>div{min-width:0}
+.wrap{overflow-wrap:anywhere}
+.hero>*,.outlook>*,.two>*{min-width:0}
+.outlook-copy pre{white-space:pre-wrap;overflow-wrap:anywhere}
+.transport{flex-wrap:wrap}
+.transport input{flex:1 1 4rem;width:auto}
+.film-pick button{min-width:0}
+.stats{grid-template-columns:repeat(auto-fit,minmax(min(7rem,100%),1fr))}
