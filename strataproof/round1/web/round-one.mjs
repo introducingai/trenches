@@ -189,6 +189,26 @@ async function showLab() {
   } catch { output.textContent = 'Open the published experiment for the result.'; }
 }
 
+async function showPredictorScore() {
+  const output = el('predictor-score');
+  try {
+    const board = await getJSON(api + '/predictors');
+    if (!Array.isArray(board.entries)) throw Error();
+    if (!board.entries.length) {
+      output.textContent = 'The predictor board is open for a first qualifying program.';
+      return;
+    }
+    const first = board.entries[0];
+    const score = first.score;
+    output.textContent = 'Top training score by ' + first.contributor + '. Three training clips: ' +
+      bytes(score.training.baselineBytes) + ' to ' + bytes(score.training.bytes) +
+      '. Fourth public clip: ' + bytes(score.holdout.baselineBytes) + ' to ' + bytes(score.holdout.bytes) +
+      '. Both totals include the reader.';
+  } catch {
+    output.textContent = 'Open the predictor leaderboard to inspect the current scores.';
+  }
+}
+
 async function loadByteEvidence() {
   const [work,certificate] = await Promise.allSettled([getJSON(api+'/work'),getJSON('/proof/round-1/minimum.json')]);
   if (work.status === 'fulfilled') el('starter-bytes').textContent = bytes(work.value.starter?.totalBytes);
@@ -278,5 +298,6 @@ void showEvm();
 void showDecoders();
 void showConventional();
 void showLab();
+void showPredictorScore();
 void loadByteEvidence();
 void refreshScores();
