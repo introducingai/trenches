@@ -1,0 +1,30 @@
+{
+  "name": "ZKNox ML-DSA-65",
+  "role": "prior-art",
+  "author": "ZKNox",
+  "address": "0xac6d446337c1251bc71d8798a4687c4cd9ac0b29",
+  "runtimeSha256": "1cbbdfa101a300bd1bfd775533493780dce9e7239912ba479670e433a1dd1311",
+  "sourceRepository": "https://github.com/introducingai/trenches",
+  "sourceCommit": "9e28822206760707cf853073a5b21ca158f8e748",
+  "keyMode": "prepared",
+  "dependencies": [
+    {
+      "name": "ZKNox ML-DSA-65 verifier",
+      "address": "0xf0aeadf7fa86e80f4628f16fd2b8bed268778abb",
+      "runtimeSha256": "3125d2e47fb2209808b64fff7b272e121c4fbe82d6392a9e11fb13b9dfb0fffd"
+    },
+    {
+      "name": "Keccak-f[1600] helper",
+      "address": "0x57f9aa79b410ce950184c581a482518c319d1f0d",
+      "runtimeSha256": "4e5d23b7ceb7f06dcec538fb4c038f8ad04f133d46e57ea27b219a6eb68bce3b"
+    }
+  ],
+  "verifierSources": [
+    {
+      "author": "ZKNox",
+      "sourceRepository": "https://github.com/ZKNoxHQ/ETHDILITHIUM",
+      "sourceCommit": "4c370bb5ff90d98e1ce8fb96f867126f0fbb9046",
+      "scope": "Unmodified published ML-DSA-65 verifier. The studio adapter expands the raw public key on chain and calls the upstream setup and verification functions."
+    }
+  ]
+}

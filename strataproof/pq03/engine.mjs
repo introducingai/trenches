@@ -25,19 +25,45 @@ export function createPQ03Engine(pqCrypto) {
     return rows[index%2];
   }
   function summarize(rows) {
-    function aggregate(group,side) {
-      const sum=field=>group.reduce((n,r)=>n+r[side][field],0);
+    function aggregate(group) {
+      const sum=field=>group.reduce((n,r)=>n+r.candidate[field],0);
       const verificationGas=sum('verificationGas'),setupGas=sum('setupGas');
       const count=group.length,numerator=16*verificationGas+setupGas,denominator=16*count;
       return {count,verificationGas,setupGas,meanVerificationGas:verificationGas/count,
         meanSetupGas:setupGas/count,numerator,denominator,adjustedGasPerVerification:numerator/denominator};
     }
-    const valid=rows.filter(r=>r.baseline);
-    const group=items=>({candidate:aggregate(items,'candidate'),baseline:aggregate(items,'baseline')});
-    const held=valid.filter(r=>r.source==='held-out'),publicCases=valid.filter(r=>r.source==='captionist');
+    const valid=rows.filter(r=>r.expected===true&&r.candidate?.valid===true&&r.source!=='nist-acvp');
+    const held=valid.filter(r=>r.source==='held-out'),captionist=valid.filter(r=>r.source==='captionist');
     if(held.length!==3||new Set(held.map(r=>r.candidate.keySha256)).size!==3||
-       publicCases.length!==6||rows.length!==27)throw Error('Incomplete per-key comparison');
-    return {heldOut:group(held),captionist:group(publicCases),combined:group(valid)};
+       captionist.length!==6||rows.length!==27)throw Error('Incomplete per-key comparison');
+    return {heldOut:aggregate(held),captionist:aggregate(captionist),combined:aggregate(valid)};
   }
-  return {caseAt,summarize,sha:async value=>sha(new Uint8Array(value)),hashJSON:async obj=>hex(await digest(JSON.stringify(obj))),unhex:bytes};
+  function prizeBar(required,scores) {
+    const comparators=required.map(({address,name,role})=>{
+      const score=scores[address];
+      return {address,name,role,state:score?.state??'pending',numerator:score?.numerator??null,receipt:score?.receipt??null};
+    });
+    const ready=comparators.every(c=>c.state==='qualified'&&Number.isSafeInteger(c.numerator));
+    const numerator=ready?Math.min(...comparators.map(c=>c.numerator)):null;
+    const state=ready?'ready':comparators.some(c=>c.state==='failed')?'blocked':'pending';
+    return {state,comparators,numerator,denominator:48,adjustedGasPerVerification:ready?numerator/48:null,
+      leaders:ready?comparators.filter(c=>c.numerator===numerator).map(c=>c.address):[]};
+  }
+  function eligibility(entry,entries,scores,bar) {
+    if(entry.role!=='entrant')return {state:'ineligible-comparator'};
+    const score=scores[entry.address];
+    if(score?.state==='failed')return {state:'failed-qualification'};
+    if(score?.state!=='qualified'||bar.state!=='ready')return {state:'awaiting-comparisons'};
+    if(score.numerator>=bar.numerator)return {state:'did-not-beat-bar'};
+    for(const upstream of entry.upstreams??[]){
+      const comparator=entries.find(e=>e.address===upstream.comparatorAddress&&e.address!==entry.address);
+      const sources=comparator?[comparator,...(comparator.verifierSources??[])]:[];
+      const original=sources.some(s=>s.sourceRepository===upstream.sourceRepository&&s.sourceCommit===upstream.sourceCommit);
+      const result=scores[comparator?.address];
+      if(!original||result?.state!=='qualified')return {state:'upstream-unconfirmed',upstream};
+      if(score.numerator>=result.numerator)return {state:'did-not-beat-upstream',upstream};
+    }
+    return {state:'pending-source-review'};
+  }
+  return {caseAt,summarize,prizeBar,eligibility,sha:async value=>sha(new Uint8Array(value)),hashJSON:async obj=>hex(await digest(JSON.stringify(obj))),unhex:bytes};
 }

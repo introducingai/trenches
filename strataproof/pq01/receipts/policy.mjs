@@ -8,7 +8,7 @@ export function receiptPolicy(pins) {
     'CAPTIONIST-0852': /^\/proof\/pq-01\/press\/historical-cap\.json$/,
     'KYUN-RUN': /^\/proof\/pq-01\/press\/kyun-run\.json$/,
     'B-01': /^\/api\/proof\/fleet\/receipts\/[a-f0-9]{64}\.json$/,
-    'PQ-03': /^(?:\/proof\/pq-03\/(?:rules|rules-v2|corpus|reference-check|evm-qualification|baseline-observation|studio-deployments|studio-preflight|zknox-65-replay)\.json|\/api\/proof\/pq03\/receipts\/[a-f0-9]{64}\.json)$/,
+    'PQ-03': /^(?:\/proof\/pq-03\/(?:rules|rules-v2|rules-v3|prior-art-benchmark|prior-art-deployments|original-block-replay|corpus|reference-check|evm-qualification|baseline-observation|studio-deployments|studio-preflight|zknox-65-replay)\.json|\/api\/proof\/pq03\/receipts\/[a-f0-9]{64}\.json)$/,
     'PQ-02': /^\/proof\/pq-02\/conformance\.json$/,
     'ROUND-0': /^\/records\/round-0\/(?:replay|[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12})$/,
     'ROUND-1': /^(?:\/proof\/round-1\/[a-z0-9-]+\.json|\/api\/proof\/round-1\/entries\/[a-f0-9]{64}|\/records\/round-1\/(?:baseline|starter|reference|minimum))$/,

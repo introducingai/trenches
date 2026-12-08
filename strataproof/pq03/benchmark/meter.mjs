@@ -68,10 +68,10 @@ export function createMeter({rpc, blockTag}) {
     const bytes=Uint8Array.from(vector.pk.match(/../g),b=>parseInt(b,16));
     const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
     const keySha256=Array.from(digest,b=>b.toString(16).padStart(2,'0')).join('');
-    const prepared=keyMode==='prepared'&&vector.source!=='nist-acvp';
+    const prepared=keyMode==='prepared';
     const freshCheck=prepared&&vector.source==='held-out'&&vector.expected;
     const preparedVerify=handle=>wrap(address,'5e86db93'+handle+vector.message+word(96)+dynamic(vector.signature));
-    const verify=prepared?preparedVerify(keySha256):wrap(address,direct);
+    const verify=prepared&&vector.source!=='nist-acvp'?preparedVerify(keySha256):wrap(address,direct);
     const calls=[];
     if(freshCheck)calls.push(verify);
     if(prepared)calls.push({from:sender,to:address,data:'0xb74e938b'+word(32)+dynamic(vector.pk),gas:'0x2faf080'});

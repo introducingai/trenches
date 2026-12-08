@@ -44,7 +44,7 @@
       "title": "ML-DSA-65 verification gas on Robinhood Chain",
       "module": "C",
       "metric": "Pass all 27 verdicts. Rank on verification gas plus one sixteenth of per-key setup gas, averaged over three fresh held-out keys. Every entry uses simulated transaction gasUsed on Robinhood testnet.",
-      "baseline": "The studio reference is the ranked baseline. The second studio verifier optimizes SHAKE-256. Each uses a raw key with zero one-time setup.",
+      "baseline": "The target is the lowest exact held-out score among the studio reference, studio SHAKE-256 port and ZKNox ML-DSA-65 comparator. All three are prize-ineligible. Derived entries must credit and strictly beat each upstream verifier they use.",
       "priorArt": [
         {
           "name": "SKALE mldsa-solidity",
@@ -72,7 +72,7 @@
       ],
       "whyItMatters": "Every other problem pays this cost. A precompile would make it a separate track, not a win.",
       "state": "open verifier match",
-      "next": "Register the deployed solver and source commitment. The roster is frozen before fresh signatures are generated.",
+      "next": "Register the deployed solver, source commitment and any upstream revisions. Freeze all three comparators before drawing fresh signatures. Prize terms are on hold.",
       "inputs": "/proof/pq-03",
       "entry": "/api/proof/pq03",
       "question": "How little gas does a conforming ML-DSA-65 verifier need on Robinhood testnet?",

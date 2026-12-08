@@ -7,3 +7,5 @@
 #pq03-entry:not([hidden]){display:grid;gap:1rem;max-width:39rem;margin:1rem 0}#pq03-entry label{display:grid;gap:.3rem}#pq03-entry span{color:var(--muted)}#pq03-entry :is(input,select){width:100%;min-height:44px;padding:.55rem .65rem;border:1px solid var(--line);border-radius:.35rem;background:var(--surface);color:var(--ink);font:inherit}#pq03-entry button{justify-self:start;background:var(--lime);color:var(--bg)}#pq03-status{color:var(--lime)}
 
 .charter img{display:block;height:auto;max-width:100%}
+
+#pq03-entry fieldset{border:1px solid var(--line);padding:1rem;display:grid;gap:.7rem;margin:0 0 1rem}#pq03-entry button[type=button]{background:transparent;color:var(--ink);border:1px solid var(--line)}

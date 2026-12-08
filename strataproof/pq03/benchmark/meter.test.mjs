@@ -92,3 +92,20 @@ test('v2 reports simulated transaction gasUsed for all profiles and binds prepar
   responses=[measurement(0),prep,measurement(1)];
   await assert.rejects(meter.measureCase({address,keyMode:'prepared',case:vector}),/Incomplete simulated/);
 });
+
+test('prepared NIST lane sets up the raw key and preserves the full message and context',async()=>{
+  const vector=cases.find(v=>v.source==='nist-acvp'&&v.context.length>0);
+  const hash=Buffer.from(await crypto.subtle.digest('SHA-256',Buffer.from(vector.pk,'hex'))).toString('hex');
+  const meter=createMeter({blockTag,rpc:async(method,[body,tag])=>{
+    assert.equal(method,'eth_simulateV1');
+    const {calls,stateOverrides}=body.blockStateCalls[0];assert.equal(calls.length,2);
+    assert.equal(calls[0].to,address.toLowerCase());assert.equal(calls[0].data.slice(0,10),'0xb74e938b');
+    assert(calls[0].data.includes(vector.pk));
+    checkCall(vector,'b136cf97')([calls[1],tag,stateOverrides]);
+    return [{calls:[{status:'0x1',gasUsed:'0x2dc6c0',returnData:'0x'+hash},
+      {status:'0x1',gasUsed:'0x1e8480',returnData:output(Number(vector.expected),49000)}]}];
+  }});
+  const result=await meter.measureCase({address,keyMode:'prepared',case:vector});
+  assert.equal(result.setupGas,3000000);assert.equal(result.verificationGas,2000000);
+  assert.equal(result.valid,vector.expected);
+});

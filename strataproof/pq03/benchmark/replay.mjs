@@ -60,31 +60,38 @@ if (!solverAddress) {
   }
   const anchor={blockTag:freeze.anchor.number,blockHash:freeze.anchor.hash};
   await checkAnchor(rpc,anchor);
-  await checkRuntime(rpc,freeze.baseline.address,freeze.baseline.runtimeSha256,anchor.blockTag);
-  await checkRuntime(rpc,solver.address,solver.runtimeSha256,anchor.blockTag);
+  assert.deepEqual(freeze.comparators,rules.comparators);
+  assert.equal(freeze.comparators.length,3);
+  const linked=(solver.upstreams??[]).map(u=>u.comparatorAddress).filter(Boolean);
+  const wanted=new Set([solver.address,...freeze.comparators.map(e=>e.address),...linked]);
   const meter=createMeter({rpc,blockTag:anchor.blockTag});
-  const rows=[];
-  for(const vector of [...corpus,...holdout.cases]) {
-    const candidate=await meter.measureCase({address:solver.address,keyMode:solver.keyMode,case:vector});
-    if(candidate.valid!==vector.expected)throw Error('Solver verdict disagrees on '+vector.id);
-    const row={id:vector.id,source:vector.source,expected:vector.expected,candidate};
-    if(vector.source!=='nist-acvp' && vector.expected){
-      row.baseline=solver.address===freeze.baseline.address?candidate:
-        await meter.measureCase({address:freeze.baseline.address,keyMode:freeze.baseline.keyMode,case:vector});
-      assert.equal(row.baseline.valid,true);
+  const scores={};
+  for(const entry of freeze.solvers.filter(e=>wanted.has(e.address))){
+    for(const component of [entry,...(entry.dependencies??[])]){
+      await checkRuntime(rpc,component.address,component.runtimeSha256,anchor.blockTag);
     }
-    rows.push(row);
+    const rows=[];
+    for(const vector of [...corpus,...holdout.cases]){
+      const candidate=await meter.measureCase({address:entry.address,keyMode:entry.keyMode,case:vector});
+      if(candidate.valid!==vector.expected)throw Error(entry.address+' disagrees on '+vector.id);
+      rows.push({id:vector.id,source:vector.source,expected:vector.expected,candidate});
+    }
+    const gasBySet=engine.summarize(rows);
+    const receiptUrl=ledger.scores?.[entry.address]?.receipt;
+    if(receiptUrl){
+      const receipt=await published(receiptUrl);
+      assert.equal(hash(JSON.stringify(receipt)),receiptUrl.match(/([a-f0-9]{64})\.json$/)[1]);
+      assert.equal(receipt.freezeSha256,freezeSha256);
+      assert.equal(receipt.rulesSha256,rulesSha256);
+      assert.deepEqual(receipt.rows,rows);
+      assert.deepEqual(receipt.gasBySet,gasBySet);
+    }
+    scores[entry.address]={state:'qualified',numerator:gasBySet.heldOut.numerator,receipt:receiptUrl??null,gasBySet,rows};
   }
   await checkAnchor(rpc,anchor);
-  const gasBySet=engine.summarize(rows);
-  const receiptUrl=ledger.scores?.[solver.address]?.receipt;
-  if(receiptUrl){
-    const receipt=await published(receiptUrl);
-    assert.equal(hash(JSON.stringify(receipt)),receiptUrl.match(/([a-f0-9]{64})\.json$/)[1]);
-    assert.deepEqual(receipt.rows,rows);
-    assert.deepEqual(receipt.gasBySet,gasBySet);
-  }
+  const bar=engine.prizeBar(rules.comparators,scores);
+  assert.equal(bar.state,'ready');
+  if(ledger.prizeBar.state==='ready')assert.equal(bar.numerator,ledger.prizeBar.numerator);
   console.log(JSON.stringify({chainId:46630,...anchor,freezeSha256,solver,method:rules.gasMethod,
-    rows,scoredValidSignatures:3,measuredValidSignatures:9,gasBySet,
-    improves:gasBySet.heldOut.candidate.numerator<gasBySet.heldOut.baseline.numerator},null,2));
+    scores,prizeBar:bar,eligibility:engine.eligibility(solver,freeze.solvers,scores,bar)},null,2));
 }

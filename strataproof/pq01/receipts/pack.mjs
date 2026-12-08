@@ -7,7 +7,7 @@ export async function buildReceiptArchive(root,assets,add) {
   const read=file=>readFile(path.join(root,file),'utf8');
   const issuer=JSON.parse(await read('pq01/receipts/issuer.json'));
   const pins=JSON.parse(await read('pq01/kyun-archive.json'));
-  const newEvidence=[...['rules','rules-v2','corpus','reference-check','evm-qualification','baseline-observation','studio-deployments','studio-preflight','zknox-65-replay'].map(name=>'/proof/pq-03/'+name+'.json'),'/proof/pq-01/recurring/robinhood-comparison.json','/proof/pq-01/press/creation-split.json','/proof/pq-01/recurring/captionist-five.json','/proof/pq-01/press/public-estimate.json','/proof/pq-01/press/local-rehearsal.json','/proof/pq-02/conformance.json',...['robinhood-receipt','batch-cap','local-cap-control','historical-cap','kyun-run'].map(id=>'/proof/pq-01/press/'+id+'.json')];
+  const newEvidence=[...['rules','rules-v2','rules-v3','prior-art-benchmark','prior-art-deployments','original-block-replay','corpus','reference-check','evm-qualification','baseline-observation','studio-deployments','studio-preflight','zknox-65-replay'].map(name=>'/proof/pq-03/'+name+'.json'),'/proof/pq-01/recurring/robinhood-comparison.json','/proof/pq-01/press/creation-split.json','/proof/pq-01/recurring/captionist-five.json','/proof/pq-01/press/public-estimate.json','/proof/pq-01/press/local-rehearsal.json','/proof/pq-02/conformance.json',...['robinhood-receipt','batch-cap','local-cap-control','historical-cap','kyun-run'].map(id=>'/proof/pq-01/press/'+id+'.json')];
   for(const source of newEvidence)if(assets[source]){
     const obj=assets[source];
     const sha256=createHash('sha256').update(obj.body,obj.binary?'base64':'utf8').digest('hex');
