@@ -1,0 +1,59 @@
+{
+  "schema": "strata.recurring-press.captionist-baseline/1",
+  "chainId": 46630,
+  "transactionHash": "0x200760939db8ccbd7cb9a375d66a44b7e7896618d3429acbb0705da2cff14069",
+  "blockNumber": 160736435,
+  "blockHash": "0xdb4b2a3a6257c182222314b3e7026d5469b5af771a862a45972de216a5664c2d",
+  "minedAt": "2026-12-03T21:46:06.000Z",
+  "receiptStatus": 1,
+  "registry": "0x988261f3b9e2cf18eb1f6d7538b6a253f81cf8ac",
+  "contractCreation": false,
+  "gasUsed": 17945918,
+  "printCount": 5,
+  "averageGasPerPrint": 3589183.6,
+  "functionSelector": "0x1f787ac5",
+  "calldataBytes": 6084,
+  "batchSignatureCount": 1,
+  "signatureSuite": "ML-DSA-65",
+  "signedDigest": "0xb165a99c5d6f673f48dd724c3c3e9b2ca96e5abc43b0ef1ec4db88d29c18ba77",
+  "batchLogIndex": 0,
+  "outputs": [
+    {
+      "outputId": "0x7f4347c4d7f0ba219177f81ce9c2b12aae81717fadefb14b56f9311c110fee58",
+      "revision": "0xf7e0df99fd0605b57ea593a1b63e3c5ee561a28150259c60d892f9264cd03dab",
+      "recipientKeyHash": "0x15f243aafbdd6fff76de68bb48c65808eff38c84ede01eeaf132a01a6e3c04e9",
+      "logIndex": 1
+    },
+    {
+      "outputId": "0x4fbd8f23b7d4b52e9eeab032c3d2847d0926f5f4da6946a9c0441084969d0d58",
+      "revision": "0xf7e0df99fd0605b57ea593a1b63e3c5ee561a28150259c60d892f9264cd03dab",
+      "recipientKeyHash": "0x15f243aafbdd6fff76de68bb48c65808eff38c84ede01eeaf132a01a6e3c04e9",
+      "logIndex": 2
+    },
+    {
+      "outputId": "0x795c15870bda4053691e56c59d54bf6d7e838a282ea05ced313c1b880de72ded",
+      "revision": "0xf7e0df99fd0605b57ea593a1b63e3c5ee561a28150259c60d892f9264cd03dab",
+      "recipientKeyHash": "0x15f243aafbdd6fff76de68bb48c65808eff38c84ede01eeaf132a01a6e3c04e9",
+      "logIndex": 3
+    },
+    {
+      "outputId": "0x89959332120e2cd1996290b249a7827d6772768811a31f92191a193e9403bc33",
+      "revision": "0xf7e0df99fd0605b57ea593a1b63e3c5ee561a28150259c60d892f9264cd03dab",
+      "recipientKeyHash": "0x15f243aafbdd6fff76de68bb48c65808eff38c84ede01eeaf132a01a6e3c04e9",
+      "logIndex": 4
+    },
+    {
+      "outputId": "0x4f9e2852c4a121ddc68880e6c5dee239ef7350c36b69593bb475a31ef39a69dd",
+      "revision": "0xf7e0df99fd0605b57ea593a1b63e3c5ee561a28150259c60d892f9264cd03dab",
+      "recipientKeyHash": "0x15f243aafbdd6fff76de68bb48c65808eff38c84ede01eeaf132a01a6e3c04e9",
+      "logIndex": 5
+    }
+  ],
+  "coverage": "One successful transaction on a previously deployed registry. One controller signature, five distinct output IDs with revisions and recipient key hashes, and a chained per-print head for the parent branch. Deployment and earlier rights delegation are excluded.",
+  "comparison": "For the reusable press, add the successful batch-open gas to every successful claim receipt and divide by eight issued impressions. Report setup gas separately. The signed output semantics and settlement granularity differ.",
+  "explorer": "https://explorer.testnet.chain.robinhood.com/tx/0x200760939db8ccbd7cb9a375d66a44b7e7896618d3429acbb0705da2cff14069",
+  "verifiedThrough": [
+    "https://rpc.testnet.chain.robinhood.com",
+    "https://robinhood-sepolia-rpc.publicnode.com"
+  ]
+}

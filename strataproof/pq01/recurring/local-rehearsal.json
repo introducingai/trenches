@@ -1,0 +1,141 @@
+{
+  "environment": "private local Anvil, chain ID 46630, no public inclusion",
+  "schema": "strata.pq01.recurring-receipt/1",
+  "chainId": 46630,
+  "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+  "edition": "0x72b4eb229f3b468a554494e9bf5db5af1e7e0156ba3e5853020ce78e129d8998",
+  "cap": 16,
+  "controllerKeyHash": "0x8c0f7ebe11409c42ffd5190e81ac9b0d1f684f6ce233bceeef8bdbccff0c5f59",
+  "root": "0x97f0291a15bec821315f66e1d3415f776f609eed7f278ee7189b241d03d43867",
+  "signedDigest": "0xdd1ef7c8c06384305be430072f2238c6a57f9f784239ea77c01eb911c7042bee",
+  "signaturesVerified": 1,
+  "issued": 8,
+  "usedMask": 255,
+  "impressionIds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "recipient": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+  "runtimeCodeHash": "0x295295c89155f3829deabdf58e75b5af2af7db537e063077883486ee02d48fdb",
+  "verifier": "0xB758993b30a4Ac00dDd45592551a6d35C33388d6",
+  "verifierRuntimeHash": "0xdb5761606475baf94709e61efef0892cb673ce9269261f5590dc213167de2b8f",
+  "transactions": [
+    {
+      "step": "setup",
+      "hash": "0x369a0d7726b3e2997fd0c1855f3059105fb7d5b016b86bead2400285841429e9",
+      "blockNumber": 1,
+      "blockHash": "0x26a6cb756b17a1ceeb56eddaa42780ff29c5600404b618aaf5b58a930700ccf0",
+      "transactionIndex": 0,
+      "status": 1,
+      "gasUsed": 1179745
+    },
+    {
+      "step": "open",
+      "hash": "0x406bb6ead4ebb74ffde78fffdf695d0badb8ceb64ca7351539496b62366ffcf2",
+      "blockNumber": 2,
+      "blockHash": "0x11c8f960f3fe4064e84948e2a397104168107d7f2e7ba538dd1f46d683f934ce",
+      "transactionIndex": 0,
+      "status": 1,
+      "gasUsed": 14215332
+    },
+    {
+      "step": "claim",
+      "impression": 1,
+      "hash": "0xc04af92f17620a41e340020f74dc75a1edf7febd870c99985e5ddf76f77cb545",
+      "blockNumber": 3,
+      "blockHash": "0x4fcae2186057d7394d8e97875a7bd4d6a16be86142f94fb21dcf41a014bbf120",
+      "transactionIndex": 0,
+      "status": 1,
+      "gasUsed": 64993
+    },
+    {
+      "step": "claim",
+      "impression": 2,
+      "hash": "0x38646c220091da879883fe34148084bc746e073ff2ae8621aca1fdd1eb9c81be",
+      "blockNumber": 4,
+      "blockHash": "0x31667624eab216d66b965a0e43960a58fc61e251f103ae2db505be5376b59544",
+      "transactionIndex": 0,
+      "status": 1,
+      "gasUsed": 65003
+    },
+    {
+      "step": "claim",
+      "impression": 3,
+      "hash": "0x79b5ac699fd8191eb14170c0a83db10d767a5648d277c10679b0563f2bb6032d",
+      "blockNumber": 5,
+      "blockHash": "0xdb776d931cc0d78d7e0f66849ab4b471a6dbb56292388119f72557ae30d658fe",
+      "transactionIndex": 0,
+      "status": 1,
+      "gasUsed": 65015
+    },
+    {
+      "step": "claim",
+      "impression": 4,
+      "hash": "0x1bddcd1311398a69156ef271906575a35e2326d58853676af0aef2e81cae5e1a",
+      "blockNumber": 6,
+      "blockHash": "0x1968b8f25a87760cf17d76e7edeb361fa26f5a9d7bfbbe79986df37998104a3c",
+      "transactionIndex": 0,
+      "status": 1,
+      "gasUsed": 65025
+    },
+    {
+      "step": "claim",
+      "impression": 5,
+      "hash": "0xf68024bab295a0cb9ce3456f54dfc0a2e86c316622c9790eda4a275b3631b2a6",
+      "blockNumber": 7,
+      "blockHash": "0xddf0e8654640d131bbba32b4ad1d06012d9a2ec8820a1f8c104fa3010d0702f2",
+      "transactionIndex": 0,
+      "status": 1,
+      "gasUsed": 65015
+    },
+    {
+      "step": "claim",
+      "impression": 6,
+      "hash": "0x64d25f3745938af25eeef1ebcc469921c456bfcfaa9aeeed9aa5d3deec2f66f4",
+      "blockNumber": 8,
+      "blockHash": "0x2336126fa476a3ffc18d84fd094042bb3d774d694af42f46f5cd56a9cc2b2a42",
+      "transactionIndex": 0,
+      "status": 1,
+      "gasUsed": 65025
+    },
+    {
+      "step": "claim",
+      "impression": 7,
+      "hash": "0xe198e81ebffc1f3d8591bf061d8bebae5d629a82e956acc0471eb9ee99992289",
+      "blockNumber": 9,
+      "blockHash": "0x4e78c5343fd1425375022537922e03680ba9c7efe7486f7953b8701ca0371fc6",
+      "transactionIndex": 0,
+      "status": 1,
+      "gasUsed": 65025
+    },
+    {
+      "step": "claim",
+      "impression": 8,
+      "hash": "0x355a92daa6f6ba46ea3ee8eea979894727990d8a89b80d6a4c6f85e5f9bfb4a5",
+      "blockNumber": 10,
+      "blockHash": "0x544724862b72c3fb32ee41afd5c65564422dbb369f4e0e7cad235cbbbf9d952c",
+      "transactionIndex": 0,
+      "status": 1,
+      "gasUsed": 65035
+    }
+  ],
+  "gas": {
+    "setup": 1179745,
+    "opening": 14215332,
+    "claimsTotal": 520136,
+    "recurringTotal": 14735468,
+    "recurringPerImpression": 1841933.5,
+    "totalIncludingSetup": 15915213
+  },
+  "localControls": {
+    "secondBatchOnSameAddress": true,
+    "issuedAfterAdditionalLocalBatch": 9,
+    "extraControlsEndBlock": 12
+  }
+}

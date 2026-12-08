@@ -1,0 +1,220 @@
+{
+  "schema": "strata.fused-motion.local-evm/1",
+  "chain": "Ganache 7.9.2 · Shanghai · ephemeral chain 1337",
+  "baseEvidenceSHA256": "1de949b4e2f288494e76ffdc27849aa4b6bcf2adb8f55febdfd61b7313c3f35a",
+  "sourceSHA256": "eca9dc04b3a2310830a2a77a5083120b853699efbe3b4d8b989baa36d042d07c",
+  "compiler": "0.8.30+commit.73712a01.Emscripten.clang",
+  "totals": {
+    "byte-minimum/S1Reader": {
+      "runtimeBytes": 9232,
+      "deployGas": 2149392,
+      "readGas": 7052343,
+      "packetBytes": 2356
+    },
+    "byte-minimum/FusedMotion": {
+      "runtimeBytes": 7156,
+      "deployGas": 1701076,
+      "readGas": 1040925,
+      "packetBytes": 2356
+    },
+    "token-tradeoff/S1Reader": {
+      "runtimeBytes": 9258,
+      "deployGas": 2155142,
+      "readGas": 7046128,
+      "packetBytes": 2382
+    },
+    "token-tradeoff/FusedMotion": {
+      "runtimeBytes": 7182,
+      "deployGas": 1706828,
+      "readGas": 1039249,
+      "packetBytes": 2382
+    }
+  },
+  "rows": [
+    {
+      "clip": "tide-register",
+      "encoder": "byte-minimum",
+      "decoder": "S1Reader",
+      "address": "0x5b1869d9a4c187f2eaa108f3062412ecf0526b24",
+      "deployGas": 662085,
+      "runtimeBytes": 2823,
+      "decoderBytes": 2290,
+      "packetBytes": 531,
+      "transaction": "0x329afc0df05ad618025e3e1615f148b33eadb06b0a5f712e4122baecdf8db3df",
+      "runtimeKeccak256": "0xa8fdd48f07799234d5875dc5ec4194cb55793d14455817840efce0da9ddad230",
+      "rgbaSHA256": "0a56aa171ed9cfe41af305de36a42d4dacd133d003293155fb946407923c5e38",
+      "readGas": 2315669
+    },
+    {
+      "clip": "tide-register",
+      "encoder": "byte-minimum",
+      "decoder": "FusedMotion",
+      "address": "0xcfeb869f69431e42cdb54a4f4f105c19c080a601",
+      "deployGas": 512648,
+      "runtimeBytes": 2131,
+      "decoderBytes": 1598,
+      "packetBytes": 531,
+      "transaction": "0x448658e03c6eef0759aa900cd9ec8757e25b6f80a54e65eea304b7f97a5992fb",
+      "runtimeKeccak256": "0x1def54e867acde1237dd038b8f763fc2f4525bd3af4e94b48f0a7a2ade288555",
+      "rgbaSHA256": "0a56aa171ed9cfe41af305de36a42d4dacd133d003293155fb946407923c5e38",
+      "readGas": 303795
+    },
+    {
+      "clip": "press-relay",
+      "encoder": "byte-minimum",
+      "decoder": "S1Reader",
+      "address": "0x254dffcd3277c0b1660f6d42efbb754edababc2b",
+      "deployGas": 702803,
+      "runtimeBytes": 3013,
+      "decoderBytes": 2290,
+      "packetBytes": 721,
+      "transaction": "0xc3041f724ed79d42e7e72f10402cab5dcb275eda50942740228662b5ba2a5110",
+      "runtimeKeccak256": "0xb3fe9a47daa16e5157ab7a1aded198922b6fab163f0bbcc5960e4f19923931c5",
+      "rgbaSHA256": "623b55e775069364f00c7ec79e1cd1a9b3ae935de4bdad529d3c999c93b7e2ae",
+      "readGas": 2340634
+    },
+    {
+      "clip": "press-relay",
+      "encoder": "byte-minimum",
+      "decoder": "FusedMotion",
+      "address": "0xc89ce4735882c9f0f0fe26686c53074e09b0d550",
+      "deployGas": 553364,
+      "runtimeBytes": 2321,
+      "decoderBytes": 1598,
+      "packetBytes": 721,
+      "transaction": "0xee3bed1aca703c3a799c4588e54b0f81854e78eee401c1649b0bcf7fe568255f",
+      "runtimeKeccak256": "0x782b580cab4dcf6397c948de2f17be8c53135109d84d64430d4a1566cd5d33ab",
+      "rgbaSHA256": "623b55e775069364f00c7ec79e1cd1a9b3ae935de4bdad529d3c999c93b7e2ae",
+      "readGas": 335102
+    },
+    {
+      "clip": "fault-bloom",
+      "encoder": "byte-minimum",
+      "decoder": "S1Reader",
+      "address": "0xd833215cbcc3f914bd1c9ece3ee7bf8b14f841bb",
+      "deployGas": 784504,
+      "runtimeBytes": 3396,
+      "decoderBytes": 2290,
+      "packetBytes": 1104,
+      "transaction": "0xc6d6da64e3e5c911737af2fee5fb55f849e9b45b68ab54a70ac05cd4ff7bbb5f",
+      "runtimeKeccak256": "0x7bf3a80301afa430317d53aa95b173e233f7027e2f3b19f525be4cce0b268dd4",
+      "rgbaSHA256": "3af233ff11f99ea6eaaf9b11a445e8082af0d73c3fff2fd93c7dd7073ee28c64",
+      "readGas": 2396040
+    },
+    {
+      "clip": "fault-bloom",
+      "encoder": "byte-minimum",
+      "decoder": "FusedMotion",
+      "address": "0x9561c133dd8580860b6b7e504bc5aa500f0f06a7",
+      "deployGas": 635064,
+      "runtimeBytes": 2704,
+      "decoderBytes": 1598,
+      "packetBytes": 1104,
+      "transaction": "0x89e55c8ce51601da7722741f63bbaa9907732087e7c88490f8b59c33eb6326f5",
+      "runtimeKeccak256": "0x24f11b1717173ae434623ccb831e05b44ac214c93e8aae91526f4af4f29f5244",
+      "rgbaSHA256": "3af233ff11f99ea6eaaf9b11a445e8082af0d73c3fff2fd93c7dd7073ee28c64",
+      "readGas": 402028
+    },
+    {
+      "clip": "tide-register",
+      "encoder": "token-tradeoff",
+      "decoder": "S1Reader",
+      "address": "0xe982e462b094850f12af94d21d470e21be9d0e9c",
+      "deployGas": 663429,
+      "runtimeBytes": 2829,
+      "decoderBytes": 2290,
+      "packetBytes": 537,
+      "transaction": "0x493b176535d319c49873d4d035372196d10cf430ea38fd64827c4d361d6fc642",
+      "runtimeKeccak256": "0x02c31fbad78f513ddda1e651a622f31f8a3a1bcfc5408827b55f7a6eb2f695da",
+      "rgbaSHA256": "0a56aa171ed9cfe41af305de36a42d4dacd133d003293155fb946407923c5e38",
+      "readGas": 2314181
+    },
+    {
+      "clip": "tide-register",
+      "encoder": "token-tradeoff",
+      "decoder": "FusedMotion",
+      "address": "0x59d3631c86bbe35ef041872d502f218a39fba150",
+      "deployGas": 513992,
+      "runtimeBytes": 2137,
+      "decoderBytes": 1598,
+      "packetBytes": 537,
+      "transaction": "0xea97de3cf7ec9a808b78f4ab11e5d410489c7a25cc126eb906d50bdd75eea836",
+      "runtimeKeccak256": "0x4988a10479069027699dc6ca65bc067fd46771606639c19ef67ba2ce36c52d79",
+      "rgbaSHA256": "0a56aa171ed9cfe41af305de36a42d4dacd133d003293155fb946407923c5e38",
+      "readGas": 303891
+    },
+    {
+      "clip": "press-relay",
+      "encoder": "token-tradeoff",
+      "decoder": "S1Reader",
+      "address": "0x0290fb167208af455bb137780163b7b7a9a10c16",
+      "deployGas": 703823,
+      "runtimeBytes": 3018,
+      "decoderBytes": 2290,
+      "packetBytes": 726,
+      "transaction": "0x4d074b72db4115a7295327bdb0beecbbb197b404885a158e16926044471c0242",
+      "runtimeKeccak256": "0xa5d00d9db5fc9aa36d3268c32925937a36c354a3b63d9a3dced914076526f887",
+      "rgbaSHA256": "623b55e775069364f00c7ec79e1cd1a9b3ae935de4bdad529d3c999c93b7e2ae",
+      "readGas": 2339222
+    },
+    {
+      "clip": "press-relay",
+      "encoder": "token-tradeoff",
+      "decoder": "FusedMotion",
+      "address": "0x9b1f7f645351af3631a656421ed2e40f2802e6c0",
+      "deployGas": 554386,
+      "runtimeBytes": 2326,
+      "decoderBytes": 1598,
+      "packetBytes": 726,
+      "transaction": "0xc663006cbc85f12b8d169c47ce5a1122d2a7dfd33114434dca8b2674eba4d16f",
+      "runtimeKeccak256": "0x23d2d0a17c488a13f68612e9aedcee1fdca5f91d037592a67ea0e57956b5cbab",
+      "rgbaSHA256": "623b55e775069364f00c7ec79e1cd1a9b3ae935de4bdad529d3c999c93b7e2ae",
+      "readGas": 334838
+    },
+    {
+      "clip": "fault-bloom",
+      "encoder": "token-tradeoff",
+      "decoder": "S1Reader",
+      "address": "0x67b5656d60a809915323bf2c40a8bef15a152e3e",
+      "deployGas": 787890,
+      "runtimeBytes": 3411,
+      "decoderBytes": 2290,
+      "packetBytes": 1119,
+      "transaction": "0x31c4007fb0a2b7474e27fb67a66d86fc23149e8e11e8332d481975bd67a83064",
+      "runtimeKeccak256": "0x1f59b53f1f512928a31311f07e4093a67726aea1d3e3137a2deccfd6b1a86565",
+      "rgbaSHA256": "3af233ff11f99ea6eaaf9b11a445e8082af0d73c3fff2fd93c7dd7073ee28c64",
+      "readGas": 2392725
+    },
+    {
+      "clip": "fault-bloom",
+      "encoder": "token-tradeoff",
+      "decoder": "FusedMotion",
+      "address": "0x2612af3a521c2df9eaf28422ca335b04adf3ac66",
+      "deployGas": 638450,
+      "runtimeBytes": 2719,
+      "decoderBytes": 1598,
+      "packetBytes": 1119,
+      "transaction": "0x5255fbf19e0853b8aab868ce930a8ce296099e75cdcb4d651a3203d51a7e4c59",
+      "runtimeKeccak256": "0xc72acefd9968d01abbf32726a8e472bc52d432cf4d33970318bfa18053e80578",
+      "rgbaSHA256": "3af233ff11f99ea6eaaf9b11a445e8082af0d73c3fff2fd93c7dd7073ee28c64",
+      "readGas": 400520
+    }
+  ],
+  "checks": {
+    "comparedPixelBuffers": 12,
+    "comparedDisplayedFrames": 144,
+    "rejectedMalformed": 7,
+    "overlapDistancesTested": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      7,
+      8,
+      9
+    ]
+  },
+  "scope": "A second decoder implements the identical S1 playback ABI and compressed grammar. Measured full deployed runtime including the standalone decoder and entire media; actual local contract deployment gas; cold full-clip STATICCALL meter including return-data copying. Local EVM only."
+}

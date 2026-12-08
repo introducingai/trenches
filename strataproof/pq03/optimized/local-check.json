@@ -1,0 +1,145 @@
+{
+  "schema": "strata.pq03.optimized-local-check/1",
+  "method": "local Cancun fixed STATICCALL meter with temporary runtime overrides",
+  "corpusSha256": "d907198299623c174a578f2da4808f36d4c5471374226e14135434514bb77bb5",
+  "runtimeSha256": "0c567409c5858df395ccbe4d833ae5c5417adf3d7e550b5cee5fcec09bf61393",
+  "referenceRuntimeSha256": "8be9f4e5b3929efb1fe653da6944c0bd4dc1cc665ea8c7dacd091385259296c1",
+  "passed": 21,
+  "perKeySetupGas": {
+    "reference": 0,
+    "optimized": 0
+  },
+  "publicCaptionist": {
+    "count": 6,
+    "referenceGas": 54832425,
+    "optimizedGas": 51499497
+  },
+  "cases": [
+    {
+      "id": "nist-31",
+      "expected": false,
+      "referenceGas": 18862,
+      "optimizedGas": 18862
+    },
+    {
+      "id": "nist-32",
+      "expected": true,
+      "referenceGas": 9324533,
+      "optimizedGas": 8718593
+    },
+    {
+      "id": "nist-33",
+      "expected": false,
+      "referenceGas": 9405311,
+      "optimizedGas": 8774145
+    },
+    {
+      "id": "nist-34",
+      "expected": false,
+      "referenceGas": 12171084,
+      "optimizedGas": 10783138
+    },
+    {
+      "id": "nist-35",
+      "expected": false,
+      "referenceGas": 17071,
+      "optimizedGas": 17071
+    },
+    {
+      "id": "nist-36",
+      "expected": false,
+      "referenceGas": 13998111,
+      "optimizedGas": 12105645
+    },
+    {
+      "id": "nist-37",
+      "expected": false,
+      "referenceGas": 13536405,
+      "optimizedGas": 11770069
+    },
+    {
+      "id": "nist-38",
+      "expected": false,
+      "referenceGas": 10144391,
+      "optimizedGas": 9311417
+    },
+    {
+      "id": "nist-39",
+      "expected": false,
+      "referenceGas": 13447265,
+      "optimizedGas": 11706155
+    },
+    {
+      "id": "nist-40",
+      "expected": false,
+      "referenceGas": 17337,
+      "optimizedGas": 17337
+    },
+    {
+      "id": "nist-41",
+      "expected": false,
+      "referenceGas": 14176719,
+      "optimizedGas": 12233801
+    },
+    {
+      "id": "nist-42",
+      "expected": false,
+      "referenceGas": 14822905,
+      "optimizedGas": 12703405
+    },
+    {
+      "id": "nist-43",
+      "expected": true,
+      "referenceGas": 10697871,
+      "optimizedGas": 9713541
+    },
+    {
+      "id": "nist-44",
+      "expected": true,
+      "referenceGas": 9507295,
+      "optimizedGas": 8850903
+    },
+    {
+      "id": "nist-45",
+      "expected": false,
+      "referenceGas": 13911224,
+      "optimizedGas": 12043984
+    },
+    {
+      "id": "captionist-1",
+      "expected": true,
+      "referenceGas": 9136502,
+      "optimizedGas": 8581014
+    },
+    {
+      "id": "captionist-2",
+      "expected": true,
+      "referenceGas": 9142815,
+      "optimizedGas": 8587327
+    },
+    {
+      "id": "captionist-3",
+      "expected": true,
+      "referenceGas": 9137708,
+      "optimizedGas": 8582220
+    },
+    {
+      "id": "captionist-4",
+      "expected": true,
+      "referenceGas": 9141302,
+      "optimizedGas": 8585814
+    },
+    {
+      "id": "captionist-5",
+      "expected": true,
+      "referenceGas": 9138927,
+      "optimizedGas": 8583439
+    },
+    {
+      "id": "captionist-6",
+      "expected": true,
+      "referenceGas": 9135171,
+      "optimizedGas": 8579683
+    }
+  ]
+}

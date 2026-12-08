@@ -1,0 +1,60 @@
+{
+  "format": "strata.problem-book/0.2-proposal",
+  "proposedBy": "Claude review, 2026-12-07",
+  "pool": { "funded": false, "amount": "0", "payout": "none" },
+  "principle": "Photographs, films and Cut Room winners are test fixtures for module A. The precedent-setting work is post-quantum primitives for rights, ownership, releases and token settlement (modules B and C, plus a new ownership track).",
+  "keep": ["A-01", "B-01", "C-01", "A+C-02"],
+  "problems": [
+    {
+      "id": "PQ-01",
+      "title": "One signature, many actions",
+      "module": "B + C",
+      "question": "How cheaply can a controller authorize many press actions with one ML-DSA-65 signature, without losing per-action binding?",
+      "metric": "Primary: ML-DSA verifications. Secondary: total evidence bytes. Later: measured EVM gas for the same trace.",
+      "baseline": "One signature per action. Seed 1207: 49 verifications, 163,856 bytes.",
+      "referenceEntry": "Merkle root per controller. Seed 1207: 3 verifications, 17,260 bytes. Seed 90210 (held out): 3 verifications, 17,294 bytes.",
+      "judge": "match.py check: every action exactly once, under its controller's key, under the signed root; rejects altered output, altered action, wrong signer and dropped action.",
+      "heldOut": "Scoring seeds are drawn after solvers are frozen.",
+      "openQuestions": [
+        "A batch signed in advance authorizes future actions. What revocation or expiry must the leaf carry?",
+        "Does on-chain verification of a Merkle path plus one ML-DSA check beat per-action checks in gas on Robinhood Chain?"
+      ],
+      "whyItMatters": "Amortized post-quantum authorization is a primitive any collection or token can reuse. It also reuses Strata's existing layer trees."
+    },
+    {
+      "id": "PQ-02",
+      "title": "Quantum escape hatch for an NFT",
+      "module": "new: ownership",
+      "question": "Can an ERC-721 holder commit to a post-quantum key today so that, after a declared trigger, only an ML-DSA-signed transfer moves the token?",
+      "metric": "Gas to register the commitment per token; gas per post-quantum transfer; bytes stored per token.",
+      "baseline": "Store a 32-byte hash of the ML-DSA-65 public key per token; reveal key and signature at transfer time.",
+      "judge": "Conformance suite: normal transfers work before the trigger; after it, ECDSA-only transfers fail and ML-DSA transfers succeed; marketplaces still read ownerOf.",
+      "whyItMatters": "Closes the gap that Strata's post-quantum claims do not cover ownership. This is the strongest candidate for a new hook standard."
+    },
+    {
+      "id": "PQ-03",
+      "title": "ML-DSA-65 verification gas on Robinhood Chain",
+      "module": "C",
+      "metric": "Gas per verification at identical inputs; must pass the 15 NIST ML-DSA-65 cases and the six Captionist signatures.",
+      "baseline": "Strata testnet: about 17.4M gas per signed action (verification plus state).",
+      "priorArt": "ZKNox ETHDILITHIUM (8.09M gas, ML-DSA-44); Fireblocks MLDSA44Verifier (1.23M gas, ML-DSA-44); EIP-8051 and EIP-8355 precompile proposals.",
+      "whyItMatters": "Every other problem pays this cost. A precompile would make it a separate track, not a win."
+    },
+    {
+      "id": "PQ-04",
+      "title": "Hash-based signatures for rare, high-value acts",
+      "module": "C",
+      "question": "For release adoption and key handover, do hash-based signatures (SLH-DSA, FIPS 205, or keccak-based one-time keys) beat ML-DSA in gas and safety margin?",
+      "metric": "Gas per verification, signature bytes, and how signer state is managed.",
+      "whyItMatters": "Adoptions are rare and long-lived. Hash-based schemes rest only on hash security."
+    },
+    {
+      "id": "PQ-05",
+      "title": "Post-quantum claim for round rewards",
+      "module": "new: settlement",
+      "question": "Can a funded round settle so that each recipient claims exactly what they earned, once, under an ML-DSA-signed root?",
+      "metric": "Gas per claim; total settlement gas for 100 recipients; zero double claims across a randomized suite.",
+      "whyItMatters": "Connects the proof engine to the token economy with a reusable fungible-token primitive."
+    }
+  ]
+}

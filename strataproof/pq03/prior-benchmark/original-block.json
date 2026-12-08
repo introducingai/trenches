@@ -1,0 +1,654 @@
+{
+  "schema": "strata.pq03.three-control-public-replay/1",
+  "chainId": 46630,
+  "blockNumber": 162363262,
+  "blockTag": "0x9ad777e",
+  "blockHash": "0xb322df9ab59d0d2ed3132c7dc4ff4b92d76c44fcd580d4332026d6ce268e54b1",
+  "originalStudioPin": true,
+  "dependencies": [
+    {
+      "role": "reference",
+      "address": "0xbec40bA6D32830026d4979c33fC5BAeBAE5E232f",
+      "runtimeSha256": "8be9f4e5b3929efb1fe653da6944c0bd4dc1cc665ea8c7dacd091385259296c1",
+      "runtimeBytes": 12854,
+      "deploymentBlock": 162362573,
+      "deploymentTransaction": "0x63ea9f713a58237b477ccf19be287cfba819b3fa98768d84f79da043a0e2391d",
+      "deploymentGas": 2812644,
+      "runtimeSource": "deployed at measurement block"
+    },
+    {
+      "role": "optimized",
+      "address": "0x1c01482c2783fe1a0192B26aF448d8F7b1b3DeFa",
+      "runtimeSha256": "0c567409c5858df395ccbe4d833ae5c5417adf3d7e550b5cee5fcec09bf61393",
+      "runtimeBytes": 14475,
+      "deploymentBlock": 162363262,
+      "deploymentTransaction": "0x5ecf2db79a44abbefc9467855bfdd87238d4da4abebdc3ca00cb0bf643351134",
+      "deploymentGas": 3161630,
+      "runtimeSource": "deployed at measurement block"
+    },
+    {
+      "role": "keccak-helper",
+      "address": "0x57F9AA79b410ce950184C581A482518C319D1f0D",
+      "runtimeSha256": "4e5d23b7ceb7f06dcec538fb4c038f8ad04f133d46e57ea27b219a6eb68bce3b",
+      "runtimeBytes": 21622,
+      "deploymentBlock": 162367683,
+      "deploymentTransaction": "0x1971641ea1b0ae13f53a706f4c753a5747735153b538a855fc7159e1323fc3e0",
+      "deploymentGas": 4716322,
+      "runtimeSource": "later deployed code injected into original snapshot"
+    },
+    {
+      "role": "upstream-verifier",
+      "address": "0xf0aeadf7fA86e80F4628f16FD2B8bEd268778ABb",
+      "runtimeSha256": "3125d2e47fb2209808b64fff7b272e121c4fbe82d6392a9e11fb13b9dfb0fffd",
+      "runtimeBytes": 24272,
+      "deploymentBlock": 162367788,
+      "deploymentTransaction": "0x193f44abd82529110b92358f8d2d506e0ec37adf80aee3e82dff8b11a8fb733f",
+      "deploymentGas": 5242460,
+      "runtimeSource": "later deployed code injected into original snapshot"
+    },
+    {
+      "role": "match-adapter",
+      "address": "0xAc6d446337C1251bC71D8798a4687C4cD9AC0B29",
+      "runtimeSha256": "1cbbdfa101a300bd1bfd775533493780dce9e7239912ba479670e433a1dd1311",
+      "runtimeBytes": 23090,
+      "deploymentBlock": 162368005,
+      "deploymentTransaction": "0xf53ca0a2cd8552a45eaba4c138e9df2f14c0a1fe55b23075893242f9222a3b7e",
+      "deploymentGas": 5007972,
+      "runtimeSource": "later deployed code injected into original snapshot"
+    }
+  ],
+  "corpusSha256": "d907198299623c174a578f2da4808f36d4c5471374226e14135434514bb77bb5",
+  "meterSourceSha256": "73a0e8987e08565274b60f575bb34130084bb6a92f4c40d7dfc31189180c9f8f",
+  "method": "eth_simulateV1, validation=false, separate simulated transactions in one block; transaction gasUsed includes calldata and intrinsic gas; verification includes the common meter.",
+  "amortizationCount": 16,
+  "publicQualificationOnly": true,
+  "heldOutSignaturesDrawn": false,
+  "entries": [
+    {
+      "id": "reference",
+      "name": "Studio reference",
+      "keyMode": "stateless",
+      "address": "0xbec40bA6D32830026d4979c33fC5BAeBAE5E232f",
+      "runtimeSha256": "8be9f4e5b3929efb1fe653da6944c0bd4dc1cc665ea8c7dacd091385259296c1",
+      "prizeEligible": false,
+      "matchedVerdicts": 21,
+      "captionistSummary": {
+        "verifications": 6,
+        "distinctKeys": 3,
+        "meanVerificationGas": 9246221.5,
+        "meanSetupGasPerScoredCase": 0,
+        "setupGasByKeySha256": {
+          "0a761a19a84518dbfc5d5a18aca97cd200b2f70a71590a08c48d6e161d5e05c2": 0,
+          "0e3b673c43c221760213f2a2ada5efffa97923fe6c51d369b81ec7b406601425": 0,
+          "ee0af8192fe25f35354a02f110c416d860ced8a8e7d20152d003c5c06d3bd264": 0
+        },
+        "adjustedNumerator": 887637264,
+        "adjustedDenominator": 96,
+        "meanGasPerVerificationAt16": 9246221.5
+      },
+      "rows": [
+        {
+          "id": "nist-31",
+          "keySha256": "0fcdff0fc23a147f2742993bf28fc4a9aa81007c92bc5c968184c1539d010ba4",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 524290,
+          "setupGas": 0
+        },
+        {
+          "id": "nist-32",
+          "keySha256": "845c6af2588f329f6dc3805a094055d23dba35e5f51bd6c2bc6b6ac60a472348",
+          "expected": true,
+          "valid": true,
+          "verificationGas": 9435749,
+          "setupGas": 0
+        },
+        {
+          "id": "nist-33",
+          "keySha256": "be1fb8809525fed481b8714cb7b38f4cb0e3b19ac68aed53d308e475b5cbd037",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 9519399,
+          "setupGas": 0
+        },
+        {
+          "id": "nist-34",
+          "keySha256": "bba3ffcd235ae51311cecaf37cc89ab0d43cdb52668c4327f7390f0badc91e51",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 12352191,
+          "setupGas": 0
+        },
+        {
+          "id": "nist-35",
+          "keySha256": "e5826824bd9cf3e7a1d778d5213071373d5162dbb569b3f62543cd4e124d1635",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 353190,
+          "setupGas": 0
+        },
+        {
+          "id": "nist-36",
+          "keySha256": "86d8f14f8a61f2cdfbb7ee9c430f54e05e211774dd411a9ec2f514d69a14bb49",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 14221801,
+          "setupGas": 0
+        },
+        {
+          "id": "nist-37",
+          "keySha256": "2cb2d4c320670b12cef1121cf65a51f68448fa3d97ffa68b64fdcb9fda057c8b",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 13748581,
+          "setupGas": 0
+        },
+        {
+          "id": "nist-38",
+          "keySha256": "5df5b4a8fcd7ae1b7681aecb50cf4b82d30a1c29ce528ed5175a86a2a562e481",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 10276695,
+          "setupGas": 0
+        },
+        {
+          "id": "nist-39",
+          "keySha256": "164f408c7ec40ab385269ac98dba68444758610a5b0700b4f4c2ccc4b685911d",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 13658978,
+          "setupGas": 0
+        },
+        {
+          "id": "nist-40",
+          "keySha256": "0b466fff23c7979707a1ef13cadb90a34e66d149433ec551dc5de1bf8e178797",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 270920,
+          "setupGas": 0
+        },
+        {
+          "id": "nist-41",
+          "keySha256": "f5d9a2951134750953f8139288bd8de67f7e4a01caa025900952cea2a98657bd",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 14405928,
+          "setupGas": 0
+        },
+        {
+          "id": "nist-42",
+          "keySha256": "71cc70758b609d110e02053bc98023cd3cd9271de996852b95d05b9143f192bd",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 15067221,
+          "setupGas": 0
+        },
+        {
+          "id": "nist-43",
+          "keySha256": "ec6c0ab230f345b5f481210a7f00b75e7e6e183fc6be8a16e5fe9f4b85c403d9",
+          "expected": true,
+          "valid": true,
+          "verificationGas": 10843172,
+          "setupGas": 0
+        },
+        {
+          "id": "nist-44",
+          "keySha256": "29ae6c72cef8cf9adc8aeb94bfcd07c101de8bbb9a99182ca78b0d4e927ff1a5",
+          "expected": true,
+          "valid": true,
+          "verificationGas": 9624265,
+          "setupGas": 0
+        },
+        {
+          "id": "nist-45",
+          "keySha256": "216627ffa1fe7d0ecdfb8bfd44502e5448e8eae5fced0c86c82a8327050e7592",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 14132931,
+          "setupGas": 0
+        },
+        {
+          "id": "captionist-1",
+          "keySha256": "0a761a19a84518dbfc5d5a18aca97cd200b2f70a71590a08c48d6e161d5e05c2",
+          "expected": true,
+          "valid": true,
+          "verificationGas": 9243992,
+          "setupGas": 0
+        },
+        {
+          "id": "captionist-2",
+          "keySha256": "0e3b673c43c221760213f2a2ada5efffa97923fe6c51d369b81ec7b406601425",
+          "expected": true,
+          "valid": true,
+          "verificationGas": 9250353,
+          "setupGas": 0
+        },
+        {
+          "id": "captionist-3",
+          "keySha256": "0a761a19a84518dbfc5d5a18aca97cd200b2f70a71590a08c48d6e161d5e05c2",
+          "expected": true,
+          "valid": true,
+          "verificationGas": 9245246,
+          "setupGas": 0
+        },
+        {
+          "id": "captionist-4",
+          "keySha256": "0e3b673c43c221760213f2a2ada5efffa97923fe6c51d369b81ec7b406601425",
+          "expected": true,
+          "valid": true,
+          "verificationGas": 9248840,
+          "setupGas": 0
+        },
+        {
+          "id": "captionist-5",
+          "keySha256": "ee0af8192fe25f35354a02f110c416d860ced8a8e7d20152d003c5c06d3bd264",
+          "expected": true,
+          "valid": true,
+          "verificationGas": 9246357,
+          "setupGas": 0
+        },
+        {
+          "id": "captionist-6",
+          "keySha256": "0a761a19a84518dbfc5d5a18aca97cd200b2f70a71590a08c48d6e161d5e05c2",
+          "expected": true,
+          "valid": true,
+          "verificationGas": 9242541,
+          "setupGas": 0
+        }
+      ]
+    },
+    {
+      "id": "optimized",
+      "name": "Studio SHAKE-256 port",
+      "keyMode": "stateless",
+      "address": "0x1c01482c2783fe1a0192B26aF448d8F7b1b3DeFa",
+      "runtimeSha256": "0c567409c5858df395ccbe4d833ae5c5417adf3d7e550b5cee5fcec09bf61393",
+      "prizeEligible": false,
+      "matchedVerdicts": 21,
+      "captionistSummary": {
+        "verifications": 6,
+        "distinctKeys": 3,
+        "meanVerificationGas": 8690733.5,
+        "meanSetupGasPerScoredCase": 0,
+        "setupGasByKeySha256": {
+          "0a761a19a84518dbfc5d5a18aca97cd200b2f70a71590a08c48d6e161d5e05c2": 0,
+          "0e3b673c43c221760213f2a2ada5efffa97923fe6c51d369b81ec7b406601425": 0,
+          "ee0af8192fe25f35354a02f110c416d860ced8a8e7d20152d003c5c06d3bd264": 0
+        },
+        "adjustedNumerator": 834310416,
+        "adjustedDenominator": 96,
+        "meanGasPerVerificationAt16": 8690733.5
+      },
+      "rows": [
+        {
+          "id": "nist-31",
+          "keySha256": "0fcdff0fc23a147f2742993bf28fc4a9aa81007c92bc5c968184c1539d010ba4",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 524290,
+          "setupGas": 0
+        },
+        {
+          "id": "nist-32",
+          "keySha256": "845c6af2588f329f6dc3805a094055d23dba35e5f51bd6c2bc6b6ac60a472348",
+          "expected": true,
+          "valid": true,
+          "verificationGas": 8829809,
+          "setupGas": 0
+        },
+        {
+          "id": "nist-33",
+          "keySha256": "be1fb8809525fed481b8714cb7b38f4cb0e3b19ac68aed53d308e475b5cbd037",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 8888233,
+          "setupGas": 0
+        },
+        {
+          "id": "nist-34",
+          "keySha256": "bba3ffcd235ae51311cecaf37cc89ab0d43cdb52668c4327f7390f0badc91e51",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 10964245,
+          "setupGas": 0
+        },
+        {
+          "id": "nist-35",
+          "keySha256": "e5826824bd9cf3e7a1d778d5213071373d5162dbb569b3f62543cd4e124d1635",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 353190,
+          "setupGas": 0
+        },
+        {
+          "id": "nist-36",
+          "keySha256": "86d8f14f8a61f2cdfbb7ee9c430f54e05e211774dd411a9ec2f514d69a14bb49",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 12329335,
+          "setupGas": 0
+        },
+        {
+          "id": "nist-37",
+          "keySha256": "2cb2d4c320670b12cef1121cf65a51f68448fa3d97ffa68b64fdcb9fda057c8b",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 11982245,
+          "setupGas": 0
+        },
+        {
+          "id": "nist-38",
+          "keySha256": "5df5b4a8fcd7ae1b7681aecb50cf4b82d30a1c29ce528ed5175a86a2a562e481",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 9443721,
+          "setupGas": 0
+        },
+        {
+          "id": "nist-39",
+          "keySha256": "164f408c7ec40ab385269ac98dba68444758610a5b0700b4f4c2ccc4b685911d",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 11917868,
+          "setupGas": 0
+        },
+        {
+          "id": "nist-40",
+          "keySha256": "0b466fff23c7979707a1ef13cadb90a34e66d149433ec551dc5de1bf8e178797",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 270920,
+          "setupGas": 0
+        },
+        {
+          "id": "nist-41",
+          "keySha256": "f5d9a2951134750953f8139288bd8de67f7e4a01caa025900952cea2a98657bd",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 12463010,
+          "setupGas": 0
+        },
+        {
+          "id": "nist-42",
+          "keySha256": "71cc70758b609d110e02053bc98023cd3cd9271de996852b95d05b9143f192bd",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 12947721,
+          "setupGas": 0
+        },
+        {
+          "id": "nist-43",
+          "keySha256": "ec6c0ab230f345b5f481210a7f00b75e7e6e183fc6be8a16e5fe9f4b85c403d9",
+          "expected": true,
+          "valid": true,
+          "verificationGas": 9858842,
+          "setupGas": 0
+        },
+        {
+          "id": "nist-44",
+          "keySha256": "29ae6c72cef8cf9adc8aeb94bfcd07c101de8bbb9a99182ca78b0d4e927ff1a5",
+          "expected": true,
+          "valid": true,
+          "verificationGas": 8967873,
+          "setupGas": 0
+        },
+        {
+          "id": "nist-45",
+          "keySha256": "216627ffa1fe7d0ecdfb8bfd44502e5448e8eae5fced0c86c82a8327050e7592",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 12265691,
+          "setupGas": 0
+        },
+        {
+          "id": "captionist-1",
+          "keySha256": "0a761a19a84518dbfc5d5a18aca97cd200b2f70a71590a08c48d6e161d5e05c2",
+          "expected": true,
+          "valid": true,
+          "verificationGas": 8688504,
+          "setupGas": 0
+        },
+        {
+          "id": "captionist-2",
+          "keySha256": "0e3b673c43c221760213f2a2ada5efffa97923fe6c51d369b81ec7b406601425",
+          "expected": true,
+          "valid": true,
+          "verificationGas": 8694865,
+          "setupGas": 0
+        },
+        {
+          "id": "captionist-3",
+          "keySha256": "0a761a19a84518dbfc5d5a18aca97cd200b2f70a71590a08c48d6e161d5e05c2",
+          "expected": true,
+          "valid": true,
+          "verificationGas": 8689758,
+          "setupGas": 0
+        },
+        {
+          "id": "captionist-4",
+          "keySha256": "0e3b673c43c221760213f2a2ada5efffa97923fe6c51d369b81ec7b406601425",
+          "expected": true,
+          "valid": true,
+          "verificationGas": 8693352,
+          "setupGas": 0
+        },
+        {
+          "id": "captionist-5",
+          "keySha256": "ee0af8192fe25f35354a02f110c416d860ced8a8e7d20152d003c5c06d3bd264",
+          "expected": true,
+          "valid": true,
+          "verificationGas": 8690869,
+          "setupGas": 0
+        },
+        {
+          "id": "captionist-6",
+          "keySha256": "0a761a19a84518dbfc5d5a18aca97cd200b2f70a71590a08c48d6e161d5e05c2",
+          "expected": true,
+          "valid": true,
+          "verificationGas": 8687053,
+          "setupGas": 0
+        }
+      ]
+    },
+    {
+      "id": "match-adapter",
+      "name": "ZKNox ML-DSA-65 via Strata raw-key adapter",
+      "keyMode": "prepared",
+      "address": "0xAc6d446337C1251bC71D8798a4687C4cD9AC0B29",
+      "runtimeSha256": "1cbbdfa101a300bd1bfd775533493780dce9e7239912ba479670e433a1dd1311",
+      "prizeEligible": false,
+      "matchedVerdicts": 21,
+      "captionistSummary": {
+        "verifications": 6,
+        "distinctKeys": 3,
+        "meanVerificationGas": 1629256,
+        "meanSetupGasPerScoredCase": 19897659,
+        "setupGasByKeySha256": {
+          "0a761a19a84518dbfc5d5a18aca97cd200b2f70a71590a08c48d6e161d5e05c2": 19896954,
+          "0e3b673c43c221760213f2a2ada5efffa97923fe6c51d369b81ec7b406601425": 19898580,
+          "ee0af8192fe25f35354a02f110c416d860ced8a8e7d20152d003c5c06d3bd264": 19897932
+        },
+        "adjustedNumerator": 275794530,
+        "adjustedDenominator": 96,
+        "meanGasPerVerificationAt16": 2872859.6875
+      },
+      "rows": [
+        {
+          "id": "nist-31",
+          "keySha256": "0fcdff0fc23a147f2742993bf28fc4a9aa81007c92bc5c968184c1539d010ba4",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 524290,
+          "setupGas": 19897296
+        },
+        {
+          "id": "nist-32",
+          "keySha256": "845c6af2588f329f6dc3805a094055d23dba35e5f51bd6c2bc6b6ac60a472348",
+          "expected": true,
+          "valid": true,
+          "verificationGas": 1748251,
+          "setupGas": 19898262
+        },
+        {
+          "id": "nist-33",
+          "keySha256": "be1fb8809525fed481b8714cb7b38f4cb0e3b19ac68aed53d308e475b5cbd037",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 1792556,
+          "setupGas": 19895280
+        },
+        {
+          "id": "nist-34",
+          "keySha256": "bba3ffcd235ae51311cecaf37cc89ab0d43cdb52668c4327f7390f0badc91e51",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 3111786,
+          "setupGas": 19899300
+        },
+        {
+          "id": "nist-35",
+          "keySha256": "e5826824bd9cf3e7a1d778d5213071373d5162dbb569b3f62543cd4e124d1635",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 353190,
+          "setupGas": 19897674
+        },
+        {
+          "id": "nist-36",
+          "keySha256": "86d8f14f8a61f2cdfbb7ee9c430f54e05e211774dd411a9ec2f514d69a14bb49",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 3982600,
+          "setupGas": 19896918
+        },
+        {
+          "id": "nist-37",
+          "keySha256": "2cb2d4c320670b12cef1121cf65a51f68448fa3d97ffa68b64fdcb9fda057c8b",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 3760146,
+          "setupGas": 19896918
+        },
+        {
+          "id": "nist-38",
+          "keySha256": "5df5b4a8fcd7ae1b7681aecb50cf4b82d30a1c29ce528ed5175a86a2a562e481",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 2147968,
+          "setupGas": 19895988
+        },
+        {
+          "id": "nist-39",
+          "keySha256": "164f408c7ec40ab385269ac98dba68444758610a5b0700b4f4c2ccc4b685911d",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 3725893,
+          "setupGas": 19896330
+        },
+        {
+          "id": "nist-40",
+          "keySha256": "0b466fff23c7979707a1ef13cadb90a34e66d149433ec551dc5de1bf8e178797",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 270920,
+          "setupGas": 19897272
+        },
+        {
+          "id": "nist-41",
+          "keySha256": "f5d9a2951134750953f8139288bd8de67f7e4a01caa025900952cea2a98657bd",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 4071059,
+          "setupGas": 19895586
+        },
+        {
+          "id": "nist-42",
+          "keySha256": "71cc70758b609d110e02053bc98023cd3cd9271de996852b95d05b9143f192bd",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 4377041,
+          "setupGas": 19896954
+        },
+        {
+          "id": "nist-43",
+          "keySha256": "ec6c0ab230f345b5f481210a7f00b75e7e6e183fc6be8a16e5fe9f4b85c403d9",
+          "expected": true,
+          "valid": true,
+          "verificationGas": 2413758,
+          "setupGas": 19896588
+        },
+        {
+          "id": "nist-44",
+          "keySha256": "29ae6c72cef8cf9adc8aeb94bfcd07c101de8bbb9a99182ca78b0d4e927ff1a5",
+          "expected": true,
+          "valid": true,
+          "verificationGas": 1840538,
+          "setupGas": 19897932
+        },
+        {
+          "id": "nist-45",
+          "keySha256": "216627ffa1fe7d0ecdfb8bfd44502e5448e8eae5fced0c86c82a8327050e7592",
+          "expected": false,
+          "valid": false,
+          "verificationGas": 3942349,
+          "setupGas": 19898604
+        },
+        {
+          "id": "captionist-1",
+          "keySha256": "0a761a19a84518dbfc5d5a18aca97cd200b2f70a71590a08c48d6e161d5e05c2",
+          "expected": true,
+          "valid": true,
+          "verificationGas": 1628732,
+          "setupGas": 19896954
+        },
+        {
+          "id": "captionist-2",
+          "keySha256": "0e3b673c43c221760213f2a2ada5efffa97923fe6c51d369b81ec7b406601425",
+          "expected": true,
+          "valid": true,
+          "verificationGas": 1633129,
+          "setupGas": 19898580
+        },
+        {
+          "id": "captionist-3",
+          "keySha256": "0a761a19a84518dbfc5d5a18aca97cd200b2f70a71590a08c48d6e161d5e05c2",
+          "expected": true,
+          "valid": true,
+          "verificationGas": 1632239,
+          "setupGas": 19896954
+        },
+        {
+          "id": "captionist-4",
+          "keySha256": "0e3b673c43c221760213f2a2ada5efffa97923fe6c51d369b81ec7b406601425",
+          "expected": true,
+          "valid": true,
+          "verificationGas": 1629604,
+          "setupGas": 19898580
+        },
+        {
+          "id": "captionist-5",
+          "keySha256": "ee0af8192fe25f35354a02f110c416d860ced8a8e7d20152d003c5c06d3bd264",
+          "expected": true,
+          "valid": true,
+          "verificationGas": 1625537,
+          "setupGas": 19897932
+        },
+        {
+          "id": "captionist-6",
+          "keySha256": "0a761a19a84518dbfc5d5a18aca97cd200b2f70a71590a08c48d6e161d5e05c2",
+          "expected": true,
+          "valid": true,
+          "verificationGas": 1626295,
+          "setupGas": 19896954
+        }
+      ]
+    }
+  ],
+  "incumbent": {
+    "entryId": "match-adapter",
+    "tiedEntryIds": [
+      "match-adapter"
+    ],
+    "meanGasPerVerificationAt16": 2872859.6875
+  }
+}

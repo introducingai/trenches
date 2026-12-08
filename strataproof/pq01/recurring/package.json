@@ -1,0 +1,10 @@
+{
+  "name": "strata-pq01-recurring-press",
+  "version": "0.1.0",
+  "private": true,
+  "description": "One-time setup and recurring eight-impression benchmark",
+  "dependencies": {
+    "ethers": "6.16.0",
+    "solc": "0.8.28"
+  }
+}

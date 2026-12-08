@@ -1,0 +1,47 @@
+{
+  "assets": 3,
+  "conventionalFileBytes": {
+    "jxl": 43620,
+    "png": 54364,
+    "webp": 43956
+  },
+  "corpusSha256": "2d5b2c9f49b2aabf80195b9b430186ae1cdeb7d8c06c62087037fa9ca2fbb272",
+  "decoderSha256": "b7ae06aebf11aa980ac953046ba11b1d0f68cf8baf41df2f010b4038b5adc407",
+  "eligibleIds": [
+    "plane-search",
+    "studio-refine"
+  ],
+  "entries": 3,
+  "freezeSha256": "4ef28af928c548de1a02d0a75f4ab793e87deb661c0a152e1443434d5920db38",
+  "freshProcessReplay": {
+    "identicalPackets": 9,
+    "identicalWinnerSet": true,
+    "resultSha256": "3070bec8063ebf1520b1f786ac177097976011c70e383ea3e6e2b0ba830b6a8e"
+  },
+  "implementation": "independent Python standard-library scorer and SSP1 reader",
+  "operatorScope": "Separate process on the same studio host; external operator replay remains open.",
+  "packetsDecoded": 9,
+  "readerBytes": 3753,
+  "rejectionControls": [
+    "wrong trusted freeze",
+    "wrong trusted corpus",
+    "altered frozen reader",
+    "packet bit change",
+    "reference bit change",
+    "valid packet with wrong pixels",
+    "missing asset",
+    "underreported cost",
+    "misattributed victory"
+  ],
+  "resultSha256": "323e4aae92f26eb00f602fd74354145036c68672b150143fcbd1c8690254bc3b",
+  "scores": {
+    "plane-search": 51198,
+    "reference-grid": 51764,
+    "studio-refine": 51186
+  },
+  "verified": true,
+  "verifierSha256": "af77d7792eacc1218be83d85e5d52a7f5ca1227a629d5908feac8e3d5b8a4fd4",
+  "winnerIds": [
+    "studio-refine"
+  ]
+}

@@ -1,0 +1,98 @@
+{
+  "schema": "strata.photo-corpus/1",
+  "pixelFormat": "RGB8",
+  "layout": "top-to-bottom rows; within each row RGB triples with no padding",
+  "referenceScope": "Exact pixels of each specified photographic derivative. Original camera files, EXIF metadata and full-resolution archival masters are outside the benchmark.",
+  "clips": [
+    {
+      "id": "channel-islands",
+      "title": "Channel Islands coast",
+      "credit": "Laney White, USGS",
+      "sourceUrl": "https://www.usgs.gov/media/images/aerial-view-channel-islands",
+      "originalUrl": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/media/images/25_ChannelIslands_LWhite.JPG",
+      "rights": "Public Domain (USGS source record)",
+      "alt": "A pale strand of beach runs between ochre headlands and a blue-green sea.",
+      "width": 96,
+      "height": 72,
+      "rgb": "channel-islands.rgb",
+      "preview": "channel-islands.png",
+      "sha256": "08ab056048c63957e649ff43027cd2194828486c4c74b8f4960f8ae5034a480b",
+      "referencePreview": "channel-islands-reference.jpg",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        4032,
+        3024
+      ],
+      "originalSha256": "479e4ad37f3fb9a97462d743b4312a2d82092f238d5a97420464a1ecded86a77",
+      "crop": [
+        0,
+        0,
+        4032,
+        3024
+      ]
+    },
+    {
+      "id": "brallier-fold",
+      "title": "Brallier Formation",
+      "credit": "Daniel H. Doctor, USGS",
+      "sourceUrl": "https://www.usgs.gov/media/images/folded-sandstone-siltstone-and-shale-brallier-formation",
+      "originalUrl": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/Folded%20Sandstone%20silstone%20and%20shale_0.jpg",
+      "rights": "Public Domain (USGS source record)",
+      "alt": "Dark sandstone, siltstone and shale bend around the center of an outcrop near Higginsville, West Virginia.",
+      "width": 96,
+      "height": 60,
+      "rgb": "brallier-fold.rgb",
+      "preview": "brallier-fold.png",
+      "sha256": "00d3bfed22c6e800c54943c96d328219d3dbf72db6a4e9727cc46863691c2cec",
+      "referencePreview": "brallier-fold-reference.jpg",
+      "originalFormat": "JPEG",
+      "originalSize": [
+        1607,
+        908
+      ],
+      "originalSha256": "11ef7f43ce834afe72ab77048876809a02010ad15ac3a0d9b9499ed4ed573fbc",
+      "crop": [
+        160,
+        100,
+        1320,
+        825
+      ]
+    },
+    {
+      "id": "foredune",
+      "title": "Eroded foredune",
+      "credit": "Thomas Stritch, via USGS",
+      "sourceUrl": "https://www.usgs.gov/media/images/layers-exposed-erosion",
+      "originalUrl": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/6%20layers%20exposed%20by%20erosion.png",
+      "rights": "Public Domain (USGS source record)",
+      "alt": "Horizontal layers of pale sand are exposed below a fringe of beach grass.",
+      "width": 96,
+      "height": 64,
+      "rgb": "foredune.rgb",
+      "preview": "foredune.png",
+      "sha256": "7ced5188295aa6cb071d066d84b91c6f716b8f64f7d0836ab74fbde0f5f91b0c",
+      "referencePreview": "foredune-reference.jpg",
+      "originalFormat": "PNG",
+      "originalSize": [
+        5194,
+        3457
+      ],
+      "originalSha256": "2f3956ed946629765c2f2ee256d536e6d41c93374441b21f6c635f5d487bf69d",
+      "crop": [
+        0,
+        0,
+        5194,
+        3457
+      ]
+    }
+  ],
+  "derivation": {
+    "implementation": "Pillow 13.0.0",
+    "operations": [
+      "Apply EXIF orientation, convert to RGB8; channel values follow Pillow RGB conversion without ICC transform.",
+      "Crop using the specified left, upper, right, lower bounds.",
+      "Resize directly to the published width and height using Lanczos.",
+      "Store raw packed RGB and a lossless PNG view of those same bytes."
+    ]
+  }
+}

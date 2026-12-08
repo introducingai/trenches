@@ -1,0 +1,94 @@
+{
+  "version": "strata.still.research/1",
+  "score": "Complete SSP1 packets for exact RGB8, including each 16-byte header. The separately reported reader is shared across the corpus; the platform supplies DEFLATE.",
+  "totals": {
+    "rawRgbBytes": 56448,
+    "baselinePacketBytes": 56496,
+    "bestPacketBytes": 31839,
+    "pngBytes": 39197,
+    "webpBytes": 28794,
+    "readerBytes": 3753,
+    "baselineWithSharedReaderBytes": 60249,
+    "bestWithSharedReaderBytes": 35592
+  },
+  "readerSha256": "79365d5ff110bcf994d9ed8696ead0668767157925b09f9b46166a9bcd446e0c",
+  "clips": [
+    {
+      "id": "channel-islands",
+      "width": 96,
+      "height": 72,
+      "pixelSha256": "08ab056048c63957e649ff43027cd2194828486c4c74b8f4960f8ae5034a480b",
+      "rawRgbBytes": 20736,
+      "baselinePacketBytes": 20752,
+      "bestPacketBytes": 10943,
+      "pngBytes": 13071,
+      "webpBytes": 9678,
+      "baselinePacket": "packets/channel-islands.raw.ssp",
+      "bestPacket": "packets/channel-islands.best.ssp",
+      "baselinePacketSha256": "cf8d1b262da982a8dd2744a0c9f38e15b8ab78719d1b9444d6af315aaf4df445",
+      "bestPacketSha256": "fc5b53a72ea8572574fe21f98846cc35ad61a583aeea141263bb390b1097e95b",
+      "profile": {
+        "level": 9,
+        "strategy": "rle",
+        "color": 1,
+        "layout": 1,
+        "filter": 5
+      },
+      "candidateProfilesTried": 324
+    },
+    {
+      "id": "brallier-fold",
+      "width": 96,
+      "height": 60,
+      "pixelSha256": "00d3bfed22c6e800c54943c96d328219d3dbf72db6a4e9727cc46863691c2cec",
+      "rawRgbBytes": 17280,
+      "baselinePacketBytes": 17296,
+      "bestPacketBytes": 11110,
+      "pngBytes": 13917,
+      "webpBytes": 10160,
+      "baselinePacket": "packets/brallier-fold.raw.ssp",
+      "bestPacket": "packets/brallier-fold.best.ssp",
+      "baselinePacketSha256": "dfe182e484d23415986b0340dac5eb6744c02abf0c846e457551686c91f10516",
+      "bestPacketSha256": "7fb63f07e49e2be5f4b11197087ee13a6e7d3e0b17bb60fbb24a2d2c50a77a04",
+      "profile": {
+        "level": 9,
+        "strategy": "rle",
+        "color": 1,
+        "layout": 1,
+        "filter": 5
+      },
+      "candidateProfilesTried": 324
+    },
+    {
+      "id": "foredune",
+      "width": 96,
+      "height": 64,
+      "pixelSha256": "7ced5188295aa6cb071d066d84b91c6f716b8f64f7d0836ab74fbde0f5f91b0c",
+      "rawRgbBytes": 18432,
+      "baselinePacketBytes": 18448,
+      "bestPacketBytes": 9786,
+      "pngBytes": 12209,
+      "webpBytes": 8956,
+      "baselinePacket": "packets/foredune.raw.ssp",
+      "bestPacket": "packets/foredune.best.ssp",
+      "baselinePacketSha256": "974f29a609344929ea39242c7918ca568d5bd87eb72ef7bba08f78abf5e976e5",
+      "bestPacketSha256": "5cb334f694d33a17845ca2329b043d3e3ea5c0cb996a4eeddec2724e1f36815f",
+      "profile": {
+        "level": 9,
+        "strategy": "rle",
+        "color": 1,
+        "layout": 1,
+        "filter": 5
+      },
+      "candidateProfilesTried": 324
+    }
+  ],
+  "search": {
+    "profiles": 432,
+    "evaluated": 972,
+    "algorithm": "Exhaustive enumeration of a fixed reversible transform, layout, predictor and DEFLATE parameter grid. Number of trials counts parameter profiles, including byte-identical outputs.",
+    "compressor": "Node zlib 1.3.2.1-motley-285e94b",
+    "portableReader": "Web Streams and DecompressionStream(deflate); no remote dependencies",
+    "comparison": "Pillow 13.0.0"
+  }
+}

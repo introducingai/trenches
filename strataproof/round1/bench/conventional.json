@@ -1,0 +1,61 @@
+{
+  "formats": [
+    {
+      "name": "APNG",
+      "totalBytes": 8899,
+      "clips": [
+        {
+          "id": "tide-register",
+          "inputMode": "4-bit shared palette",
+          "bytes": 3049,
+          "rgbaSha256": "0a56aa171ed9cfe41af305de36a42d4dacd133d003293155fb946407923c5e38",
+          "fileSha256": "9c2da1b0d5f40910874c170d6884d25ee43a6af468f71d5d7d96f36c900cd35f"
+        },
+        {
+          "id": "press-relay",
+          "inputMode": "4-bit shared palette",
+          "bytes": 2390,
+          "rgbaSha256": "623b55e775069364f00c7ec79e1cd1a9b3ae935de4bdad529d3c999c93b7e2ae",
+          "fileSha256": "59b9a09784b4c1d83a83bc5c22989776c428c78448401e221563c3e48acb7242"
+        },
+        {
+          "id": "fault-bloom",
+          "inputMode": "4-bit shared palette",
+          "bytes": 3460,
+          "rgbaSha256": "3af233ff11f99ea6eaaf9b11a445e8082af0d73c3fff2fd93c7dd7073ee28c64",
+          "fileSha256": "e02c30c0eaa789d70402f4ae5b9dabdaf1ec14a0e6bb71ce85470dda727b3f87"
+        }
+      ]
+    },
+    {
+      "name": "Lossless animated WebP",
+      "totalBytes": 5730,
+      "clips": [
+        {
+          "id": "tide-register",
+          "inputMode": "RGBA",
+          "bytes": 1662,
+          "rgbaSha256": "0a56aa171ed9cfe41af305de36a42d4dacd133d003293155fb946407923c5e38",
+          "fileSha256": "b8562292c57a3019b9e067f92af3392769fb2bf2444f9a66f306a1297b37d028"
+        },
+        {
+          "id": "press-relay",
+          "inputMode": "RGBA",
+          "bytes": 1786,
+          "rgbaSha256": "623b55e775069364f00c7ec79e1cd1a9b3ae935de4bdad529d3c999c93b7e2ae",
+          "fileSha256": "b797006d335fb67ef715082785e7e7dd57d9ec073169076376670d6c24acc9d3"
+        },
+        {
+          "id": "fault-bloom",
+          "inputMode": "RGBA",
+          "bytes": 2282,
+          "rgbaSha256": "3af233ff11f99ea6eaaf9b11a445e8082af0d73c3fff2fd93c7dd7073ee28c64",
+          "fileSha256": "bf3780b90aeef7329b2d7af22736d2b25ed31b21bf94c0336c827af18663f4be"
+        }
+      ]
+    }
+  ],
+  "scope": "Complete animation files; each encoding decoded to the identical RGBA frames with identical timing. Standard decoders run offchain in these comparisons; their code and EVM gas have not been measured.",
+  "pillow": "13.0.0",
+  "libwebp": "1.6.0"
+}

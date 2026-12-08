@@ -1,0 +1,152 @@
+{
+  "schema": "strata.pq01.adoption.policy-conformance/1",
+  "chainId": 46630,
+  "venue": "local-anvil",
+  "passed": true,
+  "reference": {
+    "runtimeCodeHash": "0x295295c89155f3829deabdf58e75b5af2af7db537e063077883486ee02d48fdb",
+    "release": "0x6cc878c63cb0053ce829f6840a086b22d7ce53db9dbe95b79737fb1608b35dc1",
+    "cap16": {
+      "accepted": 9,
+      "refused": 17
+    },
+    "rotatedEpoch": 2,
+    "keyPreparations": 0
+  },
+  "candidate": {
+    "runtimeCodeHash": "0x01a3d04e95a924a44ab25ed14bc37e6c6d4a7ab7da25287835e9dc3d29d6b4a7",
+    "release": "0xdbb487de7402e3afe12990162bf6bc75df69f11f0bcdfcd8308b27a4d5f87414",
+    "cap16": {
+      "accepted": 9,
+      "refused": 17
+    },
+    "rotatedEpoch": 2,
+    "keyPreparations": 1
+  },
+  "matchedPolicyControls": [
+    {
+      "case": "signature cannot cross verifier releases",
+      "outcome": "rejected"
+    },
+    {
+      "case": "claim before opening",
+      "outcome": "rejected"
+    },
+    {
+      "case": "batch cannot open before validAfter",
+      "outcome": "rejected"
+    },
+    {
+      "case": "window capped at seven days",
+      "outcome": "rejected"
+    },
+    {
+      "case": "wrong controller public key",
+      "outcome": "rejected"
+    },
+    {
+      "case": "wrong controller signature",
+      "outcome": "rejected"
+    },
+    {
+      "case": "controller digest binds instance",
+      "outcome": "rejected"
+    },
+    {
+      "case": "shape is capped at 32 per root",
+      "outcome": "rejected"
+    },
+    {
+      "case": "open nonce cannot repeat",
+      "outcome": "rejected"
+    },
+    {
+      "case": "receipt leaf cannot be substituted",
+      "outcome": "rejected"
+    },
+    {
+      "case": "wrong Merkle path depth",
+      "outcome": "rejected"
+    },
+    {
+      "case": "zero recipient refused",
+      "outcome": "rejected"
+    },
+    {
+      "case": "action can be consumed once",
+      "outcome": "rejected"
+    },
+    {
+      "case": "distinct batches cannot issue same numbered impression",
+      "outcome": "rejected"
+    },
+    {
+      "case": "out-of-range print refused",
+      "outcome": "rejected"
+    },
+    {
+      "case": "cached authorization expires exactly at cutoff",
+      "outcome": "rejected"
+    },
+    {
+      "case": "open signature cannot revoke",
+      "outcome": "rejected"
+    },
+    {
+      "case": "revocation retires open root",
+      "outcome": "rejected"
+    },
+    {
+      "case": "revocation retires signed unopened root",
+      "outcome": "rejected"
+    },
+    {
+      "case": "old revocation cannot replay",
+      "outcome": "rejected"
+    }
+  ],
+  "publishedPolicyControls": [
+    "batch cannot open before validAfter",
+    "window capped at seven days",
+    "open nonce cannot repeat",
+    "receipt leaf cannot be substituted",
+    "controller digest binds instance",
+    "out-of-range print refused",
+    "cached authorization expires exactly at cutoff",
+    "open signature cannot revoke",
+    "revocation retires open root",
+    "revocation retires signed unopened root",
+    "old revocation cannot replay",
+    "action can be consumed once",
+    "distinct batches cannot issue same numbered impression",
+    "zero recipient refused"
+  ],
+  "cap": {
+    "cap": 8,
+    "issued": 8,
+    "refused": 9,
+    "spentMaskForRefusedClaim": 0
+  },
+  "preparedProfile": {
+    "unpreparedAuthorizationRejected": true,
+    "oneSetupServesMultipleBatchesAndEditions": true,
+    "expandedKeyContractsCreatedAfterSetup": 0
+  },
+  "components": [
+    {
+      "role": "keccak-helper",
+      "address": "0x57F9AA79b410ce950184C581A482518C319D1f0D",
+      "runtimeKeccak256": "0x4afb4435879cdf8e50474c7aab2bc3a679caed432550ad6dba64f509309a817b"
+    },
+    {
+      "role": "upstream-verifier",
+      "address": "0xf0aeadf7fA86e80F4628f16FD2B8bEd268778ABb",
+      "runtimeKeccak256": "0x597c6cd9948aba90166d3958ed42692ace736181cbc11de11968975e7f26f772"
+    },
+    {
+      "role": "match-adapter",
+      "address": "0xAc6d446337C1251bC71D8798a4687C4cD9AC0B29",
+      "runtimeKeccak256": "0x469a6145b2189b9af4302770a6157635385a2ecee2313a076104246bca1ee37a"
+    }
+  ]
+}

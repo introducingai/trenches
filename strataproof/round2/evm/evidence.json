@@ -1,0 +1,567 @@
+{
+  "schema": "strata.still.evm/1",
+  "environment": {
+    "network": 31337,
+    "fork": "cancun",
+    "staged": false,
+    "transactionGasCap": null,
+    "runner": "Anvil 1.7.1",
+    "solc": "0.8.30+commit.73712a01.Emscripten.clang",
+    "openZeppelin": "5.0.2",
+    "blockGasLimit": 120000000
+  },
+  "scope": "Local ephemeral EVM. Gas units are measurements for this fixture. Signed pixel digests are verified by independent readers offchain.",
+  "verifier": {
+    "address": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "runtimeHash": "0xdb5761606475baf94709e61efef0892cb673ce9269261f5590dc213167de2b8f",
+    "deployGas": 4263613
+  },
+  "collection": {
+    "address": "0xe7f1725E7734CE288F8367e1Bb143E90bb3F0512",
+    "interfaceId": "0x07f70e7e",
+    "runtimeHash": "0xb5fa339d8cd642863cbf305587cbdb9d981e2aa659d477cc5bd32d44d999046c",
+    "deployGas": 2009978
+  },
+  "keyId": "e3d4359a83140a785e6d9d1a8bc1597e726d11b88d08c7a55550009d139c0a9c",
+  "readerSha256": "79365d5ff110bcf994d9ed8696ead0668767157925b09f9b46166a9bcd446e0c",
+  "assets": [
+    {
+      "id": "channel-islands",
+      "tokenId": "2001",
+      "revisions": [
+        {
+          "revision": 0,
+          "statementSha256": "6305b9e5643abd902cd67922f8d744711e8d912ab40b1162a1ceef430e0f5f73",
+          "packetBytes": 20752,
+          "readerBytes": 3753,
+          "signatureBytes": 3309,
+          "adoptGas": 20679713,
+          "stageTransactions": [],
+          "totalGas": 20679713
+        },
+        {
+          "revision": 1,
+          "statementSha256": "abb140c65ef7958ffda28e9c561ca8d7b483836307d3d2cfacdcabd9277eff04",
+          "packetBytes": 10943,
+          "readerBytes": 3753,
+          "signatureBytes": 3309,
+          "adoptGas": 17685905,
+          "stageTransactions": [],
+          "totalGas": 17685905
+        }
+      ],
+      "transfer": {
+        "gas": 54501,
+        "afterRevision": 0
+      }
+    },
+    {
+      "id": "brallier-fold",
+      "tokenId": "2002",
+      "revisions": [
+        {
+          "revision": 0,
+          "statementSha256": "d304b391e5119e6f341d26af901d44883d89fa1efc66ceab542848ff87bb44c7",
+          "packetBytes": 17296,
+          "readerBytes": 3753,
+          "signatureBytes": 3309,
+          "adoptGas": 19067564,
+          "stageTransactions": [],
+          "totalGas": 19067564
+        },
+        {
+          "revision": 1,
+          "statementSha256": "2adfc59c57db1c6fd7b29c8b05e0062dd6979fc3c11b1bea7d4a05cd7abe571e",
+          "packetBytes": 11110,
+          "readerBytes": 3753,
+          "signatureBytes": 3309,
+          "adoptGas": 17724767,
+          "stageTransactions": [],
+          "totalGas": 17724767
+        }
+      ]
+    },
+    {
+      "id": "foredune",
+      "tokenId": "2003",
+      "revisions": [
+        {
+          "revision": 0,
+          "statementSha256": "58b1c2a68e8bab824d5a2ac813af47a1df4887090c8d17b1807e474eb7bbdcf4",
+          "packetBytes": 18448,
+          "readerBytes": 3753,
+          "signatureBytes": 3309,
+          "adoptGas": 19303712,
+          "stageTransactions": [],
+          "totalGas": 19303712
+        },
+        {
+          "revision": 1,
+          "statementSha256": "ae3d451560dd96f5ddf2ffe1f2fb69b6797a7b2ed3fbca8c76dc1ee752efb3a3",
+          "packetBytes": 9786,
+          "readerBytes": 3753,
+          "signatureBytes": 3309,
+          "adoptGas": 17437206,
+          "stageTransactions": [],
+          "totalGas": 17437206
+        }
+      ]
+    }
+  ],
+  "rejections": [
+    "unauthorized token transfer",
+    "signature",
+    "packet substitution",
+    "wrong pixel identity",
+    "wrong dimensions",
+    "wrong reader",
+    "wrong parent",
+    "bytes failed to decrease",
+    "replayed revision"
+  ],
+  "recoveredRepresentations": 6,
+  "staging": {
+    "direct": {
+      "environment": {
+        "network": 31337,
+        "fork": "cancun",
+        "staged": false,
+        "transactionGasCap": null,
+        "runner": "Anvil 1.7.1",
+        "solc": "0.8.30+commit.73712a01.Emscripten.clang",
+        "openZeppelin": "5.0.2",
+        "blockGasLimit": 120000000
+      },
+      "recoveredRepresentations": 6,
+      "capProbeRejected": false,
+      "maxSingleTransaction": 20679713,
+      "totalAdoptionAndStagingGas": 111898867,
+      "assets": [
+        {
+          "id": "channel-islands",
+          "tokenId": "2001",
+          "revisions": [
+            {
+              "revision": 0,
+              "statementSha256": "6305b9e5643abd902cd67922f8d744711e8d912ab40b1162a1ceef430e0f5f73",
+              "packetBytes": 20752,
+              "readerBytes": 3753,
+              "signatureBytes": 3309,
+              "adoptGas": 20679713,
+              "stageTransactions": [],
+              "totalGas": 20679713
+            },
+            {
+              "revision": 1,
+              "statementSha256": "abb140c65ef7958ffda28e9c561ca8d7b483836307d3d2cfacdcabd9277eff04",
+              "packetBytes": 10943,
+              "readerBytes": 3753,
+              "signatureBytes": 3309,
+              "adoptGas": 17685905,
+              "stageTransactions": [],
+              "totalGas": 17685905
+            }
+          ],
+          "transfer": {
+            "gas": 54501,
+            "afterRevision": 0
+          }
+        },
+        {
+          "id": "brallier-fold",
+          "tokenId": "2002",
+          "revisions": [
+            {
+              "revision": 0,
+              "statementSha256": "d304b391e5119e6f341d26af901d44883d89fa1efc66ceab542848ff87bb44c7",
+              "packetBytes": 17296,
+              "readerBytes": 3753,
+              "signatureBytes": 3309,
+              "adoptGas": 19067564,
+              "stageTransactions": [],
+              "totalGas": 19067564
+            },
+            {
+              "revision": 1,
+              "statementSha256": "2adfc59c57db1c6fd7b29c8b05e0062dd6979fc3c11b1bea7d4a05cd7abe571e",
+              "packetBytes": 11110,
+              "readerBytes": 3753,
+              "signatureBytes": 3309,
+              "adoptGas": 17724767,
+              "stageTransactions": [],
+              "totalGas": 17724767
+            }
+          ]
+        },
+        {
+          "id": "foredune",
+          "tokenId": "2003",
+          "revisions": [
+            {
+              "revision": 0,
+              "statementSha256": "58b1c2a68e8bab824d5a2ac813af47a1df4887090c8d17b1807e474eb7bbdcf4",
+              "packetBytes": 18448,
+              "readerBytes": 3753,
+              "signatureBytes": 3309,
+              "adoptGas": 19303712,
+              "stageTransactions": [],
+              "totalGas": 19303712
+            },
+            {
+              "revision": 1,
+              "statementSha256": "ae3d451560dd96f5ddf2ffe1f2fb69b6797a7b2ed3fbca8c76dc1ee752efb3a3",
+              "packetBytes": 9786,
+              "readerBytes": 3753,
+              "signatureBytes": 3309,
+              "adoptGas": 17437206,
+              "stageTransactions": [],
+              "totalGas": 17437206
+            }
+          ]
+        }
+      ]
+    },
+    "staged": {
+      "environment": {
+        "network": 31337,
+        "fork": "cancun",
+        "staged": true,
+        "transactionGasCap": null,
+        "runner": "Anvil 1.7.1",
+        "solc": "0.8.30+commit.73712a01.Emscripten.clang",
+        "openZeppelin": "5.0.2",
+        "blockGasLimit": 120000000
+      },
+      "recoveredRepresentations": 6,
+      "capProbeRejected": false,
+      "maxSingleTransaction": 14779134,
+      "totalAdoptionAndStagingGas": 114097217,
+      "assets": [
+        {
+          "id": "channel-islands",
+          "tokenId": "2001",
+          "revisions": [
+            {
+              "revision": 0,
+              "statementSha256": "6305b9e5643abd902cd67922f8d744711e8d912ab40b1162a1ceef430e0f5f73",
+              "packetBytes": 20752,
+              "readerBytes": 3753,
+              "signatureBytes": 3309,
+              "adoptGas": 14779134,
+              "stageTransactions": [
+                {
+                  "kind": "packet",
+                  "bytes": 20752,
+                  "gas": 4657127
+                },
+                {
+                  "kind": "reader",
+                  "bytes": 3753,
+                  "gas": 941259
+                },
+                {
+                  "kind": "signature",
+                  "bytes": 3309,
+                  "gas": 844194
+                }
+              ],
+              "totalGas": 21221714
+            },
+            {
+              "revision": 1,
+              "statementSha256": "abb140c65ef7958ffda28e9c561ca8d7b483836307d3d2cfacdcabd9277eff04",
+              "packetBytes": 10943,
+              "readerBytes": 3753,
+              "signatureBytes": 3309,
+              "adoptGas": 14619905,
+              "stageTransactions": [
+                {
+                  "kind": "packet",
+                  "bytes": 10943,
+                  "gas": 2509334
+                },
+                {
+                  "kind": "signature",
+                  "bytes": 3309,
+                  "gas": 844134
+                }
+              ],
+              "totalGas": 17973373
+            }
+          ],
+          "transfer": {
+            "gas": 54501,
+            "afterRevision": 0
+          }
+        },
+        {
+          "id": "brallier-fold",
+          "tokenId": "2002",
+          "revisions": [
+            {
+              "revision": 0,
+              "statementSha256": "d304b391e5119e6f341d26af901d44883d89fa1efc66ceab542848ff87bb44c7",
+              "packetBytes": 17296,
+              "readerBytes": 3753,
+              "signatureBytes": 3309,
+              "adoptGas": 14718858,
+              "stageTransactions": [
+                {
+                  "kind": "packet",
+                  "bytes": 17296,
+                  "gas": 3899733
+                },
+                {
+                  "kind": "signature",
+                  "bytes": 3309,
+                  "gas": 844062
+                }
+              ],
+              "totalGas": 19462653
+            },
+            {
+              "revision": 1,
+              "statementSha256": "2adfc59c57db1c6fd7b29c8b05e0062dd6979fc3c11b1bea7d4a05cd7abe571e",
+              "packetBytes": 11110,
+              "readerBytes": 3753,
+              "signatureBytes": 3309,
+              "adoptGas": 14625061,
+              "stageTransactions": [
+                {
+                  "kind": "packet",
+                  "bytes": 11110,
+                  "gas": 2546474
+                },
+                {
+                  "kind": "signature",
+                  "bytes": 3309,
+                  "gas": 844146
+                }
+              ],
+              "totalGas": 18015681
+            }
+          ]
+        },
+        {
+          "id": "foredune",
+          "tokenId": "2003",
+          "revisions": [
+            {
+              "revision": 0,
+              "statementSha256": "58b1c2a68e8bab824d5a2ac813af47a1df4887090c8d17b1807e474eb7bbdcf4",
+              "packetBytes": 18448,
+              "readerBytes": 3753,
+              "signatureBytes": 3309,
+              "adoptGas": 14722010,
+              "stageTransactions": [
+                {
+                  "kind": "packet",
+                  "bytes": 18448,
+                  "gas": 4152306
+                },
+                {
+                  "kind": "signature",
+                  "bytes": 3309,
+                  "gas": 844110
+                }
+              ],
+              "totalGas": 19718426
+            },
+            {
+              "revision": 1,
+              "statementSha256": "ae3d451560dd96f5ddf2ffe1f2fb69b6797a7b2ed3fbca8c76dc1ee752efb3a3",
+              "packetBytes": 9786,
+              "readerBytes": 3753,
+              "signatureBytes": 3309,
+              "adoptGas": 14604413,
+              "stageTransactions": [
+                {
+                  "kind": "packet",
+                  "bytes": 9786,
+                  "gas": 2256691
+                },
+                {
+                  "kind": "signature",
+                  "bytes": 3309,
+                  "gas": 844266
+                }
+              ],
+              "totalGas": 17705370
+            }
+          ]
+        }
+      ]
+    },
+    "osaka": {
+      "environment": {
+        "network": 31337,
+        "fork": "osaka",
+        "staged": true,
+        "transactionGasCap": 16777216,
+        "runner": "Anvil 1.7.1",
+        "solc": "0.8.30+commit.73712a01.Emscripten.clang",
+        "openZeppelin": "5.0.2",
+        "blockGasLimit": 120000000
+      },
+      "recoveredRepresentations": 6,
+      "capProbeRejected": true,
+      "maxSingleTransaction": 14779134,
+      "totalAdoptionAndStagingGas": 114097217,
+      "assets": [
+        {
+          "id": "channel-islands",
+          "tokenId": "2001",
+          "revisions": [
+            {
+              "revision": 0,
+              "statementSha256": "6305b9e5643abd902cd67922f8d744711e8d912ab40b1162a1ceef430e0f5f73",
+              "packetBytes": 20752,
+              "readerBytes": 3753,
+              "signatureBytes": 3309,
+              "adoptGas": 14779134,
+              "stageTransactions": [
+                {
+                  "kind": "packet",
+                  "bytes": 20752,
+                  "gas": 4657127
+                },
+                {
+                  "kind": "reader",
+                  "bytes": 3753,
+                  "gas": 941259
+                },
+                {
+                  "kind": "signature",
+                  "bytes": 3309,
+                  "gas": 844194
+                }
+              ],
+              "totalGas": 21221714
+            },
+            {
+              "revision": 1,
+              "statementSha256": "abb140c65ef7958ffda28e9c561ca8d7b483836307d3d2cfacdcabd9277eff04",
+              "packetBytes": 10943,
+              "readerBytes": 3753,
+              "signatureBytes": 3309,
+              "adoptGas": 14619905,
+              "stageTransactions": [
+                {
+                  "kind": "packet",
+                  "bytes": 10943,
+                  "gas": 2509334
+                },
+                {
+                  "kind": "signature",
+                  "bytes": 3309,
+                  "gas": 844134
+                }
+              ],
+              "totalGas": 17973373
+            }
+          ],
+          "transfer": {
+            "gas": 54501,
+            "afterRevision": 0
+          }
+        },
+        {
+          "id": "brallier-fold",
+          "tokenId": "2002",
+          "revisions": [
+            {
+              "revision": 0,
+              "statementSha256": "d304b391e5119e6f341d26af901d44883d89fa1efc66ceab542848ff87bb44c7",
+              "packetBytes": 17296,
+              "readerBytes": 3753,
+              "signatureBytes": 3309,
+              "adoptGas": 14718858,
+              "stageTransactions": [
+                {
+                  "kind": "packet",
+                  "bytes": 17296,
+                  "gas": 3899733
+                },
+                {
+                  "kind": "signature",
+                  "bytes": 3309,
+                  "gas": 844062
+                }
+              ],
+              "totalGas": 19462653
+            },
+            {
+              "revision": 1,
+              "statementSha256": "2adfc59c57db1c6fd7b29c8b05e0062dd6979fc3c11b1bea7d4a05cd7abe571e",
+              "packetBytes": 11110,
+              "readerBytes": 3753,
+              "signatureBytes": 3309,
+              "adoptGas": 14625061,
+              "stageTransactions": [
+                {
+                  "kind": "packet",
+                  "bytes": 11110,
+                  "gas": 2546474
+                },
+                {
+                  "kind": "signature",
+                  "bytes": 3309,
+                  "gas": 844146
+                }
+              ],
+              "totalGas": 18015681
+            }
+          ]
+        },
+        {
+          "id": "foredune",
+          "tokenId": "2003",
+          "revisions": [
+            {
+              "revision": 0,
+              "statementSha256": "58b1c2a68e8bab824d5a2ac813af47a1df4887090c8d17b1807e474eb7bbdcf4",
+              "packetBytes": 18448,
+              "readerBytes": 3753,
+              "signatureBytes": 3309,
+              "adoptGas": 14722010,
+              "stageTransactions": [
+                {
+                  "kind": "packet",
+                  "bytes": 18448,
+                  "gas": 4152306
+                },
+                {
+                  "kind": "signature",
+                  "bytes": 3309,
+                  "gas": 844110
+                }
+              ],
+              "totalGas": 19718426
+            },
+            {
+              "revision": 1,
+              "statementSha256": "ae3d451560dd96f5ddf2ffe1f2fb69b6797a7b2ed3fbca8c76dc1ee752efb3a3",
+              "packetBytes": 9786,
+              "readerBytes": 3753,
+              "signatureBytes": 3309,
+              "adoptGas": 14604413,
+              "stageTransactions": [
+                {
+                  "kind": "packet",
+                  "bytes": 9786,
+                  "gas": 2256691
+                },
+                {
+                  "kind": "signature",
+                  "bytes": 3309,
+                  "gas": 844266
+                }
+              ],
+              "totalGas": 17705370
+            }
+          ]
+        }
+      ]
+    }
+  }
+}

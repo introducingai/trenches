@@ -1,0 +1,155 @@
+{
+  "format": "strata.problem-book/0.4",
+  "pool": {
+    "funded": false,
+    "amount": "0",
+    "payout": "none"
+  },
+  "problems": [
+    {
+      "id": "PQ-01",
+      "title": "One signature, many actions",
+      "module": "B + C",
+      "question": "How cheaply can a controller authorize many press actions with one ML-DSA-65 signature, without losing per-action binding?",
+      "metric": "Count ML-DSA-65 verifications first and modeled evidence bytes second. Report serialized bytes and EVM gas under their respective cost models.",
+      "baseline": "One signature per action. Seed 1207: 49 verifications, 163,856 bytes.",
+      "referenceEntry": "Seed 1207: 49 actions, 3 verifications, 17,260 modeled bytes. Seed 90210: 50 actions, 3 verifications, 17,294 modeled bytes. Both supplied seeds are public replay inputs.",
+      "judge": "match.py check: every action exactly once, under its controller's key, under the signed root; rejects altered output, altered action, wrong signer and dropped action.",
+      "heldOut": "Hosted scoring uses a fresh seed drawn after the solver freeze is recorded.",
+      "openQuestions": [
+        "How does the cost per executed impression change with batch size and the number of revoked, unused leaves?"
+      ],
+      "whyItMatters": "Amortized post-quantum authorization is a primitive any collection or token can reuse. It also reuses Strata's existing layer trees.",
+      "state": "hosted benchmark complete; finite press research profile",
+      "next": "Inspect the expiring batch, controller-signed epoch revocation and two-impression transaction on the finite press page.",
+      "inputs": "/api/proof/pq01",
+      "entry": "/proof/pq-01/press"
+    },
+    {
+      "id": "PQ-02",
+      "title": "Quantum escape hatch for an NFT",
+      "module": "new: ownership",
+      "question": "How can a collection keep title transferable while establishing recoverable post-quantum control for the next holder?",
+      "metric": "Gas to register the commitment per token; gas per post-quantum transfer; bytes stored per token.",
+      "baseline": "Store a 32-byte hash of the ML-DSA-65 public key per token; reveal key and signature at transfer time.",
+      "judge": "Check protected mint, legacy grace and committed recovery, and ERC-721 title and buyer claims through a standard Seaport order.",
+      "whyItMatters": "A candidate transfer-authorization hook for participating NFT contracts. Registration and trigger assumptions, custody and recovery constrain its coverage.",
+      "state": "collection-integrated conformance profile 0.2",
+      "next": "Replay a paid Seaport 1.6 order through the approved conduit on a local EVM. A public marketplace pilot is open.",
+      "inputs": "/proof/pq-02",
+      "entry": "/downloads/strata-pq02-ownership.tar.gz"
+    },
+    {
+      "id": "PQ-03",
+      "title": "ML-DSA-65 verification gas on Robinhood Chain",
+      "module": "C",
+      "metric": "Pass all 27 verdicts. Rank on verification gas plus one sixteenth of per-key setup gas, averaged over three fresh held-out keys. Every entry uses simulated transaction gasUsed on Robinhood testnet.",
+      "baseline": "The target is the lowest exact held-out score among the studio reference, studio SHAKE-256 port and ZKNox ML-DSA-65 comparator. All three are prize-ineligible. Derived entries must credit and strictly beat each upstream verifier they use.",
+      "priorArt": [
+        {
+          "name": "SKALE mldsa-solidity",
+          "suite": "ML-DSA-65 available, registered and unregistered keys",
+          "source": "https://skalenetwork.github.io/mldsa-solidity/"
+        },
+        {
+          "name": "ZKNox ETHDILITHIUM",
+          "suite": "ML-DSA-65 with expanded keys and a bound helper",
+          "source": "https://github.com/ZKNoxHQ/ETHDILITHIUM/tree/4c370bb5ff90d98e1ce8fb96f867126f0fbb9046"
+        },
+        {
+          "name": "Fireblocks EVM ML-DSA verifier",
+          "suite": "ML-DSA-44 with prepared keys",
+          "source": "https://github.com/fireblocks-labs/evm-ml-dsa-verifier/tree/cca262b537a5ac2ee55efb427e5c61de0308e566"
+        },
+        {
+          "name": "EIP-8051 and EIP-8355",
+          "status": "proposals; measure any actual precompile in its own track",
+          "sources": [
+            "https://eips.ethereum.org/EIPS/eip-8051",
+            "https://eips.ethereum.org/EIPS/eip-8355"
+          ]
+        }
+      ],
+      "whyItMatters": "Every other problem pays this cost. A precompile would make it a separate track, not a win.",
+      "state": "open verifier match",
+      "next": "Register the deployed solver, source commitment and any upstream revisions. Freeze all three comparators before drawing fresh signatures. Prize terms are on hold.",
+      "inputs": "/proof/pq-03",
+      "entry": "/api/proof/pq03",
+      "question": "How little gas does a conforming ML-DSA-65 verifier need on Robinhood testnet?",
+      "heldOut": "After the solver set is frozen, draw three fresh public keys and signatures with matching altered controls."
+    },
+    {
+      "id": "PQ-04",
+      "title": "Hash-based signatures for rare, high-value acts",
+      "module": "C",
+      "question": "For release adoption and key handover, do hash-based signatures (SLH-DSA, FIPS 205, or keccak-based one-time keys) beat ML-DSA in gas and safety margin?",
+      "metric": "Gas per verification, signature bytes, and how signer state is managed.",
+      "whyItMatters": "Rare, long-lived release signatures can tolerate different byte and verification costs. Record the exact scheme and signer-state assumptions.",
+      "state": "research brief",
+      "next": "Pick one standardized SLH-DSA parameter set and a named release action. Measure costs and bytes and document the trust model. Score any stateful one-time construction in its own track.",
+      "inputs": "https://csrc.nist.gov/pubs/fips/205/final",
+      "entry": "/proof/round-2/continuity/README.md"
+    },
+    {
+      "id": "PQ-05",
+      "title": "Post-quantum claim for round rewards",
+      "module": "new: settlement",
+      "question": "Can a funded round settle so that each recipient claims exactly what they earned, once, under an ML-DSA-signed root?",
+      "metric": "Gas per claim; total settlement gas for 100 recipients; zero double claims across a randomized suite.",
+      "whyItMatters": "Connects the proof engine to the token economy with a reusable fungible-token primitive.",
+      "state": "unfunded settlement brief",
+      "next": "Test an entire distribution under one root with recipient, amount, domain, asset, round, nonce and claim expiry. Publish double-claim, wrong-recipient and exhausted-pool rejection vectors.",
+      "inputs": "/proof/matches/charter",
+      "entry": "/proof/matches/problems.json"
+    },
+    {
+      "id": "A-01",
+      "module": "A",
+      "title": "Recover three unseen photographs",
+      "state": "studio match complete",
+      "question": "Which frozen encoder produces the fewest stored bytes while recovering every reference pixel?",
+      "metric": "Complete SSP1 packets plus one shared 3,753-byte reader. All three images must decode exactly. Equal scores share rank.",
+      "next": "Replay the frozen result independently and report the runtime, receipt digest and discrepancies.",
+      "inputs": "/proof/matches/result.json",
+      "entry": "/proof/matches/a-01/operator"
+    },
+    {
+      "id": "B-01",
+      "module": "B",
+      "title": "Schedule a finite edition",
+      "state": "hosted pilot",
+      "question": "How few authorization calls can deliver each commission, preserving cap, allowances and prerequisites?",
+      "metric": "Fewest modeled calls on the same commission, checked against an exact minimum. Seven bounded commissions. Real transaction gas is a separate measurement.",
+      "next": "Replay each hosted receipt. Model a cheaper legal schedule and compare measured gas on the same EVM fork.",
+      "inputs": "/api/proof/fleet",
+      "entry": "/api/work"
+    },
+    {
+      "id": "C-01",
+      "module": "C",
+      "title": "Verify a signing-key handover",
+      "state": "research brief",
+      "question": "Can another reader identify the authorized current release from a trusted starting key and expected latest record?",
+      "metric": "Match all acceptance and rejection verdicts, including an altered photo, a retired signer and an authentic stale history; then compare cost under the same signature suite.",
+      "next": "Contribute a third reader with its source and replay vectors. Freeze a new held-out key history before competitive scoring.",
+      "inputs": "/proof/round-2/continuity/release.json",
+      "entry": "/proof/round-2/continuity/README.md"
+    },
+    {
+      "id": "A+C-02",
+      "module": "A + C",
+      "title": "Recover a Cut Room winner",
+      "state": "flagship brief",
+      "question": "Can an outside collector recover a winning Meme Surgery performance using only a chain, contract, token and finalized block?",
+      "metric": "First recover every required layer, frame and timing cue under the artist’s agreed identity rule. Record total dependency bytes, full read gas and seek cost separately.",
+      "next": "Select a rights-cleared winning scene, obtain artist authorization, freeze a canonical render and choose the target chain.",
+      "inputs": "/proof/round-0",
+      "entry": "/proof/round-0#propose"
+    }
+  ],
+  "principle": "Strata researches post-quantum authorization for collectible works, releases, ownership and settlement. Photographs, films and Cut Room performances are preservation fixtures and artist editions.",
+  "priorityCandidate": "PQ-02",
+  "proposal": "/proof/matches/proposal-0.2.json",
+  "statusPolicy": "Studio benchmark results, authorized releases, and independent operator receipts are reported separately. Only the live ledger establishes hosted execution.",
+  "currentMatch": "PQ-03"
+}

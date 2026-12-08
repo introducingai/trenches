@@ -1,0 +1,21 @@
+{
+  "schema": "strata.pq03.corpus-reference/1",
+  "suite": "ML-DSA-65",
+  "interface": "external-pure",
+  "implementation": "Node crypto.verify / OpenSSL",
+  "node": "24.22.3",
+  "openssl": "3.5.9",
+  "corpusSha256": "d907198299623c174a578f2da4808f36d4c5471374226e14135434514bb77bb5",
+  "expectedVerdictsMatched": 21,
+  "suites": {
+    "nist-acvp": {
+      "accepted": 3,
+      "rejected": 12
+    },
+    "captionist": {
+      "accepted": 6,
+      "rejected": 0
+    }
+  },
+  "changedInputsRejected": 18
+}

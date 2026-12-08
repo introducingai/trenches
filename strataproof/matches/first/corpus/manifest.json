@@ -1,0 +1,76 @@
+{
+  "schema": "strata.held-out-rgb/1",
+  "id": "strata-first-match-holdout-01",
+  "createdAt": "2026-12-07T21:10:14Z",
+  "disclosure": "Public source photographs, three unpublished selection windows held back from the studio worker definitions until entry freeze. Freshness applies to these selections, not the source images. Same-operator holdout.",
+  "seedHex": "73e2b7772a0626771f162e68172dcbc6a4baa8fd5699d8ab08e5c0b348f119ec",
+  "pixelFormat": "RGB8 row-major sRGB channel bytes as decoded, top to bottom, R G B; no profile conversion, interpolation, or metadata.",
+  "assets": [
+    {
+      "id": "astronaut",
+      "title": "Eileen Collins",
+      "width": 96,
+      "height": 80,
+      "rgb": "photos/astronaut.rgb",
+      "pixelSha256": "2eb25cc073d66df922225f79fca2518e20a09096db5f967409fb9b64cae72e04",
+      "bytes": 23040,
+      "credit": "NASA / Great Images in NASA",
+      "rights": "Public domain, as documented by scikit-image",
+      "rightsSource": "https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.astronaut",
+      "sourceUrl": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/astronaut.png",
+      "sourceSha256": "88431cd9653ccd539741b555fb0a46b61558b301d4110412b5bc28b5e3ea6cb5",
+      "originalWidth": 512,
+      "originalHeight": 512,
+      "selection": {
+        "x": 53,
+        "y": 202,
+        "stride": 3
+      },
+      "upstream": "https://flic.kr/p/r9qvLn"
+    },
+    {
+      "id": "chelsea",
+      "title": "Chelsea the cat",
+      "width": 104,
+      "height": 80,
+      "rgb": "photos/chelsea.rgb",
+      "pixelSha256": "b629f88fd6852691671638cdef13f6fefe4feba710541e135a5b340d827b9bfa",
+      "bytes": 24960,
+      "credit": "Stefan van der Walt",
+      "rights": "CC0 1.0, as documented by scikit-image",
+      "rightsSource": "https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.chelsea",
+      "sourceUrl": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/chelsea.png",
+      "sourceSha256": "596aa1e7cb875eb79f437e310381d26b338a81c2da23439704a73c4651e8c4bb",
+      "originalWidth": 451,
+      "originalHeight": 300,
+      "selection": {
+        "x": 157,
+        "y": 117,
+        "stride": 2
+      },
+      "upstream": null
+    },
+    {
+      "id": "coffee",
+      "title": "Coffee at Pikolo Espresso Bar",
+      "width": 112,
+      "height": 88,
+      "rgb": "photos/coffee.rgb",
+      "pixelSha256": "6d60a6c54e086e534457b6e522c7157447d220b33302ca91f23c11fda232f03e",
+      "bytes": 29568,
+      "credit": "Rachel Michetti, courtesy of Pikolo Espresso Bar",
+      "rights": "CC0 1.0, as documented by scikit-image",
+      "rightsSource": "https://scikit-image.org/docs/stable/api/skimage.data.html#skimage.data.coffee",
+      "sourceUrl": "https://raw.githubusercontent.com/scikit-image/scikit-image/v0.25.2/skimage/data/coffee.png",
+      "sourceSha256": "cc02f8ca188b167c775a7101b5d767d1e71792cf762c33d6fa15a4599b5a8de7",
+      "originalWidth": 600,
+      "originalHeight": 400,
+      "selection": {
+        "x": 87,
+        "y": 54,
+        "stride": 2
+      },
+      "upstream": null
+    }
+  ]
+}
