@@ -1,0 +1,127 @@
+{
+  "schema": "strata.pq01.adoption.projections/1",
+  "chainId": 46630,
+  "hashes": {
+    "minedBenchmarkSha256": "8fb3f908eec50c2e4753fa4ac388be0e6d2687b5b739647f6f7858342ff5a73d",
+    "localClaimDepthSha256": "862d5e413e6263a91f20f5263c423706d690c4b01c25c88c13b0f6ad5d838907",
+    "legacyBenchmarkSha256": "0a34937e510e11ef9bcddd60f3ef1eb274ac5f3f49664289557f90bd57d75197",
+    "preparedPressRuntimeKeccak256": "0x01a3d04e95a924a44ab25ed14bc37e6c6d4a7ab7da25287835e9dc3d29d6b4a7"
+  },
+  "inputs": {
+    "keySetup": 19896954,
+    "pressDeployment": 1299646,
+    "opening": 1732642,
+    "eightClaims": 520324,
+    "exactEightRecurring": 2252966,
+    "exactEightWithFreshKey": 22149920,
+    "originalEightRecurring": 14734038
+  },
+  "comparisonAtEight": {
+    "gasSavedOnPreparedKey": 12481072,
+    "percentLowerThanOriginal": 84.70910689927635,
+    "originalDividedByNewPrepared": 6.5398403704272505
+  },
+  "scope": {
+    "prepared": "Each signed batch uses the same registered controller key. Every impression is claimed separately. Includes opening and claim transactions.",
+    "freshKey": "Adds the one mined raw-key expansion and storage transaction once for the entire schedule. A prepared key may serve subsequent batches and editions.",
+    "excluded": "Press deployment and shared verifier/helper/adapter deployments are outside both scenario totals.",
+    "model": "For each schedule: openings × the mined eight-leaf opening gas + (impressions/8) × the measured eight-claim gas + a local claim adjustment. The adjustment is the local total on the requested shape minus (impressions/8) × the local eight-claim total. Local signed fixtures claim every leaf using the actual press runtime and the published benchmark recipient. Opening signatures, calldata and network conditions can change mined costs.",
+    "capacity": "At most 32 leaves per signed root. The observed test edition has cap 16. Each 64-impression scenario assumes an edition with cap at least 64. Local projections use a high-cap fixture."
+  },
+  "schedules": [
+    {
+      "id": "eight-leaf-batches",
+      "rows": [
+        {
+          "impressions": 8,
+          "batches": 1,
+          "batchSize": 8,
+          "merkleDepth": 3,
+          "basis": "mined",
+          "localClaimDeltaGas": 0,
+          "claimsGas": 520324,
+          "openingsGas": 1732642,
+          "preparedTotal": 2252966,
+          "freshKeyTotal": 22149920,
+          "preparedPerImpression": 281620.75,
+          "freshKeyPerImpression": 2768740
+        },
+        {
+          "impressions": 16,
+          "batches": 2,
+          "batchSize": 8,
+          "merkleDepth": 3,
+          "basis": "projection",
+          "localClaimDeltaGas": -48,
+          "claimsGas": 1040600,
+          "openingsGas": 3465284,
+          "preparedTotal": 4505884,
+          "freshKeyTotal": 24402838,
+          "preparedPerImpression": 281617.75,
+          "freshKeyPerImpression": 1525177.375
+        },
+        {
+          "impressions": 64,
+          "batches": 8,
+          "batchSize": 8,
+          "merkleDepth": 3,
+          "basis": "projection",
+          "localClaimDeltaGas": -264,
+          "claimsGas": 4162328,
+          "openingsGas": 13861136,
+          "preparedTotal": 18023464,
+          "freshKeyTotal": 37920418,
+          "preparedPerImpression": 281616.625,
+          "freshKeyPerImpression": 592506.53125
+        }
+      ]
+    },
+    {
+      "id": "fewest-openings",
+      "rows": [
+        {
+          "impressions": 8,
+          "batches": 1,
+          "batchSize": 8,
+          "merkleDepth": 3,
+          "basis": "mined",
+          "localClaimDeltaGas": 0,
+          "claimsGas": 520324,
+          "openingsGas": 1732642,
+          "preparedTotal": 2252966,
+          "freshKeyTotal": 22149920,
+          "preparedPerImpression": 281620.75,
+          "freshKeyPerImpression": 2768740
+        },
+        {
+          "impressions": 16,
+          "batches": 1,
+          "batchSize": 16,
+          "merkleDepth": 4,
+          "basis": "projection",
+          "localClaimDeltaGas": 18832,
+          "claimsGas": 1059480,
+          "openingsGas": 1732642,
+          "preparedTotal": 2792122,
+          "freshKeyTotal": 22689076,
+          "preparedPerImpression": 174507.625,
+          "freshKeyPerImpression": 1418067.25
+        },
+        {
+          "impressions": 64,
+          "batches": 2,
+          "batchSize": 32,
+          "merkleDepth": 5,
+          "basis": "projection",
+          "localClaimDeltaGas": 150988,
+          "claimsGas": 4313580,
+          "openingsGas": 3465284,
+          "preparedTotal": 7778864,
+          "freshKeyTotal": 27675818,
+          "preparedPerImpression": 121544.75,
+          "freshKeyPerImpression": 432434.65625
+        }
+      ]
+    }
+  ]
+}

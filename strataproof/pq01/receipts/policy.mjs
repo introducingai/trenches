@@ -4,7 +4,7 @@ export function receiptPolicy(pins) {
   const families = new Map(Object.entries({
     'FLEET-ARCHIVE': /^\/receipts\/[a-f0-9]{64}\.json$/,
     'A-01': /^\/proof\/matches\/(result|replay)\.json$/,
-    'PQ-01': /^(?:\/api\/proof\/pq01\/receipts\/[a-f0-9]{64}\.json|\/proof\/pq-01\/(?:reference|hosted-crosscheck|kyun\/ed25519|gas\/(?:robinhood|local)|recurring\/(?:robinhood-comparison|captionist-five)|press\/(?:creation-split|local-rehearsal|public-estimate|robinhood-receipt|batch-cap|local-cap-control))\.json)$/,
+    'PQ-01': /^(?:\/api\/proof\/pq01\/receipts\/[a-f0-9]{64}\.json|\/proof\/pq-01\/(?:reference|hosted-crosscheck|kyun\/ed25519|gas\/(?:robinhood|local)|adoption\/(?:benchmark|projections|conformance\/(?:local|robinhood))|recurring\/(?:robinhood-comparison|captionist-five)|press\/(?:creation-split|local-rehearsal|public-estimate|robinhood-receipt|batch-cap|local-cap-control))\.json)$/,
     'CAPTIONIST-0852': /^\/proof\/pq-01\/press\/historical-cap\.json$/,
     'KYUN-RUN': /^\/proof\/pq-01\/press\/kyun-run\.json$/,
     'B-01': /^\/api\/proof\/fleet\/receipts\/[a-f0-9]{64}\.json$/,

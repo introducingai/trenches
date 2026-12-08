@@ -27,7 +27,11 @@ export async function publishVerifierMatch(root,downloadDir,add) {
   }
 
   const markdown=file=>execFileSync('pandoc',['--from=gfm-raw_html','--to=html5','--wrap=none',path.join(root,'pq03',file)],{encoding:'utf8'});
-  const operatorGuide=markdown('README.md');
+  add(prefix+'/key-reuse.svg','image/svg+xml',(await read('prior-benchmark/key-reuse.svg')).toString());
+  const operatorGuide=markdown('README.md')
+    .replaceAll('href="https://strataproof.z3c4.chatgpt.site/','href="/')
+    .replace('src="prior-benchmark/key-reuse.svg"','src="'+prefix+'/key-reuse.svg"')
+    .replace('href="prior-benchmark/robinhood-comparison.json"','href="'+prefix+'/prior-art-benchmark.json"');
   const report=JSON.parse(await read('prior-benchmark/robinhood-comparison.json'));
   const historical=JSON.parse(await read('prior-benchmark/original-block.json'));
   const number=n=>new Intl.NumberFormat('en-US',{maximumFractionDigits:2}).format(n);
@@ -60,9 +64,16 @@ export async function publishVerifierMatch(root,downloadDir,add) {
     '<p>Each row uses <code>eth_simulateV1</code> with transaction and calldata costs included. The six signatures use three distinct keys. Each signature contributes once to the displayed means. The setup column gives the cost of preparing its key from scratch, including expansion and storage for ZKNox. Individual key costs are in the measurements.</p>'+
     '<p><a href="/proof/pq-03/prior-art-benchmark.json">Three-way measurements and per-key costs</a> · <a href="/proof/pq-03/prior-art-deployments.json">Mined ZKNox and adapter deployments</a> · <a href="/proof/pq-03/studio-deployments.json">Studio deployments</a></p>'+
     '<p>We also replayed all three at the original studio block '+number(historical.blockNumber)+'. The two studio contracts existed there. That replay injects the three later ZKNox component runtimes into the historical state. <a href="/proof/pq-03/original-block-replay.json">Original-block replay</a> · <a href="/proof/pq-03/studio-preflight.json">Original studio measurements</a></p></section>';
+  const ordered=expectedIds.map(id=>results.find(entry=>entry.id===id));
+  const curveRows=[1,2,3,8,16,64].map(uses=>{
+    const costs=ordered.map(({captionistSummary:m})=>number(m.meanVerificationGas+m.meanSetupGasPerScoredCase/uses));
+    return '<tr><th scope="row">'+uses+'</th>'+costs.map(cost=>'<td>'+cost+'</td>').join('')+'</tr>';
+  }).join('');
+  const curveTable='<table><caption>Average gas per verification at selected key lifetimes</caption><thead><tr><th scope="col">Uses per key</th><th scope="col">Studio reference</th><th scope="col">Studio SHAKE-256</th><th scope="col">ZKNox via Strata adapter</th></tr></thead><tbody>'+curveRows+'</tbody></table>';
   const form=(await read('web/enroll.html')).toString();
   const body=operatorGuide.replace('</h1>','</h1><p id="pq03-status" role="status">Checking the match ledger…</p>')
-    .replace('<h2 id="what-an-entry-must-do">',publicGas+'\n<h2 id="what-an-entry-must-do">')
+    .replace('<h2 id="key-reuse">',publicGas+'\n<h2 id="key-reuse">')
+    .replace('<h2 id="what-an-entry-must-do">',curveTable+'\n<h2 id="what-an-entry-must-do">')
     .replace('<h2 id="enter-and-replay">',form+'\n<h2 id="enter-and-replay">');
   if(!body.includes('id="pq03-entry"')||!body.includes('id="studio-gas"'))throw Error('Verifier entry form missing');
   const page='<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PQ-03 · ML-DSA-65 verifier gas · Strata Proof</title><link rel="stylesheet" href="/proof/matches/desk.css"><script type="module" src="/proof/pq-03/entry.mjs"></script></head><body><main class="wrap charter"><nav aria-label="Research"><a href="/proof/matches">Fleet matches</a><a href="/proof/pq-01/recurring">PQ-01 results</a><a href="#enroll">Register a solver</a></nav>'+body+'</main></body></html>';

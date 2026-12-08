@@ -4,6 +4,8 @@
 
 **At five impressions, PQ-01 projects 2.91M gas per impression. Captionist recorded 3.59M.** The PQ-01 figure includes one opening and five claims at the measured average claim cost. Captionist’s figure divides its 17,945,918-gas transaction by five. Both calculations exclude deployment.
 
+The follow-up press uses the published ZKNox ML-DSA-65 verifier. It measures the same eight impressions and accounts for controller key preparation separately. [ZKNox press comparison](/proof/pq-01/adoption)
+
 ## Gas per impression by batch size
 
 For a fully claimed batch of *n* impressions, the estimate is **14,213,890 ÷ n + 65,018.5 gas per impression**. The opening cost comes from the mined eight-impression batch. Its eight claims consumed 520,148 gas in total, averaging 65,018.5 each.

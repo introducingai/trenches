@@ -1,0 +1,8 @@
+STRATA/PQ-01/STEWARD-ADOPTION/1
+intent=adopt
+role=protocol-steward
+suite=ML-DSA-65
+release=strata/pq-01/testnet-press/adoption/1
+chain-id=46630
+previous-adoption=genesis
+manifest-sha256=20577726fbcf0196bf68326435fcf029712bc748d15ebfe4f23419903ec21bc9

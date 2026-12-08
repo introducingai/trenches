@@ -25,6 +25,10 @@ export async function publishPQAssets(root,downloads,add) {
       if(!body.includes(reportLink))throw Error('Missing comparison report link');
       body=body.replace(reportLink,()=>measurement);
     }
+    if(route==='/proof/pq-01/adoption'){
+      body=body.replaceAll('href="./benchmark/robinhood.json"','href="/proof/pq-01/adoption/benchmark.json"')
+        .replaceAll('href="./','href="/proof/pq-01/adoption/');
+    }
     if(route==='/proof/pq-02')body=body.replaceAll('href="./','href="/proof/pq-02/');
     const document = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' · Strata Proof</title><link rel="stylesheet" href="/proof/matches/desk.css"></head><body><main class="wrap charter"><nav aria-label="Research"><a href="/proof/matches">Fleet matches</a><a href="/proof/pq-01">PQ-01</a><a href="/proof/pq-02">PQ-02</a><a href="/proof/matches/problems.json">Problem book</a></nav>'+body+links+'</main></body></html>';
     add(route,'text/html; charset=utf-8',document);
@@ -59,6 +63,16 @@ export async function publishPQAssets(root,downloads,add) {
   await plain('/proof/pq-01/press/local-rehearsal.json','pq01/press/local-rehearsal.json',jsonType);
   add('/proof/pq-01/recurring/gas-curve.png','image/png',await read('pq01/recurring/gas-curve.png'));
   await page('/proof/pq-01/recurring','Eight impressions on a deployed press','pq01/recurring/README.md');
+  await page('/proof/pq-01/adoption','PQ-01 press with ZKNox verification','pq01/adoption/README.md');
+  const adoptionRoute='/proof/pq-01/adoption/';
+  await plain(adoptionRoute+'benchmark.json','pq01/adoption/benchmark/robinhood.json',jsonType);
+  for(const file of ['projections.json','claim-depth.json','contract/artifact.json','conformance/local.json',
+      'conformance/robinhood.json','release/candidate.json']){
+    await plain(adoptionRoute+file,'pq01/adoption/'+file,jsonType);
+  }
+  await plain(adoptionRoute+'release/statement.txt','pq01/adoption/release/statement.txt');
+  await plain(adoptionRoute+'release/README.md','pq01/adoption/release/README.md','text/markdown; charset=utf-8');
+
   await page('/proof/pq-01/press/creation-split','Constructor gas attribution','pq01/accounting/README.md');
   await plain('/proof/pq-01/press/creation-split.json','pq01/accounting/creation-split.json',jsonType);
   await plain('/proof/pq-01/recurring/captionist-five.json','pq01/recurring/baseline/captionist-five.json',jsonType);
@@ -73,6 +87,7 @@ export async function publishPQAssets(root,downloads,add) {
   }
   await page('/proof/receipts','Verify a studio receipt','pq01/receipts/README.md');
   const selections = [
+    ['strata-pq01-adoption','adoption'],
     ['strata-pq01-press','press'],
     ['strata-pq01-recurring','recurring'],
     ['strata-pq01-reference','reference'],
@@ -83,6 +98,9 @@ export async function publishPQAssets(root,downloads,add) {
   for(const [name,folder] of selections) {
     const file = path.join(downloads,name+'.tar.gz');
     const include = ['pq01/'+folder];
+    if (folder === 'adoption') include.push('matches/charter.md','pq01/recurring','pq01/press',
+      'pq01/ownership/marketplace/MLDSA65Verifier.runtime.hex','pq01/host/crypto','pq03/prior-art/entry.json',
+      'pq03/prior-benchmark/robinhood-comparison.json','pq03/prior-deploy/deployments.json','pq03/zknox','pq03/corpus/vectors.json');
     if (folder === 'press') include.push('pq01/accounting','pq01/recurring/baseline','pq01/host/crypto/vendor.mjs',...['ciphers','curves','hashes','post-quantum'].map(lib=>'pq01/host/crypto/LICENSE-'+lib));
     if (folder === 'recurring') include.push('pq01/press/FinitePress.sol','pq01/press/artifact.json','pq01/press/core.mjs','pq01/press/package.json','pq01/press/package-lock.json','pq01/ownership/marketplace/MLDSA65Verifier.runtime.hex','pq01/host/crypto/vendor.mjs',...['ciphers','curves','hashes','post-quantum'].map(lib=>'pq01/host/crypto/LICENSE-'+lib));
     if (folder === 'evm') include.push('pq01/reference/fixture-1207.json');
