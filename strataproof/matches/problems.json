@@ -1,5 +1,5 @@
 {
-  "format": "strata.problem-book/0.3",
+  "format": "strata.problem-book/0.4",
   "pool": {
     "funded": false,
     "amount": "0",
@@ -43,8 +43,8 @@
       "id": "PQ-03",
       "title": "ML-DSA-65 verification gas on Robinhood Chain",
       "module": "C",
-      "metric": "Gas per verification at identical inputs; must pass the 15 NIST ML-DSA-65 cases and the six Captionist signatures.",
-      "baseline": "The historical Captionist transactions include press state transitions. Run an identical standalone ML-DSA-65 workload for a verifier comparison.",
+      "metric": "Pass all 15 NIST verdicts, six Captionist signatures and the fresh controls. Rank by metered gas on three fresh valid digests at one block. Report the six Captionist measurements separately.",
+      "baseline": "Meter the deployed Captionist verifier on identical 32-byte, empty-context inputs. Full-message correctness is a separate qualification gate.",
       "priorArt": [
         {
           "name": "SKALE mldsa-solidity",
@@ -52,9 +52,14 @@
           "source": "https://skalenetwork.github.io/mldsa-solidity/"
         },
         {
-          "name": "ZKNox ETHDILITHIUM and Fireblocks",
-          "suite": "ML-DSA-44 comparison class",
-          "source": "https://github.com/fireblocks-labs/evm-ml-dsa-verifier"
+          "name": "ZKNox ETHDILITHIUM",
+          "suite": "ML-DSA-65 with expanded keys and a bound helper",
+          "source": "https://github.com/ZKNoxHQ/ETHDILITHIUM/tree/4c370bb5ff90d98e1ce8fb96f867126f0fbb9046"
+        },
+        {
+          "name": "Fireblocks EVM ML-DSA verifier",
+          "suite": "ML-DSA-44 with prepared keys",
+          "source": "https://github.com/fireblocks-labs/evm-ml-dsa-verifier/tree/cca262b537a5ac2ee55efb427e5c61de0308e566"
         },
         {
           "name": "EIP-8051 and EIP-8355",
@@ -66,11 +71,12 @@
         }
       ],
       "whyItMatters": "Every other problem pays this cost. A precompile would make it a separate track, not a win.",
-      "state": "measurement brief",
-      "next": "Compare ML-DSA-65 with and without key registration. Publish the runtime, chain and block, message shape, cache, calldata and deployment costs.",
-      "inputs": "/proof/pq-01/gas",
-      "entry": "https://skalenetwork.github.io/mldsa-solidity/",
-      "question": "What does a valid ML-DSA-65 verification actually cost on the same Robinhood EVM workload?"
+      "state": "open verifier match",
+      "next": "Register the deployed solver and source commitment. The roster is frozen before fresh signatures are generated.",
+      "inputs": "/proof/pq-03",
+      "entry": "/api/proof/pq03",
+      "question": "How little gas does a conforming ML-DSA-65 verifier need on Robinhood testnet?",
+      "heldOut": "Draw fresh signatures only after a committed roster and canonical testnet block are recorded."
     },
     {
       "id": "PQ-04",
@@ -144,5 +150,6 @@
   "principle": "Strata researches post-quantum authorization for collectible works, releases, ownership and settlement. Photographs, films and Cut Room performances are preservation fixtures and artist editions.",
   "priorityCandidate": "PQ-02",
   "proposal": "/proof/matches/proposal-0.2.json",
-  "statusPolicy": "Studio benchmark results, authorized releases, and independent operator receipts are reported separately. Only the live ledger establishes hosted execution."
+  "statusPolicy": "Studio benchmark results, authorized releases, and independent operator receipts are reported separately. Only the live ledger establishes hosted execution.",
+  "currentMatch": "PQ-03"
 }

@@ -1,0 +1,11 @@
+{
+  "name": "strata-pq03-reference",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Stateless raw and digest ML-DSA-65 reference",
+  "dependencies": {
+    "ethers": "6.16.0",
+    "solc": "0.8.28"
+  },
+  "type": "module"
+}

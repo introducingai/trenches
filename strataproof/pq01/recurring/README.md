@@ -1,16 +1,29 @@
-# PQ-01 recurring issuance
+# PQ-01 gas per signed authorization
 
-This test measures issuance on an already-deployed press. One setup transaction creates a sixteen-impression research edition with zero impressions issued. A later transaction verifies one ML-DSA-65 signature and opens a Merkle root for impressions #1–#8. Eight separate claim transactions each present a proof for one numbered impression. The deployed press uses the same runtime bytecode as the initial two-impression experiment.
+**14.21M gas to open one signed PQ-01 batch, compared with 17.95M for one signed Captionist v2 action.** The PQ-01 opening used **20.8% less gas**. Both figures come from mined transactions on already-deployed contracts. Captionist’s action also settled five prints atomically and recorded their branch history. PQ-01’s opening registered the signed Merkle root. Each impression settled in a later claim transaction. [PQ-01 opening receipt](https://explorer.testnet.chain.robinhood.com/tx/0x5de563474d9b7612e9fd3671aac0fbfeffcd68354bd129d85430746e1bf69357) · [Captionist transaction and log evidence](/proof/pq-01/recurring/captionist-five.json)
 
-## Robinhood testnet measurements
+**At five impressions, PQ-01 projects 2.91M gas per impression. Captionist recorded 3.59M.** The PQ-01 figure includes one opening and five claims at the measured average claim cost. Captionist’s figure divides its 17,945,918-gas transaction by five. Both calculations exclude deployment.
+
+## Gas per impression by batch size
+
+For a fully claimed batch of *n* impressions, the estimate is **14,213,890 ÷ n + 65,018.5 gas per impression**. The opening cost comes from the mined eight-impression batch. Its eight claims consumed 520,148 gas in total, averaging 65,018.5 each.
+
+![PQ-01 projects 2.91M gas per impression at five claims and 0.95M at sixteen. The observed values were 1.84M for PQ-01 at eight claims and 3.59M for Captionist at five.](./gas-curve.png)
+
+| Impressions per signed batch | PQ-01 gas per impression | Evidence |
+| ---: | ---: | --- |
+| 1 | 14,278,908.5 | Modeled |
+| 5 | 2,907,796.5 | Modeled (Captionist measured 3,589,183.6) |
+| 8 | 1,841,754.75 | Measured on Robinhood testnet |
+| 16 | 953,386.625 | Modeled |
+
+The model holds the opening and average claim costs constant. A differently sized Merkle tree can change the proof length and calldata cost. If some impressions go unclaimed, fewer claims share the opening cost.
+
+## Robinhood testnet receipts
+
+The one-time setup created a sixteen-impression research edition with zero impressions issued. One later transaction verified the ML-DSA-65 signature and opened the batch for impressions #1–#8. Each of the eight claims settled in its own transaction. The press used the same deployed bytecode as the initial two-impression experiment.
 
 [Recorded gas and transaction hashes](./robinhood-comparison.json)
-
-## What the comparison measures
-
-The recurring numerator includes the receipt gas from the opening and all eight claims. Dividing by eight counts each issued impression once. The press deployment is shown separately. The Captionist v2 reference is a single signed call to its existing registry that issued five prints. Its 17,945,918 gas gives 3,589,183.6 gas per print. Its prior deployments and edition setup are outside that figure. [Captionist transaction and log evidence](/proof/pq-01/recurring/captionist-five.json)
-
-Captionist settled five outputs atomically and recorded its branch history for each print. PQ-01 commits to a root and lets callers claim each numbered impression during the signed window. Both workloads pay for a post-quantum authorization. The comparison describes these two workloads and their state changes.
 
 ## Reproduce the measurement
 

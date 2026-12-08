@@ -20,6 +20,7 @@ export async function publishPQAssets(root,downloads,add) {
     let body = execFileSync('pandoc',['--from=gfm-raw_html','--to=html5','--wrap=none',path.join(root,file)],{encoding:'utf8'});
     if(route==='/proof/pq-01/recurring'){
       const measurement=await recurringEvidence(root,add);
+      body=body.replace('src="./gas-curve.png"','src="/proof/pq-01/recurring/gas-curve.png"');
       const reportLink='<p><a href="./robinhood-comparison.json">Recorded gas and transaction hashes</a></p>';
       if(!body.includes(reportLink))throw Error('Missing comparison report link');
       body=body.replace(reportLink,()=>measurement);
@@ -56,6 +57,7 @@ export async function publishPQAssets(root,downloads,add) {
   await plain('/proof/pq-01/press/artifact.json','pq01/press/artifact.json',jsonType);
   await plain('/proof/pq-01/kyun/ed25519.json','pq01/receipts/legacy-kyun.json',jsonType);
   await plain('/proof/pq-01/press/local-rehearsal.json','pq01/press/local-rehearsal.json',jsonType);
+  add('/proof/pq-01/recurring/gas-curve.png','image/png',await read('pq01/recurring/gas-curve.png'));
   await page('/proof/pq-01/recurring','Eight impressions on a deployed press','pq01/recurring/README.md');
   await page('/proof/pq-01/press/creation-split','Constructor gas attribution','pq01/accounting/README.md');
   await plain('/proof/pq-01/press/creation-split.json','pq01/accounting/creation-split.json',jsonType);

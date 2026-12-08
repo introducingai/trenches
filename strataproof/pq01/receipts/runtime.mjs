@@ -60,6 +60,12 @@ export function withReceiptArchive(base,pq,issuer,pins,policyFactory) {
     const rows=pins.map(pin=>row(pin.path));
     const [batch,fleet]=await Promise.all(['/api/proof/pq01','/api/proof/fleet'].map(path=>readPublic(path,env,ctx)));
     for(const entry of [batch.latest,...fleet.runs].filter(Boolean))if(policy.family(entry.receiptUrl))rows.push(row(entry.receiptUrl));
+    // Historic releases of this desk had no PQ-03 match.
+    const verifiers=await stableGet('/api/proof/pq03',env,ctx);
+    if(verifiers.ok){
+      const board=await verifiers.json();
+      for(const result of board.receipts||[])if(policy.family(result.receiptUrl)==='PQ-03')rows.push(row(result.receiptUrl));
+    }
     await appendHistorical(env,ctx,rows);
     if(env.BUCKET.list){
       let cursor;

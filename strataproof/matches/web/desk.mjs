@@ -39,30 +39,3 @@ if (new URLSearchParams(location.search).get('embed') === 'strata' && window.par
   new ResizeObserver(resize).observe(document.body);
   window.addEventListener('load',resize); resize();
 }
-
-async function showAuthorizationMatch() {
-  const label = document.querySelector('#pq-status');
-  try {
-    const response = await fetch('/api/proof/pq01',{cache:'no-store'});
-    if (!response.ok) throw Error('Ledger unavailable');
-    const ledger = await response.json();
-    if (ledger.state !== 'complete') {
-      const descriptions = {unfrozen:'Awaiting the solver freeze.',frozen:'Solvers frozen. Awaiting the scoring seed.',drawn:'The hosted scoring seed has been drawn.',running:'The hosted solvers are running.',checking:'The judge is checking the completed entries.'};
-      if (!(ledger.state in descriptions)) throw Error('Unknown phase');
-      label.textContent = descriptions[ledger.state];
-      return;
-    }
-    const {actionCount,measured,receiptUrl} = ledger.latest;
-    const baseline = measured.find(record => record.strategy === 'per-action');
-    const batch = measured.find(record => record.strategy === 'merkle');
-    if (!integer(actionCount) || !integer(baseline?.mldsaVerifications) || !integer(batch?.mldsaVerifications) ||
-        !/^\/api\/proof\/pq01\/receipts\/[0-9a-f]{64}\.json$/.test(receiptUrl)) throw Error('Incomplete receipt');
-    label.textContent = 'Hosted draw: '+actionCount+' actions. '+baseline.mldsaVerifications+' individual checks, '+batch.mldsaVerifications+' batched checks.';
-    const link = document.querySelector('#pq-receipt');
-    link.href = receiptUrl;
-    link.textContent = 'Inspect the hosted receipt';
-  } catch {
-    label.textContent = 'The live PQ-01 status is unavailable.';
-  }
-}
-void showAuthorizationMatch();

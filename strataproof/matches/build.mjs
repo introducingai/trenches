@@ -3,6 +3,7 @@ import {execFileSync} from 'node:child_process';
 import {readFile,writeFile,mkdir} from 'node:fs/promises';
 import {fileURLToPath} from 'node:url';
 import path from 'node:path';
+import {publishVerifierMatch} from '../pq03/release.mjs';
 import {publishPQAssets} from '../pq01/release.mjs';
 import {buildPQ01Expression} from '../pq01/host/pack.mjs';
 import {buildKyunHandlerExpression} from '../pq01/kyun/pack.mjs';
@@ -78,6 +79,7 @@ export async function publishMatchAssets(output) {
   const pos=old.lastIndexOf(marker);if(pos<0)throw Error('Missing photography app');
   const rootApp=old.slice(0,pos)+old.slice(pos).replace(marker,'const studioBase = (()=>{');
   const runtime=(await read('router.mjs')).toString().replace("import {summarizeKyunStatus} from './kyun-status.mjs';",summarizeKyunStatus.toString()).replace('export function','function');
+  const verifierMatch=await publishVerifierMatch(root,downloadDir,add);
   const archiveFactory=await buildReceiptArchive(root,assets,add);
-  await writeFile(workerPath,rootApp+'\n'+runtime+'\nconst matchApp=withMatchDesk(studioBase,'+JSON.stringify(assets)+','+await buildFleetExpression(root)+','+await buildPQ01Expression()+','+await buildKyunHandlerExpression(root)+','+JSON.stringify(JSON.parse(await readFile(path.join(root,'pq01/kyun/publisher.json'),'utf8')).publisherSpki)+');\nexport default '+archiveFactory+'(matchApp);\n');
+  await writeFile(workerPath,rootApp+'\n'+runtime+'\nconst matchApp=withMatchDesk(studioBase,'+JSON.stringify(assets)+','+await buildFleetExpression(root)+','+await buildPQ01Expression()+','+await buildKyunHandlerExpression(root)+','+JSON.stringify(JSON.parse(await readFile(path.join(root,'pq01/kyun/publisher.json'),'utf8')).publisherSpki)+','+verifierMatch+');\nexport default '+archiveFactory+'(matchApp);\n');
 }

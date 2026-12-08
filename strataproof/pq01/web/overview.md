@@ -34,12 +34,12 @@ The research checker verifies that every specified action appears once, under th
 - **Ownership.** PQ-02 specifies how a participating NFT can enforce a precommitted post-quantum key after a collection trigger. The candidate specifies transfer enforcement within the collection. ERC-8373 separately describes anchored key bindings for signed statements. [Inspect the priority draft](/proof/pq-02) · [ERC-8373](https://ercs.ethereum.org/ERCS/erc-8373).
 - **Kyun.** Inspect the [original installer](/deploy/install.sh), the [PQ-01 installer](/pq01/kyun/install.sh), the [operator guide](/proof/pq-01/kyun) and the [enrollment ledger](/api/proof/pq01/kyun).
 - **Outside replay.** A separate operator can re-run the studio’s photography benchmark and publish an attributable result. [Replay A-01](/proof/matches/a-01/operator).
-- **New problems.** PQ-03 compares like-for-like verification gas. PQ-04 studies rare release signatures. PQ-05 tests reward claims for pre-funded pools. [Read the problem book](/proof/matches/problems.json).
+- **New problems.** [PQ-03 is open](/proof/pq-03) for ML-DSA-65 verifier entries. PQ-04 studies rare release signatures. PQ-05 tests reward claims for pre-funded pools. [Read the problem book](/proof/matches/problems.json).
 
 ## Finite press and machine receipts
 
 The finite press binds an authorization to its chain, contract, edition, time window and controller epoch. A controller can advance its epoch to revoke every outstanding authorization in that epoch. Batched authorization deployed and enforced on testnet. Block 162,338,748 records a one-time press deployment and constructor issuance of impressions #1 and #2. The 15,490,618 gas receipt includes both operations. [Mined receipt and edition cap](/proof/pq-01/press)
 
-The next press opened a signed batch after deployment and settled eight claims across eight transactions. Opening plus claims used **14,734,038 gas**, or **1,841,754.75 per impression**. [Eight-claim comparison and all ten receipts](/proof/pq-01/recurring)
+One signed PQ-01 root opening used **14.21M gas**. One signed Captionist v2 action used **17.95M gas** and settled five prints atomically with branch history. At five impressions, PQ-01 projects **2.91M gas per impression**, including separate claims. Captionist measured **3.59M**. [Batch-size curve and all ten receipts](/proof/pq-01/recurring)
 
 The studio operates both the hosted fleet and Kyun. [Machine attestations](/api/proof/pq01/kyun/ml-dsa-65) · [Verify signed receipt bytes](/proof/receipts)
