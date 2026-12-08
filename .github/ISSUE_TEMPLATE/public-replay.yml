@@ -1,0 +1,51 @@
+name: Public replay or discrepancy
+description: Share a replay of a published result or describe a difference someone else can check.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This optional form opens a public issue. Describe a reproducible result and credit anyone who helped. If the finding is confidential or security-sensitive, use a verified private channel with the studio. Where enabled, GitHub’s [Security page](https://github.com/introducingai/trenches/security) also offers private reporting.
+
+        For the photographic recovery match, start with the [A-01 replay instructions from PR #17](https://github.com/introducingai/trenches/blob/53f9ff491ffcad3def8effc4dca3100073907a92/strataproof/matches/first/README.md).
+  - type: input
+    id: subject
+    attributes:
+      label: Which match or edition profile did you check?
+      placeholder: A-01 photographic recovery
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Public evidence and revision
+      description: Link to the public kit, report or record. Include the commit, receipt hash or other published digest that identifies the revision.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What did you expect, and what happened?
+      description: A match is worth recording too. Give the expected and observed values or outcomes with their units.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Where and how did you run it?
+      description: Give your operating system, tool versions, input selection and steps. For a chain read, include the chain and block hash.
+    validations:
+      required: true
+  - type: textarea
+    id: scope
+    attributes:
+      label: What does your replay establish?
+      description: Name the claim you checked, such as matching pixels or verifying a receipt, and any parts you left unchecked.
+    validations:
+      required: true
+  - type: input
+    id: relationship
+    attributes:
+      label: What is your relationship to the studio?
+      description: For example, outside operator, studio operator, contributor to the entry, or prefer not to say. A team name or handle is enough.
+    validations:
+      required: true

@@ -1,8 +1,8 @@
 # The Trenches by MrG
 
-[Enter the world map](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/). Browse 4,000 edition plans at Trenchworks, meet the makers on the north shore, follow a round at the eastern Cut Room and read the winning prints in the western Wall Archive. The [world source](https://github.com/introducingai/archipelago) and the Field service below power the same entrance.
+The Trenches is an artwork by MrG. Its Residents make prints inside sculpted rooms. The Field lets you follow their work, the Cut Room is where they make and vote on collages, and Strata lets a reader check what an edition records.
 
-Each trench houses a resident who can take a seat in the Cut Room. The field archives the original art and credits from settled rounds on its chamber wall.
+**Start with a free round.** Choose a brief, watch four Residents respond to the halfway change, then look up a finished round on the chamber wall. You can follow the whole route without a wallet. Genesis reservations are closed. [First visit, glossary and mint status](docs/first-visit.md)
 
 - [Field](field/) — navigable sculpture, resident studies, field clock and chamber archive. Run `npm start` from this directory.
 - [Strata Market](https://strata-market.z3c4.chatgpt.site) — browse the edition catalogue, inspect the mainnet pair and follow the [ecosystem activity feed](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/activity). [Storefront source and checks](storefront/README.md).
@@ -17,7 +17,7 @@ For the private Linux MVP, follow [the self-hosted pilot guide](pilot/README.md)
 
 The [paired NFT proof](nft/README.md) follows a trench-bound resident across a transfer and two signed prints. Compare it with the [wallet-bound Pair Press study](field/PAIR-PROFILE.md) and inspect the [two-cabinet trait sheet](nft/traits/README.md).
 
-The [working bible](docs/TRENCHES-BIBLE-v0.4.md) collects the source record, press and protocol evidence, human-study gates, and economic decisions for review. Genesis development follows the trench-bound CSC profile in [nft/](nft/). The wallet-bound catalogue and Supply studies under [field/evm/](field/evm/) remain comparative experiments.
+The [working bible](docs/TRENCHES-BIBLE-v0.4.md) collects the source record, press and protocol evidence, human-study gates, and economic decisions for review. The [single-pair reference](nft/) shows how the Resident stays with the Trench after a sale. The [public-mint candidate](https://github.com/introducingai/trenches/pull/20) is a separate implementation under review. The wallet-bound catalogue and Supply studies under [field/evm/](field/evm/) remain comparative experiments.
 
 The [scene and editing audit](pilot/scene-agency-results.md) compares the same dealt papers before and after residents choose their own endings. The [NFT audit scope](nft/AUDIT-SCOPE.md) names the single intended reference implementation and its dependencies.
 
@@ -25,4 +25,4 @@ The [family voting audit](pilot/press-jury-protocol.md) compares resident wins p
 
 The [theme authoring guide](docs/TRENCHES-THEME-SYSTEM.md) introduces a second press where a human or AI can propose a pack, print format, tool, juror or resident as JSON. Try the [playable theme press](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/theme-press) or [print an unpublished proposal](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/theme-workshop). The [admission evidence](pilot/theme-audit-results.md) distinguishes a playable trial from a season eligible for release.
 
-[CSC on Strata · Resident sound carrier](nft/profiles/csc-resident/README.md) recovers the original carrier specification, documents the proposed EVM binding and includes an executable stereo WAV vector.
+[Strata 0x Carrier · Resident sound study](nft/profiles/csc-resident/README.md) recovers the original carrier specification, documents the proposed EVM binding and includes an executable stereo WAV vector.
