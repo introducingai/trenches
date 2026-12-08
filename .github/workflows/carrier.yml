@@ -1,0 +1,39 @@
+name: Carrier conformance
+on:
+  pull_request:
+    paths:
+      - 'nft/carrier-v1/**'
+      - 'nft/carrier-v2/**'
+      - 'nft/rehearsal/catalogue/**'
+      - 'field/server/carrier-http*'
+      - 'storefront/public/carrier-player.mjs'
+      - 'storefront/scripts/verify-carrier.mjs'
+      - '.github/workflows/carrier.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm --prefix nft ci --ignore-scripts --no-audit --no-fund
+      - run: npm --prefix nft run test:carrier
+      - run: node --test field/server/carrier-http.test.mjs storefront/scripts/verify-carrier.mjs
+      - run: node nft/carrier-v2/sweep.mjs /tmp/carrier-sweep.json
+      - run: npm install --prefix /tmp/carrier-browser --no-audit --no-fund playwright@1.62.1
+      - run: node /tmp/carrier-browser/node_modules/playwright/cli.js install --with-deps chromium
+      - run: node nft/carrier-v2/browser-smoke.cjs
+        env:
+          NODE_PATH: /tmp/carrier-browser/node_modules
+      - uses: actions/upload-artifact@v4
+        with:
+          name: carrier-sweep
+          path: /tmp/carrier-sweep.json

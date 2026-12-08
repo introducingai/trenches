@@ -1,3 +1,4 @@
+import {carrierPath,carrierService} from './carrier-http.mjs';
 import {localGenesisArchiveStore} from './genesis-archive-store.mjs';
 import {genesisArchiveHttp,genesisArchivePath} from './genesis-archive-http.mjs';
 import {configuredOwnership,ownershipHttp,ownershipPath} from './ownership-http.mjs';
@@ -40,6 +41,7 @@ const press=localPress(database);
 if(pilot && process.env.TRENCHES_SUPPLY_STUDY==='1')press.sponsor=localSponsors(database);
 const fieldApi = request => fieldRequest(request,store,Date.now,pilot ? [] : undefined);
 const game = makeSurgerySource(process.env);
+const carriers=carrierService(process.env.STRATA_CARRIER_DIRECTORY);
 const argv = process.argv.slice(2);
 const option = name => argv.includes(name) ? argv[argv.indexOf(name)+1] : undefined;
 const port = Number(option('--port') || process.env.PORT || 3000);
@@ -68,7 +70,9 @@ const server = http.createServer(async (input, output) => {
       if (origin && new URL(origin).host === target.host) target.protocol = new URL(origin).protocol;
       const req = new Request(target, {method:input.method,headers:input.headers,body:chunks.length ? Buffer.concat(chunks) : undefined});
       let result;
-      if (target.pathname === ownershipPath || target.pathname === ownershipPath+'/health' || target.pathname === ownershipPath+'/stats') {
+      if (target.pathname === carrierPath) {
+        result=await carriers(req);
+      } else if (target.pathname === ownershipPath || target.pathname === ownershipPath+'/health' || target.pathname === ownershipPath+'/stats') {
         result = await ownershipHttp(req,ownership);
       } else if (target.pathname === genesisArchivePath) {
         result=await genesisArchiveHttp(req,process.env,async pins=>{

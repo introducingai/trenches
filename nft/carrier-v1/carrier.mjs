@@ -40,7 +40,8 @@ export function encode({binding,svg,points,traceKind}){
  const head=Buffer.alloc(8);head.write('RIFF');head.writeUInt32LE(body.length,4);const wav=Buffer.concat([head,body]);
  return {wav,descriptor,manifest:{profile:PROFILE,identity:id,artworkSha256:sha(art),descriptorSha256:sha(descriptorBytes),wavSha256:sha(wav)}};
 }
-export function decode(wav,expected){
+export function decode(wav,expected,profile=PROFILE){
+ if(![PROFILE,'strata/0x-carrier/design/2'].includes(profile))throw Error('Unsupported carrier profile');
  if(!Buffer.isBuffer(wav)||wav.length<44||wav.length>9*1024*1024)throw Error('Invalid carrier size');
  if(wav.toString('ascii',0,4)!=='RIFF'||wav.readUInt32LE(4)!==wav.length-8||wav.toString('ascii',8,12)!=='WAVE')throw Error('Invalid RIFF');
  let offset=12;const chunks={};
@@ -51,8 +52,8 @@ export function decode(wav,expected){
  }
  if(offset!==wav.length||!chunks['fmt '].equals(fmt)||chunks.data.length!==196608)throw Error('Invalid PCM');
  const d=JSON.parse(chunks.s0id.toString('utf8'));const id=identity(d.identity);
- if(d.profile!==PROFILE||d.frames!==49152||d.sampleRate!==48000||d.artworkBytes!==chunks.s0ar.length||d.artworkSha256!==sha(chunks.s0ar)||d.pcmSha256!==sha(chunks.data))throw Error('Invalid descriptor');
- if(!expected||expected.profile!==PROFILE||JSON.stringify(id)!==JSON.stringify(identity(expected.identity))||expected.artworkSha256!==d.artworkSha256||expected.descriptorSha256!==sha(chunks.s0id)||expected.wavSha256!==sha(wav))throw Error('Trusted binding mismatch');
+ if(d.profile!==profile||d.frames!==49152||d.sampleRate!==48000||d.artworkBytes!==chunks.s0ar.length||d.artworkSha256!==sha(chunks.s0ar)||d.pcmSha256!==sha(chunks.data))throw Error('Invalid descriptor');
+ if(!expected||expected.profile!==profile||JSON.stringify(id)!==JSON.stringify(identity(expected.identity))||expected.artworkSha256!==d.artworkSha256||expected.descriptorSha256!==sha(chunks.s0id)||expected.wavSha256!==sha(wav))throw Error('Trusted binding mismatch');
  return {descriptor:d,svg:chunks.s0ar.toString('utf8'),pcm:chunks.data};
 }
 export function metadata(record,manifest,audioURI){
