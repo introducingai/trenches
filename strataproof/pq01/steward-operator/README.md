@@ -2,6 +2,8 @@
 
 You generate and keep the steward key on Kyun. The project names the steward through an established authority channel. The checkpoint ties that designation to one public key and one release. The signature then records your approval of the tested press on Robinhood Chain Testnet, chain 46630. The public mint, edition controller and prize pool each have separate authority.
 
+**Read the appointment proposal before signing.** The first decision belongs to the project authority whose mandate can be authenticated independently. The proposed process specifies succession, compromise handling and how to establish the steward’s term for this single testnet release. An outside operator’s replay is a proposed acceptance gate. It is separate from the existing offline signature checks. [First steward appointment proposal](https://github.com/introducingai/trenches/blob/560cc1eec6166d9a65dc2ab7a54bac10f3165175/strataproof/pq01/steward-operator/APPOINTMENT.md)
+
 ## 1. Read the script, then check the machine
 
 Start in the PowerShell window already connected to Kyun. A prompt like `root@danbo-839dd0:~#` means you are in Linux. Paste only the commands below. If the prompt begins with `PS C:\`, first connect using your existing Kyun SSH session. Use one dedicated directory for this work.
