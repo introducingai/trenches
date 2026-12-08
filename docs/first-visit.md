@@ -32,3 +32,5 @@ A file is **recorded** when its bytes match an anchored digest. It is **replayed
 | Proof matches | The separate research branch measures proposed improvements to Strata. A passing result and an authorized release are different events. The PQ-01 testnet press has measured receipts and a candidate packet for steward signature. Kyun is a second studio machine. A steward signs protocol releases, an edition issuer approves representations, and a press controller authorizes impressions. [Research PR #17](https://github.com/introducingai/trenches/pull/17) · [Adoption evidence](https://strataproof.z3c4.chatgpt.site/proof/pq-01/adoption) |
 
 The launch checklist covers the outstanding collection terms, operating tests and independent review. [Mint readiness](mvp-and-mint-readiness.md)
+
+If you replay a result, record the revision, method and what you observed. You can also report when your numbers differ. [A-01 replay guide](https://github.com/introducingai/trenches/blob/53f9ff491ffcad3def8effc4dca3100073907a92/strataproof/matches/first/README.md) · [Submit a public replay or discrepancy](https://github.com/introducingai/trenches/issues/new?template=public-replay.yml)
