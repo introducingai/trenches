@@ -1,0 +1,11 @@
+/* The collection carries the artist's Eye Level lockup in Strata's catalogue. */
+html[data-theme] .hero .hero-copy {
+  background: #171613;
+  border-block-end: 3px solid #f24723;
+  color: #f3e7d2;
+}
+.hero-copy h1 { width: 100%; }
+.hero-copy .eye-level-title { display: block; width: min(100%, 26rem); height: auto; }
+html[data-theme] .hero-copy :is(.intro, .meta, .collection-state) { color: #f3e7d2; }
+html[data-theme] .hero-copy .actions .primary { background: #f3e7d2; color: #171613; }
+html[data-theme] .hero-copy .actions .text-button { background: #27251f; border-color: #887e70; color: #f3e7d2; }

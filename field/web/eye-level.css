@@ -1,0 +1,31 @@
+/* Eye Level utility mark for compact navigation, full lockup on the guide. */
+.field-world .rail-mark,
+.world-brand .brand-mark,
+.field-rail a.field-signature .field-brand-mark {
+  background: #f3e7d2 url('/eye-level-t.svg') center / 75% 75% no-repeat;
+  border-color: #171613;
+  border-radius: 2px;
+}
+.field-world .rail-mark > svg,
+.world-brand .brand-mark > svg,
+.field-rail .field-brand-mark::after { display: none; }
+.cover .cover-copy .eye-level-title {
+  display: block;
+  width: min(100%, 34rem);
+  height: auto;
+}
+
+/* The world owns the map's React markup. Its native heading stays available
+   to assistive technology and remains readable in forced-colours mode. */
+@media screen and (forced-colors: none) {
+  .field-world .map-title h1 {
+    width: clamp(15rem, 23vw, 21rem);
+    max-width: 100%;
+    aspect-ratio: 500 / 163;
+    background: url('/eye-level-map-wordmark.svg') left center / contain no-repeat;
+    filter: drop-shadow(0 2px 5px #171613ae);
+    color: transparent;
+    font-size: 0;
+    text-shadow: none;
+  }
+}

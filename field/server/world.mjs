@@ -1,4 +1,15 @@
 import { fieldNavigationHtml } from './navigation.mjs';
+import { shareCard } from './share-card.mjs';
+const productionOrigin = 'https://the-trenches-field-rehearsal.z3c4.chatgpt.site';
+
+function fieldHead(html, pathname, origin = productionOrigin) {
+  const head = html.replace(/<link\b[^>]*\brel="icon"[^>]*>/ig, '');
+  return shareCard(head, { origin, pathname, siteName: 'The Trenches by MrG',
+    imagePath: '/eye-level-field-v1.jpg', imageAlt: 'The Trenches Eye Level wordmark with a stepped strip of eyes. Field Map by Mr G.',
+    extras: '<link rel="icon" href="/eye-level-t.svg" type="image/svg+xml">\n<link rel="stylesheet" href="/eye-level.css">'
+  });
+}
+
 export const worldOrigin = 'https://archipelago-foundry.z3c4.chatgpt.site';
 
 // Fragments are only visible in the browser. Keep shared Field and guide links
@@ -18,9 +29,9 @@ const legacyLinks = String.raw`<script>{
   addEventListener('hashchange', followLegacyLink);
 }</script>`;
 
-export function toolDocument(html, url, destination) {
+export function toolDocument(html, url, destination, publicOrigin) {
   const embedded = url.searchParams.get('inside') === 'world' || destination === 'iframe';
-  const page = fieldNavigationHtml(html, url, embedded);
+  const page = fieldHead(fieldNavigationHtml(html, url, embedded), url.pathname, publicOrigin);
   if (!embedded) return page;
   return page.replace(/<\/html>/i, '<script type="module" src="/inside-world.mjs"></script></html>');
 }
@@ -29,7 +40,7 @@ export function isWorldPath(path) {
   return path === '/' || path.startsWith('/assets/') || path.startsWith('/fonts/');
 }
 
-export async function worldResponse(request, fetchWorld = fetch) {
+export async function worldResponse(request, fetchWorld = fetch, publicOrigin) {
   const path = new URL(request.url).pathname;
   const document = path === '/';
   const asset = /^\/(assets|fonts)\/(?:[\w-]+\/)*[\w.-]+\.(?:js|css|json|glb|gltf|bin|png|jpe?g|webp|svg|ktx2|woff2?|otf|ttf|txt)$/i.test(path);
@@ -59,7 +70,7 @@ export async function worldResponse(request, fetchWorld = fetch) {
       return new Response(request.method === 'HEAD' ? null : upstream.body, { status: upstream.status, headers: publicHeaders });
     }
     if (document && upstream.ok && /^text\/html\b/i.test(type)) {
-      const html = request.method === 'HEAD' ? null : (await upstream.text()).replace(/<head\b[^>]*>/i, head => head + legacyLinks);
+      const html = request.method === 'HEAD' ? null : fieldHead((await upstream.text()).replace(/<head\b[^>]*>/i, head => head + legacyLinks), '/', publicOrigin);
       return new Response(html, { headers: { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache', 'x-content-type-options': 'nosniff' } });
     }
   } catch (error) {
