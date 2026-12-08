@@ -10,7 +10,8 @@
     "test:canary": "node --test rehearsal/testnet/*.test.mjs",
     "check": "node scripts/check.mjs",
     "deploy:testnet": "node scripts/deploy-strata.mjs",
-    "build": "node scripts/check.mjs --build"
+    "build": "node scripts/check.mjs --build",
+    "test:carrier": "node --test carrier-v1/test.mjs carrier-v1/export.test.mjs carrier-v2/test.mjs carrier-v2/*.test.mjs"
   },
   "dependencies": {
     "@openzeppelin/contracts": "5.0.2",

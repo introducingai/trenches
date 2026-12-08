@@ -1,3 +1,4 @@
+import {mountCarrier} from './carrier-player.mjs';
 import {archiveSources} from './genesis-archive-source.mjs';
 import {walletChooser} from './wallet.mjs';
 import {canaries,fieldOrigin} from './market-data.mjs';
@@ -60,6 +61,7 @@ async function refreshIndex(holder, current) {
   }
 }
 let account='',generation=0;
+let carrierCleanups=[];
 $('profile-panel').hidden=portfolio;
 $('portfolio-panel').hidden=!portfolio;
 $('account-title').textContent=portfolio?'Your portfolio':'Your profile';
@@ -79,6 +81,7 @@ $('reload-holdings').onclick=refresh;
 $('search').onkeydown=e=>{if(e.key==='Enter')location.assign('./collection.html?q='+encodeURIComponent(e.target.value))};
 function node(tag,text){const e=document.createElement(tag);e.textContent=text;return e;}
 async function refresh(){
+  for(const cleanup of carrierCleanups)cleanup();carrierCleanups=[];
   const current=++generation,holder=account;
   const discovery = portfolio ? refreshIndex(holder, current) : Promise.resolve();
   $('holdings').replaceChildren();
@@ -125,6 +128,7 @@ async function refresh(){
       const source=archiveSources.find(s=>String(s.chainId)===String(result.profile.trench.chainId)&&s.contract.toLowerCase()===result.profile.trench.address.toLowerCase()&&String(s.tokenId)===String(result.profile.trench.tokenId));
       if(source){const history=node('a','Explore historical archive');history.href='./edition.html?id='+encodeURIComponent(source.editionId);card.append(history);}
       else card.append(node('p','Genesis archive not registered for this holding.'));
+      carrierCleanups.push(mountCarrier(card,{...result.profile.trench,kind:'trench',paired:result.profile.resident},fieldOrigin),mountCarrier(card,{...result.profile.resident,kind:'resident',paired:result.profile.trench},fieldOrigin));
       $('holdings').append(card);continue;
     }
     count++;
@@ -137,7 +141,7 @@ async function refresh(){
     for(const paragraph of [...card.querySelectorAll('p')].slice(image?1:2))details.append(paragraph);
     card.append(details);
     const reader=document.createElement('strata-chain-record');reader.dataset.kind=registration.kind;details.append(reader);
-    const link=node('a',record.locked?'Inspect token on explorer':'View on OpenSea');link.href=record.locked?registration.explorerUrl:registration.openseaUrl;details.append(link);$('holdings').append(card);
+    const link=node('a',record.locked?'Inspect token on explorer':'View on OpenSea');link.href=record.locked?registration.explorerUrl:registration.openseaUrl;details.append(link);carrierCleanups.push(mountCarrier(card,registration,fieldOrigin));$('holdings').append(card);
   }
   $('holdings-confirmed').textContent=String(count);$('holdings-verified').textContent=String(verified);$('holdings-unavailable').textContent=String(failures);
   $('holdings-state').textContent=failures
