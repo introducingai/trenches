@@ -1,0 +1,70 @@
+# The Trenches public mint candidate
+
+A buyer reserves a Trench with their wallet and a raw ML-DSA-65 public key. Each confirmed pair has a transferable OpenZeppelin ERC-721, a locked Resident in the Trench’s ERC-6551 Desk, and an immutable Strata 0.3 ground. The reviewed release must name the final network, art resolution and digest, rights, supply, price, treasury, reservation close, and refund deadline. Samples 2 and 3 are original Field study designs rendered at 192 px for engineering tests.
+
+## What a collector receives
+
+1. Reserve before the fixed close by calling payable `reserve(rawKey)` from the receiving wallet with exactly `price()`. The raw FIPS 204 ML-DSA-65 public key is 1,952 bytes. The transaction emits a one-based seat and its SHA-256 commitment. A third party cannot reserve in a buyer's name. Contract wallets can reserve.
+2. After the precommitted evmnet drand round, anyone can submit `reveal(signature)`. The on-chain verifier authenticates the exact round. Anyone can then call `assign(count)` in groups of 1–64 and `mint(seat)` for each assigned seat. These last three calls may be paid by a keeper. Every paid seat gets one unique design from each cabinet regardless of who finalizes. Partial sales draw from the whole sealed cabinet. Unsold seats can never be reserved or minted after closing.
+3. If the designated receiver cannot accept a safe NFT delivery, the reserving wallet may call `nominateDelivery(seat, buyerAddress)`. Delivery then requires `acceptDelivery(seat, rawBuyerPublicKey)` from that nominee. The payer can clear or replace the nomination before delivery. The ground retains both the original payer and actual recipient. Each birth key comes from the receiving wallet. All pair state, including Resident creation, rolls back on receiver rejection.
+4. If no one submits a valid proof by `refundAt()`, the original payer can call `refund(seat, refundAddress)` once. A successful reveal enables delivery and closes this refund path. `withdraw()` sends only the value of successfully minted seats to the fixed treasury. A failed receive can be retried, redirected through nomination, or retried after the wallet learns to accept ERC-721. A buyer who loses control of the reserving wallet and cannot receive the NFT has no administrative recovery.
+5. Normal approvals, sales and safe transfers work. A transfer to a different wallet clears the active PQ key commitment. Only the new ERC-721 owner can `enrollCurrentKey(id, rawKey)`. Self-transfers preserve the active commitment. `mintKeyCommitment` remains immutable. Public-key registration checks the length and commits to the octets. Proof of possession, PQ-signed transfers, a distinct recovery key and PQ-02’s buyer-claims condition are outside this immutable release. Enabling those ownership controls on an issued token would require a separately agreed migration. The ordinary wallet/chain controls ownership today.
+6. Each Resident remains locked to its own Desk; the Desk follows the current Trench holder. The Trench rejects transfers into the collection, Resident and recognized local Desks. External wallets, fresh addresses and accounts with third-party controllers can have arbitrary custody policies. The protocol does not resolve all indirect beneficial-ownership cycles. Production acceptance must cover contract receivers, contract-wallet controllers, and the marketplace route intended for the sale.
+
+## Rebuild and recover the work
+
+Install Node 24.12 or later with ML-DSA-65 support. From the repository root:
+
+```sh
+npm --prefix nft ci --ignore-scripts
+npm --prefix field ci --ignore-scripts
+node nft/launch/compile.mjs
+node --test nft/test/public-strata-mint.mjs
+npm --prefix nft run check
+npm --prefix nft test
+node nft/scripts/recover-public-mint.mjs RPC_URL COLLECTION TOKEN_ID FINALIZED_BLOCK recovered.png
+```
+
+The recovery CLI replays the PNG identity operation, checks the submitted section, all seven reader parts, descriptor runtime hash, dependency manifest, rights, policy, tokenURI, mint key, matrix commitment and pinned block hash. It works without the website or the source PNG. Every call to `partAt` returns at most 4,096 bytes. Each image occupies up to 64 immutable STOP-prefixed code pages and at most 262,144 bytes. Ground depth is 0. The action policy is `trenches/genesis-ground/1`; its parameters are standard ABI encoding of `(address payer,bytes32 mintKey,uint16 trenchDesign,uint16 residentDesign,bytes32 catalogueHash,address mintRecipient)`. Metadata returns a base64 PNG independently for the Trench and paired Resident. Collection level layer settlement is outside this ground-only implementation.
+
+The art manifest records both the original Field SVG and the exact PNG SHA-256. `node nft/launch/art/build.mjs` regenerates the local study PNGs from `trenchPlate(id,3)` and `residentPlate(id)` with Inkscape and ImageMagick. Artist approval binds the actual final bytes and rights. Identical source geometry can rasterize differently under other font or graphics builds.
+
+The deterministic draw operates independently for Trench (kind 0) and Resident (kind 1). Let i be the zero-based assignment position and w the cabinet size minus i. Sample the uint256 Keccak of ABI-encoded (bytes32 seed,uint8 kind,uint16 i). Reject values below 2^256 modulo w; for retries append an incrementing uint256 starting at 1. Use i + hash modulo w as the index to draw from the remaining suffix of the original upload order, and exchange the selected element with i. The contract stores only modified positions. The seed is the Keccak of standard ABI encoding (uint256 chainId,address collection,bytes32 sealedCatalogueHash,uint16 reserved,bytes32 drandRandomness).
+
+## Robinhood rehearsal with a dedicated testnet payer
+
+`robinhood.mjs` only reads chain 46630, compiles pinned sources, checks the canonical ERC-6551 registry and estimates the next explicit transaction. It writes unsigned calldata. Use a dedicated testnet payer in a local Foundry keystore (or another reviewable wallet). No previous project wallet or steward key participates. Review the calldata, expected signer, target, value and estimate before each wallet submission.
+
+Create your own JSON config outside the repository. Start with `rpc`, `payer` (your dedicated testnet address), and `artManifest` (absolute path to the approved manifest). Add the remaining fields as the sequence progresses. The helper resolves relative filenames from the config directory. The following commands illustrate the operator's local workflow. Values in uppercase are placeholders.
+
+```sh
+node nft/launch/robinhood.mjs catalogue CONFIG.json > unsigned.json
+jq 'del(.data)' unsigned.json
+# Verify Foundry's keystore wallet address matches .from before signing.
+cast send --rpc-url "$TESTNET_RPC" --chain 46630 --account "$TESTNET_KEYSTORE" --create "$(jq -r .data unsigned.json)"
+```
+
+Copy the **mined** receipt's `contractAddress` into the config as `catalogue`. Verify chain ID, status and code. For calls to an existing address use:
+
+```sh
+node nft/launch/robinhood.mjs next-art CONFIG.json > unsigned.json
+jq 'del(.data)' unsigned.json
+# Only sign a result containing a .to and .data; a finished cabinet returns a digest instead.
+cast send --rpc-url "$TESTNET_RPC" --chain 46630 --account "$TESTNET_KEYSTORE" \
+  --value "$(jq -r .valueWei unsigned.json)" --data "$(jq -r .data unsigned.json)" "$(jq -r .to unsigned.json)"
+```
+
+Repeat `next-art` after each mined receipt. It recomputes the entire order-sensitive catalogue digest from the local manifest and resumes from registered page and design digests. When complete, independently review the full manifest, paired counts, code and cryptographic artwork hashes, then put the approved digest into `approvedCatalogueHash`. Use the following stages with the same preview/sign/receipt pattern:
+
+| Command after `node nft/launch/robinhood.mjs` | Operator checkpoint |
+| --- | --- |
+| `seal CONFIG.json` | After cabinet approval, execute the irreversible seal on the testnet catalogue. |
+| `press CONFIG.json` | Set `rightsFile` to the exact rights bytes (1–2,048), `approvedRightsSha256` to their 0x-prefixed SHA-256, `priceWei` as a decimal string, `treasury`, `closesAt` and `refundAt` as future UTC ISO datetimes. Review the refund window. Use the creation form of cast send and record the separate collection address as `press`. |
+| `reserve CONFIG.json RAW_PUBLIC_KEY.bin` | Verify creation transaction input byte-for-byte against the prepared `press` data, confirm mined status, address, cabinet, settings, and pin the deployed code's Keccak in `approvedPressRuntimeHash`. Set `payer` to the actual buyer for this step. Pass only the 1,952 public bytes and the configured wallet value. |
+| `reveal CONFIG.json ROUND.json` | Fetch the exact `targetRound()` from evmnet chain hash `04f1e9062b8a81f848fded9c12306733282b2727ecced50032187751166ec8c3` after `roundTime()` and before `refundAt()`. Save JSON with `round`, `signature`, `randomness`. The on-chain BLS verifier authenticates the round. |
+| `assign CONFIG.json 16` | Any payer can advance the next seats. Repeat only while `assigned() < reserved()`. |
+| `mint CONFIG.json 1` | Finalize the intended seat. Save the receipt and recover the PNG at its finalized block with the CLI above. Test a marketplace operator transfer, receiver acceptance and buyer key enrollment. |
+
+The helper also accepts `nominate CONFIG.json SEAT.json` or `refund CONFIG.json SEAT.json` with `{"seat":1,"recipient":"0x…"}`, `accept CONFIG.json SEAT.json` with `{"seat":1,"keyFile":"raw-buyer.pub"}`, and `withdraw CONFIG.json`. The latter always pays the configured treasury. Save every mined receipt, including failed or retried attempts.
+
+The actual block's gas paid, endpoints, addresses, sale decisions, production review and funded first sale come from the release operator. Verify OpenZeppelin 5.0.2, the canonical registry runtime and the drand BN254 precompiles on the chosen deployment chain. Mainnet deployment is outside this rehearsal helper. No immutable instance can be upgraded.
