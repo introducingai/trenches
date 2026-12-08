@@ -9,10 +9,11 @@ export function encodeLite(interleaved) {
   wav.writeUInt32LE(48000,24); wav.writeUInt32LE(192000,28);
   wav.writeUInt16LE(4,32); wav.writeUInt16LE(16,34);
   wav.write('data',36); wav.writeUInt32LE(2048,40);
-  interleaved.forEach((sample,i)=>{
+  for (let i=0;i<interleaved.length;i++) {
+    const sample=interleaved[i];
     if (!Number.isInteger(sample) || Math.abs(sample)>26214) throw new RangeError('Invalid trace coordinate');
     wav.writeInt16LE(sample,44+2*i);
-  });
+  }
   return wav;
 }
 const points=[-12000,0,0,12000,12000,0,0,-12000];

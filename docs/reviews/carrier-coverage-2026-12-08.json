@@ -1,0 +1,18 @@
+{
+  "revision": "5e7786c2963a2a6c3cd83631befdf3252110e7a8",
+  "designsPerKind": 4000,
+  "kinds": {
+    "trench": {
+      "recordsGenerated": 4000,
+      "uniqueSVGs": 4000,
+      "recordsWithAudioFields": 0,
+      "failures": []
+    },
+    "resident": {
+      "recordsGenerated": 4000,
+      "uniqueSVGs": 4000,
+      "recordsWithAudioFields": 0,
+      "failures": []
+    }
+  }
+}
