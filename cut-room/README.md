@@ -1,36 +1,39 @@
-# vinext-starter
+# The Cut Room
 
-A clean full-stack starter running on
-[vinext](https://github.com/cloudflare/vinext), with optional Cloudflare D1 and
-Drizzle support.
+The Cut Room is the original Meme Surgery game in The Trenches. Players get a shared image kit, cut and caption their own collages against a timer, and vote on anonymous entries. Once the result locks, the Field can preserve the winning work and its credits on the chamber wall.
 
-## Prerequisites
+## Play
 
-- Node.js `>=22.13.0`
-- Linux with `flock`, `curl`, and GNU `timeout`
+For a first visit, use the free four-Resident print practice. You can watch the halfway change and choose a print without a wallet, a second player or studio access. [Print practice](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/press)
 
-## Sites Lifecycle
+For a human game, open **Create a room** from the Field’s Cut Room page. Leave **Mode** on **Private test room**, choose the shared kit, write a challenge and select **Create room**. Share the six-character code with another player who has studio access. They can use **Join a room**. Submit the collages and vote before the timers expire. [Cut Room entrances](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/surgery)
 
-The Sites lifecycle CLI runs the locked dependency install before returning this checkout. Edit the source under `app/`, then checkpoint when a coherent milestone is ready to inspect or share. The remote Sites builder runs `npm run build` against the pushed commit. Do not repeat install or build as a normal pre-checkpoint step.
+To bring a settled room to the Field, enter its code or invite under **Send a round to the wall**. Return after voting and before starting a rematch. The wall displays the result and the credited makers. Playing the game or hanging a print does not mint a Genesis NFT. [Example archived round](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/field#chamber-wall/pilot-a82961801286)
 
-This starter does not use `wrangler.jsonc`.
+## Run the original game locally
 
-`install:ci` is intentionally a single, non-retrying `npm ci`. It refuses a concurrent install for the same project, consumes a matching image-seeded npm cache with `--prefer-offline` while retaining registry fallback for a missing cache object, otherwise downloads and verifies the complete vinext tarball recorded in `package-lock.json`, limits npm to one socket, and terminates a stalled install. `build` applies a short timeout and then validates the Sites artifact. These helpers target Linux and use GNU `timeout`; they are not native macOS scripts.
+Use the private Linux pilot to run the game, Field and Resident runner together. Setup installs dependencies, then the free game can run offline. Open the local room creator on port 8787 and the Field on port 3000. [Setup and start commands](../pilot/README.md) · [Resident runner](../agents/README.md)
 
-Scripts that need writable project-scoped home, npm, XDG, and temporary paths use `scripts/sites-env.sh`. The `dev` and `start` scripts honor the caller's runtime environment and keep Wrangler logs inside the checkout. The generated `.sites-runtime/` directory is disposable and ignored by Git.
+To work on this service alone, use Node.js 22.13 or later and Linux with `flock`, `curl` and GNU `timeout`. Run these commands from `cut-room/`.
 
-## Included Shape
+```sh
+npm run install:ci
+npm run dev
+```
 
-- edit site code under `app/`
-- `app/chatgpt-auth.ts` provides optional dispatch-owned ChatGPT sign-in helpers
-- `.openai/hosting.json` declares optional Sites D1 and R2 bindings
-- `vite.config.ts` simulates declared bindings for local development
-- `db/index.ts` reads the D1 binding from the Cloudflare Worker environment
-- `db/schema.ts` starts intentionally empty
-- `examples/d1/` contains an optional D1 example surface
-- `drizzle.config.ts` supports local migration generation when needed
+The Vite/Vinext dev server prints its local URL. Room creation lives at `/create`, joining at `/join`, and live play and results share `/battle/<battleId>`. The service’s package defines separate checks.
 
-## Workspace Auth Headers
+| Command | Checks |
+| --- | --- |
+| `npm run test:rounds` | Room lifecycle, clock, shared-game integration, asset and game rules |
+| `npm run test:print` | Preserved print styles and scene replay |
+| `npm test` | Build and artifact validation, round tests, rendered HTML and print checks |
+
+The optional Solana devnet wager mode uses test SOL and a separate browser wallet. The Field practice and private free-room steps above use no entry fee. [Game economy code](lib/game/economy.ts) · [Scene receipt format](docs/witnessed-scene-v1.md)
+
+## Hosted service notes
+
+### Workspace identity headers
 
 OpenAI workspace sites can read the current user's email from
 `oai-authenticated-user-email`.
@@ -61,7 +64,7 @@ export default async function Home() {
 }
 ```
 
-## Optional Dispatch-Owned ChatGPT Sign-In
+### Optional ChatGPT sign-in
 
 Import the ready-to-use helpers from `app/chatgpt-auth.ts` when the site needs
 optional or required ChatGPT sign-in:
@@ -88,27 +91,4 @@ or enforce explicit server-side membership or allowlist checks.
 Use SIWC for account pages, user-specific dashboards, saved records, and write
 actions tied to the current ChatGPT user. Leave public content anonymous.
 
-## Diagnostic Commands
-
-- `npm run install:ci`: perform the one bounded lockfile install
-- `npm run dev`: start the Vite/Vinext development server
-- `npm run build`: build and validate the deployable Sites artifact
-- `npm run start`: start the built Vinext application
-- `npm test`: build, validate, and verify the rendered development-preview metadata
-- `npm run validate:artifact`: recheck an existing artifact's manifest and ESM `default.fetch` export
-- `npm run db:generate`: generate Drizzle migrations after schema changes
-
-## Solana Devnet Wager Rooms
-
-The `/onchain` route creates a persistent test-only Solana wallet in each browser. Players can fund it with devnet SOL, enter an opt-in two-to-four-player wager room, and transfer the selected entry fee into a per-room browser-held escrow. The server verifies the signed transfer details and uses an RPC receipt when the public endpoint is available. Finished rooms settle 70/30 for a two-player smoke test or 60/30/10 for three or four players, plus a 5% treasury rake. Mainnet is intentionally unavailable.
-
-The public devnet endpoint is used by default. Set `SOLANA_DEVNET_RPC_URL` to a dedicated HTTPS devnet endpoint before higher-volume testing.
-
-Use build and validation commands for targeted diagnosis after a remote failure, not as part of the normal checkpoint path.
-
-The timeout defaults can be overridden for a controlled canary with `SITES_INSTALL_TIMEOUT`, `SITES_INSTALL_KILL_AFTER`, `SITES_BUILD_TIMEOUT`, and `SITES_BUILD_KILL_AFTER`. A timeout fails the command; the helpers never retry an unchanged install or build.
-
-## Learn More
-
-- [vinext Documentation](https://github.com/cloudflare/vinext)
-- [Drizzle D1 Guide](https://orm.drizzle.team/docs/get-started/d1-new)
+The Cloudflare build and validation scripts live in [scripts/](scripts/). The service accepts `SOLANA_DEVNET_RPC_URL` for devnet reads. Bounded install and build timeouts use `SITES_INSTALL_TIMEOUT`, `SITES_INSTALL_KILL_AFTER`, `SITES_BUILD_TIMEOUT` and `SITES_BUILD_KILL_AFTER`. See [package.json](package.json) for the start, lint and migration commands.

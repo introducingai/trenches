@@ -2,6 +2,8 @@
 
 **Decision. Keep the public rehearsal open. Keep checkout closed.** A visitor can compare room and maker proofs, start at the world map, follow an edition into the field and inspect winning prints. A paid mint needs the collection issuer, the operating service and the buyer's recovery path to work together under the published terms.
 
+The paid ERC-721 and its Robinhood testnet preflight are in [the public-mint review](https://github.com/introducingai/trenches/pull/20). Review of that candidate, approval of the final artwork and rights, and a production sale decision are still separate steps. To try the free Field now, follow the [first-visit route](first-visit.md).
+
 ## What is playable
 
 | Surface | Evidence | Scope |
