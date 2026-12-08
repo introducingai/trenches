@@ -1,0 +1,228 @@
+// SPDX-License-Identifier: Apache-2.0
+pragma solidity 0.8.30;
+
+import {ERC721} from "@openzeppelin/contracts/token/ERC721/ERC721.sol";
+import {Base64} from "@openzeppelin/contracts/utils/Base64.sol";
+import {Strings} from "@openzeppelin/contracts/utils/Strings.sol";
+import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
+import {IGenesisCustody} from "../../contracts/IGenesisCustody.sol";
+import {CutAccount} from "../../contracts/CutAccount.sol";
+import {GenesisBoundResident, IGenesisAccountRegistry} from "../../contracts/GenesisCustodyPrototype.sol";
+import {PublicDrawBeacon} from "../../rehearsal/public-draw/PublicDraw.sol";
+import {TrenchesPngCatalogue} from "./TrenchesPngCatalogue.sol";
+import {TrenchesGround} from "./TrenchesGround.sol";
+
+interface IResidentPicture { function residentURI(uint256 id) external view returns (string memory); }
+
+contract TrenchesResident is GenesisBoundResident {
+    function name() public pure override returns (string memory) { return "The Trenches Residents"; }
+    function symbol() public pure override returns (string memory) { return "TR-RES"; }
+    function tokenURI(uint256 id) public view override returns (string memory) {
+        _requireOwned(id);
+        return IResidentPicture(trench).residentURI(id);
+    }
+}
+
+/// The payer reserves a seat before the draw. Attaching a birth key is optional.
+contract PublicTrenchesMint is ERC721, TrenchesGround, ReentrancyGuard {
+    using Strings for uint256;
+    address public constant REGISTRY = 0x000000006551c19487814612e58FE06813775758;
+    uint256 private constant BEACON_GENESIS = 1727521075;
+    uint256 private constant PERIOD = 3;
+    uint256 private constant MIN_LEAD = 300;
+
+    TrenchesResident public immutable resident;
+    CutAccount public immutable implementation;
+    PublicDrawBeacon public immutable beacon;
+    address payable public immutable treasury;
+    uint96 public immutable price;
+    uint48 public immutable closesAt;
+    uint48 public immutable refundAt;
+    uint64 public immutable targetRound;
+    uint256 public immutable roundTime;
+    uint16 public immutable capacity;
+    uint16 public reserved;
+    uint16 public assigned;
+    uint16 public minted;
+    bool public revealed;
+    bytes32 public seed;
+    uint256 public proceeds;
+
+    mapping(uint256 => bytes32) public reservedKeyCommitment;
+    mapping(uint256 => bytes32) public currentKeyCommitment;
+    mapping(uint256 => bool) public refunded;
+    mapping(uint256 => address) public nominatedDelivery;
+    mapping(uint256 => address) private desks;
+    mapping(address => bool) public isDesk;
+    mapping(uint8 => mapping(uint16 => uint16)) private permutation;
+
+    event Reserved(uint256 indexed id, address indexed recipient, bytes32 keyCommitment);
+    event DrawRevealed(uint64 indexed round, bytes32 randomness, bytes32 seed);
+    event Assigned(uint256 indexed id, uint16 trenchDesign, uint16 residentDesign);
+    event DeliveryNominated(uint256 indexed id, address indexed recipient);
+    event PairMinted(uint256 indexed id, address indexed recipient, address desk, bytes32 mintKeyCommitment);
+    event CurrentKeyChanged(uint256 indexed id, address indexed owner, bytes32 commitment);
+    event Refunded(uint256 indexed id, address indexed recipient, uint96 value);
+    event Withdrawn(address indexed treasury, uint256 value);
+
+    constructor(TrenchesPngCatalogue cabinet, bytes memory rightsDocument, uint96 priceWei,
+        address payable proceedsAddress, uint48 reservationClose, uint48 refundDeadline)
+        ERC721("The Trenches", "TRENCH") TrenchesGround(cabinet, rightsDocument) {
+        require(REGISTRY.codehash == 0xda1d5b06e579f9e42e59b00fbc22939896ecb38dc8830d40de0a2508fecd6735, "unexpected registry");
+        require(proceedsAddress != address(0) && reservationClose > block.timestamp && reservationClose >= BEACON_GENESIS, "sale parameters");
+        targetRound = uint64(1 + (uint256(reservationClose) + MIN_LEAD - BEACON_GENESIS + PERIOD - 1) / PERIOD);
+        roundTime = BEACON_GENESIS + (uint256(targetRound) - 1) * PERIOD;
+        require(refundDeadline > roundTime, "reveal window");
+        refundAt = refundDeadline;
+        closesAt = reservationClose;
+        treasury = proceedsAddress;
+        price = priceWei;
+        capacity = cabinet.size();
+        implementation = new CutAccount();
+        resident = new TrenchesResident();
+        beacon = new PublicDrawBeacon();
+    }
+    function supportsInterface(bytes4 interfaceId) public view override returns (bool) {
+        return interfaceId == type(IGenesisCustody).interfaceId || interfaceId == 0x1474acd6 || super.supportsInterface(interfaceId);
+    }
+
+    function _commitKey(bytes calldata publicKey) private pure returns (bytes32) {
+        require(publicKey.length == 1952, "ML-DSA-65 raw public key length");
+        bytes32 commitment = sha256(publicKey);
+        require(commitment != bytes32(0), "empty commitment");
+        return commitment;
+    }
+    function _optionalCommitment(bytes calldata publicKey) private pure returns (bytes32) {
+        return publicKey.length == 0 ? bytes32(0) : _commitKey(publicKey);
+    }
+    function reserve() external payable returns (uint256 id) { return _reserve(bytes32(0)); }
+    function reserve(bytes calldata publicKey) external payable returns (uint256 id) {
+        return _reserve(_optionalCommitment(publicKey));
+    }
+    function _reserve(bytes32 commitment) private returns (uint256 id) {
+        require(block.timestamp < closesAt && reserved < capacity && msg.value == price, "reservation unavailable");
+        require(!isDesk[msg.sender], "desk recipient");
+        id = ++reserved;
+        beneficiary[id] = msg.sender;
+        reservedKeyCommitment[id] = commitment;
+        emit Reserved(id, msg.sender, commitment);
+    }
+    function reveal(bytes calldata signature) external {
+        require(!revealed && reserved != 0 && block.timestamp >= roundTime && block.timestamp < refundAt, "outside reveal window");
+        bytes32 randomness = beacon.verify(targetRound, signature);
+        seed = keccak256(abi.encode(block.chainid, address(this), catalogue.catalogueHash(), reserved, randomness));
+        revealed = true;
+        emit DrawRevealed(targetRound, randomness, seed);
+    }
+    function _pick(uint8 kind, uint16 index) private returns (uint16) {
+        uint256 width = capacity - index;
+        // Reject the short range at the start of the uint256 space before reduction.
+        uint256 floor = addmod(type(uint256).max, 1, width);
+        uint256 valueHash = uint256(keccak256(abi.encode(seed, kind, index)));
+        for (uint256 attempt = 1; valueHash < floor; ++attempt)
+            valueHash = uint256(keccak256(abi.encode(seed, kind, index, attempt)));
+        uint16 selected = index + uint16(valueHash % width);
+        uint16 value = permutation[kind][selected];
+        uint16 displaced = permutation[kind][index];
+        permutation[kind][selected] = displaced == 0 ? index + 1 : displaced;
+        return catalogue.designAt(kind, value == 0 ? selected : value - 1);
+    }
+    function assign(uint16 count) external {
+        require(revealed && count != 0 && count <= 64 && assigned < reserved, "assignment unavailable");
+        uint256 end = uint256(assigned) + count;
+        if (end > reserved) end = reserved;
+        while (assigned < end) {
+            uint16 index = assigned++;
+            uint256 id = uint256(index) + 1;
+            trenchDesign[id] = _pick(0, index);
+            residentDesign[id] = _pick(1, index);
+            emit Assigned(id, trenchDesign[id], residentDesign[id]);
+        }
+    }
+    function mint(uint256 id) external nonReentrant {
+        require(nominatedDelivery[id] == address(0), "nominee pending");
+        _deliver(id, beneficiary[id], reservedKeyCommitment[id]);
+    }
+    /// The reserving wallet can recover from an incompatible receiver. The nominated
+    /// wallet must personally accept delivery and may supply its own public key.
+    function nominateDelivery(uint256 id, address candidate) external {
+        require(msg.sender == beneficiary[id] && !refunded[id] && _ownerOf(id) == address(0), "reservation owner only");
+        nominatedDelivery[id] = candidate;
+        emit DeliveryNominated(id, candidate);
+    }
+    function acceptDelivery(uint256 id) external nonReentrant { _acceptDelivery(id, bytes32(0)); }
+    function acceptDelivery(uint256 id, bytes calldata publicKey) external nonReentrant {
+        _acceptDelivery(id, _optionalCommitment(publicKey));
+    }
+    function _acceptDelivery(uint256 id, bytes32 commitment) private {
+        require(nominatedDelivery[id] == msg.sender, "nominee only");
+        _deliver(id, msg.sender, commitment);
+    }
+    function _deliver(uint256 id, address recipient, bytes32 key) private {
+        require(id != 0 && id <= assigned && _ownerOf(id) == address(0), "mint unavailable");
+        address desk = IGenesisAccountRegistry(REGISTRY).createAccount(address(implementation), bytes32(0), block.chainid, address(this), id);
+        (uint256 chain, address collection, uint256 boundId) = CutAccount(payable(desk)).token();
+        require(chain == block.chainid && collection == address(this) && boundId == id, "invalid desk");
+        isDesk[desk] = true;
+        desks[id] = desk;
+        mintRecipient[id] = recipient;
+        mintKeyCommitment[id] = key;
+        currentKeyCommitment[id] = key;
+        ++minted;
+        proceeds += price;
+        resident.seat(id, desk);
+        emit PairMinted(id, recipient, desk, key);
+        emit CurrentKeyChanged(id, recipient, key);
+        // All pair fields and the locked Resident exist before the receiver callback;
+        // a rejecting wallet rolls back registration, child mint and proceeds together.
+        _safeMint(recipient, id);
+        require(CutAccount(payable(desk)).owner() == ownerOf(id), "desk controller");
+    }
+    function deskOf(uint256 id) external view returns (address) { _requireOwned(id); return desks[id]; }
+    function residentIdOf(uint256 id) external view returns (uint256) { _requireOwned(id); return id; }
+    function stateCount(uint256 id) external view returns (uint256) { _requireOwned(id); return 1; }
+    function matrixHead(uint256 id) external view returns (bytes32) { return groundOf(id).commitment; }
+    function enrollCurrentKey(uint256 id, bytes calldata publicKey) external {
+        require(ownerOf(id) == msg.sender, "owner only");
+        bytes32 key = _commitKey(publicKey);
+        currentKeyCommitment[id] = key;
+        emit CurrentKeyChanged(id, msg.sender, key);
+    }
+    function _update(address to, uint256 id, address auth) internal override returns (address from) {
+        require(to != address(this) && to != address(resident) && !isDesk[to], "custody sink");
+        from = super._update(to, id, auth);
+        if (from != address(0) && from != to) {
+            delete currentKeyCommitment[id];
+            emit CurrentKeyChanged(id, to, bytes32(0));
+        }
+    }
+    function refund(uint256 id, address payable receiver) external nonReentrant {
+        require(!revealed && block.timestamp >= refundAt && beneficiary[id] == msg.sender && !refunded[id] && receiver != address(0), "refund unavailable");
+        refunded[id] = true;
+        if (price != 0) {
+            (bool ok,) = receiver.call{value: price}("");
+            require(ok, "refund payment");
+        }
+        emit Refunded(id, receiver, price);
+    }
+    function withdraw() external nonReentrant {
+        require(revealed && proceeds != 0, "proceeds unavailable");
+        uint256 value = proceeds;
+        proceeds = 0;
+        (bool ok,) = treasury.call{value: value}("");
+        require(ok, "treasury payment");
+        emit Withdrawn(treasury, value);
+    }
+
+    function _uri(uint8 kind, uint256 id) private view returns (string memory) {
+        _requireOwned(id);
+        uint16 design = kind == 0 ? trenchDesign[id] : residentDesign[id];
+        bytes memory png = catalogue.image(kind, design);
+        bytes memory metadata = abi.encodePacked('{"name":"', kind == 0 ? "Trench #" : "Resident #", id.toString(),
+            '","attributes":[{"trait_type":"Field design","value":', uint256(design).toString(),
+            '}],"image":"data:image/png;base64,', Base64.encode(png), '"}');
+        return string.concat("data:application/json;base64,", Base64.encode(metadata));
+    }
+    function tokenURI(uint256 id) public view override returns (string memory) { return _uri(0, id); }
+    function residentURI(uint256 id) external view returns (string memory) { return _uri(1, id); }
+}

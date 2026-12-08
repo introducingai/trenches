@@ -1,0 +1,38 @@
+{
+  "source": "nft/rehearsal/catalogue/pair-profile.mjs",
+  "trenchCatalogueVersion": 3,
+  "samples": [
+    {
+      "kind": "trench",
+      "design": 2,
+      "file": "trench-2.png",
+      "fieldSvgSha256": "d06532eb8baf7300c46c32ef1f5f1dbee5c4d3e5a8ba50da285b0f96ce482765",
+      "pngSha256": "5869f6f587973d551beebaa6d99df1bab16696bbc05c25530bea8f46bf9f8b9d",
+      "bytes": 4497
+    },
+    {
+      "kind": "resident",
+      "design": 2,
+      "file": "resident-2.png",
+      "fieldSvgSha256": "4b4fbf0de6326c0618853af9394a7d1ddbc13e1f1d8ef631819fc37357e0f37c",
+      "pngSha256": "7f747eef91ce5a5724f796bce1c5cc83308463d305c08b3f7d7749642a464ff1",
+      "bytes": 12629
+    },
+    {
+      "kind": "trench",
+      "design": 3,
+      "file": "trench-3.png",
+      "fieldSvgSha256": "69fe328e8796554826170e00e16fd61ab7a76e1ec26dce270de71512a7551df9",
+      "pngSha256": "f831404aeb563af304f6952c915968151680bdc7d418776b7222d0cb37e8fe12",
+      "bytes": 4007
+    },
+    {
+      "kind": "resident",
+      "design": 3,
+      "file": "resident-3.png",
+      "fieldSvgSha256": "768c113d3877615eba6daac59f6a8655849bc7dd31e1e5f1f9fb8fff065a7041",
+      "pngSha256": "fb5b4c7009f34689b367fd7c31a00e7a7a866c0c281a0509f42569f6a406ac44",
+      "bytes": 12561
+    }
+  ]
+}
