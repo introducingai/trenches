@@ -215,7 +215,7 @@
       "issuedId": 8
     },
     {
-      "group": "PQ01-adoption",
+      "group": "PQ01-candidate",
       "stage": "keySetup",
       "transactionHash": "0x1eb22d391b33167e3a4e29517d03bdadb1a620a0eb9bbf9d1f072bd318b0508a",
       "block": 162373561,
@@ -235,7 +235,7 @@
       "issuedId": null
     },
     {
-      "group": "PQ01-adoption",
+      "group": "PQ01-candidate",
       "stage": "deployPress",
       "transactionHash": "0x0e8882b8b5196c63267655b782e309f250408ea214875525d5c38872f029f77f",
       "block": 162373673,
@@ -255,7 +255,7 @@
       "issuedId": null
     },
     {
-      "group": "PQ01-adoption",
+      "group": "PQ01-candidate",
       "stage": "open",
       "transactionHash": "0x5524f0bd02933ac4b36a2c04e6a94602c384a1b168739c5dc0d813cfba465f7a",
       "block": 162373780,
@@ -275,7 +275,7 @@
       "issuedId": null
     },
     {
-      "group": "PQ01-adoption",
+      "group": "PQ01-candidate",
       "stage": "claim-1",
       "transactionHash": "0xd810517498b2dc7c6a04d9443fede9678d32d13b41b78592483b7f3cc58ef883",
       "block": 162373870,
@@ -295,7 +295,7 @@
       "issuedId": 1
     },
     {
-      "group": "PQ01-adoption",
+      "group": "PQ01-candidate",
       "stage": "claim-2",
       "transactionHash": "0x0dc55b62f2eaa79bbbb2118051bc08cd0711da04e9838e28270478a438955a72",
       "block": 162373917,
@@ -315,7 +315,7 @@
       "issuedId": 2
     },
     {
-      "group": "PQ01-adoption",
+      "group": "PQ01-candidate",
       "stage": "claim-3",
       "transactionHash": "0x396c0154d7a01d4d192ba5233ee3bf8cb6ffe72e1cb6ca81f17c561bc05fe5b6",
       "block": 162373925,
@@ -335,7 +335,7 @@
       "issuedId": 3
     },
     {
-      "group": "PQ01-adoption",
+      "group": "PQ01-candidate",
       "stage": "claim-4",
       "transactionHash": "0x74097d5ba8fc5d95f6c34f5c50a9cfc23f4c2f7596b816f4c68a24f90b95b1da",
       "block": 162373934,
@@ -355,7 +355,7 @@
       "issuedId": 4
     },
     {
-      "group": "PQ01-adoption",
+      "group": "PQ01-candidate",
       "stage": "claim-5",
       "transactionHash": "0x4c103802c220e62f22c54a545744e0c192d01fdd5a61f13b03c56482062677fc",
       "block": 162373942,
@@ -375,7 +375,7 @@
       "issuedId": 5
     },
     {
-      "group": "PQ01-adoption",
+      "group": "PQ01-candidate",
       "stage": "claim-6",
       "transactionHash": "0x52b9621227c85aff89e23f499c1b8638c9b222920e05b5edbb0012d105b4c1d4",
       "block": 162373955,
@@ -395,7 +395,7 @@
       "issuedId": 6
     },
     {
-      "group": "PQ01-adoption",
+      "group": "PQ01-candidate",
       "stage": "claim-7",
       "transactionHash": "0x12dcdf75476e192c8fbbaf8916906e44058e142aaaa8c48d0605203beb13d24c",
       "block": 162373969,
@@ -415,7 +415,7 @@
       "issuedId": 7
     },
     {
-      "group": "PQ01-adoption",
+      "group": "PQ01-candidate",
       "stage": "claim-8",
       "transactionHash": "0x0dbf202c57494d9abb348b8979d77e7130cc135064c749ac473d38959c7180e9",
       "block": 162373976,
@@ -698,6 +698,7 @@
     }
   ],
   "pq01": {
+    "candidateReleaseStatus": "Unsigned testnet candidate awaiting the protocol steward’s ML-DSA-65 signature.",
     "baseline": {
       "deployPress": 1179745,
       "setupPerKey": 0,
@@ -707,7 +708,7 @@
       "recurringPerImpression": 1841754.75,
       "includingPressAndFreshKey": 15913783
     },
-    "adoption": {
+    "candidate": {
       "deployPress": 1299646,
       "setupPerKey": 19896954,
       "openOneAuthorization": 1732642,
@@ -720,7 +721,7 @@
     "savingsPerComparablePreparedBatch": 12481072,
     "sharedInfrastructureGas": {
       "legacyVerifier": 9578697,
-      "adoptedStack": 14966754
+      "candidateStack": 14966754
     },
     "projectedEightClaimBatchesToBeatLegacyIfAllInfrastructureMustBeDeployed": 3,
     "projectedEightClaimBatchesIfOldVerifierAlreadyAvailableButEntireNewStackMustBeDeployed": 3,
@@ -733,33 +734,33 @@
         "signedEightClaimBatches": 1,
         "impressions": 8,
         "baselineExcludingPress": 14734038,
-        "adoptionFreshKeyExcludingPress": 22149920,
+        "candidateFreshKeyExcludingPress": 22149920,
         "baselineIncludingPress": 15913783,
-        "adoptionIncludingPressAndKey": 23449566
+        "candidateIncludingPressAndKey": 23449566
       },
       {
         "signedEightClaimBatches": 2,
         "impressions": 16,
         "baselineExcludingPress": 29468076,
-        "adoptionFreshKeyExcludingPress": 24402886,
+        "candidateFreshKeyExcludingPress": 24402886,
         "baselineIncludingPress": 30647821,
-        "adoptionIncludingPressAndKey": 25702532
+        "candidateIncludingPressAndKey": 25702532
       },
       {
         "signedEightClaimBatches": 16,
         "impressions": 128,
         "baselineExcludingPress": 235744608,
-        "adoptionFreshKeyExcludingPress": 55944410,
+        "candidateFreshKeyExcludingPress": 55944410,
         "baselineIncludingPress": 236924353,
-        "adoptionIncludingPressAndKey": 57244056
+        "candidateIncludingPressAndKey": 57244056
       },
       {
         "signedEightClaimBatches": 64,
         "impressions": 512,
         "baselineExcludingPress": 942978432,
-        "adoptionFreshKeyExcludingPress": 164086778,
+        "candidateFreshKeyExcludingPress": 164086778,
         "baselineIncludingPress": 944158177,
-        "adoptionIncludingPressAndKey": 165386424
+        "candidateIncludingPressAndKey": 165386424
       }
     ],
     "modelAssumption": "Independent identical-cost eight-claim batches using the same controller key and press. The count of signed batches is distinct from the count of impressions. Model above 8 impressions; a press with capacity 16 needs a compatible higher-cap edition or further deployment for more impressions."

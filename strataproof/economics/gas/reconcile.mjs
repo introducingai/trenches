@@ -43,7 +43,7 @@ add('PQ01-original', 'open', old.open, old.contractAddress)
 for (const c of old.claims) add('PQ01-original', 'claim-' + c.id, c, old.contractAddress)
 for (const c of candidate.transactions)
   add(
-    'PQ01-adoption',
+    'PQ01-candidate',
     c.step,
     c,
     c.step === 'keySetup' ? candidate.adapter : candidate.press,
@@ -210,7 +210,7 @@ for (let off = 0; off < records.length; off += 4) {
 const group = (name) => transactions.filter((x) => x.group === name)
 const gas = (group, stage) => group.find((x) => x.stage === stage).gasUsed
 const oldTx = group('PQ01-original'),
-  newTx = group('PQ01-adoption')
+  newTx = group('PQ01-candidate')
 const sum = (rows) => rows.reduce((a, r) => a + r.gasUsed, 0)
 const phases = (rows, deploy, setup) => {
   const open = gas(rows, 'open'),
@@ -256,7 +256,7 @@ const entries = qualification.entries.map((e) => {
 const studio = entries.find((x) => x.id === 'optimized'),
   zk = entries.find((x) => x.id === 'match-adapter')
 const infrastructure = group('PQ03-infrastructure')
-const adoptedStack = sum(
+const candidateStack = sum(
   infrastructure.filter((row) =>
     ['keccak-helper', 'upstream-verifier', 'match-adapter'].includes(row.stage),
   ),
@@ -267,9 +267,9 @@ const model = [1, 2, 16, 64].map((n) => ({
   signedEightClaimBatches: n,
   impressions: 8 * n,
   baselineExcludingPress: n * before.openPlusEight,
-  adoptionFreshKeyExcludingPress: after.setupPerKey + n * after.openPlusEight,
+  candidateFreshKeyExcludingPress: after.setupPerKey + n * after.openPlusEight,
   baselineIncludingPress: before.deployPress + n * before.openPlusEight,
-  adoptionIncludingPressAndKey: after.deployPress + after.setupPerKey + n * after.openPlusEight,
+  candidateIncludingPressAndKey: after.deployPress + after.setupPerKey + n * after.openPlusEight,
 }))
 console.log(
   JSON.stringify(
@@ -283,15 +283,16 @@ console.log(
       sourceURLs: Object.fromEntries(names.map((id) => [id, source + files[id]])),
       transactions,
       pq01: {
+        candidateReleaseStatus: 'Unsigned testnet candidate awaiting the protocol steward’s ML-DSA-65 signature.',
         baseline: before,
-        adoption: after,
+        candidate: after,
         calldataIdenticalForMatchedClaims: true,
         savingsPerComparablePreparedBatch: savings,
-        sharedInfrastructureGas: { legacyVerifier: originalVerifier, adoptedStack },
+        sharedInfrastructureGas: { legacyVerifier: originalVerifier, candidateStack },
         projectedEightClaimBatchesToBeatLegacyIfAllInfrastructureMustBeDeployed:
-          Math.floor((keyAndPressDifference + adoptedStack - originalVerifier) / savings) + 1,
+          Math.floor((keyAndPressDifference + candidateStack - originalVerifier) / savings) + 1,
         projectedEightClaimBatchesIfOldVerifierAlreadyAvailableButEntireNewStackMustBeDeployed:
-          Math.floor((keyAndPressDifference + adoptedStack) / savings) + 1,
+          Math.floor((keyAndPressDifference + candidateStack) / savings) + 1,
         firstFreshKeyBatchExcludingPress: after.setupPerKey + after.openPlusEight,
         preparedSavingPct: (100 * savings) / before.openPlusEight,
         comparableEightClaimBatchesToBreakEvenKeyOnly: Math.floor(after.setupPerKey / savings) + 1,
@@ -310,7 +311,7 @@ console.log(
         heldOutSignaturesDrawn: false,
         entries,
         projectedUsesWherePreparedBeatsPortIfDeployingBothStacksForOneKey:
-          Math.floor((zk.S + adoptedStack - gas(infrastructure, 'optimized')) / (studio.V - zk.V)) + 1,
+          Math.floor((zk.S + candidateStack - gas(infrastructure, 'optimized')) / (studio.V - zk.V)) + 1,
         firstWholeUsesPerKeyWherePreparedBeatsStudioPort: Math.floor(zk.S / (studio.V - zk.V)) + 1,
         corpus:
           'The 15 NIST cases qualify correctness. Six positive Captionist signatures use three keys with case weights 3:2:1. The scores are public preflight, not a frozen held-out result.',
