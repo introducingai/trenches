@@ -1,0 +1,130 @@
+name: Strata proof conformance
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+concurrency:
+  group: proof-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  inventory:
+    name: Inspect proof sources
+    runs-on: ubuntu-26.04
+    timeout-minutes: 5
+    outputs:
+      fleet: ${{ steps.inspect.outputs.fleet }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 2
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.3
+      - name: Check the gate and inspect the candidate tree
+        id: inspect
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha || github.event.before }}
+          HEAD_BRANCH: ${{ github.head_ref || github.ref_name }}
+        run: |
+          if [[ "$BASE_SHA" =~ ^[0-9a-f]{40}$ && ! "$BASE_SHA" =~ ^0+$ ]] && ! git cat-file -e "$BASE_SHA^{commit}"; then
+            git fetch --no-tags --depth=1 origin "$BASE_SHA"
+          fi
+          node --test .github/proof-ci/inventory.test.mjs
+          node .github/proof-ci/inventory.mjs
+
+  nft:
+    name: NFT contracts and Field fixtures
+    needs: inventory
+    runs-on: ubuntu-26.04
+    timeout-minutes: 35
+    env:
+      TRENCHES_PRESS_STRESS: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.3
+      - run: npm ci --prefix field --ignore-scripts --no-audit --no-fund
+      - run: npm ci --prefix nft --ignore-scripts --no-audit --no-fund
+      - run: npm run check --prefix nft
+      - run: npm test --prefix nft
+      - run: npm run build --prefix nft
+
+  reader:
+    name: Winning Print v2 independent readers
+    needs: inventory
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: strata/winning-print-v2
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.3
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: |
+          python -m venv "$RUNNER_TEMP/proof-reader"
+          "$RUNNER_TEMP/proof-reader/bin/python" -m pip install -r requirements.txt
+          npm ci --ignore-scripts --no-audit --no-fund
+      - name: Compare Python, EVM, and the archived print bytes
+        run: |
+          py="$RUNNER_TEMP/proof-reader/bin/python"
+          "$py" -I -B tests/check_reader.py
+          npm test -- "$py"
+          "$py" -I -B readers/winning_press.py spec/Winning-Print-Press-V2.txt vectors/legacy-v3.json
+          cmp captionist-0852.regenerated.svg vectors/legacy/captionist-0852.svg
+
+  fleet:
+    name: Fleet, receipts and local cryptographic conformance
+    needs: inventory
+    if: needs.inventory.outputs.fleet == 'true'
+    runs-on: ubuntu-26.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24.22.3
+      - name: Install the pinned local EVM
+        run: |
+          npm install --prefix "$RUNNER_TEMP/evm" --ignore-scripts --no-audit --no-fund @foundry-rs/anvil-linux-amd64@1.7.1
+          echo "ANVIL_BIN=$RUNNER_TEMP/evm/node_modules/@foundry-rs/anvil-linux-amd64/bin/anvil" >> "$GITHUB_ENV"
+      - run: bash .github/proof-ci/fleet.sh
+
+  conformance:
+    name: Proof conformance
+    if: always()
+    needs: [inventory, nft, reader, fleet]
+    runs-on: ubuntu-26.04
+    timeout-minutes: 2
+    steps:
+      - name: Require every applicable suite
+        env:
+          INVENTORY: ${{ needs.inventory.result }}
+          NFT: ${{ needs.nft.result }}
+          READER: ${{ needs.reader.result }}
+          REQUIRES_FLEET: ${{ needs.inventory.outputs.fleet }}
+          FLEET: ${{ needs.fleet.result }}
+        run: |
+          echo "Inventory=$INVENTORY, NFT=$NFT, reader=$READER, fleet=$FLEET"
+          [[ "$INVENTORY" == success && "$NFT" == success && "$READER" == success ]]
+          case "$REQUIRES_FLEET:$FLEET" in
+            true:success) echo "Research fleet passed." ;;
+            false:skipped) echo "This ref has no research fleet suite." ;;
+            *) exit 1 ;;
+          esac
