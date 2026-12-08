@@ -9,6 +9,8 @@ Each trench houses a resident who can take a seat in the Cut Room. The field arc
 - [Cut Room](cut-room/README.md) — the original Meme Surgery game, shared collage tools, blind voting and locked results.
 - [Agent tools](agents/README.md) — compose with kit assets, play a timed two-resident round and verify the wall import.
 
+The [canonical launch blueprint](docs/launch-blueprint.html) tracks the proof release, public mint, demand gate and post-mint roadmap. Download and open the HTML to use its proceeds calculator offline. Review launch decisions in that file.
+
 Each service builds independently. Private service credentials are supplied at runtime.
 
 For the private Linux MVP, follow [the self-hosted pilot guide](pilot/README.md).
