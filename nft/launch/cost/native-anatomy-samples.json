@@ -1,0 +1,44 @@
+{
+  "renderer": "Chromium 149.0.7827.0",
+  "sampleOnly": true,
+  "profile": "gen0-v2",
+  "perDesignLimitBytes": 262144,
+  "records": [
+    {
+      "id": 1,
+      "width": 1254,
+      "height": 1254,
+      "rawPngBytes": 1507422,
+      "fitsFrozenCatalogue": false,
+      "originalSvgSha256": "9b39d1247356941c7c9f418c0890d0439af06c63017049e70d7891550cf904e2",
+      "pngSha256": "1a887e639a8a629bb458d54187975b8071e15dcf816c153332b2c6b949932f9d"
+    },
+    {
+      "id": 2,
+      "width": 1254,
+      "height": 1254,
+      "rawPngBytes": 1428096,
+      "fitsFrozenCatalogue": false,
+      "originalSvgSha256": "144559c26fab1a26e7bbe3fd01f54842d353e511cfb0b4680f516f6bb9dd4453",
+      "pngSha256": "7669e59646413213530e95def9ab9300bb30a8e57d9115703f7ff3a66d03a675"
+    },
+    {
+      "id": 3,
+      "width": 1254,
+      "height": 1254,
+      "rawPngBytes": 1600400,
+      "fitsFrozenCatalogue": false,
+      "originalSvgSha256": "b74ca7f8eb2e0e7dc10100f9f5fef0353df2d8cc2877db8c4c29821e00b0a412",
+      "pngSha256": "21e80df49065063629b4c98b4c6c635407241848f763e906ca384fb553f124fb"
+    },
+    {
+      "id": 4,
+      "width": 1254,
+      "height": 1254,
+      "rawPngBytes": 1419851,
+      "fitsFrozenCatalogue": false,
+      "originalSvgSha256": "a6fdae3676d7866ebae13c2c64dded68f9150d5942e7008ebbc6a58b5649fe64",
+      "pngSha256": "b7791acd47a9888886ca0d5e6a4092a160cb667cd095fbed2ee7ae15eb25962d"
+    }
+  ]
+}
