@@ -1,7 +1,7 @@
 import {remoteIndex} from './remote-index.mjs';
 import {configuredOwnership,ownershipHttp,ownershipPath} from './ownership-http.mjs';
 import {d1OwnershipStore} from './ownership-store.mjs';
-import {genesisRecord,genesisPath} from './genesis-record.mjs';
+import {genesisRecord,genesisPath,genesisInputError} from './genesis-record.mjs';
 import {canaryRecord, canaryRecordPath} from './canary-record.mjs';
 import {activityPath,ecosystemActivity} from './ecosystem-activity.mjs';
 import {broadcastRequest,isBroadcastRequest} from './cutroom.mjs';
@@ -29,10 +29,15 @@ export function createWorker(assets) {
       if (isWorldPath(path)) return worldResponse(request);
       if (path === ownershipPath || path === ownershipPath+'/health' || path === ownershipPath+'/stats') return ownershipHttp(request,configuredOwnership(env,d1OwnershipStore(env.DB)));
       if (path === genesisPath) {
-        if(request.method==='GET' && env.STRATA_INDEX_ENABLED==='true'){
-          const row=await d1OwnershipStore(env.DB).load(46630,env.STRATA_GENESIS_TRENCH);
-          if(row?.index.state==='projected' && row.index.proof && Date.now()-row.index.observedAt < 900000)
-            return Response.json({...row.index.proof,source:'scheduled-chain-read',observedAt:row.index.observedAt},{headers:{'access-control-allow-origin':'*','cache-control':'no-store'}});
+        const invalid=genesisInputError(request);
+        if(invalid)return invalid;
+        if(env.STRATA_INDEX_ENABLED==='true'){
+          try{
+            const row=await d1OwnershipStore(env.DB).load(46630,env.STRATA_GENESIS_TRENCH);
+            const age=Date.now()-row?.index.observedAt;
+            if(row?.index.state==='projected' && row.index.proof && age>=0 && age<900000)
+              return Response.json({...row.index.proof,source:'scheduled-chain-read',observedAt:row.index.observedAt},{headers:{'access-control-allow-origin':'*','cache-control':'no-store'}});
+          }catch{ /* A missing cache must still allow a fully verified live read. */ }
         }
         return genesisRecord(request,env);
       }

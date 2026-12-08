@@ -85,7 +85,7 @@ async function refresh(){
   if(!portfolio)return;
   $('holdings-state').textContent='Reading registered contracts…';
   const results=await Promise.all(profiles.map(async profile=>({profile,...await readProfile(profile,holder,async p=>{
-    const response=await fetch(p.custody==='wallet'?fieldOrigin+'/api/ecosystem/canary/'+p.registration.kind:p.readUrl,{credentials:'omit',signal:AbortSignal.timeout(22000)});
+    const response=await fetch(p.custody==='wallet'?fieldOrigin+'/api/ecosystem/canary/'+p.registration.kind:p.readUrl,{credentials:'omit',signal:AbortSignal.timeout(p.custody==='trench'?32000:22000)});
     if(!response.ok)throw Error('Read unavailable');
     return response.json();
   })})));
