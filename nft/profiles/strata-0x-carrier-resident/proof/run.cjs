@@ -42,6 +42,7 @@ async function main() {
       }
       assert.notEqual(report[name+'-0'],report[name+'-1']);
     }
+    assert.deepEqual(report,require('./hashes.json'),'Founder carrier golden hashes changed');
     console.log(JSON.stringify(report,null,2));
   } finally { await rpc.disconnect(); }
 }
