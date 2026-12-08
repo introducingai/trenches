@@ -1,4 +1,4 @@
-# CSC paired mint · trench-bound rehearsal
+# Strata 0x Carrier paired mint · trench-bound rehearsal
 
 The current [Strata text profile](STRATA-TEXT.md) keeps the exact brief, halfway rule, winning art and creator credit readable from the chain after a sale. It extends the [paired v2 proof](STRATA.md) and its rotatable witness quorum.
 

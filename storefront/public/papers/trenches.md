@@ -39,13 +39,13 @@ The launch must select and disclose one custody model, including what a buyer re
 
 The two registered mainnet canaries are separately issued specimens. Their token IDs are distinct from catalogue edition numbers. A catalogue page and a specimen listing must retain that distinction in the interface.
 
-## Strata and the CSC carrier
+## Strata and the Strata 0x Carrier
 
 Strata proposes an EVM reader for replayable editions. Ground identifies the initial state. Each accepted stratum names a parent and commits its inputs, attribution and authorization. The matrix is the ordered history. A section is the work at a selected depth. A pinned press produces canonical bytes from a recipe.
 
 Recorded means the bytes were checked against a commitment. Replayed means an independent process recreated them. Witnessed means the appropriate signers attested to an outcome or digest. These are separate claims with separate evidence. A current owner read cannot establish historical replay or witness authorization.
 
-The current protocol paper describes the draft 0.3 interface, commitments, descriptors and dependency checks. CSC adds a sound carrier whose stereo channels can also trace a visual form. Founder and Billposter studies demonstrate local reconstruction and practice transitions. The full Billposter archive still needs public-chain deployment and an independent implementation.
+The current protocol paper describes the draft 0.3 interface, commitments, descriptors and dependency checks. Strata 0x Carrier adds a sound carrier whose stereo channels can also trace a visual form. Founder and Billposter studies demonstrate local reconstruction and practice transitions. The full Billposter archive still needs public-chain deployment and an independent implementation.
 
 Original-art recipes and bounded onchain inputs can support autonomous recovery. An exhibition PNG identified by a digest still needs preservation of its bytes. The project must publish the recovery guarantee for each expression. Strata has no assigned ERC number.
 

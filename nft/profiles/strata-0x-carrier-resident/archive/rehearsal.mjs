@@ -51,8 +51,8 @@ export async function rehearse({deploy,ledger,resident,mark,winner,signers,recei
     assert.throws(()=>verifyArchive(altered,s));
     assert.throws(()=>verifyArchive(py.stdout,{...s,head:id('wrong depth')}));
     results.push(digest);
-    if(process.env.CSC_ARCHIVE_OUT){
-      const dir=process.env.CSC_ARCHIVE_OUT;
+    if(process.env.STRATA_0X_CARRIER_ARCHIVE_OUT){
+      const dir=process.env.STRATA_0X_CARRIER_ARCHIVE_OUT;
       mkdirSync(dir,{recursive:true});
       const base=join(dir,'Billposter-'+(depth?'practice':'birth'));
       writeFileSync(base+'.wav',py.stdout);

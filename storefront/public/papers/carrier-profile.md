@@ -1,7 +1,7 @@
-# CSC on Strata
+# Strata 0x Carrier on Strata
 ## Resident sound carriers for The Trenches
 
-**Architecture draft 0.2 · 30 November 2026.** CSC means Cryptographic Synesthetic Carrier. A Resident’s stereo sound carries a drawing. Plot the left channel against the right to see its line. A Contour Resident carries its body outline. An Assembly Resident carries a line through its apparatus, such as film passing from reel to reel. In the proposed full edition, a second signal carries a section through the Resident’s birth chamber. Listening, plotting and inspecting the file are three ways to encounter one work.
+**Architecture draft 0.2 · 30 November 2026.** Strata 0x Carrier is the cryptographic synesthetic carrier. A Resident’s stereo sound carries a drawing. Plot the left channel against the right to see its line. A Contour Resident carries its body outline. An Assembly Resident carries a line through its apparatus, such as film passing from reel to reel. In the proposed full edition, a second signal carries a section through the Resident’s birth chamber. Listening, plotting and inspecting the file are three ways to encounter one work.
 
 **Trust boundary.** The chain can establish which action an authorized party accepted and which bytes a work committed. A reader must independently reconstruct the expression to establish replay. A council can witness a game result. Its signatures alone cannot establish fair play. This document defines a Trenches application profile for discussion. The historical reader and a small WAV transport vector have been tested. The Resident carrier contracts, founder grammars and complete v4 codec remain proposed.
 
@@ -11,7 +11,7 @@
 
 | Recovered source | Authority and limits |
 |---|---|
-| [CSC layer specification](https://github.com/introducingai/csc/blob/60a28ce/docs/protocol/LAYERS.md) and [v3 WAV specification](https://github.com/introducingai/csc/blob/60a28ce/docs/carrier/CARRIER-WAV-v3.md) | Original package, record and evidence boundaries. Retain the existing decoder for historical files. |
+| [Strata 0x Carrier layer specification](https://github.com/introducingai/csc/blob/60a28ce/docs/protocol/LAYERS.md) and [v3 WAV specification](https://github.com/introducingai/csc/blob/60a28ce/docs/carrier/CARRIER-WAV-v3.md) | Original package, record and evidence boundaries. Retain the existing decoder for historical files. |
 | [Encoder](https://github.com/introducingai/csc/blob/60a28ce/engine/src/carrier.mjs), [trace renderer](https://github.com/introducingai/csc/blob/60a28ce/engine/src/render.mjs), [scope evolution](https://github.com/introducingai/csc/blob/60a28ce/engine/src/scope.mjs) and [CHIMERA profile](https://github.com/introducingai/csc/blob/60a28ce/engine/PROFILE-chimera-graft-1.md) | The renderer selects and normalizes contours. The scope takes every eighth sample and applies the revision-dependent harmonic. The renderer describes itself as reconstructed. Its source identity must not be substituted for an older pinned engine digest. Preserve licence notices and distinguish code permissions from artwork rights. |
 | Strata-1 historical reader 0.3, Genesis terms 0.4, lineage-and-carrier study | Reader tuples and parts, house/guest custody distinction, Contour and Assembly grammars. This revision deliberately fixes the chamber row at birth and uses earned practice for the trace. |
 | Pair study (private source reference), custody (private source reference), exhibition receipts (private source reference) | The pair study’s versioned SVG and single head belong to the Trench. The exhibition ledger records a signed digest under a receipt key. Neither implements a Resident carrier history. |

@@ -38,7 +38,7 @@ Before first start, the optional pilot/copy-wall.py command copies the existing 
 
 ## Character editions
 
-The Billposter and Splicer concept sheet guides costume and material. Their edition portraits are reproducible SVG print plates. Export metadata JSON from the character sheet. It contains the complete SVG as a data URI, SHA-256 of its bytes, role, chamber, tool, material, gesture, geometry traits, birth seed and renderer version. A recent attributed chamber print can supply the receipt and image digest for a second impression. The print plate and its metadata open offline; the original concept JPG is a separate study. The packet is an experimental CSC composition input. A mint contract, on-chain renderer and formal CSC conformance are future milestones.
+The Billposter and Splicer concept sheet guides costume and material. Their edition portraits are reproducible SVG print plates. Export metadata JSON from the character sheet. It contains the complete SVG as a data URI, SHA-256 of its bytes, role, chamber, tool, material, gesture, geometry traits, birth seed and renderer version. A recent attributed chamber print can supply the receipt and image digest for a second impression. The print plate and its metadata open offline; the original concept JPG is a separate study. The packet is an experimental Strata 0x Carrier composition input. A mint contract, on-chain renderer and formal Strata 0x Carrier conformance are future milestones.
 
 ## Rehearse the package
 

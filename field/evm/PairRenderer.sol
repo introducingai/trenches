@@ -12,7 +12,7 @@ contract PlateBytes {
     }
 }
 
-/// Experimental discovery surface for an EVM CSC birth expression.
+/// Experimental discovery surface for an EVM Strata 0x Carrier birth expression.
 interface IPairBirth {
     function births(uint256 id) external view returns (bytes32);
     function birthPlate(uint256 id) external view returns (address);

@@ -28,7 +28,7 @@ const types={Hang:[
   ['trench','uint256'],['resident','uint256'],['previous','bytes32'],['nonce','uint256'],
   ['deadline','uint256'],['cells','bytes8'],['ink','uint8']
 ].map(([name,type])=>({name,type}))};
-test('CSC Trenches local EVM profile',async t=>{
+test('Strata 0x Carrier Trenches local EVM profile',async t=>{
  const rpc=ganache.provider({logging:{quiet:true},wallet:{deterministic:true},chain:{chainId:31337,hardfork:'shanghai'}});
  t.after(()=>rpc.disconnect());
  const provider=new BrowserProvider(rpc);provider.pollingInterval=15;
