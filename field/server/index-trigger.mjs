@@ -6,7 +6,7 @@ const workflow = 'introducingai/trenches/.github/workflows/refresh-genesis.yml@r
 const decode = part => Uint8Array.from(atob(part.replace(/-/g,'+').replace(/_/g,'/')), c=>c.charCodeAt(0));
 const json = part => JSON.parse(new TextDecoder().decode(decode(part)));
 
-export async function allowedIndexTrigger(request,digest,cache) {
+export async function allowedIndexTrigger(request,digest,cache,publicMint=false) {
   try {
     const match = /^Bearer ([\w.-]{1,12000})$/.exec(request.headers.get('x-strata-identity') || request.headers.get('authorization') || '');
     if (!match) return false;
@@ -14,8 +14,8 @@ export async function allowedIndexTrigger(request,digest,cache) {
     if (parts.length !== 3) return false;
     const [header,payload] = parts.map((part,i)=>i<2 ? json(part) : null);
     const now = Date.now()/1000;
-    if (header.alg !== 'RS256' || payload.iss !== issuer || payload.aud !== audience+':'+digest ||
-        payload.workflow_ref !== workflow || payload.repository_id !== '1472634772' || payload.ref !== 'refs/heads/main' ||
+    if (header.alg !== 'RS256' || payload.iss !== issuer || payload.aud !== (publicMint?'trenches-field-public-mint-index':audience)+':'+digest ||
+        payload.workflow_ref !== (publicMint?'introducingai/trenches/.github/workflows/refresh-public-mint.yml@refs/heads/main':workflow) || payload.repository_id !== '1472634772' || payload.ref !== 'refs/heads/main' ||
         !['push','schedule','workflow_dispatch'].includes(payload.event_name) ||
         !Number.isFinite(payload.exp) || payload.exp <= now || !Number.isFinite(payload.nbf) || payload.nbf > now+30) return false;
     let key;
