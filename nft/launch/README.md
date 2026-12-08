@@ -31,6 +31,10 @@ The art manifest records both the original Field SVG and the exact PNG SHA-256. 
 
 The deterministic draw operates independently for Trench (kind 0) and Resident (kind 1). Let i be the zero-based assignment position and w the cabinet size minus i. Sample the uint256 Keccak of ABI-encoded (bytes32 seed,uint8 kind,uint16 i). Reject values below 2^256 modulo w; for retries append an incrementing uint256 starting at 1. Use i + hash modulo w as the index to draw from the remaining suffix of the original upload order, and exchange the selected element with i. The contract stores only modified positions. The seed is the Keccak of standard ABI encoding (uint256 chainId,address collection,bytes32 sealedCatalogueHash,uint16 reserved,bytes32 drandRandomness).
 
+## Pinned Robinhood preflight
+
+The [simulation report](./robinhood-preflight.json) records 15 successful calls against block 162384914 on chain 46630. The canonical ERC-6551 registry runtime matched, the four study PNGs registered, both cabinets sealed, the collection deployed in simulated state and one reservation returned the expected public key commitment. Collection creation used 9,349,396 simulated gas; reservation used 126,137. No transaction was broadcast. The report stops at reservation; pair delivery, custody and transfer were exercised on the separate local EVM run. Reproduce with `node nft/launch/simulate-robinhood.mjs 162384914` against an archival RPC, or omit the block for a fresh snapshot. Set `TRENCHES_TESTNET_RPC_URL` to choose a supporting endpoint.
+
 ## Robinhood rehearsal with a dedicated testnet payer
 
 `robinhood.mjs` only reads chain 46630, compiles pinned sources, checks the canonical ERC-6551 registry and estimates the next explicit transaction. It writes unsigned calldata. Use a dedicated testnet payer in a local Foundry keystore (or another reviewable wallet). No previous project wallet or steward key participates. Review the calldata, expected signer, target, value and estimate before each wallet submission.

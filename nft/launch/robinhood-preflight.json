@@ -1,0 +1,78 @@
+{
+  "method": "eth_simulateV1",
+  "network": "Robinhood Chain Testnet",
+  "chainId": 46630,
+  "baseBlock": 162384914,
+  "baseBlockHash": "0xb4a9005fee6506528532fa343268e3a911af395360b4ff05025eb86236034f45",
+  "baseTimestamp": 1796696155,
+  "scope": "Catalogue, both original Trench/Resident pairs, mint creation and one paid reservation in simulated state.",
+  "broadcastTransactions": 0,
+  "chainStatePersisted": false,
+  "registry": "0x000000006551c19487814612e58FE06813775758",
+  "registryCodeHash": "0xda1d5b06e579f9e42e59b00fbc22939896ecb38dc8830d40de0a2508fecd6735",
+  "creationCodeHash": "0xb8d61b339b0cc6f1208b9dbae27e037dfdb7be98aaeb2eba6f76fcf11d1718f6",
+  "simulatedRuntimeHash": "0xb83fbde1cf92f95d5fe93023c050ab4b34c7d6a797f7db8b24dbd94d074f20ce",
+  "samplePublicKeySha256": "0x58a5ca7854b71fb51304271d7793ccd7c7a8b5e2432a7524059f326ac3dfa741",
+  "calls": [
+    {
+      "action": "Deploy artwork catalogue",
+      "gasUsed": 988389
+    },
+    {
+      "action": "Store trench-2.png",
+      "gasUsed": 1097682
+    },
+    {
+      "action": "Register trench-2.png",
+      "gasUsed": 186428
+    },
+    {
+      "action": "Store resident-2.png",
+      "gasUsed": 2898336
+    },
+    {
+      "action": "Register resident-2.png",
+      "gasUsed": 210121
+    },
+    {
+      "action": "Store trench-3.png",
+      "gasUsed": 990006
+    },
+    {
+      "action": "Register trench-3.png",
+      "gasUsed": 150861
+    },
+    {
+      "action": "Store resident-3.png",
+      "gasUsed": 2883159
+    },
+    {
+      "action": "Register resident-3.png",
+      "gasUsed": 175731
+    },
+    {
+      "action": "Seal catalogue",
+      "gasUsed": 34556
+    },
+    {
+      "action": "Deploy paired public mint",
+      "gasUsed": 9349396
+    },
+    {
+      "action": "Reserve one seat",
+      "gasUsed": 126137
+    },
+    {
+      "action": "Read reserved key commitment",
+      "gasUsed": 23904
+    },
+    {
+      "action": "Read capacity",
+      "gasUsed": 21778
+    },
+    {
+      "action": "Read paid seat count",
+      "gasUsed": 24715
+    }
+  ]
+}
