@@ -9,3 +9,4 @@
 .charter img{display:block;height:auto;max-width:100%}
 
 #pq03-entry fieldset{border:1px solid var(--line);padding:1rem;display:grid;gap:.7rem;margin:0 0 1rem}#pq03-entry button[type=button]{background:transparent;color:var(--ink);border:1px solid var(--line)}
+#pq03-entry-result{overflow-wrap:anywhere}
