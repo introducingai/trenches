@@ -1,4 +1,5 @@
 import {remoteIndex} from './remote-index.mjs';
+import {refreshPublicMint} from './public-mint-refresh.mjs';
 import {configuredOwnership,ownershipHttp,ownershipPath} from './ownership-http.mjs';
 import {d1OwnershipStore} from './ownership-store.mjs';
 import {genesisRecord,genesisPath} from './genesis-record.mjs';
@@ -25,9 +26,10 @@ export function createWorker(assets) {
     async fetch(request, env) {
       const url = new URL(request.url);
       const path = url.pathname;
+      if(path===ownershipPath+'/refresh'&&url.searchParams.has('collection'))return refreshPublicMint(request,env,d1OwnershipStore(env.DB));
       if(path===ownershipPath+'/refresh')return remoteIndex(request,env);
       if (isWorldPath(path)) return worldResponse(request);
-      if (path === ownershipPath || path === ownershipPath+'/health' || path === ownershipPath+'/stats') return ownershipHttp(request,configuredOwnership(env,d1OwnershipStore(env.DB)));
+      if (path === ownershipPath || path === ownershipPath+'/health' || path === ownershipPath+'/stats' || path === ownershipPath+'/pair') return ownershipHttp(request,configuredOwnership(env,d1OwnershipStore(env.DB)));
       if (path === genesisPath) {
         if(request.method==='GET' && env.STRATA_INDEX_ENABLED==='true'){
           const row=await d1OwnershipStore(env.DB).load(46630,env.STRATA_GENESIS_TRENCH);

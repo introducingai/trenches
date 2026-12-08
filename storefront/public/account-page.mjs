@@ -2,6 +2,7 @@ import {walletChooser} from './wallet.mjs';
 import {canaries,fieldOrigin} from './market-data.mjs';
 import {registerProfiles,readProfile} from './portfolio-policy.mjs';
 import {genesisProfiles} from './deployment-registry.mjs';
+import {discoverMintPairs,readMintPair} from './public-mint-portfolio.mjs';
 const profiles=registerProfiles(canaries,genesisProfiles(fieldOrigin));
 const $=id=>document.getElementById(id);
 const portfolio=document.body.dataset.accountPage==='portfolio';
@@ -117,10 +118,78 @@ async function refresh(){
     const reader=document.createElement('strata-chain-record');reader.dataset.kind=registration.kind;details.append(reader);
     const link=node('a',record.locked?'Inspect token on explorer':'View on OpenSea');link.href=record.locked?registration.explorerUrl:registration.openseaUrl;details.append(link);$('holdings').append(card);
   }
-  $('holdings-confirmed').textContent=String(count);$('holdings-verified').textContent=String(verified);$('holdings-unavailable').textContent=String(failures);
-  $('holdings-state').textContent=failures
-    ?count+' registered holdings confirmed. '+failures+ (failures===1?' collection could not be verified.':' collections could not be verified.')
-    :count?count+' registered holdings confirmed.':'No holdings found in the configured profiles.';
+  let mintFailures=0;
+  function totals(){
+    $('holdings-confirmed').textContent=String(count);
+    $('holdings-verified').textContent=String(verified);
+    $('holdings-unavailable').textContent=String(failures);
+    $('holdings-state').textContent=failures
+      ?count+' registered holdings confirmed. '+failures+(mintFailures
+        ?(failures===1?' ownership read could not be verified.':' ownership reads could not be verified.')
+        :(failures===1?' collection could not be verified.':' collections could not be verified.'))
+      :count?count+' registered holdings confirmed.':'No holdings found in the configured profiles.';
+  }
+  totals();
+  async function read(url){
+    const response=await fetch(url,{credentials:'omit',signal:AbortSignal.timeout(32000)});
+    if(!response.ok)throw Error('Read unavailable');
+    return response.json();
+  }
+  let snapshot;
+  try{
+    const registration=await read(new URL('./trenches-public-mint.json',import.meta.url));
+    if(current!==generation)return;
+    snapshot=await discoverMintPairs(registration,holder,fieldOrigin,read);
+  }catch{
+    if(current!==generation)return;
+    failures++;mintFailures++;
+    $('read-issues').append(node('p','The Trenches ownership data is unavailable.'));
+    totals();
+    return;
+  }
+  if(current!==generation||!snapshot?.ids.length)return;
+  const controls=node('section','');
+  const status=node('p','');
+  status.setAttribute('aria-live','polite');
+  const more=node('button','Verify more pairs');
+  more.type='button';
+  controls.append(status,more);
+  $('holdings').append(controls);
+  let offset=0;
+  async function page(){
+    more.disabled=true;
+    status.textContent='Checking The Trenches at block '+snapshot.block+'…';
+    const ids=snapshot.ids.slice(offset,offset+8);
+    const reads=await Promise.allSettled(ids.map(id=>readMintPair(snapshot,id,read)));
+    if(current!==generation)return;
+    for(const [index,result] of reads.entries()){
+      if(result.status!=='fulfilled'){
+        failures++;mintFailures++;
+        $('read-issues').append(node('p','Trench #'+ids[index]+' and its Resident could not be verified at block '+snapshot.block+'.'));
+        continue;
+      }
+      const pair=result.value;
+      count+=2;
+      const card=node('article','');
+      card.className='card holding';
+      card.append(node('h3','Trench #'+pair.id+' and Resident #'+pair.id),
+        node('p','Verified paired custody at block '+pair.block),
+        node('p','The Trench is transferable. Its Resident is locked to Desk '+pair.desk+'.'));
+      const details=node('details','');
+      details.append(node('summary','Inspect provenance'),node('p','Effective collector '+pair.owner),
+        node('p',/^0x0{64}$/i.test(pair.birthKey)?'No key registered at mint.':'Mint key commitment '+pair.birthKey),
+        node('p',/^0x0{64}$/i.test(pair.currentKey)?'No current key registered.':'Current key commitment '+pair.currentKey),
+        node('p','Artwork replay pending.'));
+      card.append(details);
+      controls.before(card);
+    }
+    offset+=ids.length;
+    totals();
+    if(offset===snapshot.ids.length){controls.remove();return}
+    status.textContent='Checked '+offset+' of '+snapshot.ids.length+' candidate pairs at block '+snapshot.block+'.';
+    more.disabled=false;
+  }
+  more.onclick=page;
+  await page();
 }
 refresh();
-
