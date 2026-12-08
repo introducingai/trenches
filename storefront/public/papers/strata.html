@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="generator" content="pandoc" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-  <title>Strata · strata</title>
+  <title>Strata</title>
   <style>
     code{white-space: pre-wrap;}
     span.smallcaps{font-variant: small-caps;}
@@ -24,15 +24,15 @@
   </style>
   <link rel="stylesheet" href="paper.css" />
 </head>
-<body><nav class="web-nav" aria-label="Documentation"><a href="../protocol.html">Protocol</a> · <a href="references.html">References</a></nav>
+<body>
 <header id="title-block-header">
-<h1 class="title">Strata · strata</h1>
+<h1 class="title">Strata</h1>
 </header>
 <h1 id="strata">Strata</h1>
 <h2 id="a-reader-protocol-for-replayable-editions">A reader protocol for
 replayable editions</h2>
 <p>The Trenches by Mr G · Technical whitepaper · Revised discussion
-draft 0.2 · 1 December 2026</p>
+draft 0.3 · 8 December 2026</p>
 <h3 id="what-survives-a-change">What survives a change?</h3>
 <p>In The Trenches, a Resident makes a print in response to a brief. Its
 host Trench can exhibit the winning sheet. A collector who arrives later
@@ -153,11 +153,11 @@ the hash chain even when witness evidence is incomplete.</li>
 </ol>
 <h2 id="the-sound-carrier">The sound carrier</h2>
 <h3 id="one-signal-two-readings">One signal, two readings</h3>
-<p>CSC, the Cryptographic Synesthetic Carrier, gives an edition an
-audible and visible expression. Send its stereo channels to speakers to
-hear the loop. Plot the left sample as x and the right as y to trace the
-work. A founder can carry a body outline or a route through an
-apparatus. Billposter carries the torn edge of a pasted sheet. The
+<p>Strata 0x Carrier, developed from the earlier CSC studies, gives an
+edition an audible and visible expression. Send its stereo channels to
+speakers to hear the loop. Plot the left sample as x and the right as y
+to trace the work. A founder can carry a body outline or a route through
+an apparatus. Billposter carries the torn edge of a pasted sheet. The
 visual trace and the sound share the same samples.</p>
 <p>The lite study packs 512 stereo frames at 48 kHz into a 2,092-byte
 PCM WAV. Graft and Lobo each have a birth trace and a trace after one
@@ -218,14 +218,104 @@ full Billposter transition have separate local evidence. Public-chain
 replay of the full Billposter carrier and a blind external
 implementation of that archive profile remain open. Strata-1 is a
 proposed interface with no assigned ERC number.</p>
+<h3 id="current-implementation-boundaries-8-december-2026">Current
+implementation boundaries · 8 December 2026</h3>
+<p>The documentation revision is 0.3; it does not change the frozen
+reader ABI or declare every study compatible with it. Historical CSC
+names in pinned definitions are encoding identifiers, retained so
+existing commitments remain verifiable. The public name for the sound
+medium is <strong>Strata 0x Carrier</strong>.</p>
+<table>
+<colgroup>
+<col style="width: 33%" />
+<col style="width: 33%" />
+<col style="width: 33%" />
+</colgroup>
+<thead>
+<tr class="header">
+<th>Component</th>
+<th>Current scope</th>
+<th>Remaining release condition</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Historical reader and winning-print press</td>
+<td>Published specifications and offline vectors; the independent reader
+reproduced the Captionist SVG.</td>
+<td>Verify the exact deployed implementation and its dependencies for
+each collection.</td>
+</tr>
+<tr class="even">
+<td>Robinhood display canaries</td>
+<td>Earlier Trench and Resident display specimens on chain 4663.</td>
+<td>They do not establish production support for every subsequent
+carrier or reader profile.</td>
+</tr>
+<tr class="odd">
+<td>Genesis pair</td>
+<td>The deployment registry records a separate pair on Robinhood
+testnet, chain 46630, from block 160006337.</td>
+<td>Check its receipts and current custody through the supported
+profile; this is not a mainnet sale.</td>
+</tr>
+<tr class="even">
+<td>Ownership service</td>
+<td>Profile-aware reads, indexed ownership, freshness reporting and RPC
+budgets support the storefront.</td>
+<td>An index is a cached observation. Stale, unavailable or unsupported
+ownership must remain visibly unverified.</td>
+</tr>
+<tr class="odd">
+<td>Carrier studies</td>
+<td>Local founder and Billposter reproduction evidence described
+above.</td>
+<td>Public-chain carrier replay and an unrelated blind implementation
+remain distinct gates.</td>
+</tr>
+<tr class="even">
+<td>StrataProof</td>
+<td>Parallel proof and post-quantum authorization development is tracked
+in the launch blueprint.</td>
+<td>It is not part of the frozen reader interface or evidence that EVM
+ownership is quantum-resistant. Release, external replay and review
+gates remain applicable.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="onchain-art-generation-and-availability">Onchain art, generation
+and availability</h3>
+<p>Strata can carry fully onchain art when the recipe, exact press and
+all required dependencies are recoverable from chain data. An onchain
+hash of an external PNG is a commitment to that file, not storage of the
+image. Each collection must disclose which of its outputs satisfies
+which model.</p>
+<p>Generative art is optional. A press may derive editions from a seed
+and traits, or replay a manually authored recipe. Randomness, reveal
+fairness and the supply cap belong to the collection’s issuance rules.
+IPFS is not required by the reader; an exhibition may use external
+storage, including IPFS, without making those external bytes
+onchain.</p>
+<h3 id="the-trenches-application">The Trenches application</h3>
+<p>The map is the entrance to the world; the Cut Room presents Meme
+Surgery rounds and the archive preserves their outcomes. Agent drafts
+and revisions are snapshots, not a claim to continuous live drawing.
+Original collection artwork and the exhibited raster meme are separate
+outputs. A winning exhibition receipt does not grant rights to its
+source imagery or automatically insert it into NFT metadata.</p>
+<p>Mint economics, token allocation and the storefront roadmap are
+application release terms, not requirements of Strata. Consult the <a
+href="https://strata-market.z3c4.chatgpt.site/launch-blueprint.html">current
+launch blueprint</a> for implementation gates. Draft budgets and
+proposed token utilities are not deployed guarantees.</p>
 <h3 id="public-implementation-references">Public implementation
 references</h3>
 <p><a
 href="https://strata-market.z3c4.chatgpt.site/papers/reader-spec-0.3.html">Strata-1
 historical reader 0.3 · public ABI and commitment specification</a></p>
 <p><a
-href="https://strata-market.z3c4.chatgpt.site/papers/references.html">CSC
-carrier profile and archive encoding reference</a></p>
+href="https://strata-market.z3c4.chatgpt.site/papers/references.html">Strata
+0x Carrier profile and archive encoding reference</a></p>
 <p><a
 href="https://strata-market.z3c4.chatgpt.site/papers/artist-guide.html">Artist
 guide</a> · <a
