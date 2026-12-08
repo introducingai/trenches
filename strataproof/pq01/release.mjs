@@ -63,7 +63,13 @@ export async function publishPQAssets(root,downloads,add) {
   await plain('/proof/pq-01/press/local-rehearsal.json','pq01/press/local-rehearsal.json',jsonType);
   add('/proof/pq-01/recurring/gas-curve.png','image/png',await read('pq01/recurring/gas-curve.png'));
   await page('/proof/pq-01/recurring','Eight impressions on a deployed press','pq01/recurring/README.md');
-  await page('/proof/pq-01/adoption','PQ-01 press with ZKNox verification','pq01/adoption/README.md');
+  await page('/proof/pq-01/adoption','PQ-01 press with ZKNox verification','pq01/adoption/README.md',
+    '<p><a href="/proof/pq-01/steward">Steward checkpoint and signing on Kyun</a></p>');
+  const stewardPath='/proof/pq-01/steward';
+  const scriptPath='pq01/steward-operator/kyun-steward.sh';
+  await page(stewardPath,'Steward checkpoint and signing on Kyun','pq01/steward-operator/README.md');
+  await plain(stewardPath+'/kyun-steward.sh',scriptPath);
+  add(stewardPath+'/kyun-steward.sha256',textType,digest(await read(scriptPath))+'  kyun-steward.sh\n');
   const adoptionRoute='/proof/pq-01/adoption/';
   await plain(adoptionRoute+'benchmark.json','pq01/adoption/benchmark/robinhood.json',jsonType);
   for(const file of ['projections.json','claim-depth.json','contract/artifact.json','conformance/local.json',
