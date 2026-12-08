@@ -1,0 +1,182 @@
+{
+  "schema": "strata.pq03.fresh-control-crosscheck/1",
+  "chainId": 46630,
+  "blockTag": "0x9ae4f49",
+  "blockHash": "0x47b8f74d23b60b3d4e522a9bdbb716e375c2570d2bde54ec762f25ea7f26065b",
+  "corpusSha256": "d907198299623c174a578f2da4808f36d4c5471374226e14135434514bb77bb5",
+  "meterSourceSha256": "73a0e8987e08565274b60f575bb34130084bb6a92f4c40d7dfc31189180c9f8f",
+  "method": "Separate eth_simulateV1 testcase sequences, real deployed runtimes, fixed common block, adapter key mapping cleared by state override for cold setup. No persisted writes. Supplemental public control, not the original parent state or held-out scoring.",
+  "entries": [
+    {
+      "id": "reference",
+      "matchedPublicScoredSignatures": 6,
+      "publicSignatureV": 9246221.5,
+      "publicSignatureS": 0,
+      "rowsDifferingFromOriginalGas": [],
+      "rows": [
+        {
+          "id": "captionist-1",
+          "expected": true,
+          "valid": true,
+          "keySha256": "0a761a19a84518dbfc5d5a18aca97cd200b2f70a71590a08c48d6e161d5e05c2",
+          "verificationGas": 9243992,
+          "setupGas": 0
+        },
+        {
+          "id": "captionist-2",
+          "expected": true,
+          "valid": true,
+          "keySha256": "0e3b673c43c221760213f2a2ada5efffa97923fe6c51d369b81ec7b406601425",
+          "verificationGas": 9250353,
+          "setupGas": 0
+        },
+        {
+          "id": "captionist-3",
+          "expected": true,
+          "valid": true,
+          "keySha256": "0a761a19a84518dbfc5d5a18aca97cd200b2f70a71590a08c48d6e161d5e05c2",
+          "verificationGas": 9245246,
+          "setupGas": 0
+        },
+        {
+          "id": "captionist-4",
+          "expected": true,
+          "valid": true,
+          "keySha256": "0e3b673c43c221760213f2a2ada5efffa97923fe6c51d369b81ec7b406601425",
+          "verificationGas": 9248840,
+          "setupGas": 0
+        },
+        {
+          "id": "captionist-5",
+          "expected": true,
+          "valid": true,
+          "keySha256": "ee0af8192fe25f35354a02f110c416d860ced8a8e7d20152d003c5c06d3bd264",
+          "verificationGas": 9246357,
+          "setupGas": 0
+        },
+        {
+          "id": "captionist-6",
+          "expected": true,
+          "valid": true,
+          "keySha256": "0a761a19a84518dbfc5d5a18aca97cd200b2f70a71590a08c48d6e161d5e05c2",
+          "verificationGas": 9242541,
+          "setupGas": 0
+        }
+      ]
+    },
+    {
+      "id": "optimized",
+      "matchedPublicScoredSignatures": 6,
+      "publicSignatureV": 8690733.5,
+      "publicSignatureS": 0,
+      "rowsDifferingFromOriginalGas": [],
+      "rows": [
+        {
+          "id": "captionist-1",
+          "expected": true,
+          "valid": true,
+          "keySha256": "0a761a19a84518dbfc5d5a18aca97cd200b2f70a71590a08c48d6e161d5e05c2",
+          "verificationGas": 8688504,
+          "setupGas": 0
+        },
+        {
+          "id": "captionist-2",
+          "expected": true,
+          "valid": true,
+          "keySha256": "0e3b673c43c221760213f2a2ada5efffa97923fe6c51d369b81ec7b406601425",
+          "verificationGas": 8694865,
+          "setupGas": 0
+        },
+        {
+          "id": "captionist-3",
+          "expected": true,
+          "valid": true,
+          "keySha256": "0a761a19a84518dbfc5d5a18aca97cd200b2f70a71590a08c48d6e161d5e05c2",
+          "verificationGas": 8689758,
+          "setupGas": 0
+        },
+        {
+          "id": "captionist-4",
+          "expected": true,
+          "valid": true,
+          "keySha256": "0e3b673c43c221760213f2a2ada5efffa97923fe6c51d369b81ec7b406601425",
+          "verificationGas": 8693352,
+          "setupGas": 0
+        },
+        {
+          "id": "captionist-5",
+          "expected": true,
+          "valid": true,
+          "keySha256": "ee0af8192fe25f35354a02f110c416d860ced8a8e7d20152d003c5c06d3bd264",
+          "verificationGas": 8690869,
+          "setupGas": 0
+        },
+        {
+          "id": "captionist-6",
+          "expected": true,
+          "valid": true,
+          "keySha256": "0a761a19a84518dbfc5d5a18aca97cd200b2f70a71590a08c48d6e161d5e05c2",
+          "verificationGas": 8687053,
+          "setupGas": 0
+        }
+      ]
+    },
+    {
+      "id": "match-adapter",
+      "matchedPublicScoredSignatures": 6,
+      "publicSignatureV": 1629256,
+      "publicSignatureS": 19897659,
+      "rowsDifferingFromOriginalGas": [],
+      "rows": [
+        {
+          "id": "captionist-1",
+          "expected": true,
+          "valid": true,
+          "keySha256": "0a761a19a84518dbfc5d5a18aca97cd200b2f70a71590a08c48d6e161d5e05c2",
+          "verificationGas": 1628732,
+          "setupGas": 19896954
+        },
+        {
+          "id": "captionist-2",
+          "expected": true,
+          "valid": true,
+          "keySha256": "0e3b673c43c221760213f2a2ada5efffa97923fe6c51d369b81ec7b406601425",
+          "verificationGas": 1633129,
+          "setupGas": 19898580
+        },
+        {
+          "id": "captionist-3",
+          "expected": true,
+          "valid": true,
+          "keySha256": "0a761a19a84518dbfc5d5a18aca97cd200b2f70a71590a08c48d6e161d5e05c2",
+          "verificationGas": 1632239,
+          "setupGas": 19896954
+        },
+        {
+          "id": "captionist-4",
+          "expected": true,
+          "valid": true,
+          "keySha256": "0e3b673c43c221760213f2a2ada5efffa97923fe6c51d369b81ec7b406601425",
+          "verificationGas": 1629604,
+          "setupGas": 19898580
+        },
+        {
+          "id": "captionist-5",
+          "expected": true,
+          "valid": true,
+          "keySha256": "ee0af8192fe25f35354a02f110c416d860ced8a8e7d20152d003c5c06d3bd264",
+          "verificationGas": 1625537,
+          "setupGas": 19897932
+        },
+        {
+          "id": "captionist-6",
+          "expected": true,
+          "valid": true,
+          "keySha256": "0a761a19a84518dbfc5d5a18aca97cd200b2f70a71590a08c48d6e161d5e05c2",
+          "verificationGas": 1626295,
+          "setupGas": 19896954
+        }
+      ]
+    }
+  ]
+}
