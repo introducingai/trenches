@@ -12,6 +12,7 @@ const hash='0x'+'a'.repeat(64), secondHash='0x'+'b'.repeat(64);
 
 function provider({chain='0xb626',parent=1,holder=4,reorg=false,hashValue=hash,emptyCode=false}={}) {
   return async (_url, options) => {
+    assert.equal(options.redirect,'manual');
     const calls=JSON.parse(options.body);
     assert(Array.isArray(calls));
     const answers=calls.map(({id,method,params})=>{
@@ -62,20 +63,20 @@ test('transport failure late in a proof restarts from a new anchor with a fresh 
     if(!seen.has(u))seen.set(u,[]);
     seen.get(u).push(o.signal);
     if(u.startsWith('https://rpc.example.invalid')){
-      if(calls[0].method==='eth_call') return Response.json({message:'unavailable'},{status:429});
+      if((Array.isArray(calls)?calls[0]:calls).method==='eth_call') return Response.json({message:'unavailable'},{status:429});
       return primary(u,o);
     }
     return backup(u,o);
   });
   assert.equal(r.status,200);assert.equal((await r.json()).blockHash,secondHash);
-  const [p,b]=[...seen.values()];assert.equal(p.length,2);assert.equal(b.length,3);assert.notEqual(p[0],b[0]);
+  const [p,b]=[...seen.values()];assert(p.length>=2);assert.equal(b.length,3);assert.notEqual(p[0],b[0]);
 });
 test('deduplicates endpoints and fails closed when no provider supplies a complete proof',async()=>{
   const urls=[];
   const r=await genesisRecord(req(),{...config,STRATA_GENESIS_RPC_URL:'https://rpc.testnet.chain.robinhood.com'},async(u)=>{
     urls.push(u);return Response.json([{jsonrpc:'2.0',id:2,result:{}}]);
   });
-  assert.equal(r.status,503);assert.deepEqual(urls,['https://rpc.testnet.chain.robinhood.com/','https://robinhood-sepolia-rpc.publicnode.com/']);
+  assert.equal(r.status,503);assert.deepEqual([...new Set(urls)],['https://rpc.testnet.chain.robinhood.com/','https://robinhood-sepolia-rpc.publicnode.com/']);
   const failure=await r.json();assert.equal(failure.reason,'rpc-unavailable');assert.equal(failure.holder,undefined);
 });
 test('chain, custody, empty runtime and canonical hash mismatches fail without shopping for another verdict',async()=>{
@@ -91,4 +92,25 @@ test('a missing scheduled snapshot falls back to live evidence and never serves 
   const worker=createWorker({});const env={...config,STRATA_INDEX_ENABLED:'true',DB:{withSession(){throw Error('D1 unavailable');}}};
   assert.equal((await worker.fetch(req('?tokenId=2'),env)).status,404);assert.equal(urls.length,0);
   const live=await worker.fetch(req(),env);assert.equal(live.status,200);assert.equal((await live.json()).blockHash,hash);assert.equal(urls.length,3);
+});
+
+test('an edge that rejects JSON-RPC arrays still verifies the complete proof with individual requests',async()=>{
+  const read=provider(),singles=[];
+  const result=await genesisRecord(req(),config,async(u,o)=>{
+    const request=JSON.parse(o.body);
+    if(Array.isArray(request))return Response.json({error:{code:-32600}});
+    singles.push(request.method);
+    const adapted=await read(u,{...o,body:JSON.stringify([request])});
+    return Response.json((await adapted.json())[0]);
+  });
+  assert.equal(result.status,200);assert.equal((await result.json()).blockHash,hash);assert.equal(singles.length,14);
+});
+
+test('an upstream redirect is rejected without following it or exposing a holding',async()=>{
+  const result=await genesisRecord(req(),config,async(_,options)=>{
+    assert.equal(options.redirect,'manual');
+    return new Response(null,{status:307,headers:{location:'https://unexpected.example.invalid'}});
+  });
+  assert.equal(result.status,503);const body=await result.json();
+  assert(body.upstream.every(status=>status==='http-307'));assert.equal(body.holder,undefined);
 });

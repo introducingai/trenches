@@ -25,22 +25,46 @@ export function genesisInputError(request) {
 class ProviderUnavailable extends Error {}
 
 async function readSnapshot(endpoint, trench, resident, fetcher, signal) {
+  let individual = false;
+  async function post(body) {
+    let res;
+    try {
+      // The hosted Worker only supports manual/follow. Non-2xx responses are rejected below.
+      res = await fetcher(endpoint,{method:'POST',redirect:'manual',signal,
+        headers:{'content-type':'application/json','accept':'application/json'},body:JSON.stringify(body)});
+    } catch { throw new ProviderUnavailable(signal.aborted?'deadline':'fetch'); }
+    if (!res.ok) throw new ProviderUnavailable('http-'+res.status);
+    try { return await res.json(); } catch { throw new ProviderUnavailable('response-format'); }
+  }
+  function value(answer, id) {
+    if (answer?.jsonrpc!=='2.0' || answer.id!==id) throw new ProviderUnavailable('response-id');
+    if (answer.error || answer.result==null) {
+      const code = answer.error?.code;
+      throw new ProviderUnavailable(Number.isSafeInteger(code)?'rpc-'+code:'rpc-error');
+    }
+    return answer.result;
+  }
   async function batch(calls) {
     const body = calls.map(([method,params],index)=>({jsonrpc:'2.0',id:index+1,method,params}));
-    let answers;
-    try {
-      const res = await fetcher(endpoint,{method:'POST',redirect:'error',signal,
-        headers:{'content-type':'application/json'},body:JSON.stringify(body)});
-      if (!res.ok) throw Error('HTTP');
-      answers = await res.json();
-    } catch { throw new ProviderUnavailable('transport'); }
-    if (!Array.isArray(answers) || answers.length!==body.length) throw new ProviderUnavailable('batch');
-    const byId = new Map(answers.map(v=>[v?.id,v]));
-    return body.map(({id})=>{
-      const v = byId.get(id);
-      if (v?.jsonrpc!=='2.0' || v.error || v.result==null) throw new ProviderUnavailable('RPC');
-      return v.result;
-    });
+    if (!individual) {
+      try {
+        const answers = await post(body);
+        if (!Array.isArray(answers) || answers.length!==body.length) throw new ProviderUnavailable('batch-format');
+        const byId = new Map(answers.map(v=>[v?.id,v]));
+        return body.map(({id})=>value(byId.get(id),id));
+      } catch (error) {
+        if (!(error instanceof ProviderUnavailable) || signal.aborted) throw error;
+        individual = true;
+      }
+    }
+    // Some public gateways reject arrays. Stay with this provider and anchor;
+    // at most four individual HTTP calls are in flight at any one time.
+    const results=[];
+    for(let start=0;start<body.length;start+=4) {
+      const jobs=body.slice(start,start+4).map(async(call)=>value(await post(call),call.id));
+      results.push(...await Promise.all(jobs));
+    }
+    return results;
   }
   const [chain,snapshot] = await batch([['eth_chainId',[]],['eth_getBlockByNumber',['latest',false]]]);
   if (!blockNumber(chain) || BigInt(chain)!==46630n || !blockNumber(snapshot?.number) || !hash(snapshot.hash)) throw Error('snapshot');
@@ -78,6 +102,7 @@ export async function genesisRecord(request,env,fetcher=fetch) {
     return reply({state:'unavailable',reason:'invalid-configuration'},503);
   const endpoints=[...new Set([primary.href,official,publicNode])];
   const cutoff=Date.now()+27000;
+  const failures=[];
   for (const [index,endpoint] of endpoints.entries()) {
     // Keep time for a complete second proof if an endpoint stalls. Never mix providers within a proof.
     const remaining=cutoff-Date.now();
@@ -85,8 +110,9 @@ export async function genesisRecord(request,env,fetcher=fetch) {
     const budget=index===endpoints.length-1 ? remaining : Math.min(10000,remaining);
     try { return reply(await readSnapshot(endpoint,trench,resident,fetcher,AbortSignal.timeout(budget))); }
     catch (error) {
-      if (!(error instanceof ProviderUnavailable)) return reply({state:'unavailable',reason:'inconsistent-custody',error:'Genesis chain evidence unavailable or inconsistent'},503);
+      if (error instanceof ProviderUnavailable) failures.push(error.message);
+      else return reply({state:'unavailable',reason:'inconsistent-custody',error:'Genesis chain evidence unavailable or inconsistent'},503);
     }
   }
-  return reply({state:'unavailable',reason:'rpc-unavailable',error:'Genesis chain evidence unavailable or inconsistent'},503);
+  return reply({state:'unavailable',reason:'rpc-unavailable',upstream:failures,error:'Genesis chain evidence unavailable or inconsistent'},503);
 }
