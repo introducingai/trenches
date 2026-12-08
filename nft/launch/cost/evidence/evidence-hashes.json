@@ -1,0 +1,21 @@
+{
+  "algorithm": "SHA-256",
+  "inventories": {
+    "inventory.json": "7166a75f8a70b1355dfb2571920969abe21ff3da1960b14e021c07765aa1f756",
+    "inventory-anatomy.json": "7c3f3946aea1e553270f7475e288cbaf9bd29f8cc15b5d01cd4b392f25f2042d"
+  },
+  "runs": {
+    "gen0": {
+      "localReceiptMetricsCsvSha256": "e0992f31762b4500489fcaf9e0ad276d655b0742c3c531151dd4e7a9301b4fd4",
+      "uncompressedCalldataJournalSha256": "b6fdb1d4087b5c87343eec0b2a491f4e1be815b80d3b34ae85c5e4b452c24fb8",
+      "pairCostsCsvSha256": "75bee70044e352942bc314bf2fdd6cb5b1b881f661b207fd813c4eceeea920d4",
+      "summaryJsonSha256": "f9ca9d1ade8726b113a13677980d1e5478a91a9f832c7fe79f1c527f51712cb0"
+    },
+    "engineering": {
+      "localReceiptMetricsCsvSha256": "cac6d4fbe4ecf0938875e83b463bc6e86734a135200b718fbcb0d51dc3a3431c",
+      "uncompressedCalldataJournalSha256": "53847f4ef45bb2c3717473ef03c376541b5a451442d61d6ba59a6088eb338cb0",
+      "pairCostsCsvSha256": "a8ae7f98f44b3eaf9c7d1ea6bdacb68284fc667b92e3d44e43bfdd9411342c93",
+      "summaryJsonSha256": "af8b3584831758cadd9106792321a1e02ae2f44b105eb969dc64415e6a17b33e"
+    }
+  }
+}

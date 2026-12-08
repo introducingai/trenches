@@ -1,0 +1,247 @@
+{
+  "variant": "gen0",
+  "measurement": "Local Anvil EVM receipts; no public-chain transactions",
+  "collection": "6059ed63b9b9b733633076cccd1c7b285790aa83",
+  "pipeline": {
+    "inkscape": "Inkscape 1.4 (e7c3feb100, 2024-10-09)",
+    "anatomyDecoder": {
+      "renderer": "Chromium",
+      "version": "149.0.7827.0",
+      "decodedWebpLayers": 33,
+      "distinctOutputPngs": 4000
+    },
+    "imageMagick": "Version: ImageMagick 7.1.1-43 Q16 x86_64 22550 https://imagemagick.org",
+    "profile": "trenches/png-identity/1",
+    "width": 192,
+    "pageBytes": 16000
+  },
+  "actor": "0x000000000000000000000000000000000000dEaD",
+  "localCatalogue": "0x9B137463d4E7986D7f535f9B79e28b4EF1938E9b",
+  "localClient": "anvil/v1.7.1",
+  "setup": {
+    "catalogueGas": 61337239273,
+    "pressCreationGas": 9446339,
+    "totalPreparationGas": 61346685612,
+    "catalogueTransactions": 29139,
+    "totalPreparationTransactions": 29140,
+    "fullImageReadbacks": [
+      [
+        "trench",
+        1,
+        "c3c625c198e7ef57b50a45c3ed739eaefce62c45234124a885b836e74db11a42"
+      ],
+      [
+        "anatomy",
+        1,
+        "c571170b00fbef50eb560f87f236e419afa1740ae99e47b4206ad05cdc3e5ae6"
+      ],
+      [
+        "trench",
+        2,
+        "5869f6f587973d551beebaa6d99df1bab16696bbc05c25530bea8f46bf9f8b9d"
+      ],
+      [
+        "anatomy",
+        2,
+        "eee3c1d66e41d1425892e7dcbe68c52ae9e70ff6bda76ac655bb46b9c98d645b"
+      ],
+      [
+        "trench",
+        3,
+        "f831404aeb563af304f6952c915968151680bdc7d418776b7222d0cb37e8fe12"
+      ],
+      [
+        "anatomy",
+        3,
+        "3db125aed69b51aa268a3cac6932e01c5a8823d3874c4697af7ec4998d969156"
+      ],
+      [
+        "trench",
+        4,
+        "34a2d1d4cd1773a846e5ad3f22ae8a706c406e3b6f646f205131d5d190f3a66c"
+      ],
+      [
+        "anatomy",
+        4,
+        "aee4955bc1b34e54ea53f9dc8926453ec05c78b9f4e7347c3c90e6d08ad92d72"
+      ],
+      [
+        "trench",
+        17,
+        "d880af98d1009248f00f175d1275439b2a1e874f24d9edb06110427f5f1ab701"
+      ],
+      [
+        "anatomy",
+        17,
+        "f30f22bad750ffc1e78050bb09e7af1dfa07ced8d7820e0a95d0f3b7ece05cd4"
+      ],
+      [
+        "trench",
+        256,
+        "0b0c887f8d64946fb93f201460a251e4f180471c9b7f82fb701ad9470bd4a5b2"
+      ],
+      [
+        "anatomy",
+        256,
+        "e7cd424bc7db10ee69bd38b43ba1e095737e56ac8210210128031c0a588c6814"
+      ],
+      [
+        "trench",
+        1024,
+        "ecf32d5678cf57b58ed4c3b7bc6928e3931ceb01bc1e1832162a7ddbc173d5ae"
+      ],
+      [
+        "anatomy",
+        1024,
+        "7a9373e54ffc06d48a426ffa418384a2211b6894165b027d5050c3bd1c3aeeda"
+      ],
+      [
+        "trench",
+        4000,
+        "a451e56940bb14c53284cd5548fdfb56a38991d69480af4b044e5c5c746df2c5"
+      ],
+      [
+        "anatomy",
+        4000,
+        "476c4d285716d45f3c00b35dd11cc2ccbc6ff5868fe28567b2d461bc62419503"
+      ],
+      [
+        "trench",
+        253,
+        "16a75f73774ec790963fc4b822846ae1092ece0c90e235c5ec0d0add498173ee"
+      ],
+      [
+        "trench",
+        983,
+        "b0955185831f424e8c1b13735d871cfbe37a0669cf396d659af1ad0a014b4cdc"
+      ],
+      [
+        "anatomy",
+        2160,
+        "c94beb19ecafc3ef69b48125513672d6b5c2c751ccf8a3c84fd5d4d384499e20"
+      ],
+      [
+        "anatomy",
+        2021,
+        "36c3aacb543360da63885d718751f92df9490de1e762b372cae33fab8070b2b7"
+      ]
+    ]
+  },
+  "slots": 4000,
+  "designs": 8000,
+  "transactions": 29139,
+  "catalogueHash": "0x23365cae754308b4ab2a6154be1c14b374df79dbd133bf348170807b731d3df3",
+  "sourceSvgUnique": 8000,
+  "pngUnique": 8000,
+  "totalPngBytes": 351404442,
+  "uniquePageBytes": 254108442,
+  "uniquePages": 21137,
+  "pageReferences": 27218,
+  "duplicatePageReferences": 6081,
+  "gasTotal": 61337239273,
+  "categories": {
+    "createCatalogue": {
+      "transactions": 1,
+      "gas": 988389,
+      "rawCalldataBytes": 4197,
+      "zeroCalldataBytes": 61,
+      "brotli0CalldataBytes": 2761
+    },
+    "storePage_trench": {
+      "transactions": 4000,
+      "gas": 4485961816,
+      "rawCalldataBytes": 18747264,
+      "zeroCalldataBytes": 640984,
+      "brotli0CalldataBytes": 18615150
+    },
+    "registerDesign_trench": {
+      "transactions": 4000,
+      "gas": 614514032,
+      "rawCalldataBytes": 656000,
+      "zeroCalldataBytes": 544570,
+      "brotli0CalldataBytes": 553112
+    },
+    "storePage_anatomy": {
+      "transactions": 17137,
+      "gas": 53970978206,
+      "rawCalldataBytes": 236923556,
+      "zeroCalldataBytes": 1553140,
+      "brotli0CalldataBytes": 236992094
+    },
+    "registerDesign_anatomy": {
+      "transactions": 4000,
+      "gas": 2264762274,
+      "rawCalldataBytes": 1270976,
+      "zeroCalldataBytes": 772705,
+      "brotli0CalldataBytes": 1221951
+    },
+    "seal": {
+      "transactions": 1,
+      "gas": 34556,
+      "rawCalldataBytes": 4,
+      "zeroCalldataBytes": 0,
+      "brotli0CalldataBytes": 8
+    },
+    "createPress": {
+      "transactions": 1,
+      "gas": 9446339,
+      "rawCalldataBytes": 46396,
+      "zeroCalldataBytes": 1908,
+      "brotli0CalldataBytes": 18378
+    }
+  },
+  "byKind": {
+    "trench": {
+      "designs": 4000,
+      "sourceSvgUnique": 4000,
+      "pngUnique": 4000,
+      "totalPngBytes": 18412754,
+      "pngBytes": {
+        "min": 1865,
+        "mean": 4603.1885,
+        "max": 9054
+      },
+      "height": [
+        136
+      ],
+      "pageReferences": 4000,
+      "maxPagesPerDesign": 1,
+      "uploadGas": {
+        "min": 515597,
+        "mean": 1121490.454,
+        "max": 2106909
+      },
+      "registerGas": {
+        "min": 144798,
+        "mean": 153628.508,
+        "max": 180775
+      }
+    },
+    "anatomy": {
+      "designs": 4000,
+      "sourceSvgUnique": 4000,
+      "pngUnique": 4000,
+      "totalPngBytes": 332991688,
+      "pngBytes": {
+        "min": 72163,
+        "mean": 83247.922,
+        "max": 93577
+      },
+      "height": [
+        192
+      ],
+      "pageReferences": 23218,
+      "maxPagesPerDesign": 6,
+      "uploadGas": {
+        "min": 5899679,
+        "mean": 13492744.5515,
+        "max": 21288479
+      },
+      "registerGas": {
+        "min": 497488,
+        "mean": 566190.5685,
+        "max": 626650
+      }
+    }
+  }
+}

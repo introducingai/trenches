@@ -1,0 +1,427 @@
+{
+  "scope": "Read-only official RPC observations. No transactions were signed or broadcast. No mined #20 creation is represented here.",
+  "candidate": "https://github.com/introducingai/trenches/tree/6059ed63b9b9b733633076cccd1c7b285790aa83/nft/launch",
+  "networks": {
+    "mainnet": {
+      "rpc": "https://rpc.mainnet.chain.robinhood.com",
+      "chainId": 4663,
+      "methods": [
+        "eth_chainId",
+        "eth_getBlockByNumber",
+        "eth_gasPrice",
+        "eth_maxPriorityFeePerGas",
+        "eth_feeHistory",
+        "eth_simulateV1",
+        "eth_call",
+        "eth_getCode",
+        "eth_getTransactionReceipt"
+      ],
+      "quoteBlock": {
+        "height": 132766072,
+        "hash": "0x01610802461ad3a74b1e49dd79cbcdcc29c893f2f37663443a2bb385ccea5fa7",
+        "timeUTC": "2026-12-08T03:25:02+00:00",
+        "headerBaseFeeWei": 20006000,
+        "nodeInterfaceBaseFeeWei": 20012000,
+        "posterBaseFeeEstimateWei": 0
+      },
+      "quote": "Arbitrum NodeInterface gasEstimateL1Component(address,bool,bytes), at pinned block, with every actual art/creation/registration/reservation calldata. gasEstimateComponents cross-check for creation of catalogue. Execution via eth_simulateV1 sequence (ephemeral state).",
+      "operations": [
+        {
+          "action": "Deploy artwork catalogue",
+          "executionGas": 988389,
+          "inputBytes": 4197,
+          "estimatedL1Gas": 0
+        },
+        {
+          "action": "Store trench-2.png",
+          "executionGas": 1097682,
+          "inputBytes": 4580,
+          "estimatedL1Gas": 0
+        },
+        {
+          "action": "Register trench-2.png",
+          "executionGas": 186428,
+          "inputBytes": 164,
+          "estimatedL1Gas": 0
+        },
+        {
+          "action": "Store resident-2.png",
+          "executionGas": 2898336,
+          "inputBytes": 12708,
+          "estimatedL1Gas": 0
+        },
+        {
+          "action": "Register resident-2.png",
+          "executionGas": 210121,
+          "inputBytes": 164,
+          "estimatedL1Gas": 0
+        },
+        {
+          "action": "Store trench-3.png",
+          "executionGas": 990006,
+          "inputBytes": 4100,
+          "estimatedL1Gas": 0
+        },
+        {
+          "action": "Register trench-3.png",
+          "executionGas": 150861,
+          "inputBytes": 164,
+          "estimatedL1Gas": 0
+        },
+        {
+          "action": "Store resident-3.png",
+          "executionGas": 2883159,
+          "inputBytes": 12644,
+          "estimatedL1Gas": 0
+        },
+        {
+          "action": "Register resident-3.png",
+          "executionGas": 175731,
+          "inputBytes": 164,
+          "estimatedL1Gas": 0
+        },
+        {
+          "action": "Seal catalogue",
+          "executionGas": 34556,
+          "inputBytes": 4,
+          "estimatedL1Gas": 0
+        },
+        {
+          "action": "Deploy paired public mint",
+          "executionGas": 9446351,
+          "inputBytes": 46396,
+          "estimatedL1Gas": 0
+        },
+        {
+          "action": "Reserve an ordinary seat",
+          "executionGas": 73253,
+          "inputBytes": 4,
+          "estimatedL1Gas": 0
+        },
+        {
+          "action": "Reserve with optional ML-DSA-65 key",
+          "executionGas": 109085,
+          "inputBytes": 2020,
+          "estimatedL1Gas": 0
+        }
+      ],
+      "publisherOperations": 11,
+      "publisherGas": 19061620,
+      "catalogueDeployEstimateComponents": [
+        "997401",
+        "0",
+        "20012000",
+        "0"
+      ],
+      "tipSample": {
+        "height": 132765168,
+        "hash": "0x0dacda67bbea8706a4e2582db17d5d178b40014faf08071dc722150395e024e2",
+        "timeUTC": "2026-12-08T03:23:16+00:00",
+        "gasPriceWei": 20026000,
+        "headerBaseFeeWei": 20070000,
+        "maxPriorityFeeWei": 0,
+        "observedBlockCount": 32,
+        "lowBaseFeeWei": 20000000,
+        "highBaseFeeWei": 20280000
+      },
+      "independentMinedReceiptExample": {
+        "scope": "Unrelated network transaction, used to check receipt encoding and posted fee; not this candidate",
+        "hash": "0xedaf44b26f70446346716d4cabdb8481a6cd8b706731332439f7a3d9a066f821",
+        "gasUsed": 176578,
+        "gasUsedForL1": 0,
+        "effectiveGasPriceWei": 20070000
+      },
+      "arbGasInfo": {
+        "getGasAccountingParams": [
+          7000000,
+          32000000,
+          32000000
+        ],
+        "getMaxTxGasLimit": [
+          32000000
+        ],
+        "getMinimumGasPrice": [
+          20000000
+        ],
+        "getL1BaseFeeEstimate": [
+          0
+        ],
+        "observedBlockNumber": 132767656
+      }
+    },
+    "testnet": {
+      "rpc": "https://rpc.testnet.chain.robinhood.com",
+      "chainId": 46630,
+      "methods": [
+        "eth_chainId",
+        "eth_getBlockByNumber",
+        "eth_gasPrice",
+        "eth_maxPriorityFeePerGas",
+        "eth_feeHistory",
+        "eth_simulateV1",
+        "eth_call",
+        "eth_getCode",
+        "eth_getTransactionReceipt"
+      ],
+      "quoteBlock": {
+        "height": 162407287,
+        "hash": "0xdbda843d3b67098205eaedb6d26dbca143d036ee5bd4a9510e0bf52276fded0e",
+        "timeUTC": "2026-12-08T03:24:33+00:00",
+        "headerBaseFeeWei": 10000000,
+        "nodeInterfaceBaseFeeWei": 10000000,
+        "posterBaseFeeEstimateWei": 0
+      },
+      "quote": "Arbitrum NodeInterface gasEstimateL1Component(address,bool,bytes), at pinned block, with every actual art/creation/registration/reservation calldata. gasEstimateComponents cross-check for creation of catalogue. Execution via eth_simulateV1 sequence (ephemeral state).",
+      "operations": [
+        {
+          "action": "Deploy artwork catalogue",
+          "executionGas": 988389,
+          "inputBytes": 4197,
+          "estimatedL1Gas": 0
+        },
+        {
+          "action": "Store trench-2.png",
+          "executionGas": 1097682,
+          "inputBytes": 4580,
+          "estimatedL1Gas": 0
+        },
+        {
+          "action": "Register trench-2.png",
+          "executionGas": 186428,
+          "inputBytes": 164,
+          "estimatedL1Gas": 0
+        },
+        {
+          "action": "Store resident-2.png",
+          "executionGas": 2898336,
+          "inputBytes": 12708,
+          "estimatedL1Gas": 0
+        },
+        {
+          "action": "Register resident-2.png",
+          "executionGas": 210121,
+          "inputBytes": 164,
+          "estimatedL1Gas": 0
+        },
+        {
+          "action": "Store trench-3.png",
+          "executionGas": 990006,
+          "inputBytes": 4100,
+          "estimatedL1Gas": 0
+        },
+        {
+          "action": "Register trench-3.png",
+          "executionGas": 150861,
+          "inputBytes": 164,
+          "estimatedL1Gas": 0
+        },
+        {
+          "action": "Store resident-3.png",
+          "executionGas": 2883159,
+          "inputBytes": 12644,
+          "estimatedL1Gas": 0
+        },
+        {
+          "action": "Register resident-3.png",
+          "executionGas": 175731,
+          "inputBytes": 164,
+          "estimatedL1Gas": 0
+        },
+        {
+          "action": "Seal catalogue",
+          "executionGas": 34556,
+          "inputBytes": 4,
+          "estimatedL1Gas": 0
+        },
+        {
+          "action": "Deploy paired public mint",
+          "executionGas": 9446351,
+          "inputBytes": 46396,
+          "estimatedL1Gas": 0
+        },
+        {
+          "action": "Reserve an ordinary seat",
+          "executionGas": 73253,
+          "inputBytes": 4,
+          "estimatedL1Gas": 0
+        },
+        {
+          "action": "Reserve with optional ML-DSA-65 key",
+          "executionGas": 109085,
+          "inputBytes": 2020,
+          "estimatedL1Gas": 0
+        }
+      ],
+      "publisherOperations": 11,
+      "publisherGas": 19061620,
+      "catalogueDeployEstimateComponents": [
+        "997401",
+        "0",
+        "10000000",
+        "0"
+      ],
+      "tipSample": {
+        "height": 162406953,
+        "hash": "0x6dc94652a7a50abc1cafc7cd24154521e411f450cabd8718ddc0f4e943592e7e",
+        "timeUTC": "2026-12-08T03:23:12+00:00",
+        "gasPriceWei": 10000000,
+        "headerBaseFeeWei": 10000000,
+        "maxPriorityFeeWei": 0,
+        "observedBlockCount": 32,
+        "lowBaseFeeWei": 10000000,
+        "highBaseFeeWei": 10000000
+      },
+      "independentMinedReceiptExample": {
+        "scope": "Unrelated network transaction, used to check receipt encoding and posted fee; not this candidate",
+        "hash": "0x60be4ad41a6b490c238705d12ad48155f7df5785c3781b6c2775fe48a68f2a87",
+        "gasUsed": 147291,
+        "gasUsedForL1": 0,
+        "effectiveGasPriceWei": 10000000
+      },
+      "arbGasInfo": {
+        "getGasAccountingParams": [
+          7000000,
+          32000000,
+          32000000
+        ],
+        "getMaxTxGasLimit": [
+          32000000
+        ],
+        "getMinimumGasPrice": [
+          10000000
+        ],
+        "getL1BaseFeeEstimate": [
+          0
+        ],
+        "observedBlockNumber": 162408185
+      }
+    }
+  },
+  "officialDocumentation": [
+    "https://docs.robinhood.com/chain/connecting/",
+    "https://docs.arbitrum.io/arbitrum-essentials/how-to-estimate-gas"
+  ],
+  "matchedLocalLifecycle": {
+    "environment": "isolated Ganache chain id 46630, Shanghai EVM, test art, published drand proof",
+    "ordinaryFirst": 73253,
+    "keyedFirst": 126161,
+    "actions": [
+      {
+        "method": "reserve(bytes)",
+        "gasUsed": 126161
+      },
+      {
+        "method": "reserve()",
+        "gasUsed": 56153
+      },
+      {
+        "method": "reveal(bytes)",
+        "gasUsed": 273609
+      },
+      {
+        "method": "assign(uint16)",
+        "gasUsed": 137766
+      },
+      {
+        "method": "assign(uint16)",
+        "gasUsed": 115893
+      },
+      {
+        "method": "mint(uint256)",
+        "gasUsed": 359762
+      },
+      {
+        "method": "mint(uint256)",
+        "gasUsed": 302862
+      },
+      {
+        "method": "withdraw()",
+        "gasUsed": 37127
+      },
+      {
+        "method": "enrollCurrentKey(uint256,bytes)",
+        "gasUsed": 81333
+      },
+      {
+        "method": "transferFrom(address,address,uint256)",
+        "gasUsed": 41958
+      },
+      {
+        "method": "setApprovalForAll(address,bool)",
+        "gasUsed": 46896
+      },
+      {
+        "method": "safeTransferFrom(address,address,uint256)",
+        "gasUsed": 69042
+      },
+      {
+        "method": "enrollCurrentKey(uint256,bytes)",
+        "gasUsed": 81285
+      }
+    ]
+  },
+  "additionalPrimaryGen0Samples": {
+    "method": "NodeInterface.gasEstimateL1Component; exact first Trench page, registration, first full 16000-byte anatomy page, final short page, and six-page anatomy registration from primary gen0 Anvil calldata journal. No writes.",
+    "chainId": 4663,
+    "block": 132769595,
+    "blockHash": "0xdcbc76fdeefb011211ab7d3ecd4901bdab1c88cbf9f78a29048df27ebcb446e4",
+    "timeUTC": "2026-12-08T03:31:39+00:00",
+    "rows": [
+      {
+        "row": 1,
+        "action": "storePage",
+        "kind": "trench",
+        "design": 1,
+        "calldataBytes": 2404,
+        "calldataSha256": "0x1662ff8c19896a42a289cdb4410c7e764e54cd2ba399b44b672c494c7cd728d0",
+        "gasEstimateForL1": 12071,
+        "baseFeeWei": 20002000,
+        "l1BaseFeeEstimateWei": 5521624
+      },
+      {
+        "row": 2,
+        "action": "registerDesign",
+        "kind": "trench",
+        "design": 1,
+        "calldataBytes": 164,
+        "calldataSha256": "0x1082ad3531e1e7eeaa187be285b727b52171e157f313756c767bb3d24a105055",
+        "gasEstimateForL1": 1339,
+        "baseFeeWei": 20002000,
+        "l1BaseFeeEstimateWei": 5521624
+      },
+      {
+        "row": 3,
+        "action": "storePage",
+        "kind": "anatomy",
+        "design": 1,
+        "calldataBytes": 16068,
+        "calldataSha256": "0xb5e124199d3036e90943016106fdca4969c7d50e24074b12073e5d74ada94eaf",
+        "gasEstimateForL1": 79559,
+        "baseFeeWei": 20002000,
+        "l1BaseFeeEstimateWei": 5521624
+      },
+      {
+        "row": 8,
+        "action": "storePage",
+        "kind": "anatomy",
+        "design": 1,
+        "calldataBytes": 1636,
+        "calldataSha256": "0x67e6b8a1348abdc7c650b488b50c0c115489f3e18aedfa938a52d64cb972bd18",
+        "gasEstimateForL1": 8739,
+        "baseFeeWei": 20002000,
+        "l1BaseFeeEstimateWei": 5521624
+      },
+      {
+        "row": 9,
+        "action": "registerDesign",
+        "kind": "anatomy",
+        "design": 1,
+        "calldataBytes": 324,
+        "calldataSha256": "0xb36efc172c416c782032494aadcc4b0c66fdb8c66689c8c4219d965f4529cdb2",
+        "gasEstimateForL1": 1967,
+        "baseFeeWei": 20002000,
+        "l1BaseFeeEstimateWei": 5521624
+      }
+    ]
+  }
+}
