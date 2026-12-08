@@ -37,7 +37,9 @@ Opening and issuing both impressions used **14,152,322** gas in the reconstructi
 
 ## Recurring issuance comparison
 
-Captionist v2 used **17,945,918 gas** for five prints in one signed action on an existing registry, or **3,589,183.6 gas per print**. PQ-01’s corresponding measure is the total gas of a signed root opening and eight separately mined claims, divided by eight. Deployment is reported separately. [Eight-claim benchmark and receipts](/proof/pq-01/recurring) · [Captionist transaction](/proof/pq-01/recurring/captionist-five.json)
+On a second press with the same deployed code, setup cost **1,179,745 gas** and issued zero impressions. A later transaction opened one signed root for **14,213,890 gas**. Eight separate claims issued impressions #1–#8 for **520,148 gas** in total. Opening and claims averaged **1,841,754.75 gas per impression**.
+
+Captionist v2 used **17,945,918 gas** for five prints in one signed call on its existing registry, averaging **3,589,183.6 gas per print**. PQ-01 used **48.69% less gas per impression** across these two workloads. Captionist recorded branch history as part of each print, while PQ-01 recorded a numbered claim and its recipient. [Eight-claim comparison and all ten receipts](/proof/pq-01/recurring) · [Captionist transaction](https://explorer.testnet.chain.robinhood.com/tx/0x200760939db8ccbd7cb9a375d66a44b7e7896618d3429acbb0705da2cff14069)
 
 ## Edition cap after settlement
 

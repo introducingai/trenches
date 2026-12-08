@@ -20,8 +20,9 @@ export async function publishPQAssets(root,downloads,add) {
     let body = execFileSync('pandoc',['--from=gfm-raw_html','--to=html5','--wrap=none',path.join(root,file)],{encoding:'utf8'});
     if(route==='/proof/pq-01/recurring'){
       const measurement=await recurringEvidence(root,add);
-      if(!body.includes('<p>STRATAPUBLICMEASUREMENTS</p>'))throw Error('Missing public comparison marker');
-      body=body.replace('<p>STRATAPUBLICMEASUREMENTS</p>',()=>measurement);
+      const reportLink='<p><a href="./robinhood-comparison.json">Recorded gas and transaction hashes</a></p>';
+      if(!body.includes(reportLink))throw Error('Missing comparison report link');
+      body=body.replace(reportLink,()=>measurement);
     }
     if(route==='/proof/pq-02')body=body.replaceAll('href="./','href="/proof/pq-02/');
     const document = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' · Strata Proof</title><link rel="stylesheet" href="/proof/matches/desk.css"></head><body><main class="wrap charter"><nav aria-label="Research"><a href="/proof/matches">Fleet matches</a><a href="/proof/pq-01">PQ-01</a><a href="/proof/pq-02">PQ-02</a><a href="/proof/matches/problems.json">Problem book</a></nav>'+body+links+'</main></body></html>';

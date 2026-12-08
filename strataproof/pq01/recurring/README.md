@@ -4,7 +4,7 @@ This test measures issuance on an already-deployed press. One setup transaction 
 
 ## Robinhood testnet measurements
 
-STRATAPUBLICMEASUREMENTS
+[Recorded gas and transaction hashes](./robinhood-comparison.json)
 
 ## What the comparison measures
 
@@ -15,3 +15,11 @@ Captionist settled five outputs atomically and recorded its branch history for e
 ## Reproduce the measurement
 
 The kit contains the constructor, runtime, transaction runner, local rehearsal and read-only receipt checker. The checker reconstructs the root and signed message from public calldata, checks each Merkle proof and impression event, and reads the issued count and spent positions at the final claim block. It also checks the five Captionist events against their committed output IDs. [Download the replay kit](/downloads/strata-pq01-recurring.tar.gz) · [Two-impression deployment and gas attribution](/proof/pq-01/press)
+
+From the extracted kit directory, run the commands below to check the ten published hashes against Robinhood testnet. The checker uses read-only RPC calls and needs no wallet.
+
+```sh
+npm ci --prefix pq01/press --ignore-scripts
+npm ci --prefix pq01/recurring --ignore-scripts
+node pq01/recurring/verify/check.mjs
+```

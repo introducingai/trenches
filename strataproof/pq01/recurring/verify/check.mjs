@@ -169,6 +169,11 @@ if(process.argv[1]&&import.meta.url===pathToFileURL(process.argv[1]).href){
     assert.equal(data.id,id);
     return data.result;
   }
-  const result=await verifyRun(rpc,process.argv.slice(2));
+  let hashes=process.argv.slice(2);
+  if(hashes.length===0){
+    const recorded=JSON.parse(await readFile(new URL('../robinhood-comparison.json',import.meta.url)));
+    hashes=[recorded.setup,recorded.open,...recorded.claims].map(step=>step.transactionHash);
+  }
+  const result=await verifyRun(rpc,hashes);
   console.log(JSON.stringify(result,null,2));
 }

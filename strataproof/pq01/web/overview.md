@@ -40,4 +40,6 @@ The research checker verifies that every specified action appears once, under th
 
 The finite press binds an authorization to its chain, contract, edition, time window and controller epoch. A controller can advance its epoch to revoke every outstanding authorization in that epoch. Batched authorization deployed and enforced on testnet. Block 162,338,748 records a one-time press deployment and constructor issuance of impressions #1 and #2. The 15,490,618 gas receipt includes both operations. [Mined receipt and edition cap](/proof/pq-01/press)
 
+The next press opened a signed batch after deployment and settled eight claims across eight transactions. Opening plus claims used **14,734,038 gas**, or **1,841,754.75 per impression**. [Eight-claim comparison and all ten receipts](/proof/pq-01/recurring)
+
 The studio operates both the hosted fleet and Kyun. [Machine attestations](/api/proof/pq01/kyun/ml-dsa-65) · [Verify signed receipt bytes](/proof/receipts)
