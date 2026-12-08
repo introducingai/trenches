@@ -2,6 +2,7 @@ import {execFileSync} from 'node:child_process';
 import {createHash} from 'node:crypto';
 import {readFile} from 'node:fs/promises';
 import path from 'node:path';
+import {recurringEvidence} from './recurring/publication.mjs';
 import {buildSubmitAssets} from './submit/pack.mjs';
 import {buildKyunArchive} from './kyun/pack.mjs';
 
@@ -17,6 +18,11 @@ export async function publishPQAssets(root,downloads,add) {
   async function page(route,title,file,links='') {
     // Only tracked studio Markdown is rendered. The site enforces a same-origin CSP.
     let body = execFileSync('pandoc',['--from=gfm-raw_html','--to=html5','--wrap=none',path.join(root,file)],{encoding:'utf8'});
+    if(route==='/proof/pq-01/recurring'){
+      const measurement=await recurringEvidence(root,add);
+      if(!body.includes('<p>STRATAPUBLICMEASUREMENTS</p>'))throw Error('Missing public comparison marker');
+      body=body.replace('<p>STRATAPUBLICMEASUREMENTS</p>',()=>measurement);
+    }
     if(route==='/proof/pq-02')body=body.replaceAll('href="./','href="/proof/pq-02/');
     const document = '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+title+' · Strata Proof</title><link rel="stylesheet" href="/proof/matches/desk.css"></head><body><main class="wrap charter"><nav aria-label="Research"><a href="/proof/matches">Fleet matches</a><a href="/proof/pq-01">PQ-01</a><a href="/proof/pq-02">PQ-02</a><a href="/proof/matches/problems.json">Problem book</a></nav>'+body+links+'</main></body></html>';
     add(route,'text/html; charset=utf-8',document);
@@ -49,6 +55,10 @@ export async function publishPQAssets(root,downloads,add) {
   await plain('/proof/pq-01/press/artifact.json','pq01/press/artifact.json',jsonType);
   await plain('/proof/pq-01/kyun/ed25519.json','pq01/receipts/legacy-kyun.json',jsonType);
   await plain('/proof/pq-01/press/local-rehearsal.json','pq01/press/local-rehearsal.json',jsonType);
+  await page('/proof/pq-01/recurring','Eight impressions on a deployed press','pq01/recurring/README.md');
+  await page('/proof/pq-01/press/creation-split','Constructor gas attribution','pq01/accounting/README.md');
+  await plain('/proof/pq-01/press/creation-split.json','pq01/accounting/creation-split.json',jsonType);
+  await plain('/proof/pq-01/recurring/captionist-five.json','pq01/recurring/baseline/captionist-five.json',jsonType);
   await plain('/proof/pq-01/press/public-estimate.json','pq01/press/public-estimate.json',jsonType);
   for(const name of ['robinhood-receipt','batch-cap','local-cap-control','historical-cap','kyun-run']){
     await plain('/proof/pq-01/press/'+name+'.json','pq01/press/'+name+'.json',jsonType);
@@ -61,6 +71,7 @@ export async function publishPQAssets(root,downloads,add) {
   await page('/proof/receipts','Verify a studio receipt','pq01/receipts/README.md');
   const selections = [
     ['strata-pq01-press','press'],
+    ['strata-pq01-recurring','recurring'],
     ['strata-pq01-reference','reference'],
     ['strata-pq01-evm','evm'],
     ['strata-pq02-ownership','ownership'],
@@ -69,7 +80,8 @@ export async function publishPQAssets(root,downloads,add) {
   for(const [name,folder] of selections) {
     const file = path.join(downloads,name+'.tar.gz');
     const include = ['pq01/'+folder];
-    if (folder === 'press') include.push('pq01/host/crypto/vendor.mjs',...['ciphers','curves','hashes','post-quantum'].map(lib=>'pq01/host/crypto/LICENSE-'+lib));
+    if (folder === 'press') include.push('pq01/accounting','pq01/recurring/baseline','pq01/host/crypto/vendor.mjs',...['ciphers','curves','hashes','post-quantum'].map(lib=>'pq01/host/crypto/LICENSE-'+lib));
+    if (folder === 'recurring') include.push('pq01/press/FinitePress.sol','pq01/press/artifact.json','pq01/press/core.mjs','pq01/press/package.json','pq01/press/package-lock.json','pq01/ownership/marketplace/MLDSA65Verifier.runtime.hex','pq01/host/crypto/vendor.mjs',...['ciphers','curves','hashes','post-quantum'].map(lib=>'pq01/host/crypto/LICENSE-'+lib));
     if (folder === 'evm') include.push('pq01/reference/fixture-1207.json');
     execFileSync('tar',['--sort=name','--mtime=@0','--owner=0','--group=0','--numeric-owner','--exclude=node_modules','--exclude=__pycache__','--exclude=*.pyc','--exclude=.*','-czf',file,'-C',root,...include]);
     archive(name, await readFile(file));

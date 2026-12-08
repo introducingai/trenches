@@ -1,6 +1,8 @@
 # PQ-01 finite press
 
-The studio issued a two-impression research edition under one ML-DSA-65 authorization. Each numbered impression consumes one press right.
+**Batched authorization deployed and enforced on testnet.** A single transaction deployed a two-impression press, verified one ML-DSA-65 authorization, and issued both numbered impressions.
+
+Deployment is a one-time cost for this press instance. The deployed contract accepts further signed roots with new batch nonces while the edition has capacity. This edition’s cap was two and its constructor issued both, exhausting it immediately.
 
 ## Robinhood testnet receipt
 
@@ -11,13 +13,31 @@ One transaction created the press and issued both impressions to the studio wall
 | Status | Success (`0x1`) |
 | Block on chain 46630 | [162,338,748](https://explorer.testnet.chain.robinhood.com/block/162338748) |
 | Impressions issued | **#1 and #2** of 2 |
-| Gas used | **15,490,618** |
+| Contract creation and constructor execution | **15,490,618** |
 | Published gas estimate | 15,621,217 |
-| Difference | 130,599 gas below estimate (0.84%) |
 
-The receipt contains one batch opening and two impression events. The published estimate used the same two-impression workload with a separately generated research key and signing window.
+The receipt contains one batch opening and two impression events. The estimate used the same two-impression workload with a separately generated key and signing window. Only the mined receipt measures the whole creation transaction.
 
 [Transaction on the explorer](https://explorer.testnet.chain.robinhood.com/tx/0x8733a3aad8ceb6a3793888de290e65d0dbc4f12fc9b4e89d59384fb317ecbaed) · [Machine-readable receipt](/proof/pq-01/press/robinhood-receipt.json) · [ML-DSA-65 receipt seal](/api/proof/receipts/seal/proof/pq-01/press/robinhood-receipt.json) · [Original estimate](/proof/pq-01/press/public-estimate.json)
+
+## Where the 15,490,618 gas went
+
+The chain supplies one gas total for the creation transaction. Replaying the mined input with the original sender, nonce, timestamp and verifier bytecode reproduced the full total and all three events. Checkpoints in the constructor split it into the following phases.
+
+| Component | Gas |
+| --- | ---: |
+| One-time deployment and initialization, including runtime code storage | 1,056,486 |
+| Shared transaction and input overhead | 281,810 |
+| Open and authorize the batch | 14,097,733 |
+| Issue impression #1 inside the constructor | 27,353 |
+| Issue impression #2 inside the constructor | 27,236 |
+| **Mined total** | **15,490,618** |
+
+Opening and issuing both impressions used **14,152,322** gas in the reconstruction. The open phase includes 14,032,440 gas for the verifier call. A separate claim transaction also pays its own transaction and input costs. [Gas attribution and replay checkpoints](/proof/pq-01/press/creation-split.json) · [Replay method](/proof/pq-01/press/creation-split)
+
+## Recurring issuance comparison
+
+Captionist v2 used **17,945,918 gas** for five prints in one signed action on an existing registry, or **3,589,183.6 gas per print**. PQ-01’s corresponding measure is the total gas of a signed root opening and eight separately mined claims, divided by eight. Deployment is reported separately. [Eight-claim benchmark and receipts](/proof/pq-01/recurring) · [Captionist transaction](/proof/pq-01/recurring/captionist-five.json)
 
 ## Edition cap after settlement
 
