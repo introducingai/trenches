@@ -8,7 +8,7 @@ export function configuredOwnership(env,store,fetcher=fetch){
  return ownershipService({store,registrations,rpcFor:()=>async(method,params)=>{
   const url=new URL(env.STRATA_GENESIS_RPC_URL);if(url.protocol!=='https:')throw Error('RPC configuration');
   async function read(endpoint){
-  const r=await fetcher(endpoint,{method:'POST',redirect:'error',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params}),signal:AbortSignal.timeout(10000)});
+  const r=await fetcher(endpoint,{method:'POST',redirect:'manual',headers:{'content-type':'application/json'},body:JSON.stringify({jsonrpc:'2.0',id:1,method,params}),signal:AbortSignal.timeout(10000)});
   if(!r.ok)throw Error('RPC unavailable');const data=await r.json();if(data.id!==1||data.error||data.result==null)throw Error('RPC response');return data.result;
   }
   try{return await read(url.href);}catch(error){if(fetcher!==fetch)throw error;return read('https://rpc.testnet.chain.robinhood.com');}
