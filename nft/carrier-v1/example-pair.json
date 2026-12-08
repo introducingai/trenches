@@ -1,0 +1,28 @@
+[
+  {
+    "chainId": "31337",
+    "tokenId": "81",
+    "pairedTokenId": "81",
+    "catalogueRevision": "5e7786c2963a2a6c3cd83631befdf3252110e7a8",
+    "state": "0",
+    "kind": "trench",
+    "designId": 3,
+    "pairedDesignId": 3003,
+    "collection": "0x1111111111111111111111111111111111111111",
+    "pairedCollection": "0x2222222222222222222222222222222222222222",
+    "artworkVersion": "trench-3"
+  },
+  {
+    "chainId": "31337",
+    "tokenId": "81",
+    "pairedTokenId": "81",
+    "catalogueRevision": "5e7786c2963a2a6c3cd83631befdf3252110e7a8",
+    "state": "0",
+    "kind": "resident",
+    "designId": 3003,
+    "pairedDesignId": 3,
+    "collection": "0x2222222222222222222222222222222222222222",
+    "pairedCollection": "0x1111111111111111111111111111111111111111",
+    "artworkVersion": "gen0-v2"
+  }
+]

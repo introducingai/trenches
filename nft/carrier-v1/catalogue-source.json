@@ -1,0 +1,17 @@
+{
+  "revision": "5e7786c2963a2a6c3cd83631befdf3252110e7a8",
+  "files": {
+    "characters-studies.mjs": "606fc619ffda73d32f83a5cc40fc8b74839db530437d39871a8173653646ea8b",
+    "craft-fittings.mjs": "f61a8f7383adf1a37f5931ed9607db5a810ff6374cee051521ca7622b1409b0c",
+    "edition-pigments.mjs": "3aadcfe5032827db6162da06769fb3308ab9dbc3c384ae6ce2a6a8eb7f53f8b2",
+    "edition.mjs": "9168bb0c7a635764948d88c50941f0edc3f6d83e132f1fa68ef7351b472024d1",
+    "kenan-study.mjs": "944b1b46da73e1d3fa06a0b8b1ecbec6e9a7d68f94a12948566ff70e09fa7313",
+    "pair-link.mjs": "eb224ef473721c1b57682dcdf49bf69578253ca07244ea6b7fef6d6603e664d6",
+    "pair-profile.mjs": "46c2dd7ccc343edbc7e90f7f0f1e21ed4f4fa4452dc99a6167d1135b678ee80c",
+    "print-room.mjs": "39965a323bf736030270c4f43f67dde37256cec96877c5832d1b93105f8222e3",
+    "resident-anatomy-data.mjs": "9d96a1c3c51a0157b458edd18575cb26b2bccb2fe35ab33199692ffcac6d87d8",
+    "resident-anatomy.mjs": "0e1a0c25c454e93ef6e536fa3e1e9ef61be6a54f623b0045e9756489e1540847",
+    "resident-plates.mjs": "a597457e3d0d7ac5e2f011367fa697d8b6379858d0fdd822bbd83cc74e615090",
+    "source.mjs": "743914c032ce377d841134b2db3871c98fcdb9d3b8f90c2ac5434dfd7137bf4e"
+  }
+}

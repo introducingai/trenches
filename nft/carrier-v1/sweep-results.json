@@ -1,0 +1,32 @@
+{
+  "profile": "strata/0x-carrier/design/1",
+  "catalogueRevision": "5e7786c2963a2a6c3cd83631befdf3252110e7a8",
+  "context": "Local synthetic token identities; no onchain ownership assertion",
+  "pairs": 4000,
+  "records": 8000,
+  "pythonMatches": 8000,
+  "negativeChecks": 32000,
+  "peak": 24000,
+  "kinds": {
+    "trench": {
+      "records": 4000,
+      "distinctArtwork": 4000,
+      "distinctPCM": 4000,
+      "distinctFiles": 4000,
+      "minBytes": 202368,
+      "maxBytes": 203482,
+      "meanBytes": 202862,
+      "totalBytes": 811446166
+    },
+    "resident": {
+      "records": 4000,
+      "distinctArtwork": 4000,
+      "distinctPCM": 75,
+      "distinctFiles": 4000,
+      "minBytes": 252944,
+      "maxBytes": 312614,
+      "meanBytes": 282521,
+      "totalBytes": 1130082132
+    }
+  }
+}
