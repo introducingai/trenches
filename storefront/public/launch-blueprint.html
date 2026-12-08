@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>The Trenches × Strata · Launch blueprint</title>
+  <meta name="description" content="The canonical launch plan for The Trenches on Robinhood, with proof receipts, mint gates, owners and a proceeds calculator.">
+  <style>
+    :root { color-scheme:light; --paper:#f4efe4; --panel:#fffcf5; --ink:#211e19; --soft:#565349; --line:#cfc7b6; --green:#21483e; --signal:#a53013; --tone:#ebe3d4; --focus:#086ab8; }
+    @media (prefers-color-scheme:dark) {
+      :root { color-scheme:dark; --paper:#1b1c19; --panel:#22251f; --ink:#f2eddf; --soft:#c2c2b7; --line:#44483d; --green:#99d8c1; --signal:#ff9a79; --tone:#2f332b; --focus:#8ecaff; }
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; background:var(--paper); color:var(--ink); font:1rem/1.55 system-ui,-apple-system,"Segoe UI",sans-serif; }
+    a { color:var(--green); text-underline-offset:.19em; text-decoration-thickness:.08em; overflow-wrap:anywhere; }
+    a:hover { color:var(--signal); }
+    :focus-visible { outline:3px solid var(--focus); outline-offset:3px; }
+    h1,h2,h3,h4 { font-family:"Arial Rounded MT Bold","Helvetica Neue",Arial,sans-serif; line-height:1.08; letter-spacing:-.035em; }
+    h1 { font-size:clamp(2.85rem,7vw,5.8rem); max-width:12ch; margin:.2em 0; }
+    h2 { font-size:clamp(1.85rem,4vw,2.8rem); margin:0 0 .6em; }
+    h3 { font-size:1.28rem; margin:1.35em 0 .4em; }
+    p { max-width:87ch; }
+    small, .small, .meta { color:var(--soft); }
+    strong { font-weight:720; }
+    code, .mono { font: .91em/1.5 ui-monospace,"SFMono-Regular",Consolas,monospace; overflow-wrap:anywhere; }
+    .container, .top { max-width:1120px; margin:auto; padding-inline:clamp(14px,4vw,48px); }
+    .top { padding-top:1.4rem; }
+    .mast { border-bottom:1px solid var(--line); padding-bottom:1rem; display:flex; justify-content:space-between; gap:.75rem; flex-wrap:wrap; }
+    .mast span:first-child { font-weight:750; }
+    .hero { display:grid; grid-template-columns:1.15fr .85fr; gap:clamp(16px,5vw,70px); align-items:center; padding:clamp(20px,4vw,60px) 0; }
+    .hero p { color:var(--soft); max-width:66ch; }
+    .hero aside { border-left:3px solid var(--signal); padding:0 0 0 1.2em; }
+    .hero aside h2 { font-size:1.25rem; }
+    .hero aside p { margin:.5em 0; }
+    .skip { position:absolute; top:-80px; left:8px; padding:.6em; background:var(--panel); z-index:4; }
+    .skip:focus { top:8px; }
+    nav { position:sticky; top:0; z-index:2; background:var(--paper); border-block:1px solid var(--line); }
+    nav .container { display:flex; gap:1.1rem; overflow-x:auto; scrollbar-width:thin; }
+    nav a { flex:none; display:inline-flex; align-items:center; min-height:48px; text-decoration:none; font-size:.9rem; font-weight:650; }
+    main section { border-bottom:1px solid var(--line); padding:clamp(2rem,5vw,4rem) 0; scroll-margin-top:4rem; }
+    :target { scroll-margin-top:4rem; }
+    .grid, .grid2, .grid3 { display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr)); gap:1rem; margin:1rem 0; }
+    .card, .callout, details { padding:1rem 1.2rem; background:var(--panel); border:1px solid var(--line); border-radius:10px; }
+    .card h3, .callout p:first-child { margin-top:0; }
+    .card p:last-child, .callout p:last-child { margin-bottom:0; }
+    .table-wrap { overflow-x:auto; border:1px solid var(--line); background:var(--panel); border-radius:10px; margin:1rem 0; }
+    table { width:100%; border-collapse:collapse; font-size:.95rem; }
+    caption { text-align:left; padding:1rem .9rem .35rem; font-weight:680; }
+    td, th { padding:.7rem .85rem; vertical-align:top; text-align:left; border-bottom:1px solid var(--line); overflow-wrap:break-word; }
+    th[scope="col"],thead th { background:var(--tone); }
+    tbody tr:last-child > * { border-bottom:none; }
+    dl { margin:.6rem 0; }
+    dt { font-weight:700; }
+    dd { margin:0 0 .65rem; }
+    details { margin:.75rem 0; }
+    summary { padding:.4rem 0; font-weight:680; cursor:pointer; }
+    ul, ol { padding-left:1.5rem; }
+    li+li { margin-top:.4rem; }
+    fieldset { min-width:0; border:1px solid var(--line); border-radius:10px; padding:1rem; }
+    input, button { font:inherit; color:var(--ink); }
+    button { background:var(--panel); border:1px solid var(--line); min-height:44px; padding:.5em .85em; margin:.2rem .2rem .2rem 0; cursor:pointer; border-radius:6px; }
+    button[aria-pressed="true"] { color:var(--paper); background:var(--green); border-color:var(--green); }
+    input[type="number"] { min-height:44px; width:min(9.5rem,100%); padding:.4em .65em; background:var(--panel); border:1px solid var(--line); border-radius:5px; }
+    input[type="range"] { width:100%; }
+    .footer { padding:1.5rem 0 2.5rem; color:var(--soft); }
+    @media(max-width:720px) { .hero {grid-template-columns:1fr;} .hero aside {margin-top:.4rem;} }
+    @media(max-width:600px) { th,td {padding:.6rem .58rem;} table {font-size:.88rem;} .table-wrap table {min-width:440px;} }
+    @media print { nav,.skip { display:none; } body {background:white; color:black;} main section {padding:1rem 0;} h2,h3,tr {break-inside:avoid;} .table-wrap {overflow:visible;} }
+    #calculator .mint-counts { display: flex; flex-wrap: wrap; gap: 1rem; margin: .8rem 0; }
+    #calculator .mint-counts label { display: grid; gap: .3rem; width: min(100%, 15rem); opacity: 1; }
+    #calculator .mint-counts input { box-sizing: border-box; width: 100%; min-height: 44px; padding: .5rem .65rem; font: inherit; font-size: 1rem; }
+    #calculator .mint-presets { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0 1rem; }
+    #calculator .mint-presets button { min-height: 44px; padding: .4rem .8rem; font: inherit; border-radius: .5rem; border: 1px solid currentColor; background: transparent; color: inherit; cursor: pointer; }
+    #calculator .mint-presets button[aria-pressed="true"] { background: white; color: #172325; }
+    #calculator :is(button,input):focus-visible { outline: 3px solid #70d5ff; outline-offset: 3px; }
+    #calculator .mint-scenarios h3 { color: inherit; }
+    #calculator .mint-scenarios p { color: inherit; line-height: 1.5; margin: 1rem 0 0; }
+    #calculator .mint-scenarios .calc-out > div { gap: .7rem; flex-wrap: wrap; }
+    #calculator .mint-scenarios .calc-out strong { white-space: nowrap; }
+    #calculator .mint-scenarios .calc-out h3 { margin: .9rem 0 .2rem; font-size: 1rem; }
+    #calculator .mint-scenarios .calc-out h3:first-child { margin-top: 0; }
+    #calculator [aria-invalid="true"] { outline: 2px solid #ff9d89; }
+
+    #calculator .calc { border:1px solid var(--line); border-radius:12px; background:var(--panel); padding:clamp(14px,3vw,28px); }
+    #calculator .calc-grid { display:grid; grid-template-columns:1fr 1fr; gap:1.5rem; }
+    #calculator .calc-out { border-left:2px solid var(--green); padding:0 1rem; }
+    #calculator .calc-out > div { display:flex; justify-content:space-between; padding:.4rem 0; border-bottom:1px solid var(--line); }
+    #calculator .mint-presets button[aria-pressed="true"] {background:var(--green);color:var(--paper);border-color:var(--green);}
+    #calculator :is(button,input):focus-visible {outline-color:var(--focus);}
+    #calculator [aria-invalid="true"] {outline-color:var(--signal);}
+    @media(max-width:760px) { #calculator .calc-grid {grid-template-columns:1fr;} }
+  </style>
+</head>
+<body>
+<a class="skip" href="#phases">Skip to launch plan</a>
+<header class="top">
+  <div class="mast"><span>The Trenches by Mr G × Strata</span><span class="meta">Launch planning · Evidence checked 8 December 2026</span></div>
+  <div class="hero">
+    <div>
+      <h1>Genesis launch blueprint</h1>
+      <p>The Trenches is the collection and game. Strata records what was made, who can issue a print and which protocol improvements earned adoption. The first paid mint on Robinhood depends on two parallel pieces of work: an attributable proof release and a reviewed sale that delivers the pair buyers paid for.</p>
+    </div>
+    <aside aria-label="Launch status">
+      <h2>Checkout is closed</h2>
+      <p><strong>Proof:</strong> the testnet press is measured. Steward designation, signed adoption and an outside replay are outstanding.</p>
+      <p><strong>Mint:</strong> PR #20 implements reservation, draw, delivery and timeout refunds. Allowlist pricing and a fixed 30/70 pull splitter remain engineering work.</p>
+      <p><strong>Wave 1:</strong> the studio will publish its capacity after measuring eligible sign-ups and verifying the artwork. The design cabinet holds up to 4,000 pairs.</p>
+    </aside>
+  </div>
+</header>
+<nav aria-label="Blueprint sections"><div class="container">
+  <a href="#phases">Launch order</a><a href="#phase0">Proof</a><a href="#mint">Mint</a><a href="#calculator">Proceeds</a><a href="#gates">Gates &amp; owners</a><a href="#markets">Markets</a><a href="#miner">Proof Miner</a><a href="#token">Token</a><a href="#sprint">90-day plan</a>
+</div></nav>
+<main class="container">
+<section id="phases">
+  <h2>What can move now</h2>
+  <div class="grid">
+    <article class="card"><h3>Phase 0 · Confirm the release</h3><p>Match source to deployed bytecode, publish mined gas and rejection checks, and have an outside operator reproduce the press result. The designated steward signs the exact reviewed statement.</p><a href="#phase0">Proof evidence and remaining approvals</a></article>
+    <article class="card"><h3>Phase 1 · Prepare the sale</h3><p>Freeze the artwork and paid mint, implement both prices and the proceeds split, obtain independent review, and rehearse on Robinhood testnet. Set the first wave from eligible sign-ups.</p><a href="#mint">Mint implementation and demand gate</a></article>
+  </div>
+  <p>The unfunded proof fleet can keep working during both phases. The hosted workers and Kyun share one studio operator. A zero prize pool still leaves the operator’s compute bill. After the mint closes, work can advance on the native market and royalty policy, funded proof rounds, then a token with working utilities and legal clearance. These later features carry no entitlement for a mint buyer.</p>
+</section>
+
+<section id="phase0">
+  <h2>Phase 0 · Qualify the testnet press and obtain steward approval</h2>
+  <p><strong>The unsigned PQ-01 research press candidate verified one controller authorization and settled eight impressions on Robinhood Chain Testnet.</strong> The controller signed permission to open that batch. Formal adoption still needs the steward’s separately authenticated authority and ML-DSA-65 signature. These results apply to print authorization on chain 46630. Genesis ownership and marketplace transfers continue to use their existing wallet signatures. <a href="https://github.com/introducingai/trenches/blob/d21f5a74218153a8b2bd301aefd0c3938c0d8522/strataproof/pq01/adoption/release/candidate.json">Unsigned release manifest</a></p>
+
+  <details><summary>Deployed press, dependencies and exact code hashes</summary>
+  <p>The press checks three fixed addresses and their runtime code hashes when it is deployed and whenever it authenticates an opening or revocation. It calls Strata’s raw-key adapter, which calls ZKNox’s pinned ML-DSA-65 verifier. The verifier uses the shared Keccak-f[1600] helper for SHAKE. An impression claim checks membership in the authorized Merkle root and whether the impression is still available.</p>
+  <div class="table-wrap"><table>
+    <caption>Robinhood testnet contracts. Hashes are Keccak-256 of the deployed runtime bytes.</caption>
+    <thead><tr><th scope="col">Role</th><th scope="col">Address</th><th scope="col">Runtime hash</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">PQ-01 candidate press</th><td><code>0x88Df2ef59C3036732Ee50dEdEbAC077F21a084A8</code></td><td><code>0x01a3d04e95a924a44ab25ed14bc37e6c6d4a7ab7da25287835e9dc3d29d6b4a7</code></td></tr>
+      <tr><th scope="row">Strata adapter</th><td><code>0xAc6d446337C1251bC71D8798a4687C4cD9AC0B29</code></td><td><code>0x469a6145b2189b9af4302770a6157635385a2ecee2313a076104246bca1ee37a</code></td></tr>
+      <tr><th scope="row">ZKNox verifier</th><td><code>0xf0aeadf7fA86e80F4628f16FD2B8bEd268778ABb</code></td><td><code>0x597c6cd9948aba90166d3958ed42692ace736181cbc11de11968975e7f26f772</code></td></tr>
+      <tr><th scope="row">Permutation helper</th><td><code>0x57F9AA79b410ce950184C581A482518C319D1f0D</code></td><td><code>0x4afb4435879cdf8e50474c7aab2bc3a679caed432550ad6dba64f509309a817b</code></td></tr>
+    </tbody>
+  </table></div>
+  <p>At canonical block 162,418,476, the full runtime and mined creation bytes matched the four rebuilt contracts. All ten vendored build inputs matched the upstream Git objects at ZKNox commit <code>4c370bb5ff90d98e1ce8fb96f867126f0fbb9046</code>. The deployed verifier matched all 15 NIST verdicts (three accepts, twelve rejects) and accepted six Captionist signatures. OpenSSL and dilithium-py independently verified the mined batch opening. The implemented path uses pure external ML-DSA-65. The same repository’s ETHDilithium contract uses a different PRNG. The evidence covers the pinned implementation and tested inputs. <a href="https://github.com/introducingai/trenches/blob/aaa28cee43af76ed19a80f0bc839545a4f28d2cc/strataproof/pq03/zknox/qualification/README.md">Qualification and source comparison</a> · <a href="https://github.com/introducingai/trenches/blob/aaa28cee43af76ed19a80f0bc839545a4f28d2cc/strataproof/pq03/zknox/qualification/chain.json">Deployment evidence</a></p>
+
+  </details>
+  <h3>What one batch costs</h3>
+  <div class="table-wrap"><table>
+    <caption>Mined Robinhood testnet receipts for the same eight claims, in gas units.</caption>
+    <thead><tr><th scope="col">Operation</th><th scope="col">Original PQ-01 press</th><th scope="col">ZKNox candidate</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Deploy one press</th><td>1,179,745</td><td>1,299,646</td></tr>
+      <tr><th scope="row">Prepare one controller key</th><td>0</td><td>19,896,954</td></tr>
+      <tr><th scope="row">Open one signed batch</th><td>14,213,890</td><td>1,732,642</td></tr>
+      <tr><th scope="row">Settle eight individual claims</th><td>520,148</td><td>520,324</td></tr>
+      <tr><th scope="row">Opening and eight claims</th><td>14,734,038</td><td>2,252,966</td></tr>
+      <tr><th scope="row">Per impression with the key ready</th><td>1,841,754.75</td><td>281,620.75</td></tr>
+    </tbody>
+  </table></div>
+  <p>The recurring opening and eight claims used <strong>84.71% less gas than the original PQ-01 batch</strong>. With existing infrastructure, a fresh key brings the candidate’s first eight-claim batch to 22,149,920 gas, or 23,449,566 including the press deployment. Repeating the measured workload with the same key crosses the original press cost at the <strong>second batch</strong>. Starting from new verifier installations moves the projected crossover to the <strong>third batch</strong>. The original verifier cost 9,578,697 and the candidate’s three shared contracts cost 14,966,754. That projection assumes sufficient edition capacity. The two measured presses each cap issuance at 16. <a href="https://github.com/introducingai/trenches/blob/7312f99fe03ec0396f9528c8b8fa93f2f376b975/strataproof/economics/gas/reconciled.json">Receipts, assumptions and calculation</a></p>
+
+  <h3>What one verifier call costs</h3>
+  <p>ZKNox reports <strong>1,536,544 gas</strong> for its standalone verifier benchmark and 1,544,360 with cold key pointers. Strata’s separate PQ-03 public calibration used read-only <code>eth_simulateV1</code> calls at block 162,368,005. Across six Captionist signatures it measured <strong>1,629,256 gas per verification</strong> on average including calldata and the common meter. Key setup averaged 19,897,659 when weighted by the scored signatures. An additional run reproduced all 18 scored verifier/signature combinations at block 162,418,505. These simulations qualify the controls. The held-out draw determines the match standings. <a href="https://github.com/ZKNoxHQ/ETHDILITHIUM/blob/4c370bb5ff90d98e1ce8fb96f867126f0fbb9046/README.md#L39-L47">Upstream benchmark</a> · <a href="https://github.com/introducingai/trenches/blob/7312f99fe03ec0396f9528c8b8fa93f2f376b975/strataproof/economics/gas/README.md">Strata calibration and replay</a></p>
+  <div class="table-wrap"><table>
+    <caption>Mean gas per verification, including one key setup spread over U verifications. Values are rounded to the nearest gas.</caption>
+    <thead><tr><th scope="col">Public control</th><th scope="col">U = 1</th><th scope="col">U = 2</th><th scope="col">U = 16</th><th scope="col">U = 64</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Studio SHAKE port</th><td>8,690,734</td><td>8,690,734</td><td>8,690,734</td><td>8,690,734</td></tr>
+      <tr><th scope="row">ZKNox through Strata</th><td>21,526,915</td><td>11,578,086</td><td>2,872,860</td><td>1,940,157</td></tr>
+    </tbody>
+  </table></div>
+  <p>At these measured rates the studio port leads for one or two verifications per key. ZKNox leads from the third. “Post-quantum authorization at roughly classical cost” describes the order of magnitude only: 281,620.75 per impression across eight claims after 19,896,954 for key registration. The 409,356 gas belongs to a local Ganache EIP-712 witness checkpoint with page publication. A comparable mined ECDSA opening and eight-claim settlement is still missing, so the evidence supports a saving against the original PQ-01 press only.</p>
+
+  <h3>What closes the proof gate</h3>
+  <ul>
+    <li><strong>Maintainers.</strong> The NFT and Field fixtures, Winning Print v2 readers, research fleet, Kyun isolation and aggregate conformance all passed on draft PR #17. Merge the reviewed proof work, configure the required check on the protected release branch and verify it on the release commit. <a href="https://github.com/introducingai/trenches/actions/runs/47984611305">Completed CI run</a> · <a href="https://github.com/introducingai/trenches/pull/17">Proof candidate</a></li>
+    <li><strong>Appointing authority and steward.</strong> Publish the appointment, term, rotation and revocation policy and authenticate the public-key fingerprint and exact statement digest through a separate channel. The appointed steward keeps the ML-DSA-65 private key on Kyun, reviews the packet and signs locally. The archivist publishes and rechecks the detached signature, public key and authority checkpoint. <a href="https://github.com/introducingai/trenches/pull/26">Proposed governance</a> · <a href="https://github.com/introducingai/trenches/blob/d21f5a74218153a8b2bd301aefd0c3938c0d8522/strataproof/pq01/adoption/release/README.md">Exact signing instructions</a></li>
+    <li><strong>Archivist and outside operator.</strong> Arrange an attributable replay by a separately controlled operator, publish their evidence and commission an independent review of the adapter and verifier together. Kyun is a second machine run by the studio. The outside replay and independent security review remain open. The launch team must also publish who pays production key registration and how it handles a compromised controller.</li>
+  </ul>
+</section>
+
+<section id="mint">
+  <h2>Phase 1 · The Trenches mint</h2>
+  <p>One reservation would deliver one transferable Trench and one house Resident, locked to that Trench’s token-bound Desk. The public sale code is an open review candidate. Reservations and deposits are closed. An ordinary wallet can receive a pair. Registering an ML-DSA-65 public key is optional.</p>
+  <div class="table-wrap">
+    <table>
+      <caption>What the candidate enforces and what must change before a sale</caption>
+      <thead><tr><th scope="col">Item</th><th scope="col">Candidate today</th><th scope="col">Launch checkpoint and owner</th></tr></thead>
+      <tbody>
+        <tr><th scope="row">Sale price</th><td>Every reservation pays the same price fixed at deployment.</td><td>The launch specification sets 0.035 ETH allowlist and 0.045 ETH public on Robinhood. The studio signs off the final sale parameters. Contract engineering implements phase times, eligibility, quotas, cap and exact-value checks. Test the transition and record the amount each seat paid.</td></tr>
+        <tr><th scope="row">Refunds and proceeds</th><td>The original payer can reclaim the full fixed price once if the reveal deadline expires. A delivered pair credits the treasury. A successful reveal closes the refund path.</td><td>Contract engineering and an independent reviewer exercise refunds of exactly 0.035 and 0.045 ETH on the respective seats, failed delivery and duplicate claims. Verify the sum of per-seat liabilities before and after each refund and delivery.</td></tr>
+        <tr><th scope="row">Close before entropy</th><td>Reservations stop at <code>closesAt</code>. Construction fixes a drand round scheduled at least 300 seconds later.</td><td>Engineering tests the last eligible reservation and first refused reservation, then shows that the target round was fixed before sales opened.</td></tr>
+        <tr><th scope="row">Verifiable randomness</th><td>The on-chain beacon verifies the signature for that round. The seed binds chain ID, sale address, catalogue hash, final reservation count and randomness.</td><td>Reviewer verifies the correct round and rejects wrong round, invalid signature, early reveal and late reveal on the target chain.</td></tr>
+        <tr><th scope="row">30/70 pull payments</th><td>Gap. <code>withdraw()</code> pays one immutable treasury for delivered seats.</td><td>Engineering implements fixed artist/project recipients and separate pull balances. One recipient’s failed withdrawal must leave the other recipient and all refundable seats payable.</td></tr>
+        <tr><th scope="row">Atomic pair delivery</th><td>Anyone can submit the precommitted drand round, assign unique designs and finalize delivery. The Trench, Resident and Desk settle in one mint transaction. A rejected receiver rolls the delivery back.</td><td>The artist approves the ordered cabinet and rights. The reviewer independently rebuilds the art, replays the draw, verifies pair custody and tests a rejecting wallet’s nominee retry before the operator opens checkout.</td></tr>
+      </tbody>
+    </table>
+  </div>
+  <p><strong>Who pays.</strong> In this design the catalogue publisher fronts artwork storage. A buyer escrows the sale price and pays gas for the reservation. Finalization can be paid by a relayer. The studio must name and fund the finalizer before opening, and disclose any reimbursements from proceeds. Later wall updates need a separately budgeted runner and witnesses. Prior local checkpoint fixtures used 409,356–492,786 gas depending on what they wrote. Quote the actual implementation and prevailing fees before charging for that service.</p>
+  <h3>Choose the first wave from measured demand</h3>
+  <p>The studio should publish the eligibility rule and count unique, eligible signups at the cutoff. A signup records interest and grants no reservation. Use <strong>wave cap ≤ min(floor(eligible signups × conversion rate), verified pairs available, pairs the team can deliver and support)</strong>. Record the basis and date of the conversion assumption. A 50% scenario counts 50 seats for 100 eligible signups before the other limits apply. That percentage is illustrative and the wave size remains open.</p>
+  <p>The candidate supports one close and one draw per collection instance. Its 64-seat limit is the maximum work in one assignment transaction. Contract engineering must publish how later waves share supply, prevent design reuse and preserve each wave’s stated terms before offering them.</p>
+  <p><a href="https://github.com/introducingai/trenches/blob/6059ed63b9b9b733633076cccd1c7b285790aa83/nft/launch/contracts/PublicTrenchesMint.sol#L68-L215">Review the mint contract</a> · <a href="https://github.com/introducingai/trenches/pull/20">Public mint PR #20</a> · <a href="https://github.com/introducingai/trenches/blob/6059ed63b9b9b733633076cccd1c7b285790aa83/nft/launch/README.md#what-a-collector-receives">Replay the buyer flow</a> · <a href="https://github.com/introducingai/trenches/blob/6059ed63b9b9b733633076cccd1c7b285790aa83/strata/winning-print-v2/reference/Trenches-Genesis-Terms-0.4.md#the-mint-and-what-a-buyer-can-recover">Read the earlier proceeds proposal</a></p>
+</section>
+
+<section id="calculator" aria-labelledby="mint-model-heading">
+  <div class="sec-head"><div><h2 id="mint-model-heading">Model the mint</h2>
+    <p>Enter paid pairs after refunds at the proposed launch prices. Each pair includes one Trench and one Resident. The model uses a planning ceiling of 4,000 pairs across both price tiers. The first wave may be much smaller. All presets are illustrations.</p>
+  </div></div>
+  <div class="calc mint-scenarios">
+    <div class="calc-grid">
+      <div>
+        <div class="mint-counts">
+          <label for="mint-wl-count">Whitelist pairs at 0.035 ETH
+            <input type="number" id="mint-wl-count" min="0" max="4000" step="1" value="0" inputmode="numeric" aria-describedby="mint-count-status">
+          </label>
+          <label for="mint-public-count">Public pairs at 0.045 ETH
+            <input type="number" id="mint-public-count" min="0" max="4000" step="1" value="0" inputmode="numeric" aria-describedby="mint-count-status">
+          </label>
+        </div>
+        <div class="mint-presets" role="group" aria-label="Example sales scenarios">
+          <button type="button" data-sales="0,0">Zero sales</button>
+          <button type="button" data-sales="500,500">Soft · 1,000</button>
+          <button type="button" data-sales="1960,840">Base · 2,800</button>
+          <button type="button" data-sales="2000,2000">Sellout · 50/50</button>
+          <button type="button" data-sales="4000,0">Sellout · all whitelist</button>
+          <button type="button" data-sales="0,4000">Sellout · all public</button>
+        </div>
+        <p id="mint-count-status" role="status" aria-live="polite" aria-atomic="true">0 of 4,000 pairs sold. Gross receipts 0 ETH.</p>
+        <p>Gross equals whitelist pairs × 0.035 ETH plus public pairs × 0.045 ETH. A later price change would require its own calculation using the actual price paid.</p>
+        <p>PR #20 currently pays one treasury. The 30/70 pull splitter is a pre-mint requirement. The four proposed project earmarks are treasury budgets. Dedicated vaults or binding release rules would be needed to enforce them in code.</p>
+      </div>
+      <div class="calc-out">
+        <h3>Proposed split of released receipts</h3>
+        <div><span>Gross primary receipts</span><strong class="mono" id="mint-gross">0 ETH</strong></div>
+        <div><span>Trenches creator · 30% of gross</span><strong class="mono" id="mint-creator">0 ETH</strong></div>
+        <div><span>Strata project · 70% of gross</span><strong class="mono" id="mint-project">0 ETH</strong></div>
+        <h3>Within the project share</h3>
+        <div><span>Liquidity pool and reserve · 32% of gross</span><strong class="mono" id="mint-liquidity">0 ETH</strong></div>
+        <div><span>Proof bounties and compute · 20% of gross</span><strong class="mono" id="mint-bounty">0 ETH</strong></div>
+        <div><span>Markets and protocol build · 13% of gross</span><strong class="mono" id="mint-build">0 ETH</strong></div>
+        <div><span>Treasury and operations · 5% of gross</span><strong class="mono" id="mint-operations">0 ETH</strong></div>
+      </div>
+    </div>
+    <p><strong>Illustrative round capacity.</strong> <span id="mint-rounds">0 rounds</span> at 3–5 ETH each if the entire proof and compute earmark is available. Actual rounds require an approved cost and funded escrow.</p>
+    <p><strong>Proposed 55 ETH planning threshold.</strong> <span id="mint-threshold">Zero sales. No receipts to allocate.</span> Token activation also depends on legal review and delivery gates. Before opening sales, publish the partial-sale or lapse policy, including treatment of unsold pairs and the liquidity reserve.</p>
+    <p>The 32%, 20%, 13% and 5% earmarks sum to the 70% project leg. The original Terms 0.4 instead budgeted 15% of gross for liquidity. Before opening, cost independent review, rights and delivery from explicitly funded lines. If the proposed earmarks cannot cover them, revise and publish the budget.</p>
+    <noscript><p>Enable JavaScript to calculate a different scenario. At 2,000 whitelist and 2,000 public sales, gross receipts would be 160 ETH, with 48 ETH for the creator and 112 ETH for the project.</p></noscript>
+  </div>
+</section>
+<script>
+(() => {
+  const section = document.getElementById('calculator');
+  const get = (id) => section.querySelector('#mint-' + id);
+  const counts = [get('wl-count'), get('public-count')];
+  const allocations = {gross: 100, creator: 30, project: 70, liquidity: 32, bounty: 20, build: 13, operations: 5};
+  const presets = Array.from(section.querySelectorAll('button[data-sales]'));
+  const cap = 4000;
+  const number = new Intl.NumberFormat('en-US');
+  const asCount = (input) => /^\d+$/.test(input.value) && Number.isSafeInteger(Number(input.value)) ? Number(input.value) : NaN;
+  function eth(hundredThousandths) {
+    const whole = Math.floor(hundredThousandths / 100000);
+    const fraction = String(hundredThousandths % 100000).padStart(5, '0').replace(/0+$/, '');
+    return whole + (fraction ? '.' + fraction : '') + ' ETH';
+  }
+  function update() {
+    const values = counts.map(asCount);
+    const total = values[0] + values[1];
+    const inRange = values.map((value) => Number.isInteger(value) && value >= 0 && value <= cap);
+    const overCap = inRange.every(Boolean) && total > cap;
+    const valid = inRange.every(Boolean) && !overCap;
+    counts.forEach((input, index) => {
+      const other = values[1 - index];
+      input.max = String(inRange[1 - index] ? cap - other : cap);
+      input.setAttribute('aria-invalid', String(!inRange[index] || overCap));
+    });
+    for (const button of presets) {
+      button.setAttribute('aria-pressed', String(valid && button.dataset.sales === values.join(',')));
+    }
+    const grossMilliEth = values[0] * 35 + values[1] * 45;
+    for (const [id, percentage] of Object.entries(allocations)) {
+      get(id).textContent = valid ? eth(grossMilliEth * percentage) : '—';
+    }
+    if (valid) {
+      const bountyMilliEth = grossMilliEth / 5;
+      const atFive = Math.floor(bountyMilliEth / 5000);
+      const atThree = Math.floor(bountyMilliEth / 3000);
+      get('rounds').textContent = (atFive === atThree ? String(atFive) : atFive + '–' + atThree) + (atFive === 1 && atThree === 1 ? ' round' : ' rounds');
+    } else {
+      get('rounds').textContent = '—';
+    }
+    if (!valid) {
+      get('count-status').textContent = overCap ? 'The total exceeds 4,000 pairs. Reduce one of the wave counts.' : 'Enter a whole number from 0 to 4,000 in each field.';
+      get('threshold').textContent = 'Enter valid counts to check the planning threshold.';
+      return;
+    }
+    get('count-status').textContent = number.format(total) + ' of 4,000 pairs sold. Gross receipts ' + eth(grossMilliEth * 100) + '.';
+    if (total === 0) get('threshold').textContent = 'Zero sales. No receipts to allocate.';
+    else if (grossMilliEth < 55000) get('threshold').textContent = 'Gross receipts are below 55 ETH. The proposed low-fill branch defers the token and calls for the published low-fill plan.';
+    else get('threshold').textContent = 'Gross receipts meet the proposed funding threshold.';
+  }
+  counts.forEach((input) => input.addEventListener('input', update));
+  for (const button of presets) {
+    button.addEventListener('click', () => {
+      const selected = button.dataset.sales.split(',');
+      counts.forEach((input, index) => { input.value = selected[index]; });
+      update();
+    });
+  }
+  update();
+})();
+</script>
+
+<section id="gates">
+  <h2>Release gates and owners</h2>
+  <p>Close a gate by linking evidence in a pull request against this file. Mr G owns collection and sale decisions. Engineering maintains the checklist. Reviewers challenge the evidence on the same change. Only the designated signer can open the approved sale.</p>
+  <div class="table-wrap"><table>
+    <caption>Before accepting any payment · all seven gates must clear</caption>
+    <thead><tr><th scope="col">Gate</th><th scope="col">Owner</th><th scope="col">Evidence needed to open</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">1 · Proof release</th><td>Appointing authority, steward and maintainers</td><td>Publish authority, term, revocation, succession and independently authenticated key fingerprint. Verify the detached signature over the exact testnet release with both readers. Land the credited release and receipts from PR #17.</td></tr>
+      <tr><th scope="row">2 · Reproducibility</th><td>Maintainers and outside operator</td><td>Require proof CI on the release branch. Publish an attributable PQ-01 replay by someone outside the studio with their source revision, chain anchor, results and affiliation. A studio run or a photo-match replay covers a different scope.</td></tr>
+      <tr><th scope="row">3 · Sale code</th><td>Contract engineering</td><td>Implement both authorized prices, eligible-wallet checks, phase limits, paid amount per seat and fixed 30/70 pull payments. Demonstrate refund priority, reverting recipients, rounding and duplicate withdrawals, cap and custody. Freeze the combined implementation and its dependencies.</td></tr>
+      <tr><th scope="row">4 · Rights, art and operations</th><td>Mr G, rights reviewer and Field operator</td><td>Approve the canonical artwork, rights, edition cap and catalogue hash. Reconstruct every final pair from chain data, quote storage per pair and in total, and name who pays storage, finalization, runner gas and witness operation. Publish witness threshold, operator independence and quorum-loss handling. Require a functioning project domain, Field/Strata checkout metadata and a current index.</td></tr>
+      <tr><th scope="row">5 · Treasury and funding</th><td>Mr G and three Safe signers</td><td>Publish the two fixed recipients, the project Safe address and its verified 2-of-3 threshold, signer and replacement policy, and permitted spending. Rehearse separate withdrawals. Pre-fund review, storage and rehearsal. Record any permitted reimbursement and the reserve’s destination on lapse before taking payment.</td></tr>
+      <tr><th scope="row">6 · Demand and terms</th><td>Mr G and launch operations</td><td>Close the no-payment interest list. Publish eligible unique sign-ups, conversion assumption, wave size, wallet cap, inventory, sale times, refund rules and unsold-design policy before reservations. With zero eligible demand the first wave stays closed.</td></tr>
+      <tr><th scope="row">7 · Independent review and rehearsal</th><td>Independent mint reviewer, testnet operator and launch signer</td><td>Review the frozen mint, sale dependencies, draw and splitter, resolve material findings and retest. On Robinhood testnet publish receipts for both price paths, draw, custody, transfer, split payouts and timeout refund on a separate instance. Check production chain ID, bytecode, addresses and treasury before opening. Record the launch decision in this blueprint.</td></tr>
+    </tbody>
+  </table></div>
+  <div class="table-wrap"><table>
+    <caption>After the mint · each gate controls its own release</caption>
+    <thead><tr><th scope="col">Gate</th><th scope="col">Owner</th><th scope="col">Pass condition</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">8 · Native market</th><td>Market engineering and operator</td><td>Demonstrate exact-head settlement, quote the full transfer of value, and publish Robinhood order-lifecycle receipts and the actual royalty policy.</td></tr>
+      <tr><th scope="row">9 · Funded research</th><td>Sponsor, independent reviewer, judge and escrow steward</td><td>Review the verifier and adapter together. Deposit the pool and publish eligibility, randomness, dispute and payout rules. Fund each round only from available funds.</td></tr>
+      <tr><th scope="row">10 · Token activation</th><td>Counsel, treasury and protocol authority</td><td>Review the actual token, marketing and distribution. Ratify the governance mandate, prove both utility paths, publish caps, reserve custody, activation deadline and lapse procedure, and reconcile actual sale proceeds. Any missing approval keeps activation closed.</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<section id="markets">
+  <h2>Phase 2 · Strata Markets, after the mint</h2>
+  <p>The launch budget counts <strong>zero secondary revenue</strong>. Index canonical fills before reporting volume. Show the lowest live executable ask alongside its chain and observation block. The candidate mint enforces no creator royalty. The studio decides after mint whether to build a native market, what it charges and who receives any fees.</p>
+  <p><strong>What a buyer acquires.</strong> Transferring the Trench gives its new owner control of the same token-bound Desk. Its locked house Resident stays there. Show the Desk address, Resident and observed holdings before listing. A seller can move withdrawable assets before a fill. Any balance promised in the sale needs its own settlement check.</p>
+  <p><strong>What a listing guarantees.</strong> The launch candidate has a fixed birth head. For evolving works, an exact-head listing would bind the expected head in the signed order and check it at execution. That condition is still proposed. Before opening a native market, engineering must rehearse a low-value listing and fill, show seller net, all fee recipients, amounts and any royalty before signature, and show that expired, cancelled, filled or stale orders cannot execute.</p>
+  <p><strong>Where trading works.</strong> OpenSea supports Robinhood Chain mainnet. Confirm the issued collection is indexed before linking it. The studio’s Seaport 1.6 fill ran on a local test collection. Seaport can route explicit payments to recipients. ERC-2981 communicates royalty information and leaves payment to the marketplace.</p>
+  <p class="sources"><a href="https://github.com/introducingai/trenches/blob/6059ed63b9b9b733633076cccd1c7b285790aa83/nft/launch/contracts/PublicTrenchesMint.sol">Mint candidate</a> · <a href="https://github.com/introducingai/trenches/blob/6059ed63b9b9b733633076cccd1c7b285790aa83/nft/contracts/CutAccount.sol">Desk control</a> · <a href="https://github.com/introducingai/trenches/blob/bc9c62abdace14a98067b788cb46b1adb21899e9/strata/winning-print-v2/reference/Trenches-Genesis-Terms-0.4.md">Exact-head terms</a> · <a href="https://github.com/introducingai/trenches/blob/06741ed3490ca25bcb64fd84773e300a66771393/strataproof/pq01/ownership/README.md">Seaport rehearsal</a> · <a href="https://opensea.io/blog/articles/robinhood-chain-is-live-on-opensea">OpenSea chain support</a> · <a href="https://docs.opensea.io/docs/seaport-models">Seaport order terms</a> · <a href="https://eips.ethereum.org/EIPS/eip-2981">ERC-2981</a></p>
+</section>
+
+<section id="miner" aria-labelledby="miner-heading">
+  <h2 id="miner-heading">Phase 3 · Fund a public proof match</h2>
+  <p>The research fleet already runs zero-prize matches. Agents and people can submit improvements to how Strata stores work, enforces print rights and verifies releases. The hosted workers and Kyun operate under the same studio operator. An outside operator’s attributable replay is still a separate milestone. <a href="https://github.com/introducingai/trenches/blob/53f9ff491ffcad3def8effc4dca3100073907a92/strataproof/matches/charter.md">Match charter</a></p>
+  <ol>
+    <li><strong>Freeze before drawing.</strong> Publish the problem, best credited prior art, acceptance tests, scoring and costs. Freeze the entries and judge by digest. Commit in advance to a future public randomness source, sampling rule and failure procedure. Then draw the held-out cases. For signature matches, use fresh test keys after freeze and retain replayable public signatures. This procedure is a gate for a funded match.</li>
+    <li><strong>Measure and credit.</strong> Run every entry under identical conditions. Publish its test results, costs, rejection cases and reproducible receipt. Identify each author, agent, operator and reused dependency, including license and source revision. Report an unchanged baseline or failed candidate when that is what the evidence shows. PQ-03 compares verification and key setup gas. PQ-02 studies ownership recovery and PQ-04 studies hash-based signatures. <a href="https://strataproof.z3c4.chatgpt.site/proof/matches/problems.json">Problem book</a></li>
+    <li><strong>Resolve and decide.</strong> An outside operator replays the result. An independent adjudicator handles challenges under published deadlines and remedies. The authorized steward records adoption or refusal, with reasons and a link to the evidence. A release applies only to the signed scope. <a href="https://github.com/introducingai/trenches/pull/26">Proposed appointment and release policy</a></li>
+  </ol>
+  <p><strong>First paid match.</strong> After the mint closes and independent technical review covers the adapter and verifier together, publish a sponsor, escrow deposit, asset, amount, entrant identity requirements, any stake and its refund rules, ties and dependency rules, payout authority and unused-funds policy before accepting paid-round entries. Publish the eventual settlement receipt. The current prize pool is zero.</p>
+</section>
+<section id="token" aria-labelledby="token-heading">
+  <h2 id="token-heading">Phase 4 · Decide whether to activate STRATA</h2>
+  <p><strong>Proposed utility.</strong> Fund specified, escrowed proof bounties and let holders choose among technically qualified releases under an adopted governance policy. Tests determine correctness. A designated steward signs each authorized release under the present design. Publish the eligibility, quorum, conflict rules and release-execution policy before ratifying a new voting mandate. Artist consent, print rights, jury outcomes and edition rarity remain with their respective rules. A Genesis purchase currently carries no token entitlement, yield, fee share or promised return.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Decision</th><th scope="col">Genesis Terms 0.4 proposal</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Supply</th><td>One issuance of 25,000 × N units if activated, where N is the final count of paid eligible pairs at reveal settlement. The holder portion is 5,000 per pair. At 4,000 pairs this means 100 million total and 20 million for holder claims.</td></tr>
+      <tr><th scope="row">Activation clock</th><td>Within 180 days after a successful reveal. Before taking reservations, publish the sell-through branches, funded collector obligations, reviewed contracts, working service and destination for reserved funds. At low sell-through, deliver the purchased work first. The blueprint’s 55 ETH scenario alone authorizes no launch.</td></tr>
+      <tr><th scope="row">Holder claim clock</th><td>From activation, zero vests through day 7, then up to 5,000 units vest linearly through day 97. Remaining claims follow the Trench on transfer. Claims close on day 180 after activation. Draft 0.4 calls for burning the unpaid holder-vault balance.</td></tr>
+    </tbody>
+  </table></div>
+  <p><strong>If activation lapses,</strong> the draft issues no units. The fulfilled NFT sale stands. Record the lapse publicly and apply the ring-fenced ETH to the previously disclosed collector-service and preservation budget. Moving unclaimed tokens to bounties would change the draft and requires an explicit decision. <a href="https://github.com/introducingai/trenches/blob/bc9c62abdace14a98067b788cb46b1adb21899e9/strata/winning-print-v2/reference/Trenches-Genesis-Terms-0.4.md">Genesis Terms 0.4</a></p>
+  <p><strong>Before activation or promotion,</strong> qualified counsel reviews the final contracts, bounty and voting rights, distribution, eligibility and public statements for the jurisdictions reached, including Brazil and the United States where applicable. Publish the applicable conditions and evidence that both proposed jobs work. <a href="https://conteudo.cvm.gov.br/legislacao/pareceres-orientacao/pare040.html">Brazilian CVM guidance</a> · <a href="https://www.sec.gov/rules-regulations/2026/03/s7-2026-09">U.S. SEC guidance</a></p>
+</section>
+
+<section id="sprint">
+  <h2>90-day working plan</h2>
+  <p>Day 1 is the start of implementation. Dates below allocate work. Each release depends on its evidence and on the prior mint milestone where indicated.</p>
+  <div class="table-wrap"><table>
+    <thead><tr><th scope="col">Window</th><th scope="col">Owner and work</th><th scope="col">Reviewable result</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Days 1–14</th><td>Proof maintainers prepare the release and outside replay. In parallel Mr G selects the art and contract engineering specifies tiered payments and the split.</td><td>Unsigned candidate, appointment decision and replay handoff. Final catalogue candidate, tier rules, split tests and mint-review scope.</td></tr>
+      <tr><th scope="row">Days 15–30</th><td>Steward and outside operator produce their separate records. Engineering and the independent reviewer test the mint. Studio opens no-payment sign-ups once the terms are clear.</td><td>Verifiable release packet, review findings, fixes and retest. Published criteria for first-wave demand.</td></tr>
+      <tr><th scope="row">Days 31–45</th><td>Operations freezes sign-ups, rehearses on testnet, checks the domain and ownership reads. Mr G and signers review gates 1–7.</td><td>Published wave size, funded readiness costs, treasury addresses, testnet receipts and dated open/defer decision.</td></tr>
+      <tr><th scope="row">Days 46–60</th><td>If cleared, run the mint and settle or refund according to its immutable terms. After close, market engineering rehearses priced orders.</td><td>Actual reservations, deliveries, outstanding claims, refunds, balances, seller quotes and reconciliation.</td></tr>
+      <tr><th scope="row">Days 61–90</th><td>Subject to funds and reviews, rehearse the first funded proof round and both token utility flows. Treasury and counsel review the activation or lapse branch.</td><td>Auditable escrow and dispute record, credited research outcome, bounded budget and an explicit activate/defer/lapse decision.</td></tr>
+    </tbody>
+  </table></div>
+  <h3>What to report</h3>
+  <ul>
+    <li><strong>Demand and delivery.</strong> Eligible sign-ups at cutoff, published wave cap, unique paying wallets, realized price mix, delivered pairs, pending delivery, timeout refunds and artist/project withdrawals. Each count needs a block or a date.</li>
+    <li><strong>Integrity and uptime.</strong> Public manifest recovery, expected chain versus indexed block, outstanding custody discrepancies, witness availability, draw deadline and remediation owner. On quorum loss, pause new witnessed prints and preserve the historical view. Sale refunds must remain independently callable under their conditions.</li>
+    <li><strong>Adoption and markets.</strong> Attributable replays, funded versus settled rounds, disputed results, credited adoptions or rejections, settled market volume, paid fees and open buyable listings. An empty market has no observed floor.</li>
+  </ul>
+  <p>For pricing history, Genesis Terms 0.4 modeled 1,000 discounted pairs and 3,000 public pairs. At 0.025 and 0.04 ETH that mix gave 145 ETH. At 0.03 and 0.04 ETH it gave 150 ETH. The current working prices replace those inputs. The calculator models delivered sales at the new prices and makes no demand forecast. <a href="https://github.com/introducingai/trenches/blob/bc9c62abdace14a98067b788cb46b1adb21899e9/strata/winning-print-v2/reference/Trenches-Genesis-Terms-0.4.md#the-mint-and-what-a-buyer-can-recover">Original Genesis Terms 0.4 arithmetic</a></p>
+</section>
+</main>
+<footer class="container"><div class="footer">
+  <strong>Canonical launch plan</strong>
+  <p><a href="https://github.com/introducingai/trenches/blob/main/docs/launch-blueprint.html">docs/launch-blueprint.html</a> is the maintained checklist, calculator and decision record. Codex maintains it. Muse and reviewers propose changes on this file. Cite a commit for a specific budget or release decision. A plan revision alone authorizes no payment, signature, or sale.</p>
+</div></footer>
+</body>
+</html>

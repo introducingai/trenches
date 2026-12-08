@@ -195,13 +195,13 @@ async function refreshFeed() {
       return minutes < 1 ? 'Just now' : minutes < 60 ? minutes+' min ago' : minutes < 1440 ? Math.floor(minutes/60)+' h ago' : Math.floor(minutes/1440)+' d ago';
     };
     const valid=data.events.filter(e=>e.title&&typeof e.url==='string'&&/^https:\/\//.test(e.url)); const items=[...valid.filter(e=>e.kind==='chain').slice(0,2),...valid.filter(e=>e.kind!=='chain').slice(0,4)].sort((a,b)=>(b.occurredAt||'').localeCompare(a.occurredAt||''));
-    $('feed').innerHTML=items.map(e=>'<li><a href="'+escape(url(e.url))+'"><span class="stamp">'+(e.kind==="chain"?'<img src="./assets/canary-trench.svg" alt="" width="36" height="36">':"")+escape(e.kind)+'</span><span><strong>'+escape(e.title)+'</strong><small>'+escape([e.detail,e.occurredAt?elapsed(e.occurredAt):null].filter(Boolean).join(' / '))+'</small></span></a></li>').join('');
+    $('feed').innerHTML=items.map(e=>'<li><a href="'+escape(url(e.url))+'"><span class="stamp" aria-hidden="true">'+'<svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.5">'+(e.kind==="chain"?'<path d="m9 8 3-3a4 4 0 0 1 6 6l-3 3M15 16l-3 3a4 4 0 0 1-6-6l3-3M8 16l8-8"/>':e.kind==="round"?'<circle cx="12" cy="12" r="8"/><path d="m10 8 6 4-6 4Z"/>':'<path d="M5 3h10l4 4v14H5ZM14 3v5h5M8 12h8M8 16h6"/>')+'</svg>'+'</span><span><small class="event-kind">'+escape(e.kind==='round'?'Round':e.kind==='chain'?'Chain record':e.kind==='wall'?'Wall print':'Activity')+'</small><strong>'+escape(e.title)+'</strong><small>'+escape([e.detail,e.occurredAt?elapsed(e.occurredAt):null].filter(Boolean).join(' / '))+'</small></span></a></li>').join('');
     lastGoodFeed = new Date();
     $('feed-state').classList.add('live');
     const sources=data.status||{};
     const unavailable=['field','wall','themes','broadcast'].filter(key=>sources[key]==='unavailable').length;
     const timestamp=lastGoodFeed.toLocaleTimeString(undefined,{hour:'2-digit',minute:'2-digit'});
-    $('feed-state').textContent=unavailable===4?'Live sources unavailable. Showing recorded events.':unavailable?'Live / '+timestamp+' · Some sources are unavailable.':items.length?'Live / '+timestamp:'No published activity yet.';
+    $('feed-state').textContent=unavailable===4?'Live sources unavailable. Showing recorded events.':unavailable?'Updated / '+timestamp+' · Some sources are unavailable.':items.length?'Updated / '+timestamp:'No published activity yet.';
   }catch{
     $('feed-state').classList.remove('live');
     $('feed-state').textContent=lastGoodFeed?'Refresh unavailable. Showing the last successful update.':'The feed is unavailable. You can still open the Field activity channel.';

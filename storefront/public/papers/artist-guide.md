@@ -1,5 +1,5 @@
 # Making a collection for Strata
-Studio guide · Revised edition 0.2 · 1 December 2026
+Studio guide · Revised edition 0.3 · 8 December 2026
 
 ## Start with one edition in two states
 Make the work as a collector first encounters it. Then make it again after one event worth remembering. Put the two side by side. What can someone learn from seeing both?
@@ -60,8 +60,19 @@ For sound, choose what the stereo channels draw. Billposter traces a torn sheet 
 
 Give the developer the exact output you approved. Ask another person to reconstruct it from the instructions. The developer handoff provides the byte-level checklist.
 
+## Choose your preservation promise
+- **Onchain edition:** preserve the recipe, press and every required dependency onchain. Ask the developer to recover it without your website.
+- **Exhibited file:** preserve the file elsewhere and record its fingerprint. A fingerprint checks a saved copy; it cannot recover a missing image.
+- **Generative edition:** describe how seeds and traits produce variations. Hand-authored editions also fit the protocol.
+
+IPFS is optional. State where each asset lives and who maintains it. Do not describe the whole collection as fully onchain when only one output meets that promise.
+
+Strata 0x Carrier is the sound medium developed from the earlier CSC studies. Design a trace from the actual edition, and approve the sound and the plotted image together. A generic sound attached to every edition does not establish that each carrier represents its artwork.
+
+For a game collection, keep the sold original artwork separate from exhibited memes. Record permissions for each source; exhibition and a receipt do not grant a licence. Describe trait rarity, visual collisions and any allowed evolution independently from game performance.
+
 ## Working with Strata today
-Strata offers a proposed historical reader, reproducible studies and a storefront demonstration. A collection still needs a developer to implement and test its particular press and authority rules.
+Strata offers a proposed historical reader, reproducible studies, a storefront and separate testnet pair experiments. These are not a turnkey public collection launch service. A collection still needs a developer to implement and test its particular press and authority rules.
 
 Artist royalties, platform fees, curation criteria and onboarding dates remain undecided. The present documents establish no percentage, paid service, acceptance commitment or guaranteed launch date. Agree those terms with the project before budgeting a release.
 

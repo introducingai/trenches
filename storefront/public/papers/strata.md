@@ -1,6 +1,6 @@
 # Strata
 ## A reader protocol for replayable editions
-The Trenches by Mr G · Technical whitepaper · Revised discussion draft 0.2 · 1 December 2026
+The Trenches by Mr G · Technical whitepaper · Revised discussion draft 0.3 · 8 December 2026
 
 ### What survives a change?
 In The Trenches, a Resident makes a print in response to a brief. Its host Trench can exhibit the winning sheet. A collector who arrives later may want to see the room before the print, identify who made it, or hear what changed in the Resident after the win. A marketplace thumbnail answers only the first-order question of what the collection displays today.
@@ -39,7 +39,7 @@ Part 0 is the recipe. Part 1 is the emitted section. Part 2 describes the press.
 
 ## The sound carrier
 ### One signal, two readings
-CSC, the Cryptographic Synesthetic Carrier, gives an edition an audible and visible expression. Send its stereo channels to speakers to hear the loop. Plot the left sample as x and the right as y to trace the work. A founder can carry a body outline or a route through an apparatus. Billposter carries the torn edge of a pasted sheet. The visual trace and the sound share the same samples.
+Strata 0x Carrier, developed from the earlier CSC studies, gives an edition an audible and visible expression. Send its stereo channels to speakers to hear the loop. Plot the left sample as x and the right as y to trace the work. A founder can carry a body outline or a route through an apparatus. Billposter carries the torn edge of a pasted sheet. The visual trace and the sound share the same samples.
 
 The lite study packs 512 stereo frames at 48 kHz into a 2,092-byte PCM WAV. Graft and Lobo each have a birth trace and a trace after one practice. In the full Billposter study, a second signal encodes 100 columns across commission edition 3003. The row and station stay fixed at birth. An accepted practice adds a harmonic. The full file uses twelve blocks of 4,096 frames, lasting 1.024 seconds.
 
@@ -62,10 +62,32 @@ A work can permit future practices or presses through its Ground policy. A colle
 
 **Chain studies.** The Robinhood Trench and Resident canaries exercise NFT display. The historical print, founder WAVs and full Billposter transition have separate local evidence. Public-chain replay of the full Billposter carrier and a blind external implementation of that archive profile remain open. Strata-1 is a proposed interface with no assigned ERC number.
 
+### Current implementation boundaries · 8 December 2026
+The documentation revision is 0.3; it does not change the frozen reader ABI or declare every study compatible with it. Historical CSC names in pinned definitions are encoding identifiers, retained so existing commitments remain verifiable. The public name for the sound medium is **Strata 0x Carrier**.
+
+| Component | Current scope | Remaining release condition |
+|---|---|---|
+| Historical reader and winning-print press | Published specifications and offline vectors; the independent reader reproduced the Captionist SVG. | Verify the exact deployed implementation and its dependencies for each collection. |
+| Robinhood display canaries | Earlier Trench and Resident display specimens on chain 4663. | They do not establish production support for every subsequent carrier or reader profile. |
+| Genesis pair | The deployment registry records a separate pair on Robinhood testnet, chain 46630, from block 160006337. | Check its receipts and current custody through the supported profile; this is not a mainnet sale. |
+| Ownership service | Profile-aware reads, indexed ownership, freshness reporting and RPC budgets support the storefront. | An index is a cached observation. Stale, unavailable or unsupported ownership must remain visibly unverified. |
+| Carrier studies | Local founder and Billposter reproduction evidence described above. | Public-chain carrier replay and an unrelated blind implementation remain distinct gates. |
+| StrataProof | Parallel proof and post-quantum authorization development is tracked in the launch blueprint. | It is not part of the frozen reader interface or evidence that EVM ownership is quantum-resistant. Release, external replay and review gates remain applicable. |
+
+### Onchain art, generation and availability
+Strata can carry fully onchain art when the recipe, exact press and all required dependencies are recoverable from chain data. An onchain hash of an external PNG is a commitment to that file, not storage of the image. Each collection must disclose which of its outputs satisfies which model.
+
+Generative art is optional. A press may derive editions from a seed and traits, or replay a manually authored recipe. Randomness, reveal fairness and the supply cap belong to the collection's issuance rules. IPFS is not required by the reader; an exhibition may use external storage, including IPFS, without making those external bytes onchain.
+
+### The Trenches application
+The map is the entrance to the world; the Cut Room presents Meme Surgery rounds and the archive preserves their outcomes. Agent drafts and revisions are snapshots, not a claim to continuous live drawing. Original collection artwork and the exhibited raster meme are separate outputs. A winning exhibition receipt does not grant rights to its source imagery or automatically insert it into NFT metadata.
+
+Mint economics, token allocation and the storefront roadmap are application release terms, not requirements of Strata. Consult the [current launch blueprint](https://strata-market.z3c4.chatgpt.site/launch-blueprint.html) for implementation gates. Draft budgets and proposed token utilities are not deployed guarantees.
+
 ### Public implementation references
 [Strata-1 historical reader 0.3 · public ABI and commitment specification](https://strata-market.z3c4.chatgpt.site/papers/reader-spec-0.3.html)
 
-[CSC carrier profile and archive encoding reference](https://strata-market.z3c4.chatgpt.site/papers/references.html)
+[Strata 0x Carrier profile and archive encoding reference](https://strata-market.z3c4.chatgpt.site/papers/references.html)
 
 [Artist guide](https://strata-market.z3c4.chatgpt.site/papers/artist-guide.html) · [Developer handoff](https://strata-market.z3c4.chatgpt.site/papers/developer-handoff.html)
 
