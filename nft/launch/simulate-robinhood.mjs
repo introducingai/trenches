@@ -1,7 +1,7 @@
 // Simulate this candidate against an existing Robinhood block. No signer or send method.
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
-import {ContractFactory, Interface, getCreateAddress, keccak256, sha256, toQuantity, toUtf8Bytes} from 'ethers';
+import {ContractFactory, Interface, ZeroHash, getCreateAddress, keccak256, sha256, toQuantity, toUtf8Bytes} from 'ethers';
 import {compileLaunch} from './compile.mjs';
 import {registry,registryCode} from '../scripts/registry.mjs';
 
@@ -54,9 +54,11 @@ const creation=await new ContractFactory(artifacts.press.abi,artifacts.press.byt
   .getDeployTransaction(catalogueAddress,rights,price,actor,closes,closes+86400);
 const deployIndex=calls.length;
 add('Deploy paired public mint',creation.data,12500000);
-add('Reserve one seat',press.encodeFunctionData('reserve',[rawKey]),500000,pressAddress,price);
+add('Reserve an ordinary seat',press.encodeFunctionData('reserve()'),500000,pressAddress,price);
+add('Reserve with optional ML-DSA-65 key',press.encodeFunctionData('reserve(bytes)',[rawKey]),500000,pressAddress,price);
 const commitmentIndex=calls.length;
-add('Read reserved key commitment',press.encodeFunctionData('reservedKeyCommitment',[1]),50000,pressAddress);
+add('Read ordinary reservation commitment',press.encodeFunctionData('reservedKeyCommitment',[1]),50000,pressAddress);
+add('Read opted-in reservation commitment',press.encodeFunctionData('reservedKeyCommitment',[2]),50000,pressAddress);
 add('Read capacity',press.encodeFunctionData('capacity'),50000,pressAddress);
 add('Read paid seat count',press.encodeFunctionData('reserved'),50000,pressAddress);
 const simulation={blockStateCalls:[{
@@ -68,14 +70,15 @@ for(const [index,result] of simulated.calls.entries()){
   assert.equal(Number(result.status),1,labels[index]+': '+JSON.stringify(result.error??{}));
 }
 const decoded=(name,index)=>press.decodeFunctionResult(name,simulated.calls[index].returnData)[0];
-assert.equal(decoded('reservedKeyCommitment',commitmentIndex),sha256(rawKey));
-assert.equal(decoded('capacity',commitmentIndex+1),2n);
-assert.equal(decoded('reserved',commitmentIndex+2),1n);
+assert.equal(decoded('reservedKeyCommitment',commitmentIndex),ZeroHash);
+assert.equal(decoded('reservedKeyCommitment',commitmentIndex+1),sha256(rawKey));
+assert.equal(decoded('capacity',commitmentIndex+2),2n);
+assert.equal(decoded('reserved',commitmentIndex+3),2n);
 assert.equal((await rpc('eth_getBlockByNumber',[block.number,false])).hash,block.hash);
 console.log(JSON.stringify({
   method:'eth_simulateV1',network:'Robinhood Chain Testnet',chainId:Number(chainId),
   baseBlock:Number(block.number),baseBlockHash:block.hash,baseTimestamp:Number(block.timestamp),
-  scope:'Catalogue, both original Trench/Resident pairs, mint creation and one paid reservation in simulated state.',
+  scope:'Catalogue, both original Trench/Resident pairs, mint creation and two paid reservations (ordinary and opted in) in simulated state.',
   broadcastTransactions:0,chainStatePersisted:false,registry,registryCodeHash:keccak256(actualRegistry),
   creationCodeHash:keccak256(creation.data),simulatedRuntimeHash:keccak256(simulated.calls[deployIndex].returnData),
   samplePublicKeySha256:sha256(rawKey),

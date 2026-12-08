@@ -46,7 +46,7 @@ abstract contract TrenchesGround {
         pressHash = sha256(_descriptor());
     }
     function _known(uint256 id) internal view {
-        if (mintKeyCommitment[id] == bytes32(0)) revert UnknownToken(id);
+        if (mintRecipient[id] == address(0)) revert UnknownToken(id);
     }
     function _manifest() private pure returns (bytes memory) { return abi.encode(new address[](0), new bytes32[](0)); }
     function _descriptor() private view returns (bytes memory) {

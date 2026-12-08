@@ -9,6 +9,11 @@ import {registry,registryCode} from '../scripts/registry.mjs';
 
 const chainId=46630n;
 const bytesAt=(dir,file)=>readFile(resolve(dir,file));
+const rawPublicKey=async(base,file)=>{
+  const key=await bytesAt(base,file);
+  assert.equal(key.length,1952,'Expected a 1952-byte raw ML-DSA-65 public key');
+  return key;
+};
 const date=value=>{const t=Date.parse(value);assert(Number.isFinite(t)&&/Z$/.test(value),'Expected UTC ISO datetime ending in Z');return Math.floor(t/1000)};
 const uint=value=>{assert(/^\d+$/.test(String(value)),'Expected unsigned integer');return BigInt(value)};
 
@@ -97,9 +102,14 @@ export async function prepare(config,base,action,arg,provider){
       assert.equal(runtimeHash,config.approvedPressRuntimeHash,'Verify the deployed press against its constructor transaction and pin its runtime hash first');
       assert.equal(await press.catalogue(),cabinet.target);
       if(action==='reserve'){
-        const key=await bytesAt(base,arg);
-        assert.equal(key.length,1952,'Supply a 1952-byte raw ML-DSA-65 public key');
-        tx=await press.reserve.populateTransaction(key,{value:await press.price()}); description='Reserve for the paying wallet';
+        const value=await press.price();
+        if(arg===undefined){
+          tx=await press['reserve()'].populateTransaction({value});
+          description='Reserve for the paying wallet';
+        }else{
+          tx=await press['reserve(bytes)'].populateTransaction(await rawPublicKey(base,arg),{value});
+          description='Reserve and commit the paying wallet’s public key';
+        }
       }else if(action==='reveal'){
         const receipt=JSON.parse(await readFile(resolve(base,arg),'utf8'));
         assert.equal(BigInt(receipt.round),await press.targetRound(),'Wrong evmnet round');
@@ -108,14 +118,23 @@ export async function prepare(config,base,action,arg,provider){
         tx=await press.reveal.populateTransaction(signature);description='Authenticate the committed drand round';
       }else if(action==='assign'||action==='mint'){
         tx=await press[action].populateTransaction(uint(arg));description=action==='assign'?'Assign up to '+arg+' paid seats':'Mint seat '+arg+' to its reserved receiver';
-      }else if(action==='refund'||action==='nominate'||action==='accept'){
+      }else if(action==='refund'||action==='nominate'||action==='accept'||action==='enroll'){
         const {seat,recipient,keyFile}=JSON.parse(await readFile(resolve(base,arg),'utf8'));
         if(action==='refund'){tx=await press.refund.populateTransaction(uint(seat),getAddress(recipient));description='Refund original reservation to chosen receiver'}
         if(action==='nominate'){tx=await press.nominateDelivery.populateTransaction(uint(seat),getAddress(recipient));description='Nominate alternative delivery wallet'}
         if(action==='accept'){
-          const key=await bytesAt(base,keyFile);
-          assert.equal(key.length,1952);
-          tx=await press.acceptDelivery.populateTransaction(uint(seat),key);description='Accept delivery with nominee public key';
+          if(keyFile===undefined){
+            tx=await press['acceptDelivery(uint256)'].populateTransaction(uint(seat));
+            description='Accept delivery for the nominated wallet';
+          }else{
+            tx=await press['acceptDelivery(uint256,bytes)'].populateTransaction(uint(seat),await rawPublicKey(base,keyFile));
+            description='Accept delivery and commit the nominee’s public key';
+          }
+        }
+        if(action==='enroll'){
+          assert(keyFile,'Set keyFile to the current holder’s raw public key');
+          tx=await press.enrollCurrentKey.populateTransaction(uint(seat),await rawPublicKey(base,keyFile));
+          description='Enroll the current token holder’s public key';
         }
       }else if(action==='withdraw'){
         tx=await press.withdraw.populateTransaction();description='Pay earned proceeds to '+await press.treasury();
@@ -128,7 +147,7 @@ export async function prepare(config,base,action,arg,provider){
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
   const [action,file,arg]=process.argv.slice(2);
-  assert(file&&action,'Usage: node nft/launch/robinhood.mjs catalogue|next-art|seal|press|reserve|reveal|assign|mint|nominate|accept|refund|withdraw CONFIG.json [input]');
+  assert(file&&action,'Usage: node nft/launch/robinhood.mjs catalogue|next-art|seal|press|reserve|reveal|assign|mint|nominate|accept|enroll|refund|withdraw CONFIG.json [input]');
   const config=JSON.parse(await readFile(file,'utf8'));
   const provider=new JsonRpcProvider(config.rpc);
   try {console.log(JSON.stringify(await prepare(config,dirname(resolve(file)),action,arg,provider),null,2))}

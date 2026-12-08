@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import {writeFile} from 'node:fs/promises';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
-import {AbiCoder, Contract, JsonRpcProvider, getAddress, getBytes, id, keccak256, sha256, toUtf8String} from 'ethers';
+import {AbiCoder, Contract, JsonRpcProvider, ZeroHash, getAddress, getBytes, id, keccak256, sha256, toUtf8String} from 'ethers';
 
 const abi = [
   'function supportsInterface(bytes4) view returns(bool)',
@@ -129,6 +129,7 @@ export async function recoverPublicMint(provider, collectionAddress, tokenId, bl
   assert.equal(final?.hash,block.hash,'Pinned block changed during replay');
   return {chainId:network.chainId.toString(),collection:collection.target,tokenId:String(tokenId),blockNumber,blockHash:block.hash,
     owner,beneficiary,mintRecipient,commitment,mintKey,currentKey,catalogue:catalogueAddress,catalogueHash,
+    keyAtMint:mintKey!==ZeroHash,keyCurrentlyEnrolled:currentKey!==ZeroHash,
     trenchDesign:Number(trench),residentDesign:Number(resident),profile,renderer:press,rendererCodeHash:codeHash,recipeSha256:sha256(recipe),sectionSha256:sha256(section),
     rightsSha256:sha256(rights),definition:toUtf8String(definition),mimeType,sectionBytes:image.length,image};
 }

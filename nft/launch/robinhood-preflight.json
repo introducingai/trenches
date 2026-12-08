@@ -2,16 +2,16 @@
   "method": "eth_simulateV1",
   "network": "Robinhood Chain Testnet",
   "chainId": 46630,
-  "baseBlock": 162384914,
-  "baseBlockHash": "0xb4a9005fee6506528532fa343268e3a911af395360b4ff05025eb86236034f45",
-  "baseTimestamp": 1796696155,
-  "scope": "Catalogue, both original Trench/Resident pairs, mint creation and one paid reservation in simulated state.",
+  "baseBlock": 162395757,
+  "baseBlockHash": "0x69ff20f0c2d88b06a52b6324bf276eccecec6799dbea5cd813f5084d4f14a3fc",
+  "baseTimestamp": 1796698361,
+  "scope": "Catalogue, both original Trench/Resident pairs, mint creation and two paid reservations (ordinary and opted in) in simulated state.",
   "broadcastTransactions": 0,
   "chainStatePersisted": false,
   "registry": "0x000000006551c19487814612e58FE06813775758",
   "registryCodeHash": "0xda1d5b06e579f9e42e59b00fbc22939896ecb38dc8830d40de0a2508fecd6735",
-  "creationCodeHash": "0xb8d61b339b0cc6f1208b9dbae27e037dfdb7be98aaeb2eba6f76fcf11d1718f6",
-  "simulatedRuntimeHash": "0xb83fbde1cf92f95d5fe93023c050ab4b34c7d6a797f7db8b24dbd94d074f20ce",
+  "creationCodeHash": "0xfc634c6d19fdd2a96388fec7716e94e73404f44dbbcdfcf1f6c9c6f8b68fdb74",
+  "simulatedRuntimeHash": "0xde27097022969694f95a287cfb64e54b732dac2afa155c045e07f3bc1fa94e18",
   "samplePublicKeySha256": "0x58a5ca7854b71fb51304271d7793ccd7c7a8b5e2432a7524059f326ac3dfa741",
   "calls": [
     {
@@ -56,14 +56,22 @@
     },
     {
       "action": "Deploy paired public mint",
-      "gasUsed": 9349396
+      "gasUsed": 9446351
     },
     {
-      "action": "Reserve one seat",
-      "gasUsed": 126137
+      "action": "Reserve an ordinary seat",
+      "gasUsed": 73253
     },
     {
-      "action": "Read reserved key commitment",
+      "action": "Reserve with optional ML-DSA-65 key",
+      "gasUsed": 109085
+    },
+    {
+      "action": "Read ordinary reservation commitment",
+      "gasUsed": 23904
+    },
+    {
+      "action": "Read opted-in reservation commitment",
       "gasUsed": 23904
     },
     {
@@ -72,7 +80,7 @@
     },
     {
       "action": "Read paid seat count",
-      "gasUsed": 24715
+      "gasUsed": 24759
     }
   ]
 }

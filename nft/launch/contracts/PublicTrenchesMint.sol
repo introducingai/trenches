@@ -23,7 +23,7 @@ contract TrenchesResident is GenesisBoundResident {
     }
 }
 
-/// A public reservation binds the payer, receiver and birth key before the immutable draw.
+/// The payer reserves a seat before the draw. Attaching a birth key is optional.
 contract PublicTrenchesMint is ERC721, TrenchesGround, ReentrancyGuard {
     using Strings for uint256;
     address public constant REGISTRY = 0x000000006551c19487814612e58FE06813775758;
@@ -92,10 +92,16 @@ contract PublicTrenchesMint is ERC721, TrenchesGround, ReentrancyGuard {
         require(commitment != bytes32(0), "empty commitment");
         return commitment;
     }
+    function _optionalCommitment(bytes calldata publicKey) private pure returns (bytes32) {
+        return publicKey.length == 0 ? bytes32(0) : _commitKey(publicKey);
+    }
+    function reserve() external payable returns (uint256 id) { return _reserve(bytes32(0)); }
     function reserve(bytes calldata publicKey) external payable returns (uint256 id) {
+        return _reserve(_optionalCommitment(publicKey));
+    }
+    function _reserve(bytes32 commitment) private returns (uint256 id) {
         require(block.timestamp < closesAt && reserved < capacity && msg.value == price, "reservation unavailable");
         require(!isDesk[msg.sender], "desk recipient");
-        bytes32 commitment = _commitKey(publicKey);
         id = ++reserved;
         beneficiary[id] = msg.sender;
         reservedKeyCommitment[id] = commitment;
@@ -138,15 +144,19 @@ contract PublicTrenchesMint is ERC721, TrenchesGround, ReentrancyGuard {
         _deliver(id, beneficiary[id], reservedKeyCommitment[id]);
     }
     /// The reserving wallet can recover from an incompatible receiver. The nominated
-    /// wallet must personally accept delivery and supply its own public key.
+    /// wallet must personally accept delivery and may supply its own public key.
     function nominateDelivery(uint256 id, address candidate) external {
         require(msg.sender == beneficiary[id] && !refunded[id] && _ownerOf(id) == address(0), "reservation owner only");
         nominatedDelivery[id] = candidate;
         emit DeliveryNominated(id, candidate);
     }
+    function acceptDelivery(uint256 id) external nonReentrant { _acceptDelivery(id, bytes32(0)); }
     function acceptDelivery(uint256 id, bytes calldata publicKey) external nonReentrant {
+        _acceptDelivery(id, _optionalCommitment(publicKey));
+    }
+    function _acceptDelivery(uint256 id, bytes32 commitment) private {
         require(nominatedDelivery[id] == msg.sender, "nominee only");
-        _deliver(id, msg.sender, _commitKey(publicKey));
+        _deliver(id, msg.sender, commitment);
     }
     function _deliver(uint256 id, address recipient, bytes32 key) private {
         require(id != 0 && id <= assigned && _ownerOf(id) == address(0), "mint unavailable");

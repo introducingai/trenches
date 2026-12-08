@@ -5,6 +5,7 @@ interface PublicReservation {
     function reserve(bytes calldata publicKey) external payable returns (uint256);
     function nominateDelivery(uint256 id, address recipient) external;
     function acceptDelivery(uint256 id, bytes calldata publicKey) external;
+    function acceptDelivery(uint256 id) external;
 }
 
 // Local test fixtures. The first wallet can reserve and nominate but cannot receive ERC-721s.
@@ -24,6 +25,9 @@ contract ReservationWallet {
 contract ReceivingWallet is ReservationWallet {
     function acceptAt(PublicReservation market, uint256 id, bytes calldata publicKey) external controlled {
         market.acceptDelivery(id, publicKey);
+    }
+    function acceptWithoutKeyAt(PublicReservation market, uint256 id) external controlled {
+        market.acceptDelivery(id);
     }
 
     function onERC721Received(address, address, uint256, bytes calldata) external pure returns (bytes4) {
