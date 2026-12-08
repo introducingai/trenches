@@ -24,16 +24,16 @@ The primary storefront belongs in The Trenches because a visitor can meet both w
 | Trench | Plan family, attributed study, route, openings, widened cuts, width and depth | Geometry determines the walk and where setup and reply sit on the print. The record distinguishes observation from the studio’s transformations. |
 | Trench | Stone, fitting and fitting count | Material and interior details in the sculptural study. |
 | Trench | Pigment and pigment origin | Catalogue 3 applies one press pigment to the plan and sculpture. The birth metadata records the press room and its color recipe. |
-| Resident | Craft, silhouette, material and tool | Four distinct print plates. Vandal and Captionist retain shapes from the fitted CSC pilot. Billposter and Splicer use their paste-room and film-bench matrices. |
+| Resident | Craft, silhouette, material and tool | Four distinct print plates. Vandal and Captionist retain shapes from the fitted Strata 0x Carrier pilot. Billposter and Splicer use their paste-room and film-bench matrices. |
 | Resident | Ink and a craft-specific detail | Alters the plate. Details include stitches, type slugs, film perforations or paper layers. |
 | Resident | Working habit | Adds weight to graft, sequence, overprint or dialogue in the rehearsal. The brief, room and recent work still shape the result. |
 | Both | Birth commitment and original partner | Permanent reference to the canonical plate and first pairing. The current posting is a separate read. |
 
 The trait sheet in Pair Press counts every published value across the 4,000 designs in its cabinet. Each of the four plan families has 1,000 editions. A count divided by 4,000 gives the marginal frequency. A shape and its source study are correlated, so multiplying their percentages would exaggerate scarcity. Current occupant, wall marks and marks authored are changing exhibition data and have no birth rarity score.
 
-## Draft CSC profile for EVM
+## Draft Strata 0x Carrier profile for EVM
 
-CSC supplies the distinction between immutable birth, authorized change and verifiable expression. The prior Shorekeeper rehearsal binds a renderer and rights commitment at birth and chains authorized receipts. Trenches specializes those ideas for place, authorship and posting. The portable discovery interface in PairRenderer.sol is an experimental proposal. It has no assigned ERC number.
+Strata 0x Carrier supplies the distinction between immutable birth, authorized change and verifiable expression. The prior Shorekeeper rehearsal binds a renderer and rights commitment at birth and chains authorized receipts. Trenches specializes those ideas for place, authorship and posting. The portable discovery interface in PairRenderer.sol is an experimental proposal. It has no assigned ERC number.
 
 | Read | Meaning |
 | --- | --- |

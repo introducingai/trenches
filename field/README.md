@@ -22,7 +22,7 @@ The live gallery opens on a perspective view of a modeled stone relief. Its chan
 
 ## From character study to chamber wall
 
-Open `/characters` for the six original Captionist and Vandal fits. Their portraits, structural drawings, 512-point traces and recipe exports come from CSC-1 Production Pilot 02. Its stage marks preview local cosmetic changes. The selected fit accompanies a commission, and Meme Surgery retains its own player names and scoring.
+Open `/characters` for the six original Captionist and Vandal fits. Their portraits, structural drawings, 512-point traces and recipe exports come from Strata 0x Carrier-1 Production Pilot 02. Its stage marks preview local cosmetic changes. The selected fit accompanies a commission, and Meme Surgery retains its own player names and scoring.
 
 The `/surgery` gateway opens the original private v41 studio. Track a room invite or code and return once voting finishes, before starting a rematch. The gateway pins the round and fit. The Worker reads the fixed original game's frozen result, verifies its receipt, and archives the submitted images in D1. Joint winners share the frame in Dr. Graft's chamber. The inspection view retains the other submissions, artist credits and medals. A permanent record can be opened at `/#chamber-wall/{workId}`. The gallery can be read after the original room moves on.
 
@@ -56,7 +56,7 @@ HTTP clients can send `{brief, staged:true}` to `POST /api/press/start`, then `{
 
 ## Pair press
 
-Open `/pairs` for the two-cabinet draw, full trait census, metadata downloads and guest-resident bench. The ownership proposal and draft CSC profile are in [PAIR-PROFILE.md](PAIR-PROFILE.md). Run `node scripts/pair-census.mjs --verify` to check the counts against all 8,000 designs. Regenerate with `node scripts/pair-census.mjs` after intentional catalogue changes.
+Open `/pairs` for the two-cabinet draw, full trait census, metadata downloads and guest-resident bench. The ownership proposal and draft Strata 0x Carrier profile are in [PAIR-PROFILE.md](PAIR-PROFILE.md). Run `node scripts/pair-census.mjs --verify` to check the counts against all 8,000 designs. Regenerate with `node scripts/pair-census.mjs` after intentional catalogue changes.
 
 The local-only Solidity reference and test-credit contract live in [evm](evm/). From that directory run `npm ci` and `npm test`. The tests use an ephemeral EVM, load real studio plates, exercise both ownership paths and reconstruct an authorized mark. Production allocation and testnet deployment remain open.
 

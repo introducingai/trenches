@@ -3,7 +3,7 @@ These documents are frozen copies from the reviewed source revision 1f70d6caa896
 
 - [Historical reader specification 0.3](reader-spec-0.3.html)
 - [Download the original specification Markdown](reference/reader-spec-0.3.md)
-- [CSC application profile](carrier-profile.html)
+- [Strata 0x Carrier application profile](carrier-profile.html)
 - [Billposter archival study](archive-readme.html)
 - [Exact archival rules](reference/archive-rules.txt)
 - [Exact definition and sine table](reference/archive-definition.json)

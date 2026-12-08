@@ -6,7 +6,7 @@ The source is the settled four-player recording in field/fixtures/cutroom-replay
 
 From nft/, install the project's dependencies and run:
 
-    CSC_ARCHIVE_OUT=/tmp/billposter node --test test/witnessed-prints.mjs
+    STRATA_0X_CARRIER_ARCHIVE_OUT=/tmp/billposter node --test test/witnessed-prints.mjs
 
 Python 3 is required. This rehearsal deploys the original pair, council, exhibition ledger and an additional ResidentPracticeStudy to Ganache. The two local witnesses bind the exact receipt and the field maker to the specimen Resident collection and token 1. Edition 3003 identifies the game commission. The token assignment is a rehearsal decision. The test council signs anew; this run demonstrates the transition mechanics for an archived outcome.
 

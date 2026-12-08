@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import {rehearse} from '../profiles/csc-resident/archive/rehearsal.mjs';
+import {rehearse} from '../profiles/strata-0x-carrier-resident/archive/rehearsal.mjs';
 import {readFile} from 'node:fs/promises';
 import {BrowserProvider,Contract,ContractFactory,TypedDataEncoder,Wallet,getBytes,sha256} from 'ethers';
 import ganache from 'ganache';

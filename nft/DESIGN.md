@@ -14,9 +14,9 @@ The parallel [Pair Press](../field/PAIR-PROFILE.md) tests a wallet-bound craftsp
 
 A visiting residency can let a maker work at a neighboring trench while keeping the birth pair intact. Selling an “eviction” that transfers the locked character would contradict the promise made at mint. Publish a commercial license for the original art and an attribution policy before the sale. A wallet signature identifies an attesting account. Copyright ownership and permission to reuse a source image need their own evidence. [ERC-5192](https://eips.ethereum.org/EIPS/eip-5192) · [ERC-6551](https://eips.ethereum.org/EIPS/eip-6551)
 
-## CSC extension under review
+## Strata 0x Carrier extension under review
 
-CSC Conformance 03 bound the Shorekeeper rehearsal’s birth to a SHA-256 package digest and tested owner-authorized, nonce-checked transitions. Rebuilding that carrier required the package outside the chain. The Trenches extension asks whether an independent viewer, given a chain, collection, token ID and revision, can recover the original artwork and identify who authorized the change. Nesting, multiple metadata versions and metadata refresh already have precedents. The proposal is an interoperable contract for historical retrieval, authorization and reproducible rendering. Its current status is an experimental application profile. [ERC-7401](https://eips.ethereum.org/EIPS/eip-7401) · [ERC-7160](https://eips.ethereum.org/EIPS/eip-7160) · [ERC-4906](https://eips.ethereum.org/EIPS/eip-4906)
+Strata 0x Carrier Conformance 03 bound the Shorekeeper rehearsal’s birth to a SHA-256 package digest and tested owner-authorized, nonce-checked transitions. Rebuilding that carrier required the package outside the chain. The Trenches extension asks whether an independent viewer, given a chain, collection, token ID and revision, can recover the original artwork and identify who authorized the change. Nesting, multiple metadata versions and metadata refresh already have precedents. The proposal is an interoperable contract for historical retrieval, authorization and reproducible rendering. Its current status is an experimental application profile. [ERC-7401](https://eips.ethereum.org/EIPS/eip-7401) · [ERC-7160](https://eips.ethereum.org/EIPS/eip-7160) · [ERC-4906](https://eips.ethereum.org/EIPS/eip-4906)
 
 | Check | Passing observation |
 | --- | --- |

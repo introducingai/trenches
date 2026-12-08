@@ -39,7 +39,7 @@ Part 0 is the recipe. Part 1 is the emitted section. Part 2 describes the press.
 
 ## The sound carrier
 ### One signal, two readings
-CSC, the Cryptographic Synesthetic Carrier, gives an edition an audible and visible expression. Send its stereo channels to speakers to hear the loop. Plot the left sample as x and the right as y to trace the work. A founder can carry a body outline or a route through an apparatus. Billposter carries the torn edge of a pasted sheet. The visual trace and the sound share the same samples.
+Strata 0x Carrier, the Cryptographic Synesthetic Carrier, gives an edition an audible and visible expression. Send its stereo channels to speakers to hear the loop. Plot the left sample as x and the right as y to trace the work. A founder can carry a body outline or a route through an apparatus. Billposter carries the torn edge of a pasted sheet. The visual trace and the sound share the same samples.
 
 The lite study packs 512 stereo frames at 48 kHz into a 2,092-byte PCM WAV. Graft and Lobo each have a birth trace and a trace after one practice. In the full Billposter study, a second signal encodes 100 columns across commission edition 3003. The row and station stay fixed at birth. An accepted practice adds a harmonic. The full file uses twelve blocks of 4,096 frames, lasting 1.024 seconds.
 
@@ -65,7 +65,7 @@ A work can permit future practices or presses through its Ground policy. A colle
 ### Public implementation references
 [Strata-1 historical reader 0.3 · public ABI and commitment specification](https://strata-market.z3c4.chatgpt.site/papers/reader-spec-0.3.html)
 
-[CSC carrier profile and archive encoding reference](https://strata-market.z3c4.chatgpt.site/papers/references.html)
+[Strata 0x Carrier profile and archive encoding reference](https://strata-market.z3c4.chatgpt.site/papers/references.html)
 
 [Artist guide](https://strata-market.z3c4.chatgpt.site/papers/artist-guide.html) · [Developer handoff](https://strata-market.z3c4.chatgpt.site/papers/developer-handoff.html)
 
