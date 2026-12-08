@@ -1,0 +1,108 @@
+{
+  "upstreamCommit": "4c370bb5ff90d98e1ce8fb96f867126f0fbb9046",
+  "byteIdenticalInputs": [
+    {
+      "vendored": "src/ZKNOX_NTT_dilithium_mont.sol",
+      "path": "src/ZKNOX_NTT_dilithium_mont.sol",
+      "gitlink": null,
+      "commit": "4c370bb5ff90d98e1ce8fb96f867126f0fbb9046",
+      "blob": "6912a4ed81cd4236b4419b1620f7ef459c0f8ef2",
+      "sha256": "5eab2da565dd9ea019cbee68995993bcff7c121f17451beacaca76987e9e3b3c"
+    },
+    {
+      "vendored": "src/ZKNOX_dilithium65.sol",
+      "path": "src/ZKNOX_dilithium65.sol",
+      "gitlink": null,
+      "commit": "4c370bb5ff90d98e1ce8fb96f867126f0fbb9046",
+      "blob": "995426f09c833f9d489d90f9b0fa4ea1a60dfdf1",
+      "sha256": "f0eaa73e654fb412fad1be240e39fc274b1373c071b959f20e0ac85877080169"
+    },
+    {
+      "vendored": "src/ZKNOX_dilithium65_core_packed.sol",
+      "path": "src/ZKNOX_dilithium65_core_packed.sol",
+      "gitlink": null,
+      "commit": "4c370bb5ff90d98e1ce8fb96f867126f0fbb9046",
+      "blob": "e6bb6074bbac8904b90f3cedbb6c3bbf76ed0e83",
+      "sha256": "fb9dc2ce2a897141e9d825207bc97013598c709b0f8eb805cf8688092ce1daba"
+    },
+    {
+      "vendored": "src/ZKNOX_dilithium_core_packed.sol",
+      "path": "src/ZKNOX_dilithium_core_packed.sol",
+      "gitlink": null,
+      "commit": "4c370bb5ff90d98e1ce8fb96f867126f0fbb9046",
+      "blob": "e7cdde927b43239a2c5f097a8d3edd98f4b8901d",
+      "sha256": "d4c1bf60ce9b9da519e8a8cbc1013b73392de5f9003da8bd1129833fa600c086"
+    },
+    {
+      "vendored": "src/ZKNOX_dilithium_utils.sol",
+      "path": "src/ZKNOX_dilithium_utils.sol",
+      "gitlink": null,
+      "commit": "4c370bb5ff90d98e1ce8fb96f867126f0fbb9046",
+      "blob": "7a2ff87574a9eeff38a71649378a4ce519b88a65",
+      "sha256": "f0448bafc0e93c45441789cfe1f28eae7f747b818c0fe5b157d779806eced20f"
+    },
+    {
+      "vendored": "src/ZKNOX_shake_fast.sol",
+      "path": "src/ZKNOX_shake_fast.sol",
+      "gitlink": null,
+      "commit": "4c370bb5ff90d98e1ce8fb96f867126f0fbb9046",
+      "blob": "fbf7daa82cf4db191cbb4b61361930dddf33e44c",
+      "sha256": "43bcac8e3e46ca3ccf8447e099adbf9ee2fa3039314cc3150056a091f0b3f14a"
+    },
+    {
+      "vendored": "f1600_170.hex",
+      "path": "test/f1600_170.hex",
+      "gitlink": null,
+      "commit": "4c370bb5ff90d98e1ce8fb96f867126f0fbb9046",
+      "blob": "bc25dcd7a7290f97d1f930e7878e7f75bd845777",
+      "sha256": "f26320c4be54bdf71270d0ca92a6cf665966f0a320b84676aa75d5fa3dc612c4"
+    },
+    {
+      "vendored": "InterfaceVerifier/IVerifier.sol",
+      "path": "src/IVerifier.sol",
+      "gitlink": "lib/InterfaceVerifier",
+      "commit": "5ec0596c7fad2fcdde8bdb2dd50565858c84007c",
+      "blob": "78fa043a2fd8aac8f8c3b63ff6a99a3743b2eefa",
+      "sha256": "478e4c4339f756d38ee7117c5148dd289255ffe88e6ea6b2e4bd36eeffdb7b8f"
+    },
+    {
+      "vendored": "sstore2/SSTORE2.sol",
+      "path": "contracts/SSTORE2.sol",
+      "gitlink": "lib/sstore2",
+      "commit": "0a28fe61b6e81de9a05b462a24b9f4ba8c70d5b7",
+      "blob": "980241428dbb90b0c27c3654b479e3bbe4c2efd3",
+      "sha256": "a4a058c2248528c28ab4cf2089915c8fa0486384c478090357fafe860277530f"
+    },
+    {
+      "vendored": "sstore2/utils/Bytecode.sol",
+      "path": "contracts/utils/Bytecode.sol",
+      "gitlink": "lib/sstore2",
+      "commit": "0a28fe61b6e81de9a05b462a24b9f4ba8c70d5b7",
+      "blob": "a37b956c031dc500ed9fa93fb612f8bab42527c4",
+      "sha256": "de238f0eeb156f81293e0c5a7bd348ee9e0bcc8ce7497613bff9706c152ab1b3"
+    }
+  ],
+  "alternateEthdilithiumSha256": "c03b41f7618797e4b3c69a9f01a46630a004c61a76ecab566fa93a50c84a3d9d",
+  "nistInputGitBlob": "1422a45a43c956461c7a7284ac0d97407c757846",
+  "nistAnswerGitBlob": "9feb76ef191f386e4dc9b255219e5db2cf389159",
+  "publicCorpusSha256": "d907198299623c174a578f2da4808f36d4c5471374226e14135434514bb77bb5",
+  "pythonImplementation": "dilithium-py 1.5.1",
+  "nistResults": {
+    "accepted": [
+      32,
+      43,
+      44
+    ],
+    "rejected": 12
+  },
+  "captionistAccepted": 6,
+  "upstreamVectorSha256": "1df0db2b7efd76144bd4e9dc61ec63dea2ab8f7b3778aa705271ef9c74d8397a",
+  "upstreamVectorsMatched": 28,
+  "upstreamAdditionalDigestMatched": true,
+  "minedPq01Opening": {
+    "tx": "0x5524f0bd02933ac4b36a2c04e6a94602c384a1b168739c5dc0d813cfba465f7a",
+    "digest": "0xb8135ffe356cdf96f298bb271eb1f2afdb85181d43886e41331640df4d0cea6b",
+    "emptyContextVerified": true,
+    "changedContextRejected": true
+  }
+}

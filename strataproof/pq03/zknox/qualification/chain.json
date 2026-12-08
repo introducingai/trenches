@@ -1,0 +1,74 @@
+{
+  "chainId": 46630,
+  "blockNumber": 162418476,
+  "blockHash": "0x5d304af2d757457ff4ab6e95950f84331684b8009aa711dec93ef26665722f27",
+  "publicCorpus": {
+    "method": "eth_simulateV1 with the deployed adapter",
+    "accepted": [
+      "nist-32",
+      "nist-43",
+      "nist-44",
+      "captionist-1",
+      "captionist-2",
+      "captionist-3",
+      "captionist-4",
+      "captionist-5",
+      "captionist-6"
+    ],
+    "rejected": [
+      "nist-31",
+      "nist-33",
+      "nist-34",
+      "nist-35",
+      "nist-36",
+      "nist-37",
+      "nist-38",
+      "nist-39",
+      "nist-40",
+      "nist-41",
+      "nist-42",
+      "nist-45"
+    ]
+  },
+  "runtimeAndCreationBytesMatched": [
+    {
+      "role": "keccak-helper",
+      "address": "0x57F9AA79b410ce950184C581A482518C319D1f0D",
+      "transactionHash": "0x1971641ea1b0ae13f53a706f4c753a5747735153b538a855fc7159e1323fc3e0",
+      "bytes": 21622,
+      "runtimeKeccak256": "0x4afb4435879cdf8e50474c7aab2bc3a679caed432550ad6dba64f509309a817b"
+    },
+    {
+      "role": "upstream-verifier",
+      "address": "0xf0aeadf7fA86e80F4628f16FD2B8bEd268778ABb",
+      "transactionHash": "0x193f44abd82529110b92358f8d2d506e0ec37adf80aee3e82dff8b11a8fb733f",
+      "bytes": 24272,
+      "runtimeKeccak256": "0x597c6cd9948aba90166d3958ed42692ace736181cbc11de11968975e7f26f772"
+    },
+    {
+      "role": "match-adapter",
+      "address": "0xAc6d446337C1251bC71D8798a4687C4cD9AC0B29",
+      "transactionHash": "0xf53ca0a2cd8552a45eaba4c138e9df2f14c0a1fe55b23075893242f9222a3b7e",
+      "bytes": 23090,
+      "runtimeKeccak256": "0x469a6145b2189b9af4302770a6157635385a2ecee2313a076104246bca1ee37a"
+    },
+    {
+      "role": "prepared-press",
+      "address": "0x88Df2ef59C3036732Ee50dEdEbAC077F21a084A8",
+      "transactionHash": "0x0e8882b8b5196c63267655b782e309f250408ea214875525d5c38872f029f77f",
+      "bytes": 5368,
+      "runtimeKeccak256": "0x01a3d04e95a924a44ab25ed14bc37e6c6d4a7ab7da25287835e9dc3d29d6b4a7"
+    }
+  ],
+  "pq01": {
+    "openingTx": "0x5524f0bd02933ac4b36a2c04e6a94602c384a1b168739c5dc0d813cfba465f7a",
+    "openingBlock": 162373780,
+    "digest": "0xb8135ffe356cdf96f298bb271eb1f2afdb85181d43886e41331640df4d0cea6b",
+    "keyBytes": 1952,
+    "signatureBytes": 3309,
+    "emptyContextOpenSslAndBothAdapterMethods": true,
+    "changedContextRejectedByOpenSslAndAdapter": true,
+    "node": "24.22.3",
+    "openssl": "3.5.9"
+  }
+}
