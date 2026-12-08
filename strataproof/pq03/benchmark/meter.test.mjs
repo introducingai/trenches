@@ -62,3 +62,33 @@ test('client enforces pinned chain, canonical block and runtime',async()=>{
   const embedded=Function('return ('+meterExpression+')')();
   assert.equal(typeof embedded({rpc:async()=>{},blockTag}).measure,'function');
 });
+
+test('v2 reports simulated transaction gasUsed for all profiles and binds prepared handles to raw keys',async()=>{
+  const vector={...cases.find(v=>v.source==='captionist'),source:'held-out'};
+  const hash=Buffer.from(await crypto.subtle.digest('SHA-256',Buffer.from(vector.pk,'hex'))).toString('hex');
+  const measurement=(valid,whole=93000)=>({returnData:output(valid,45000),status:'0x1',gasUsed:'0x'+whole.toString(16)});
+  const prep={returnData:'0x'+hash,status:'0x1',gasUsed:'0x2dc6c0'};
+  let responses=[measurement(1)],last;
+  const meter=createMeter({blockTag,rpc:async(method,[body,tag])=>{
+    assert.equal(method,'eth_simulateV1');assert.equal(tag,blockTag);assert.equal(body.validation,false);
+    last=body.blockStateCalls[0].calls;
+    return [{calls:responses}];
+  }});
+  const raw=await meter.measureCase({address,case:vector});
+  assert.equal(last.length,1);assert.equal(raw.verificationGas,93000);assert.equal(raw.innerGas,45000);assert.equal(raw.setupGas,0);
+  assert.equal(raw.keySha256,hash);
+  responses=[measurement(0),prep,measurement(1),measurement(2)];
+  const data=await meter.measureCase({address,keyMode:'prepared',case:vector});
+  assert.equal(data.setupGas,3000000);assert.equal(data.verificationGas,93000);
+  assert.equal(last.length,4);assert.equal(last[1].to,address.toLowerCase());assert.equal(last[1].data.slice(0,10),'0xb74e938b');
+  assert(last[1].data.includes(vector.pk));assert.equal(last[2].data.slice(42,114),'5e86db93'+hash);
+  assert.notEqual(last[2].data,last[3].data);
+  for(const invalid of [[measurement(1),prep,measurement(1),measurement(0)],
+    [measurement(0),{...prep,returnData:'0x'+'0'.repeat(64)},measurement(1),measurement(0)],
+    [measurement(0),prep,measurement(1),measurement(1)]]){
+    responses=invalid;
+    await assert.rejects(meter.measureCase({address,keyMode:'prepared',case:vector}),{code:'PQ03_TARGET_FAILURE'});
+  }
+  responses=[measurement(0),prep,measurement(1)];
+  await assert.rejects(meter.measureCase({address,keyMode:'prepared',case:vector}),/Incomplete simulated/);
+});

@@ -36,11 +36,12 @@ export function createMeter({rpc, blockTag}) {
     return selector + head + tail;
   }
 
-  async function measure({address,case:vector}) {
+  function checkedAddress(address) {
     if (typeof address !== 'string' || !/^0x[0-9a-fA-F]{40}$/.test(address) ||
         [meterAddress,sender].includes(address.toLowerCase())) throw Error('Invalid verifier address.');
-    const tx = {from:sender,to:meterAddress,data:address.toLowerCase()+encode(vector),gas:'0x2faf080'};
-    const result = await rpc('eth_call',[tx,blockTag,{[meterAddress]:{code:meterRuntime}}]);
+    return address.toLowerCase();
+  }
+  function outcome(result) {
     if (typeof result !== 'string' || !/^0x[\da-f]{128}$/i.test(result)) throw Error('RPC returned malformed PQ-03 meter output.');
     const status = BigInt('0x'+result.slice(2,66));
     const gas = Number(BigInt('0x'+result.slice(66)));
@@ -53,7 +54,63 @@ export function createMeter({rpc, blockTag}) {
     if (status !== 0n && status !== 1n) throw Error('RPC returned an invalid PQ-03 meter status.');
     return {valid:status === 1n,gas};
   }
-  return {measure};
+  const targetFailure=message=>Object.assign(Error(message),{code:'PQ03_TARGET_FAILURE'});
+  const wrap=(address,data)=>({from:sender,to:meterAddress,data:address+data,gas:'0x2faf080'});
+  // Original v1 calibration has a pinned inner-call reading.
+  async function measure({address,case:vector}) {
+    const tx=wrap(checkedAddress(address),encode(vector));
+    return outcome(await rpc('eth_call',[tx,blockTag,{[meterAddress]:{code:meterRuntime}}]));
+  }
+  async function measureCase({address,keyMode='stateless',case:vector}) {
+    address=checkedAddress(address);
+    const direct=encode(vector);
+    if(!['stateless','prepared'].includes(keyMode))throw Error('Unknown PQ-03 key mode.');
+    const bytes=Uint8Array.from(vector.pk.match(/../g),b=>parseInt(b,16));
+    const digest=new Uint8Array(await crypto.subtle.digest('SHA-256',bytes));
+    const keySha256=Array.from(digest,b=>b.toString(16).padStart(2,'0')).join('');
+    const prepared=keyMode==='prepared'&&vector.source!=='nist-acvp';
+    const freshCheck=prepared&&vector.source==='held-out'&&vector.expected;
+    const preparedVerify=handle=>wrap(address,'5e86db93'+handle+vector.message+word(96)+dynamic(vector.signature));
+    const verify=prepared?preparedVerify(keySha256):wrap(address,direct);
+    const calls=[];
+    if(freshCheck)calls.push(verify);
+    if(prepared)calls.push({from:sender,to:address,data:'0xb74e938b'+word(32)+dynamic(vector.pk),gas:'0x2faf080'});
+    const verificationIndex=calls.push(verify)-1;
+    if(freshCheck){
+      const different=(parseInt(keySha256.slice(0,2),16)^1).toString(16).padStart(2,'0')+keySha256.slice(2);
+      calls.push(preparedVerify(different));
+    }
+    // Separate transactions within a synthetic block preserve setup storage and clear access warmth.
+    const [block]=await rpc('eth_simulateV1',[{blockStateCalls:[{calls,stateOverrides:{[meterAddress]:{code:meterRuntime}}}],validation:false},blockTag]);
+    const receipts=block?.calls;
+    if(!Array.isArray(receipts)||receipts.length!==calls.length)throw Error('Incomplete simulated transaction sequence.');
+    function gasOf(receipt){
+      if(!/^0x[0-9a-f]+$/i.test(receipt.gasUsed))throw Error('Malformed transaction gasUsed.');
+      const amount=Number(BigInt(receipt.gasUsed));
+      if(!Number.isSafeInteger(amount)||amount<21000||amount>50000000)throw Error('Impossible simulation gasUsed.');
+      return amount;
+    }
+    function wrappedResult(receipt) {
+      if(receipt.status!=='0x1')throw targetFailure('Verifier simulation failed.');
+      return outcome(receipt.returnData);
+    }
+    function requireUnknown(receipt){
+      // A canonical false or an explicit subcall failure both prevent use of an unknown handle.
+      if(receipt.status!=='0x1')throw Error('Measurement wrapper failed during the key-binding check.');
+      try{if(wrappedResult(receipt).valid)throw targetFailure('An unregistered key handle verified a signature.');}
+      catch(e){if(e.code==='PQ03_TARGET_FAILURE'&&/^0x0{63}2/i.test(receipt.returnData))return;throw e;}
+    }
+    let setupGas=0;
+    if(prepared){
+      const setup=receipts[verificationIndex-1];
+      if(setup.status!=='0x1'||setup.returnData?.toLowerCase()!=='0x'+keySha256)throw targetFailure('Per-key setup failed to return SHA-256 of the exact public key.');
+      setupGas=gasOf(setup);
+    }
+    if(freshCheck){requireUnknown(receipts[0]);requireUnknown(receipts.at(-1));}
+    const verified=receipts[verificationIndex],inner=wrappedResult(verified);
+    return {valid:inner.valid,verificationGas:gasOf(verified),setupGas,innerGas:inner.gas,keySha256};
+  }
+  return {measure,measureCase};
 }
 
 export const meterExpression = createMeter.toString();

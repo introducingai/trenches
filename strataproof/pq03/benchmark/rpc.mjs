@@ -1,7 +1,7 @@
 // Operator-side utilities. This client only permits the read-only methods used by PQ-03.
 import {createHash} from 'node:crypto';
 
-const methods = new Set(['eth_call','eth_chainId','eth_getBlockByNumber','eth_getCode']);
+const methods = new Set(['eth_call','eth_simulateV1','eth_chainId','eth_getBlockByNumber','eth_getCode']);
 export function readOnlyRPC(endpoint) {
   const url = new URL(endpoint);
   if (!['https:','http:'].includes(url.protocol)) throw Error('Expected an HTTP(S) RPC endpoint.');

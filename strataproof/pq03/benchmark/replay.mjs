@@ -46,8 +46,7 @@ if (!solverAddress) {
     assert.equal(hash(await readFile(new URL('../'+name,import.meta.url))),rules.files[name]);
   }
   assert.equal(freeze.corpusSha256,corpusSha256);assert.equal(freeze.chainId,46630);
-  assert.equal(draw.freezeSha256,freezeSha256);assert.equal(freeze.baseline.address.toLowerCase(),historical.address.toLowerCase());
-  assert.equal(freeze.baseline.runtimeSha256,historical.runtimeSha256);
+  assert.equal(draw.freezeSha256,freezeSha256);assert.deepEqual(freeze.baseline,rules.baseline);
   const solver=freeze.solvers.find(x=>x.address.toLowerCase()===solverAddress.toLowerCase());
   if (!solver) throw Error('This solver did not enter the freeze.');
   const holdout=await published('/api/proof/pq03/held-out.json');
@@ -61,33 +60,31 @@ if (!solverAddress) {
   }
   const anchor={blockTag:freeze.anchor.number,blockHash:freeze.anchor.hash};
   await checkAnchor(rpc,anchor);
-  await checkRuntime(rpc,historical.address,historical.runtimeSha256,anchor.blockTag);
+  await checkRuntime(rpc,freeze.baseline.address,freeze.baseline.runtimeSha256,anchor.blockTag);
   await checkRuntime(rpc,solver.address,solver.runtimeSha256,anchor.blockTag);
   const meter=createMeter({rpc,blockTag:anchor.blockTag});
   const rows=[];
   for(const vector of [...corpus,...holdout.cases]) {
-    const candidate=await meter.measure({address:solver.address,case:vector});
-    if(candidate.valid!==vector.expected) throw Error('Solver verdict disagrees on '+vector.id);
-    const row={id:vector.id,expected:vector.expected,returned:candidate.valid,candidateGas:candidate.gas};
-    if(vector.source!=='nist-acvp' && vector.expected) {
-      const reference=await meter.measure({address:historical.address,case:vector});
-      assert.equal(reference.valid,true,vector.id);row.baselineGas=reference.gas;
+    const candidate=await meter.measureCase({address:solver.address,keyMode:solver.keyMode,case:vector});
+    if(candidate.valid!==vector.expected)throw Error('Solver verdict disagrees on '+vector.id);
+    const row={id:vector.id,source:vector.source,expected:vector.expected,candidate};
+    if(vector.source!=='nist-acvp' && vector.expected){
+      row.baseline=solver.address===freeze.baseline.address?candidate:
+        await meter.measureCase({address:freeze.baseline.address,keyMode:freeze.baseline.keyMode,case:vector});
+      assert.equal(row.baseline.valid,true);
     }
     rows.push(row);
   }
   await checkAnchor(rpc,anchor);
-  const scored=rows.filter(row=>Object.hasOwn(row,'baselineGas'));
-  assert.equal(scored.length,9);
-  function subtotal(group) {
-    const sum=key=>group.reduce((total,row)=>total+row[key],0);
-    return {count:group.length,candidateGas:sum('candidateGas'),baselineGas:sum('baselineGas')};
+  const gasBySet=engine.summarize(rows);
+  const receiptUrl=ledger.scores?.[solver.address]?.receipt;
+  if(receiptUrl){
+    const receipt=await published(receiptUrl);
+    assert.equal(hash(JSON.stringify(receipt)),receiptUrl.match(/([a-f0-9]{64})\.json$/)[1]);
+    assert.deepEqual(receipt.rows,rows);
+    assert.deepEqual(receipt.gasBySet,gasBySet);
   }
-  const captionist=subtotal(scored.filter(row=>row.id.startsWith('captionist-')));
-  const heldOut=subtotal(scored.filter(row=>row.id.startsWith('held-out-')));
-  assert.equal(heldOut.count,3);assert.equal(captionist.count,6);
-  console.log(JSON.stringify({chainId:46630,...anchor,freezeSha256,solver,kind:'read-only fixed-meter eth_call',
-    rows,scoredValidSignatures:heldOut.count,measuredValidSignatures:scored.length,
-    totalCandidateGas:heldOut.candidateGas,totalBaselineGas:heldOut.baselineGas,
-    gasBySet:{heldOut,captionist,combined:subtotal(scored)},
-    improves:heldOut.candidateGas<heldOut.baselineGas},null,2));
+  console.log(JSON.stringify({chainId:46630,...anchor,freezeSha256,solver,method:rules.gasMethod,
+    rows,scoredValidSignatures:3,measuredValidSignatures:9,gasBySet,
+    improves:gasBySet.heldOut.candidate.numerator<gasBySet.heldOut.baseline.numerator},null,2));
 }

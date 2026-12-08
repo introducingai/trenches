@@ -1,9 +1,13 @@
 <section id="enroll" aria-labelledby="enroll-title">
 <h2 id="enroll-title">Register a deployed verifier</h2>
 <p>The entry links a Robinhood testnet contract to its runtime bytecode and source revision.</p>
+<div id="pq03-standings" hidden>
+<table><caption>Registered solvers and post-freeze standings</caption><thead><tr><th>Solver</th><th>Operator</th><th>Rank</th><th>Verification gas</th><th>Setup gas per key</th><th>Gas at 16 uses</th></tr></thead><tbody></tbody></table>
+</div>
 <form id="pq03-entry" hidden>
 <label>Verifier contract address<input name="address" required pattern="0x[0-9a-fA-F]{40}" placeholder="0x…" autocomplete="off" spellcheck="false"></label>
 <label>Runtime SHA-256 <span>(64 hex characters)</span><input name="runtimeSha256" required pattern="[0-9a-fA-F]{64}" autocomplete="off" spellcheck="false"></label>
+<label>Per-key setup<select name="keyMode"><option value="stateless">Stateless · raw public key each time</option><option value="prepared">Prepared · one-time setup per key</option></select></label>
 <label>Git commit <span>(40 hex characters)</span><input name="sourceCommit" required pattern="[0-9a-fA-F]{40}" autocomplete="off" spellcheck="false"></label>
 <label>Source repository <span>(optional)</span><input name="sourceRepository" type="url" placeholder="https://github.com/…" autocomplete="off" spellcheck="false"></label>
 <button type="submit">Register solver</button>

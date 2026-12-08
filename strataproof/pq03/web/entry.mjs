@@ -3,6 +3,25 @@ const form=document.querySelector('#pq03-entry');
 const status=document.querySelector('#pq03-status');
 const result=document.querySelector('#pq03-entry-result');
 const button=form.querySelector('button');
+const standings=document.querySelector('#pq03-standings');
+function showRoster(board) {
+  const rows=[], ranks=new Map(board.standings.map(row=>[row.address,row]));
+  const display=value=>Number.isFinite(value)?value.toLocaleString('en-US',{maximumFractionDigits:2}):'—';
+  const entries=[...board.entries].sort((a,b)=>(ranks.get(a.address)?.rank??Infinity)-(ranks.get(b.address)?.rank??Infinity));
+  for(const entry of entries) {
+    if(!/^0x[0-9a-f]{40}$/i.test(entry.address))continue;
+    const r=ranks.get(entry.address), row=document.createElement('tr');
+    const name=document.createElement('a');name.href='https://explorer.testnet.chain.robinhood.com/address/'+entry.address;
+    name.textContent=entry.name||entry.address.slice(0,10)+'…';
+    const first=document.createElement('th');first.scope='row';first.append(name);row.append(first);
+    for(const value of [entry.operator,display(r?.rank),display(r?.meanVerificationGas),display(r?.meanSetupGas),display(r?.adjustedGasPerVerification)]) {
+      const cell=document.createElement('td');cell.textContent=value;row.append(cell);
+    }
+    rows.push(row);
+  }
+  standings.querySelector('tbody').replaceChildren(...rows);
+  standings.hidden=rows.length===0;
+}
 async function refresh() {
   try {
     const reply=await fetch(ledger,{cache:'no-store'});
@@ -11,9 +30,12 @@ async function refresh() {
     if(typeof board.state!=='string'||!Array.isArray(board.entries))throw Error();
     const phase={open:'Registration open',frozen:'Solvers frozen',drawn:'Held-out set drawn',scoring:'Scoring',complete:'Scoring complete'}[board.state];
     if(!phase)throw Error();
-    status.textContent=phase+' · '+board.entries.length+(board.entries.length===1?' registered solver':' registered solvers')+'.';
+    const scope=board.rosterScope==='studio-only'?' · studio-only roster':'';
+    status.textContent=phase+' · '+board.entries.length+(board.entries.length===1?' registered solver':' registered solvers')+scope+'.';
+    showRoster(board);
     form.hidden=board.state!=='open';
   } catch {
+    standings.hidden=true;
     status.textContent='Live status unavailable. Open the match ledger to check registration.';
     form.hidden=true;
   }
@@ -24,7 +46,7 @@ form.addEventListener('submit',async event=>{
   button.disabled=true;
   result.textContent='Checking the submitted runtime…';
   const fields=new FormData(form);
-  const entry={address:fields.get('address').trim(),runtimeSha256:fields.get('runtimeSha256').trim().toLowerCase(),sourceCommit:fields.get('sourceCommit').trim().toLowerCase()};
+  const entry={keyMode:fields.get('keyMode'),address:fields.get('address').trim(),runtimeSha256:fields.get('runtimeSha256').trim().toLowerCase(),sourceCommit:fields.get('sourceCommit').trim().toLowerCase()};
   const sourceRepository=fields.get('sourceRepository').trim();
   if(sourceRepository)entry.sourceRepository=sourceRepository;
   try {

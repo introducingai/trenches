@@ -43,8 +43,8 @@
       "id": "PQ-03",
       "title": "ML-DSA-65 verification gas on Robinhood Chain",
       "module": "C",
-      "metric": "Pass all 15 NIST verdicts, six Captionist signatures and the fresh controls. Rank by metered gas on three fresh valid digests at one block. Report the six Captionist measurements separately.",
-      "baseline": "Meter the deployed Captionist verifier on identical 32-byte, empty-context inputs. Full-message correctness is a separate qualification gate.",
+      "metric": "Pass all 27 verdicts. Rank on verification gas plus one sixteenth of per-key setup gas, averaged over three fresh held-out keys. Every entry uses simulated transaction gasUsed on Robinhood testnet.",
+      "baseline": "The studio reference is the ranked baseline. The second studio verifier optimizes SHAKE-256. Each uses a raw key with zero one-time setup.",
       "priorArt": [
         {
           "name": "SKALE mldsa-solidity",
@@ -76,7 +76,7 @@
       "inputs": "/proof/pq-03",
       "entry": "/api/proof/pq03",
       "question": "How little gas does a conforming ML-DSA-65 verifier need on Robinhood testnet?",
-      "heldOut": "Draw fresh signatures only after a committed roster and canonical testnet block are recorded."
+      "heldOut": "After the solver set is frozen, draw three fresh public keys and signatures with matching altered controls."
     },
     {
       "id": "PQ-04",

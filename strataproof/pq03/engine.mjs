@@ -24,5 +24,20 @@ export function createPQ03Engine(pqCrypto) {
     if(cachedDraw===draw)pairs.set(pair,rows);
     return rows[index%2];
   }
-  return {caseAt,sha:async value=>sha(new Uint8Array(value)),hashJSON:async obj=>hex(await digest(JSON.stringify(obj))),unhex:bytes};
+  function summarize(rows) {
+    function aggregate(group,side) {
+      const sum=field=>group.reduce((n,r)=>n+r[side][field],0);
+      const verificationGas=sum('verificationGas'),setupGas=sum('setupGas');
+      const count=group.length,numerator=16*verificationGas+setupGas,denominator=16*count;
+      return {count,verificationGas,setupGas,meanVerificationGas:verificationGas/count,
+        meanSetupGas:setupGas/count,numerator,denominator,adjustedGasPerVerification:numerator/denominator};
+    }
+    const valid=rows.filter(r=>r.baseline);
+    const group=items=>({candidate:aggregate(items,'candidate'),baseline:aggregate(items,'baseline')});
+    const held=valid.filter(r=>r.source==='held-out'),publicCases=valid.filter(r=>r.source==='captionist');
+    if(held.length!==3||new Set(held.map(r=>r.candidate.keySha256)).size!==3||
+       publicCases.length!==6||rows.length!==27)throw Error('Incomplete per-key comparison');
+    return {heldOut:group(held),captionist:group(publicCases),combined:group(valid)};
+  }
+  return {caseAt,summarize,sha:async value=>sha(new Uint8Array(value)),hashJSON:async obj=>hex(await digest(JSON.stringify(obj))),unhex:bytes};
 }
