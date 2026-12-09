@@ -7,7 +7,7 @@ import {checkCS04} from './carrier/check-cs04.mjs';
 const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const expected = {
   trench:['trench',3132,true], console:['resident',744,true],
-  graft:['resident',null,false], avozinha:['resident',null,false], comb:['trench',43,false],
+  graft:['resident',null,false], avozinha:['resident',null,false], lobo:['resident',null,false], comb:['trench',43,false],
   traverse:['trench',9,false], court:['trench',6,false],
 };
 function file(key,name){return readFileSync(new URL('./public/'+key+'/'+name,import.meta.url));}

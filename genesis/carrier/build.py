@@ -17,6 +17,7 @@ DESIGNS = {
     'console': ('resident', 744),
     'graft': ('resident', None),
     'avozinha': ('resident', None),
+    'lobo': ('resident', None),
     'comb': ('trench', 43),
     'traverse': ('trench', 9),
     'court': ('trench', 6),

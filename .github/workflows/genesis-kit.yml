@@ -25,7 +25,7 @@ jobs:
           node-version: 24
       - name: Inventory
         run: python3 check-inventory.py
-      - name: Byte-for-byte rebuild of the seven founder plates
+      - name: Byte-for-byte rebuild of the eight founder plates
         run: python3 rebuild.py
       - name: Independent Python reader
         run: python3 qa/check.py public .

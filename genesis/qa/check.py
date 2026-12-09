@@ -194,7 +194,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('data',type=Path); parser.add_argument('kit',type=Path)
     args=parser.parse_args()
-    keys=['trench','console','comb','graft','avozinha','traverse','court']
+    keys=['trench','console','comb','graft','avozinha','lobo','traverse','court']
     digests=[inspect_release(k,args.data,args.kit) for k in keys]
     check(all(len(set(group))==len(keys) for group in zip(*digests)), 'repeated art, trace, or carrier')
     print(f'Checked {len(keys)} standalone SVGs with distinct art and trace hashes and {len(keys)*49152:,} stereo frames.')
