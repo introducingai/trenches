@@ -1,0 +1,4 @@
+Reference image: 3-up contact sheet rendered from canonical genesis/public/{console,graft,avozinha}/plate.svg
+
+Prompt:
+Flat cut-paper character plate in exactly the style of the attached founder sheet: bone paper ground, ink silhouette, ochre coat, one ink disc behind the head, hard cut edges, no gradients, no photographic texture. Lobo, the Splicer: a narrow, upright figure built from 3–7 visibly joined parts with rivets and straps (Assembly lineage). Beak mask and two eye slits, flat head mirror. Two fingers hold a taut strip of film negative stretched between both hands; one loop of the strip falls back to a small bench. Verdigris only on the riveted metal joints. One signal-red accent: the splice tape. Empty stepped square window top right. No text.
