@@ -1,0 +1,53 @@
+{
+  "source": "genesis founder plates rasterized at 1000 px, 16-colour palette PNG",
+  "samples": [
+    {
+      "kind": "trench",
+      "design": 3132,
+      "file": "art/trench-3132.png",
+      "svgSha256": "edfc9e0775afa3defa0c9a6227a6b426d35d197051d91901c84f5db94d84a99c",
+      "pngSha256": "6a411f5917bbf0908736d88c772e4f864546a26e44663be9715aa65441135fb1",
+      "bytes": 50048
+    },
+    {
+      "kind": "trench",
+      "design": 43,
+      "file": "art/trench-43.png",
+      "svgSha256": "aa277f1b8e3650ac7dc86960624422f303e9a06d4002a3e1adc48bad9cf77454",
+      "pngSha256": "6ad56609c1d3bdfc09a49702303300fa27d98aed3649c9c6d17766b81d373d7a",
+      "bytes": 61127
+    },
+    {
+      "kind": "trench",
+      "design": 9,
+      "file": "art/trench-9.png",
+      "svgSha256": "d6183e6d546c0be7bd38fdcecd9c686502bba8e3f6d1c9191ec0243d6f19e275",
+      "pngSha256": "6dd0bda0d1b104494b25d7f6764a93086893226b3d821a8be40e9ad2da3e2533",
+      "bytes": 25836
+    },
+    {
+      "kind": "resident",
+      "design": 744,
+      "file": "art/resident-744.png",
+      "svgSha256": "db0e809bfafc844132569e50cd23577773d561ac30a129d0b6ad091bbd69cda3",
+      "pngSha256": "bcf9aa9510b5ff018da290d21f3dce7301ec3a103384b7f4f9685ff45c25a089",
+      "bytes": 31830
+    },
+    {
+      "kind": "resident",
+      "design": 1,
+      "file": "art/resident-1.png",
+      "svgSha256": "f57caaa4b3c65bf34fa020da7eab43b16278e8a29f17cfd715394e8142eff44e",
+      "pngSha256": "6bdc2da699c7631c75c3bb65b605ef7ff381f78be5cac1c556a4a179d8d276d1",
+      "bytes": 27526
+    },
+    {
+      "kind": "resident",
+      "design": 3,
+      "file": "art/resident-3.png",
+      "svgSha256": "5e551b99326f740b644ecf7d9df3f3046cd9a39b6415a510424459b632cd4cb4",
+      "pngSha256": "0c501aded34f63f30527876d39c06f009d2aa450929775b50aa76c65ee2944a4",
+      "bytes": 31551
+    }
+  ]
+}
