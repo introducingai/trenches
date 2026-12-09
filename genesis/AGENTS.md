@@ -18,8 +18,4 @@ Rules
 6. Do not mint, sign, deploy or touch keys. These stay unsigned Genesis proposals.
 7. If a task seems to need an art decision, stop and write the question in the pull request.
 
-Open tasks, in order
-1. Fold `claude-parcels/` (bed strata, turf, accents, backdrop, traits) into `parcels/render.py`, keeping recipes at most 512 bytes. Remove `claude-parcels/` after.
-2. Lobo, Assembly / Splicer: write `residents/recipes/lobo.cut` in the format of `graft.cut`. Two fingers hold a taut strip of negative, with one loop back to the bench.
-3. Add Lobo and Trenches #0009 and #0006 to `rebuild.py` and the inventory.
-4. Acceptance tests from the standard on all eight founder plates, with a contact sheet at 64 px and at display size.
+Open tasks are listed in `STATUS.md`. `parcels/render.py` is the only Trench renderer. `palette.json` is locked: `qa/palette.py` fails on any other colour or on translucency.

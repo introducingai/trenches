@@ -25,16 +25,11 @@ jobs:
           node-version: 24
       - name: Inventory
         run: python3 check-inventory.py
-      - name: Byte-for-byte rebuild of the five founder plates
+      - name: Byte-for-byte rebuild of the seven founder plates
         run: python3 rebuild.py
       - name: Independent Python reader
         run: python3 qa/check.py public .
       - name: Independent audio reader and negative cases
         run: node check-audio.mjs
-      - name: Catalogue Trench draft is deterministic
-        working-directory: genesis/claude-parcels
-        run: |
-          node render.mjs 3132 43 9 6
-          cp out/founders.json /tmp/first.json
-          node render.mjs 3132 43 9 6
-          cmp out/founders.json /tmp/first.json
+      - name: Locked palette, no translucency
+        run: python3 qa/palette.py

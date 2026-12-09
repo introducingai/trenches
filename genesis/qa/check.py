@@ -1,4 +1,4 @@
-"""Independent verifier for the five SVG studies. Python stdlib only.
+"""Independent verifier for the seven Genesis founder SVGs. Python stdlib only.
 
 Run: python3 check.py <directory with trench/console/graft/avozinha/comb/> <kit directory>
 It reads the canonical SVG as bytes and recomputes every sample. It never invokes a renderer.
@@ -96,7 +96,7 @@ def check_window(root,table,key):
     trace_element=root.findall(".//*[@id='carrier-trace']")
     check(len(trace_element)==1,'single trace window')
     xy=list(struct.iter_unpack('<hh',table))
-    if key in {'trench','comb'}:
+    if key in {'trench','comb','traverse','court'}:
         # Map data bounds into the available stepped-aperture rectangle.
         from math import floor
         x,y=zip(*xy)
@@ -194,7 +194,7 @@ if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('data',type=Path); parser.add_argument('kit',type=Path)
     args=parser.parse_args()
-    keys=['trench','console','comb','graft','avozinha']
+    keys=['trench','console','comb','graft','avozinha','traverse','court']
     digests=[inspect_release(k,args.data,args.kit) for k in keys]
     check(all(len(set(group))==len(keys) for group in zip(*digests)), 'repeated art, trace, or carrier')
-    print('Checked five standalone SVGs, five distinct art and trace hashes, six watermarks/CRCs and 245,760 stereo frames.')
+    print(f'Checked {len(keys)} standalone SVGs with distinct art and trace hashes and {len(keys)*49152:,} stereo frames.')

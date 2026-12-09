@@ -8,6 +8,7 @@ const sha = bytes => createHash('sha256').update(bytes).digest('hex');
 const expected = {
   trench:['trench',3132,true], console:['resident',744,true],
   graft:['resident',null,false], avozinha:['resident',null,false], comb:['trench',43,false],
+  traverse:['trench',9,false], court:['trench',6,false],
 };
 function file(key,name){return readFileSync(new URL('./public/'+key+'/'+name,import.meta.url));}
 function bundle(key) {
@@ -51,4 +52,4 @@ for(const record of bundles){
   }
   console.log(key, m.profile, sha(wav), '49152 stereo frames');
 }
-console.log('5 plates, 245760 verified frames, '+rejections+' rejected cases');
+console.log(bundles.length+' plates, '+bundles.length*49152+' verified frames, '+rejections+' rejected cases');

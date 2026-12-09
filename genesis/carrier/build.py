@@ -18,6 +18,8 @@ DESIGNS = {
     'graft': ('resident', None),
     'avozinha': ('resident', None),
     'comb': ('trench', 43),
+    'traverse': ('trench', 9),
+    'court': ('trench', 6),
 }
 HISTORICAL = {'trench', 'console'}
 PINNED_ENCODER = '6bdd030287200381378fd7f80e2c5ad634130f8b21ff527196d1a47ab8af3dc4'

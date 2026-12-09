@@ -1,0 +1,23 @@
+{
+  "editionId": 6,
+  "catalogueVersion": 3,
+  "family": "Sounding court",
+  "source": {
+    "form": "Sounding court",
+    "site": "Kenan Tepe",
+    "kind": "Excavation method",
+    "url": "https://collections.lib.utah.edu/dl_files/06/44/06448a84a351a883b7585afee376959f7806ee67.pdf#page=21",
+    "observation": "F10 and the Area F cluster · F10, F7, F2, F8. Unit centers follow figure 2 (2001 season); excavation dimensions come from p. 582.",
+    "translation": "Relative center spacing and unit proportions survive a uniform fit, turns and reflections. The paths between units, room magnification and depth belong to the studio."
+  },
+  "referencePlanSha256": "deecf6a89f4678c690714b9d13ade9df5d304f97358b57878051898f3da54989",
+  "recipeSha256": "89a43ba535414e3887bb7baf360023f73eb5c755edf7536e88110356ef174ec1",
+  "recipeBytes": 145,
+  "sourceRouteSamples": 168,
+  "encodedCorners": 12,
+  "slots": 0,
+  "windows": 4,
+  "simplificationTolerance": 0.000035,
+  "routeRadius": "half the catalogue width",
+  "fixedPointUnits": 4096
+}

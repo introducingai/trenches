@@ -27,7 +27,7 @@ def plate(model,cmds,xy):
           f'<rect width="1024" height="1024" fill="{BONE}"/>',
           '<g stroke-linecap="round" stroke-linejoin="round">']
     for (kind,ink),parts in roof:
-        attrs=f'fill="{ink}" stroke="{ink}" stroke-width="0.75"' if kind=='fill' else f'fill="none" stroke="{ink}" opacity="0.43" stroke-width="1"'
+        attrs=f'fill="{ink}" stroke="{ink}" stroke-width="0.75"' if kind=='fill' else f'fill="none" stroke="{ink}" stroke-width="1"'
         tags.append('<path '+attrs+' d="'+''.join(parts)+'"/>')
     tags += ['</g>',f'<path fill="{INK}" d="M56 55H968V57H56ZM56 895H968V897H56ZM708 82H968V322H948V342H928V362H668V122H688V102H708Z"/>']
     x,y=zip(*xy);lo=min(x);hi=max(x);top=max(y);bottom=min(y)

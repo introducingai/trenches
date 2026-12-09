@@ -16,7 +16,7 @@ sys.path.insert(0, str(HERE.parent / 'type'))
 from colophon import colophon
 
 RECIPE = HERE / 'recipes'
-PALETTE = {'i':'#171613', 'b':'#F3E7D2','o':'#B88D48','r':'#F24723','v':'#587D70'}
+PALETTE = {'i':'#171613', 'b':'#F3E7D2','o':'#B88D48','r':'#F24723','v':'#4D7062'}
 
 def coordinate(value):
     x,y = map(int,value.split(','))

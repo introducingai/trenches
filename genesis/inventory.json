@@ -12,8 +12,8 @@
     "bytes": 1223
   },
   "carrier/build.py": {
-    "sha256": "8a363dde74d225a4e6ae1e1cb5b6fa9f5a8ecf53e1f62203460a7da9c4868620",
-    "bytes": 5465
+    "sha256": "bf96e29297e9d3c3d14f6249a0aec710a0d49b1a43ced74724c63dc8a56823a5",
+    "bytes": 5524
   },
   "carrier/check-cs04.mjs": {
     "sha256": "9d5ddcb3ebd0a01040757189cb42a00105168a52fdbcdb04f3ade53e889923c7",
@@ -40,8 +40,8 @@
     "bytes": 1176
   },
   "check-audio.mjs": {
-    "sha256": "0ce74205c362789891755677af7b52182d76769fd75a692c4ba25a514b0ba203",
-    "bytes": 2756
+    "sha256": "94de18b25f3d040a149b84152ae0cba46343158046cd3a8d2bd9cd0e397014e8",
+    "bytes": 2845
   },
   "check-inventory.py": {
     "sha256": "aa470ee3cb33cf101a7cf77d58ad58fdd5e7047571ec109ebda5e8847316b3c3",
@@ -54,6 +54,10 @@
   "evidence/pair-1.json": {
     "sha256": "6dfd170a04ed30157e44d16dab9ce51713e14da3bf103951e657b21d98ad614b",
     "bytes": 4672
+  },
+  "palette.json": {
+    "sha256": "f13d24f8470aa4fce64e6927dc54d96740f366df1e275fbfa7d3025ebebfab30",
+    "bytes": 257
   },
   "parcels/README.md": {
     "sha256": "dccc38a8c9e6a71baa9ca541fd0b11f75795bd229c318e7871619157f9f78f84",
@@ -76,87 +80,103 @@
     "bytes": 2655
   },
   "parcels/extract.mjs": {
-    "sha256": "ee24bddc6119b1c41bd3e6c034bfcbfd0ccfb45ce4d6f17f79fe81d3882a0db0",
-    "bytes": 2150
+    "sha256": "c5e65369b9cad655bbdbfa29ebccd3c078c8719472acc6c55c1a6c335ecceba1",
+    "bytes": 2538
   },
   "parcels/lines.py": {
     "sha256": "35a030d4a2d0d6ec0a9eb6397ecce631a448d88582c745cc0c477560a9b49b3f",
     "bytes": 3963
   },
   "parcels/recipes/3132.bin": {
-    "sha256": "b8cd77b070d4dfddc2c8d588c838651368dd50d08120c0073daa0a5dbf5f9b05",
+    "sha256": "8eb56fd1bdc773a063b1af4c4e5ee2a7e548a0410fdc77e13e443e809c505d4d",
     "bytes": 99
   },
   "parcels/recipes/3132.json": {
-    "sha256": "520ecb3953e5e519caab42923fc27d0da9e83872bc6e4b323dc97c17dd384073",
-    "bytes": 965
+    "sha256": "ad20cd8d7d5a19b9fecbce31870839fb2b518885781d2270e388b76f72f48c6b",
+    "bytes": 1010
   },
   "parcels/recipes/43.bin": {
-    "sha256": "614db6a6a89c0c2f5e22e91d8982cb7e896bc01b05ed59a116ef5baa204497f8",
+    "sha256": "1dd020b02df4267e5b2fa42d414253d25427fbe6cda72c36141c43cef9b7c5aa",
     "bytes": 123
   },
   "parcels/recipes/43.json": {
-    "sha256": "4d890d8631418ece2c6eb659b6eec60e2ff48f6e2d7d6a39589fe84b8c1994da",
-    "bytes": 907
+    "sha256": "f1fcef24316f0d7d3fd45982d44455a506a4a0bd216834e2935ca59defc9d45c",
+    "bytes": 952
+  },
+  "parcels/recipes/6.bin": {
+    "sha256": "89a43ba535414e3887bb7baf360023f73eb5c755edf7536e88110356ef174ec1",
+    "bytes": 145
+  },
+  "parcels/recipes/6.json": {
+    "sha256": "db266bd2da6e439eceeb5271bb46df25b648f942ecbbaa6173e781da81373e60",
+    "bytes": 1035
+  },
+  "parcels/recipes/9.bin": {
+    "sha256": "62021e4fa41f652847cc35d2ba9e049d3c6056cf511fdf2da2beaa38980ee784",
+    "bytes": 485
+  },
+  "parcels/recipes/9.json": {
+    "sha256": "cf76b09708acfe7eaf5f4a82ac4fa96b8c19811696681e9cae542d25cca84d22",
+    "bytes": 914
   },
   "parcels/relief.py": {
     "sha256": "36ea788274f864810b84c32e78bf5d93189c418f40542228669585c2ee708576",
     "bytes": 6033
   },
   "parcels/render.py": {
-    "sha256": "142ae546e136c5ed1762815e83d5afa5eb0900d289531f8e5ccc32f6652b9dd8",
-    "bytes": 3377
+    "sha256": "9712f8d26c092a805e6f63729f4cb9b16ec19d0df5323ede5e1ebadc2a84bb29",
+    "bytes": 3362
   },
   "parcels/sample.py": {
     "sha256": "3ca68d3031e6da9e0fd1313908d47718c96664c99b77eb8b2eb74bc539c9118f",
     "bytes": 3349
   },
   "public/avozinha/carrier.wav": {
-    "sha256": "0aee9a10d1a3b60b97a6bb971a25a1186faade64633060232b0c65506673df9d",
+    "sha256": "f05db6285747c94f6fd4496bc0c9f3182490ae43d4b27f955be187418ce54008",
     "bytes": 198776
   },
   "public/avozinha/inputs.json": {
-    "sha256": "59c9dfbf3126cd63dd240630f77ce8d86855ee2d651d09146002473b40560db7",
+    "sha256": "3c7290a934c5498c4bbdb08e939f80da218483b37c571e1771dfc9a124deda67",
     "bytes": 1258
   },
   "public/avozinha/manifest.json": {
-    "sha256": "42aa00d27b55d9497b6b4b77242b13b58620474da6170549681e4a01191bd95b",
+    "sha256": "97633e995f9fed1c04f0fa49747745b447a8e259e84b10f544cb587409e467dd",
     "bytes": 1238
   },
   "public/avozinha/plate.svg": {
-    "sha256": "5e551b99326f740b644ecf7d9df3f3046cd9a39b6415a510424459b632cd4cb4",
+    "sha256": "96c0b1234b36a8c33e3b3c3783cd9f48c48afce10b64ae531b9bf6734e644f7d",
     "bytes": 23186
   },
   "public/avozinha/thumb.png": {
-    "sha256": "c78bdbcd384225002eecb3b734a3bbccd6ac55d09802256f261fbae2d17a5202",
-    "bytes": 5843
+    "sha256": "b0dbafd2003a19814516c5a596b4afc62f0ba8c3ef68eee00fa491755a44e602",
+    "bytes": 5776
   },
   "public/avozinha/trace.bin": {
     "sha256": "79d96938d15ae39f4881dfcceea088fd87739e06c28915e0b5faf8e34e539f01",
     "bytes": 2048
   },
   "public/comb/carrier.wav": {
-    "sha256": "e6750a9ea0276fb726f8a45b91db0eb286016c1d073d7a68c3963990aa362199",
+    "sha256": "f89a1930b2ad9e92e3e58783d2d4719a47e6258d8339b4a424401d8081e62a72",
     "bytes": 198776
   },
   "public/comb/inputs.json": {
-    "sha256": "df4c02ff73d675b7dae963b1b4e96023087a4eb8fdef9dfa8b5190e39cf54403",
+    "sha256": "45dbc40f2a509ba69f2bd76e902e96023d0f552884f372e59c0b66598d1829f3",
     "bytes": 1536
   },
   "public/comb/manifest.json": {
-    "sha256": "2c283d538121d355a435b6ffd9ae8f1ab6610f8f3c77c6662ef47df33174e775",
+    "sha256": "fc86f839a25a425c1530bc46ecf66f79e7559847f53fd45affc388d8e815969f",
     "bytes": 1135
   },
   "public/comb/plate.svg": {
-    "sha256": "aa277f1b8e3650ac7dc86960624422f303e9a06d4002a3e1adc48bad9cf77454",
-    "bytes": 313766
+    "sha256": "7b287c942b6c52769f92c10c38df4c41287217e26417857468f42804051c40c2",
+    "bytes": 303935
   },
   "public/comb/thumb.png": {
-    "sha256": "f2caa467e51f996ef2e0a8800b005ff8a72e14889b650d9e4e0b4acd54bb704f",
-    "bytes": 5499
+    "sha256": "51d9557a266c5c7f2cdaf8fea467d4c3169769a7fbe2c529ad4e4ffb2b123128",
+    "bytes": 5473
   },
   "public/comb/trace.bin": {
-    "sha256": "9134921d344e3288c3ad8b9cb5a754674204f3a315331d53d30fe63e4c3c3822",
+    "sha256": "18c834847e2120333a30c5e1a23d1d06a7cdc349e462bcd3dd5953d7a69d8e07",
     "bytes": 2048
   },
   "public/console/carrier.wav": {
@@ -164,11 +184,11 @@
     "bytes": 199030
   },
   "public/console/inputs.json": {
-    "sha256": "b2a4a01943b89c7c4054bc466dce5cb27087f67025388f14ca09d748b44b9b53",
+    "sha256": "6f3057705c5ecb301184d58fcd0c1896651a1cd1e3cfbf8b1af4682ad5da2dfe",
     "bytes": 1430
   },
   "public/console/manifest.json": {
-    "sha256": "d1560db80b8cd10169380e7dbb2eabc4c132f0cbdcee27d78bfdcb1a824c3d97",
+    "sha256": "5fab8c66b34749760d308aadf32350d9bb8af1ae3b8741aab635e5c4785aa328",
     "bytes": 2239
   },
   "public/console/plate.svg": {
@@ -176,11 +196,35 @@
     "bytes": 24049
   },
   "public/console/thumb.png": {
-    "sha256": "b7f3d0c58f1457d2dfead95d7cbbd8d56462be7e6a790578fc6cdad54bdaca2e",
-    "bytes": 5933
+    "sha256": "36a41f1d32276259676383dea579bb40c44fed21f6aa84c10f4db7021e327d67",
+    "bytes": 5878
   },
   "public/console/trace.bin": {
     "sha256": "ade9492990f6c53c41ccc2820a04672452f3f875b3726aa3396c683410a48270",
+    "bytes": 2048
+  },
+  "public/court/carrier.wav": {
+    "sha256": "f2f1dd3219e5745404a7f0d08b94e76698b8992d631a89451e17bf637d010d8f",
+    "bytes": 198776
+  },
+  "public/court/inputs.json": {
+    "sha256": "aba9ddf271319a9aa8ef3f07bec22f8af9802986198b681dcc6cab6a33ab8953",
+    "bytes": 1536
+  },
+  "public/court/manifest.json": {
+    "sha256": "393d2279547c19745d0be69260285731aaffb71a3052650a514727ab0140f4a7",
+    "bytes": 1135
+  },
+  "public/court/plate.svg": {
+    "sha256": "91ffb6711ad65f0459facb1eabb1a33a8de34629956c6fb8e597b969cc5a4fb6",
+    "bytes": 164890
+  },
+  "public/court/thumb.png": {
+    "sha256": "ccfae725df036f483a8fc1c513821e01eaa52cde78b9ffd31ed50c7513d24788",
+    "bytes": 5379
+  },
+  "public/court/trace.bin": {
+    "sha256": "8a3430fec24a92ff1a944026a288d33e632ddd431e8fd5ee39bc1caf912e4084",
     "bytes": 2048
   },
   "public/graft/carrier.wav": {
@@ -188,11 +232,11 @@
     "bytes": 198776
   },
   "public/graft/inputs.json": {
-    "sha256": "210d49bd2572835d2586a5a3c0fb3455a913f770ac77944fad862701df1b3bbc",
+    "sha256": "7a5144dd9f659be60d61a6711e3dc614cf682ebdcd0095705a619e24917dcdfb",
     "bytes": 1249
   },
   "public/graft/manifest.json": {
-    "sha256": "f9c2e0ad43230b30c28d72082d9cb907ad636346a314a8734c5e154b02a8ba56",
+    "sha256": "d9c48e3b40ead1b5cbf0777eb632c396bf12641b8a7e6ac758be992ac0ff4d54",
     "bytes": 1237
   },
   "public/graft/plate.svg": {
@@ -200,44 +244,72 @@
     "bytes": 20769
   },
   "public/graft/thumb.png": {
-    "sha256": "afa53c3b98894f96c88286c9747307375a03044617189d8f885c5aa35505d4c0",
-    "bytes": 5333
+    "sha256": "fd488bd46803bd0a352c63edc322de0154507a3a2e5b77c8bcedec14365c9b89",
+    "bytes": 5264
   },
   "public/graft/trace.bin": {
     "sha256": "30e50d925b5b8aa0a99beb2d6cb7bd8bc6fcb671f46049a4b1bd655459983add",
     "bytes": 2048
   },
+  "public/traverse/carrier.wav": {
+    "sha256": "111666a53939da162ba384f9e13bfdb83e313cdc2a0ccab1bc9de75cea91d18b",
+    "bytes": 198776
+  },
+  "public/traverse/inputs.json": {
+    "sha256": "3733ebb36b919a4c3ba4e6323248eb039fedbf045630e562252af7fe6c9ab40a",
+    "bytes": 1539
+  },
+  "public/traverse/manifest.json": {
+    "sha256": "9ffa2d7d6ca897689bb01616dbe38273372f9fc0cc9d637e41fef3f7f1ce201d",
+    "bytes": 1138
+  },
+  "public/traverse/plate.svg": {
+    "sha256": "08dadcc76dfbe47ef84c88c83c075f92e4ef0a242abcde3048b54063fbd12198",
+    "bytes": 168447
+  },
+  "public/traverse/thumb.png": {
+    "sha256": "90b69ba201147cdb9ed6e1d151e144338e20dfa0ac62073c081122c07ceddc96",
+    "bytes": 4868
+  },
+  "public/traverse/trace.bin": {
+    "sha256": "88db788301cbb18656049b0ff8d6bad57930a62254b2ff5a6691b83b68869a18",
+    "bytes": 2048
+  },
   "public/trench/carrier.wav": {
-    "sha256": "b6bef20b580b54a5a20f0eac3bb84adf5e41535d3d7bf25a81414d01cb170f45",
+    "sha256": "9425abcd26692cd0744b540f8e0e2471440aa4572e6962dc6871cf1265abfec4",
     "bytes": 199030
   },
   "public/trench/inputs.json": {
-    "sha256": "303458e98212f2a9c943e6a5235987f49ca177e991b0cea7e475f36d47a0ed3b",
+    "sha256": "02afa9220059df24575b57484159b9aa5ba453f030a5eaf39b888ea92a1926c1",
     "bytes": 1537
   },
   "public/trench/manifest.json": {
-    "sha256": "cffc50268fd77b725155e3b52ddfcf29a5dbf0e040cff9d29d8721412b6d64eb",
+    "sha256": "a95e9809abcbf2c081035401116b2357bd05c3e77c0b3a566cc976f1ac764d82",
     "bytes": 2233
   },
   "public/trench/plate.svg": {
-    "sha256": "edfc9e0775afa3defa0c9a6227a6b426d35d197051d91901c84f5db94d84a99c",
-    "bytes": 163022
+    "sha256": "b9a4043f09afab9c052a7641ccae357dd74d1b10044ae87de762a92b584291ce",
+    "bytes": 164723
   },
   "public/trench/thumb.png": {
-    "sha256": "1aece47602b1f80adaee4f12da2cb608fd0f38159c3641a338c29708af0c31dc",
-    "bytes": 5133
+    "sha256": "df226d4f9bd54c3d5ae716fb82df2c2d5b3533c9e564fe5c309eb6941372b260",
+    "bytes": 5092
   },
   "public/trench/trace.bin": {
-    "sha256": "dd7c47f05940bb3c9bbeec93b27565b2962bb9136213c1d9877a09e84461483b",
+    "sha256": "0e54c76cb70e723dc1d6ffb53a703de3cce56f4219d8115dbaef7ce33cd5495c",
     "bytes": 2048
   },
   "qa/check.py": {
-    "sha256": "c7dd5de88edf4a7e11a5080bd463f5c98ec52bf0bd187ef8e12f5d16347c65ea",
-    "bytes": 10065
+    "sha256": "c1aecb6317a3931c6db86dee010405c3dc13a54b75af3ea5b7a7afbe46588e42",
+    "bytes": 10111
+  },
+  "qa/palette.py": {
+    "sha256": "55c21bb55fa550dc550fe71f869490c8e865f4733fc65879e7f98b01c3f2dde9",
+    "bytes": 917
   },
   "rebuild.py": {
-    "sha256": "ecfd430d8ca17c8cb0d2a28f8f3c41f83e8203ecf95ca34109dd79389a5a044a",
-    "bytes": 3351
+    "sha256": "94bb9085dab8e56ab9a794bd7eff745ada4e5e68819c6f9c0b7d16d62e54bdcb",
+    "bytes": 3406
   },
   "resident-inputs.json": {
     "sha256": "ccc849c285e7b44032106dbd77579daac2b2257d6d72fd24a62dd1f1f0abf813",
@@ -248,7 +320,7 @@
     "bytes": 2181
   },
   "residents/build.py": {
-    "sha256": "3faeb0fb7fcb64d0eedb63960ffe186eb88c2c1c7845e65132e9c4c3388bf19c",
+    "sha256": "5023a396d36200f6dfae16d1cef22bfed70d36ddb797639949191a9014cbe9eb",
     "bytes": 6897
   },
   "residents/recipes/avozinha.cut": {

@@ -12,7 +12,8 @@ from account import make
 
 ROOT=Path(__file__).resolve().parent
 PUBLIC=ROOT/'public'
-KEYS=('trench','console','graft','avozinha','comb')
+KEYS=('trench','console','graft','avozinha','comb','traverse','court')
+PARCELS={'trench':'3132','comb':'43','traverse':'9','court':'6'}
 TYPE=['type/colophon.py','type/archivo-atlas.json']
 PARCEL=['parcels/'+x for x in ('render.py','relief.py','lines.py','sample.py')] + TYPE
 
@@ -26,8 +27,8 @@ def assemble(root,keys):
     for key in keys:
         folder=root/'public'/key
         folder.mkdir(parents=True,exist_ok=True)
-        if key in {'trench','comb'}:
-            code='3132' if key=='trench' else '43'
+        if key in PARCELS:
+            code=PARCELS[key]
             recipe='parcels/recipes/'+code+'.bin'
             run(root, 'parcels/render.py', recipe, 'public/'+key)
             (folder/'points.json').unlink(missing_ok=True)
@@ -38,7 +39,7 @@ def assemble(root,keys):
                 shutil.copyfile(model/f,folder/f)
             spec=json.loads((root/'resident-inputs.json').read_text(encoding='utf-8'))[key]
             account=make(root,key,spec['edition'],spec['shared']+TYPE,spec.get('countedDerived',[]))
-        budget=512 if key in {'trench','comb'} else 8192
+        budget=512 if key in PARCELS else 8192
         if not 0<account['bytes']<=budget:
             raise ValueError(f'{key} exceeds input budget')
         (folder/'inputs.json').write_bytes(json_bytes(account))
@@ -73,6 +74,6 @@ def main():
                     raise SystemExit('Different bytes: '+key+'/'+f)
         if args.output:
             shutil.copytree(work/'public',args.output)
-        print('25 canonical files reproduced from source and edition inputs alone.')
+        print(f'{5*len(KEYS)} canonical files reproduced from source and edition inputs alone.')
 if __name__=='__main__':
     main()

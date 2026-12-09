@@ -5,7 +5,7 @@
     {
       "path": "parcels/recipes/43.bin",
       "bytes": 123,
-      "sha256": "614db6a6a89c0c2f5e22e91d8982cb7e896bc01b05ed59a116ef5baa204497f8"
+      "sha256": "1dd020b02df4267e5b2fa42d414253d25427fbe6cda72c36141c43cef9b7c5aa"
     }
   ],
   "bytes": 123,
@@ -24,8 +24,8 @@
     },
     {
       "path": "parcels/render.py",
-      "bytes": 3377,
-      "sha256": "142ae546e136c5ed1762815e83d5afa5eb0900d289531f8e5ccc32f6652b9dd8"
+      "bytes": 3362,
+      "sha256": "9712f8d26c092a805e6f63729f4cb9b16ec19d0df5323ede5e1ebadc2a84bb29"
     },
     {
       "path": "parcels/sample.py",
@@ -43,8 +43,8 @@
       "sha256": "30cc321d5a3ed8f4fb7967fed2eb011dc0059805c1080264b1e847a1bc5622a3"
     }
   ],
-  "sharedBytes": 105224,
-  "generatorSha256": "3a5a2572b082c80e394ef4fff566e814c48a3df15ea8e038a617944af5b4006f",
-  "editionInputSha256": "a1b39e1f456b4607c17c8279671890d839698a7c955822f4388dc1e36176f765",
+  "sharedBytes": 105209,
+  "generatorSha256": "dc5d60602d9f02ba85a851bc826e0b7ea1eb5fddbb5384f9b146bcdebd5ea47d",
+  "editionInputSha256": "bbbd958bec9418a32dcb701da7fed2d0a28e5e88d607e4b5d5a6887431ab6a35",
   "hashConvention": "SHA-256 over UTF-8 JSON with sorted keys, no whitespace, in path order."
 }
