@@ -19,3 +19,7 @@ The Field owns the edition catalogue and the public activity API. The storefront
 Both sites display the same read-only activity service at `/api/ecosystem/activity` on the Field origin. The market reads that endpoint once a minute while visible. The Field channel refreshes every 30 seconds. Current ownership, lock status and token artwork are read on demand at `/api/ecosystem/canary/trench` or `/api/ecosystem/canary/resident`. It reads all three values at one Robinhood block. Stored images identify their original block and remain available when the RPC is down.
 
 The 3D world's sidebar and Trenchworks edition links live in the [world source](https://github.com/introducingai/archipelago). The Field, storefront and edition generator live in [The Trenches](https://github.com/introducingai/trenches).
+
+## Public identity
+
+Strata retains its signature. The Genesis catalogue uses the artist’s Eye Level collection wordmark, and link previews use the studio’s Strata landscape card. Set `STRATA_PUBLIC_ORIGIN` to the verified HTTPS origin at build time to publish its canonical and social URLs. After a domain change, check cross-site navigation, the Field API and its CORS policy, and wallet links. Keep signed historical references intact. Change the image filename when replacing a card to refresh social caches.

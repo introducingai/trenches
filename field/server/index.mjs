@@ -43,7 +43,7 @@ const server = http.createServer(async (input, output) => {
   try {
     const target = new URL(input.url,'http://' + input.headers.host);
     if (isWorldPath(target.pathname)) {
-      const result = await worldResponse(new Request(target, { method: input.method, headers: input.headers }));
+      const result = await worldResponse(new Request(target, { method: input.method, headers: input.headers }), fetch, process.env.FIELD_PUBLIC_ORIGIN);
       output.writeHead(result.status, Object.fromEntries(result.headers));
       if (result.body) await pipeline(Readable.fromWeb(result.body), output);
       else output.end();
@@ -110,7 +110,7 @@ const server = http.createServer(async (input, output) => {
       }
       if (note) body = readingPage(body.toString('utf8'));
       const isDocument = type === 'text/html' || note;
-      if (isDocument) body = toolDocument(body.toString(), target, input.headers['sec-fetch-dest']);
+      if (isDocument) body = toolDocument(body.toString(), target, input.headers['sec-fetch-dest'], process.env.FIELD_PUBLIC_ORIGIN);
       output.writeHead(200,{'Content-Type':contentType(note ? 'text/html' : type),'Cache-Control':'no-cache',...(isDocument && { Vary: 'Sec-Fetch-Dest' })});
       output.end(input.method === 'HEAD' ? undefined : body);
     }

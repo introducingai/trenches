@@ -1,4 +1,5 @@
-import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
+import {cp,mkdir,readdir,readFile,writeFile} from 'node:fs/promises';
+import { shareCard } from './share-card.mjs';
 const src=new URL('../public/',import.meta.url),dist=new URL('../dist/',import.meta.url);
 await mkdir(dist,{recursive:true});await cp(src,dist,{recursive:true});
 const template=await readFile(new URL('index.html',src),'utf8');
@@ -29,4 +30,27 @@ for(const name of ['trenches','marketplace-roadmap']) {
  const content=await readFile(new URL('papers/'+name+'.html',src),'utf8');
  const head=template.slice(0,template.indexOf('<body>')).replace('./storefront.mjs','./destinations.mjs').replace(/<title>.*?<\/title>/,'<title>'+name+' / Strata</title>');
  await writeFile(new URL(name+'.html',dist),head+'<body class="destination">'+header+'<main id="main" class="route-content paper">'+content+'</main></body></html>');
+}
+
+const descriptions = {
+  ...Object.fromEntries(Object.entries(routes).map(([name, [, intro]]) => [name, intro])),
+  collection: 'Browse the Genesis collection of Trench edition plans, resident crafts and archaeological sources.',
+  edition: 'Explore an edition’s trench, resident, chain record and print history.',
+  portfolio: 'View issued Trench and Resident works by wallet.',
+  profile: 'Read a wallet’s public Strata holdings.',
+  trenches: 'Read about The Trenches by MrG and its edition system.',
+  'marketplace-roadmap': 'Read the Strata marketplace roadmap.'
+};
+const origin = process.env.STRATA_PUBLIC_ORIGIN || 'https://strata-market.z3c4.chatgpt.site';
+for (const file of await readdir(dist)) {
+  if (!file.endsWith('.html')) continue;
+  const name = file.slice(0, -5);
+  const path = new URL(file, dist);
+  const html = await readFile(path, 'utf8');
+  const share = shareCard(html, { origin, pathname: name === 'index' ? '/' : '/' + name,
+    siteName: 'Strata', imagePath: '/assets/strata-trenches-v1.jpg',
+    imageAlt: 'Strata signature beside an ultramarine folded print for The Trenches collection.',
+    description: descriptions[name]
+  });
+  await writeFile(path, share);
 }

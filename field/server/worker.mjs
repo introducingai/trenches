@@ -26,7 +26,7 @@ export function createWorker(assets) {
       const url = new URL(request.url);
       const path = url.pathname;
       if(path===ownershipPath+'/refresh')return remoteIndex(request,env);
-      if (isWorldPath(path)) return worldResponse(request);
+      if (isWorldPath(path)) return worldResponse(request, fetch, env.FIELD_PUBLIC_ORIGIN);
       if (path === ownershipPath || path === ownershipPath+'/health' || path === ownershipPath+'/stats') return ownershipHttp(request,configuredOwnership(env,d1OwnershipStore(env.DB)));
       if (path === genesisPath) {
         if(request.method==='GET' && env.STRATA_INDEX_ENABLED==='true'){
@@ -58,7 +58,7 @@ export function createWorker(assets) {
       let body = null;
       if (request.method !== 'HEAD') {
         body = encoding === 'base64' ? Uint8Array.from(atob(content), ch => ch.charCodeAt(0)) : content;
-        if (type === 'text/html') body = toolDocument(body, url, request.headers.get('sec-fetch-dest'));
+        if (type === 'text/html') body = toolDocument(body, url, request.headers.get('sec-fetch-dest'), env.FIELD_PUBLIC_ORIGIN);
       }
       return new Response(body, {headers:{'content-type':contentType(type),'cache-control':'no-cache','x-content-type-options':'nosniff',...(type === 'text/html' && { vary: 'Sec-Fetch-Dest' })}});
     }
