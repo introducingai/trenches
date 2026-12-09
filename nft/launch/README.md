@@ -63,7 +63,9 @@ Repeat `next-art` after each mined receipt. It recomputes the entire order-sensi
 | Command after `node nft/launch/robinhood.mjs` | Operator checkpoint |
 | --- | --- |
 | `seal CONFIG.json` | After cabinet approval, execute the irreversible seal on the testnet catalogue. |
-| `press CONFIG.json` | Set `rightsFile` to the exact rights bytes (1–2,048), `approvedRightsSha256` to their 0x-prefixed SHA-256, `priceWei` as a decimal string, `treasury`, `closesAt` and `refundAt` as future UTC ISO datetimes. Review the refund window. Use the creation form of cast send and record the separate collection address as `press`. |
+| `desk CONFIG.json` | Deploy the Trench account implementation once. Confirm its runtime Keccak equals `DESK_CODEHASH` in the press source and record the address as `desk`. |
+| `revisions CONFIG.json` | Set `revisionSteward` to the studio's release Safe. Deploy the append-only revision book and record it as `revisions`. The steward can only add revisions, never edit or remove them. |
+| `press CONFIG.json` | Requires `desk` and `revisions`. Set `rightsFile` to the exact rights bytes (1–2,048), `approvedRightsSha256` to their 0x-prefixed SHA-256, `priceWei` as a decimal string, `treasury`, `closesAt` and `refundAt` as future UTC ISO datetimes. Review the refund window. Use the creation form of cast send and record the separate collection address as `press`. |
 | `reserve CONFIG.json [RAW_PUBLIC_KEY.bin]` | Verify creation transaction input byte-for-byte against the prepared `press` data, confirm mined status, address, cabinet, settings, and pin the deployed code's Keccak in `approvedPressRuntimeHash`. Set `payer` to the actual buyer for this step. Omit the filename for ordinary purchase. Supply a file of exactly 1,952 public bytes to opt in. The reservation value is the same. |
 | `reveal CONFIG.json ROUND.json` | Fetch the exact `targetRound()` from evmnet chain hash `04f1e9062b8a81f848fded9c12306733282b2727ecced50032187751166ec8c3` after `roundTime()` and before `refundAt()`. Save JSON with `round`, `signature`, `randomness`. The on-chain BLS verifier authenticates the round. |
 | `assign CONFIG.json 16` | Any payer can advance the next seats. Repeat only while `assigned() < reserved()`. |
@@ -72,3 +74,12 @@ Repeat `next-art` after each mined receipt. It recomputes the entire order-sensi
 The helper also accepts `nominate CONFIG.json SEAT.json` or `refund CONFIG.json SEAT.json` with `{"seat":1,"recipient":"0x…"}`. A nominee accepts with `accept CONFIG.json SEAT.json` and `{"seat":1}`. Adding `"keyFile":"raw-buyer.pub"` opts into a birth commitment. After delivery, the current owner can prepare `enroll CONFIG.json SEAT.json` with `{"seat":1,"keyFile":"raw-buyer.pub"}`. The `withdraw CONFIG.json` action pays the configured treasury. Save every mined receipt, including failed or retried attempts.
 
 The actual block's gas paid, endpoints, addresses, sale decisions, production review and funded first sale come from the release operator. Verify OpenZeppelin 5.0.2, the canonical registry runtime and the drand BN254 precompiles on the chosen deployment chain. Mainnet deployment is outside this rehearsal helper. No immutable instance can be upgraded.
+
+## Doors kept open
+
+The collection is immutable, but two extension points are fixed at deploy time.
+
+- **Revisions.** The sealed catalogue image is revision 0 and the Strata ground commits to it forever. The revision book (`TrenchesRevisions`) lets the steward append later SVG or PNG revisions. Each revision records the hash of the signed release that adopted it. By default a token shows its latest revision. Its holder can call `pinRevision(id, kind, n)` to show revision `n - 1`, for example `1` for the birth image, or `0` to follow the latest. Metadata carries a `Revision` attribute, and the recovery CLI verifies whichever revision is shown.
+- **Agent mandates.** Each Trench's account (`TrenchDesk`) keeps the owner-only `executeCall`. The holder can also `grantMandate(agent, target, selector, expires)`, which lets one agent call one function on one contract until the expiry. Agents cannot send value, sign for the account, call the account itself or call the collection. A transfer ends every mandate the previous holder granted, and `revokeMandate` ends one early.
+
+Both are exercised in `test/open-doors.mjs`. The preflight report above predates these changes and must be regenerated before a testnet deployment.

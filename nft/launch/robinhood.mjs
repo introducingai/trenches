@@ -46,7 +46,17 @@ export async function prepare(config,base,action,arg,provider){
   assert.notEqual(payer,ZeroAddress);
   const compiled=compileLaunch();
   let tx,description;
-  if(action==='catalogue'){
+  if(action==='desk'){
+    assert(!config.desk,'Desk implementation already configured');
+    tx=await new ContractFactory(compiled.desk.abi,compiled.desk.bytecode).getDeployTransaction();
+    description='Deploy the Trench account implementation (owner calls plus scoped agent mandates)';
+  }else if(action==='revisions'){
+    assert(!config.revisions,'Revision book already configured');
+    const steward=getAddress(config.revisionSteward);
+    assert.notEqual(steward,ZeroAddress);
+    tx=await new ContractFactory(compiled.revisions.abi,compiled.revisions.bytecode).getDeployTransaction(steward);
+    description='Deploy the append-only revision book stewarded by '+steward;
+  }else if(action==='catalogue'){
     assert(!config.catalogue,'Catalogue address already configured');
     tx=await new ContractFactory(compiled.catalogue.abi,compiled.catalogue.bytecode).getDeployTransaction();
     description='Deploy empty PNG catalogue';
@@ -93,8 +103,11 @@ export async function prepare(config,base,action,arg,provider){
       assert(rights.length>0&&rights.length<=2048);
       const close=date(config.closesAt),refund=date(config.refundAt);
       assert(close>block.timestamp&&refund>close+302,'Review future sale and refund times');
+      const desk=getAddress(config.desk), revisions=getAddress(config.revisions);
+      assert.equal(keccak256(await provider.getCode(desk)),keccak256(compiled.desk.runtime),'Desk implementation mismatch');
+      assert.equal((await new Contract(revisions,compiled.revisions.abi,provider).steward()),getAddress(config.revisionSteward),'Revision steward mismatch');
       tx=await new ContractFactory(compiled.press.abi,compiled.press.bytecode)
-        .getDeployTransaction(cabinet.target,rights,uint(config.priceWei),getAddress(config.treasury),close,refund);
+        .getDeployTransaction(cabinet.target,rights,uint(config.priceWei),getAddress(config.treasury),close,refund,desk,revisions);
       description='Deploy The Trenches public mint with the reviewed settings';
     }else{
       const press=new Contract(getAddress(config.press),compiled.press.abi,provider);

@@ -76,9 +76,13 @@ test('a buyer reserves a paired Trench, independently recovers the original on-c
   }
   await confirmed(catalogue.seal());
   await rejected(catalogue.addPage.staticCall('0xff'));
-  const pair=await deploy(compiled.press,catalogue.target,rights,price,artist.address,closes,release+86400);
-  const missedDraw=await deploy(compiled.press,catalogue.target,rights,price,artist.address,closes,release+86400);
-  const deliveryDraw=await deploy(compiled.press,catalogue.target,rights,price,artist.address,closes,release+86400);
+  const deskImplementation=await deploy(compiled.desk);
+  const revisionBook=await deploy(compiled.revisions,artist.address);
+  const press=()=>deploy(compiled.press,catalogue.target,rights,price,artist.address,closes,release+86400,deskImplementation.target,revisionBook.target);
+  await rejected(new ContractFactory(compiled.press.abi,compiled.press.bytecode,artist).deploy(catalogue.target,rights,price,artist.address,closes,release+86400,revisionBook.target,revisionBook.target));
+  const pair=await press();
+  const missedDraw=await press();
+  const deliveryDraw=await press();
   const [reserving,receiving]=await deliveryWallets();
   const payerWallet=await deploy(reserving), receivingWallet=await deploy(receiving);
   const pub1=disposablePublicKey(),pub2=disposablePublicKey(),replacement=disposablePublicKey();

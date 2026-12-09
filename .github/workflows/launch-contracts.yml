@@ -1,0 +1,27 @@
+name: Launch contracts
+on:
+  push:
+    paths: ['nft/**', '.github/workflows/launch-contracts.yml']
+  pull_request:
+    paths: ['nft/**', '.github/workflows/launch-contracts.yml']
+permissions:
+  contents: read
+jobs:
+  mint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: nft
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - name: Compile and check size and pinned code hashes
+        run: node launch/compile.mjs
+      - name: Paired mint, revisions and agent mandates
+        run: node --test test/public-strata-mint.mjs test/open-doors.mjs
