@@ -1,29 +1,29 @@
 {
-  "source": "genesis founder plates rasterized at 1000 px, 16-colour palette PNG",
+  "source": "genesis/public founder plates (commit 5624b92) rasterized at 1000 px, 16-colour palette PNG",
   "samples": [
     {
       "kind": "trench",
       "design": 3132,
       "file": "art/trench-3132.png",
-      "svgSha256": "edfc9e0775afa3defa0c9a6227a6b426d35d197051d91901c84f5db94d84a99c",
-      "pngSha256": "6a411f5917bbf0908736d88c772e4f864546a26e44663be9715aa65441135fb1",
-      "bytes": 50048
+      "svgSha256": "b9a4043f09afab9c052a7641ccae357dd74d1b10044ae87de762a92b584291ce",
+      "pngSha256": "58fc207dea2e55e7d630f2089ba99b54402ee69ce000c41fb0cf057dcd3cf9d0",
+      "bytes": 53880
     },
     {
       "kind": "trench",
       "design": 43,
       "file": "art/trench-43.png",
-      "svgSha256": "aa277f1b8e3650ac7dc86960624422f303e9a06d4002a3e1adc48bad9cf77454",
-      "pngSha256": "6ad56609c1d3bdfc09a49702303300fa27d98aed3649c9c6d17766b81d373d7a",
-      "bytes": 61127
+      "svgSha256": "7b287c942b6c52769f92c10c38df4c41287217e26417857468f42804051c40c2",
+      "pngSha256": "a64da324c6aed5e648aab327fc8bfa269ca7aa3247f02da3eb1c3a993885b894",
+      "bytes": 64710
     },
     {
       "kind": "trench",
       "design": 9,
       "file": "art/trench-9.png",
-      "svgSha256": "d6183e6d546c0be7bd38fdcecd9c686502bba8e3f6d1c9191ec0243d6f19e275",
-      "pngSha256": "6dd0bda0d1b104494b25d7f6764a93086893226b3d821a8be40e9ad2da3e2533",
-      "bytes": 25836
+      "svgSha256": "08dadcc76dfbe47ef84c88c83c075f92e4ef0a242abcde3048b54063fbd12198",
+      "pngSha256": "993abc6abd031c8a4a569840afbc317f7cfed8b71377d6b21c90a2ffe9a6ca3e",
+      "bytes": 69268
     },
     {
       "kind": "resident",
@@ -45,9 +45,9 @@
       "kind": "resident",
       "design": 3,
       "file": "art/resident-3.png",
-      "svgSha256": "5e551b99326f740b644ecf7d9df3f3046cd9a39b6415a510424459b632cd4cb4",
-      "pngSha256": "0c501aded34f63f30527876d39c06f009d2aa450929775b50aa76c65ee2944a4",
-      "bytes": 31551
+      "svgSha256": "96c0b1234b36a8c33e3b3c3783cd9f48c48afce10b64ae531b9bf6734e644f7d",
+      "pngSha256": "7c0d9e692a2ad9b1447866520daad83a06dd62eedd4de86b0b847c69b71b1783",
+      "bytes": 32119
     }
   ]
 }
