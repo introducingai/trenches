@@ -47,11 +47,16 @@ for(const [index,sample] of manifest.samples.entries()){
   ]),450000,catalogueAddress);
 }
 add('Seal catalogue',catalogue.encodeFunctionData('seal'),160000,catalogueAddress);
+const deskAddress=getCreateAddress({from:actor,nonce:calls.length});
+add('Deploy Trench account implementation',artifacts.desk.bytecode,1500000);
+const revisionsAddress=getCreateAddress({from:actor,nonce:calls.length});
+const revisionsCreation=await new ContractFactory(artifacts.revisions.abi,artifacts.revisions.bytecode).getDeployTransaction(actor);
+add('Deploy revision book',revisionsCreation.data,1800000);
 const pressAddress=getCreateAddress({from:actor,nonce:calls.length});
 const closes=Number(block.timestamp)+3600, price=117n;
 const rights=toUtf8Bytes('Nonbroadcast Robinhood preflight fixture; artist rights reserved.');
 const creation=await new ContractFactory(artifacts.press.abi,artifacts.press.bytecode)
-  .getDeployTransaction(catalogueAddress,rights,price,actor,closes,closes+86400);
+  .getDeployTransaction(catalogueAddress,rights,price,actor,closes,closes+86400,deskAddress,revisionsAddress);
 const deployIndex=calls.length;
 add('Deploy paired public mint',creation.data,12500000);
 add('Reserve an ordinary seat',press.encodeFunctionData('reserve()'),500000,pressAddress,price);
@@ -61,6 +66,8 @@ add('Read ordinary reservation commitment',press.encodeFunctionData('reservedKey
 add('Read opted-in reservation commitment',press.encodeFunctionData('reservedKeyCommitment',[2]),50000,pressAddress);
 add('Read capacity',press.encodeFunctionData('capacity'),50000,pressAddress);
 add('Read paid seat count',press.encodeFunctionData('reserved'),50000,pressAddress);
+add('Read account implementation',press.encodeFunctionData('implementation'),50000,pressAddress);
+add('Read revision book',press.encodeFunctionData('revisionBook'),50000,pressAddress);
 const simulation={blockStateCalls:[{
   stateOverrides:{[actor]:{nonce:'0x0',balance:toQuantity(10n**20n)}},calls
 }],validation:false};
@@ -74,11 +81,14 @@ assert.equal(decoded('reservedKeyCommitment',commitmentIndex),ZeroHash);
 assert.equal(decoded('reservedKeyCommitment',commitmentIndex+1),sha256(rawKey));
 assert.equal(decoded('capacity',commitmentIndex+2),2n);
 assert.equal(decoded('reserved',commitmentIndex+3),2n);
+assert.equal(decoded('implementation',commitmentIndex+4),deskAddress);
+assert.equal(decoded('revisionBook',commitmentIndex+5),revisionsAddress);
 assert.equal((await rpc('eth_getBlockByNumber',[block.number,false])).hash,block.hash);
 console.log(JSON.stringify({
   method:'eth_simulateV1',network:'Robinhood Chain Testnet',chainId:Number(chainId),
   baseBlock:Number(block.number),baseBlockHash:block.hash,baseTimestamp:Number(block.timestamp),
-  scope:'Catalogue, both original Trench/Resident pairs, mint creation and two paid reservations (ordinary and opted in) in simulated state.',
+  scope:'Catalogue, both original Trench/Resident pairs, account implementation, revision book, mint creation and two paid reservations (ordinary and opted in) in simulated state.',
+  deskRuntimeHash:keccak256(simulated.calls[deployIndex-2].returnData),
   broadcastTransactions:0,chainStatePersisted:false,registry,registryCodeHash:keccak256(actualRegistry),
   creationCodeHash:keccak256(creation.data),simulatedRuntimeHash:keccak256(simulated.calls[deployIndex].returnData),
   samplePublicKeySha256:sha256(rawKey),
