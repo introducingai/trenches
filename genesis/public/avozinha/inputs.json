@@ -1,0 +1,51 @@
+{
+  "canonical": "plate.svg",
+  "studyKey": "avozinha",
+  "editionInputs": [
+    {
+      "path": "residents/recipes/avozinha.cut",
+      "bytes": 5071,
+      "sha256": "555a76bf9d01008a30d2ecd6393f735f204bcde5e2b26b5eb365dad309cbe861"
+    }
+  ],
+  "bytes": 7119,
+  "recipeOnlyBytes": 5071,
+  "countedDerived": [
+    {
+      "path": "public/avozinha/trace.bin",
+      "bytes": 2048,
+      "sha256": "79d96938d15ae39f4881dfcceea088fd87739e06c28915e0b5faf8e34e539f01"
+    }
+  ],
+  "shared": [
+    {
+      "path": "palette.json",
+      "bytes": 257,
+      "sha256": "f13d24f8470aa4fce64e6927dc54d96740f366df1e275fbfa7d3025ebebfab30"
+    },
+    {
+      "path": "residents/build.py",
+      "bytes": 6948,
+      "sha256": "2a07ad87a950f2fe62d6a1b73a2effee60770f73835b96a89ed1b009f736eebc"
+    },
+    {
+      "path": "type/archivo-atlas.json",
+      "bytes": 86488,
+      "sha256": "5228f4c3da8c8f17bf49f6c588dc61e0855d78c1f9f988fc1646246471ef883d"
+    },
+    {
+      "path": "type/colophon.py",
+      "bytes": 2036,
+      "sha256": "e9d7891c46ad8e0a268f899f6aae1f24bf0b16f9765afd6eb3b00b7be67da43e"
+    },
+    {
+      "path": "type/palette.py",
+      "bytes": 347,
+      "sha256": "a0a16cd19cb6bcaef01669041c4621d31765c5295bd25086704d1e0da9226bb3"
+    }
+  ],
+  "sharedBytes": 96076,
+  "generatorSha256": "891592e11eaf59df87123b401adfd6a7b94697f10fca2c37e97f8bf15c0c5b1d",
+  "editionInputSha256": "b813288216831ace4313ccc40c58c436616eb16b0dd793e8db30ce1917f2fb5a",
+  "hashConvention": "SHA-256 over UTF-8 JSON with sorted keys, no whitespace, in path order."
+}

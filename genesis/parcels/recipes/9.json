@@ -1,0 +1,23 @@
+{
+  "editionId": 9,
+  "catalogueVersion": 3,
+  "family": "Folded traverse",
+  "source": {
+    "form": "Folded traverse",
+    "site": "Dun-sur-Meuse",
+    "kind": "Military cartography",
+    "url": "https://catalog.archives.gov/id/7369132",
+    "observation": "A hand-traced crop of the 6 October 1918 map preserves the repeated serrations of the marked line.",
+    "translation": "Vertices 41–161 from the 168-point transcription supply this edition’s walk. The sculptor turns, reflects and scales the crop."
+  },
+  "referencePlanSha256": "a02d784962641d6ea449eac378e46487accb9a20cddb269389cc06509117f86d",
+  "recipeSha256": "62021e4fa41f652847cc35d2ba9e049d3c6056cf511fdf2da2beaa38980ee784",
+  "recipeBytes": 485,
+  "sourceRouteSamples": 168,
+  "encodedCorners": 109,
+  "slots": 0,
+  "windows": 0,
+  "simplificationTolerance": 0.01158,
+  "routeRadius": "half the catalogue width",
+  "fixedPointUnits": 4096
+}

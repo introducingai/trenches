@@ -1,0 +1,23 @@
+{
+  "editionId": 3132,
+  "catalogueVersion": 3,
+  "family": "Returned enclosure",
+  "source": {
+    "form": "Returned enclosure",
+    "site": "The Greater Cursus, Durrington",
+    "kind": "Excavated monument",
+    "url": "https://historicengland.org.uk/research/results/reports/103-2011",
+    "observation": "Excavations at the west end found a stronger terminal ditch and a sharper south-west corner than the surface suggested.",
+    "translation": "Two long strokes meet a wider, square-ended return around a raised interior. The proportions are compressed; some editions include transverse section windows."
+  },
+  "referencePlanSha256": "1f8d527371c7ab9e404351d4faf389a665a9df5960f3f40a84a8a4fdb42a7f83",
+  "recipeSha256": "8eb56fd1bdc773a063b1af4c4e5ee2a7e548a0410fdc77e13e443e809c505d4d",
+  "recipeBytes": 99,
+  "sourceRouteSamples": 168,
+  "encodedCorners": 6,
+  "slots": 1,
+  "windows": 2,
+  "simplificationTolerance": 0.000035,
+  "routeRadius": "half the catalogue width",
+  "fixedPointUnits": 4096
+}

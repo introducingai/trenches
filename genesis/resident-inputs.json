@@ -1,0 +1,35 @@
+{
+  "console": {
+    "edition": [
+      "residents/recipes/console.cuts.svg",
+      "residents/recipes/console.labels",
+      "residents/recipes/console.table"
+    ],
+    "shared": [
+      "residents/build.py"
+    ],
+    "countedDerived": []
+  },
+  "graft": {
+    "edition": [
+      "residents/recipes/graft.cut"
+    ],
+    "shared": [
+      "residents/build.py"
+    ],
+    "countedDerived": [
+      "public/graft/trace.bin"
+    ]
+  },
+  "avozinha": {
+    "edition": [
+      "residents/recipes/avozinha.cut"
+    ],
+    "shared": [
+      "residents/build.py"
+    ],
+    "countedDerived": [
+      "public/avozinha/trace.bin"
+    ]
+  }
+}
