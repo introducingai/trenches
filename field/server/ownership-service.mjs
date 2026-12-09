@@ -43,7 +43,7 @@ export function ownershipService({store,registrations,rpcFor}){
      if(block!==null){
       try{
        const tip=BigInt(await rpcFor(r)('eth_blockNumber',[]));
-       if(tip>=BigInt(block))lag=(tip-BigInt(block)).toString();
+       if(tip>=BigInt(block)){lag=(tip-BigInt(block)).toString();observedAt=Date.now();}
       }catch{
        const observed=row?.index.proof?.block;
        if(observed && BigInt(observed)>=BigInt(block)){
@@ -52,7 +52,7 @@ export function ownershipService({store,registrations,rpcFor}){
        }
       }
      }
-     return {id,chainId:r.chainId,contract:r.address,state:row?.index.state??'not-indexed',block,lag,observedAt};
+     return {id,chainId:r.chainId,contract:r.address,state:row?.index.state??'not-indexed',block,lag,observedAt,indexedAt:row?.index.observedAt??null};
     }
     catch{return {id,chainId:r.chainId,state:'unavailable',block:null};}
    }));

@@ -20,7 +20,7 @@ export async function allowedIndexTrigger(request,digest,cache) {
         !Number.isFinite(payload.exp) || payload.exp <= now || !Number.isFinite(payload.nbf) || payload.nbf > now+30) return false;
     let key;
     try {
-      const response=await fetch(issuer+'/.well-known/jwks',{redirect:'error',signal:AbortSignal.timeout(3000)});
+      const response=await fetch(issuer+'/.well-known/jwks',{redirect:'manual',signal:AbortSignal.timeout(3000)});
       if(response.ok) key=(await response.json()).keys.find(k=>k.kid===header.kid && k.kty==='RSA');
       else throw Error('Key service unavailable');
     } catch {
