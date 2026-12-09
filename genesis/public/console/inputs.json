@@ -1,0 +1,45 @@
+{
+  "canonical": "plate.svg",
+  "studyKey": "console",
+  "editionInputs": [
+    {
+      "path": "residents/recipes/console.cuts.svg",
+      "bytes": 4440,
+      "sha256": "bc0a6b78f08d51a993d5fa5ab06be51b499b1c28cbce739734ace88a0a802d62"
+    },
+    {
+      "path": "residents/recipes/console.labels",
+      "bytes": 35,
+      "sha256": "2440b22efc5cefa3c210624da4785769b1f3abb86ad80b5cc808bcaf16e6b661"
+    },
+    {
+      "path": "residents/recipes/console.table",
+      "bytes": 2048,
+      "sha256": "ade9492990f6c53c41ccc2820a04672452f3f875b3726aa3396c683410a48270"
+    }
+  ],
+  "bytes": 6523,
+  "recipeOnlyBytes": 6523,
+  "countedDerived": [],
+  "shared": [
+    {
+      "path": "residents/build.py",
+      "bytes": 6897,
+      "sha256": "3faeb0fb7fcb64d0eedb63960ffe186eb88c2c1c7845e65132e9c4c3388bf19c"
+    },
+    {
+      "path": "type/archivo-atlas.json",
+      "bytes": 86488,
+      "sha256": "5228f4c3da8c8f17bf49f6c588dc61e0855d78c1f9f988fc1646246471ef883d"
+    },
+    {
+      "path": "type/colophon.py",
+      "bytes": 2014,
+      "sha256": "30cc321d5a3ed8f4fb7967fed2eb011dc0059805c1080264b1e847a1bc5622a3"
+    }
+  ],
+  "sharedBytes": 95399,
+  "generatorSha256": "c3215b370755d84786af1945a7224cf223e55ebf1ab800119a20fbb49c0dc75d",
+  "editionInputSha256": "4372b19ae63667437fe82176a29543e25c82ab967df06c1a96e3981aeb8c4902",
+  "hashConvention": "SHA-256 over UTF-8 JSON with sorted keys, no whitespace, in path order."
+}

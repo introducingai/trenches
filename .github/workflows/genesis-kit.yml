@@ -1,0 +1,40 @@
+name: Genesis kit
+on:
+  push:
+    paths: ['genesis/**', 'storefront/public/field-catalogue/**', '.github/workflows/genesis-kit.yml']
+  pull_request:
+    paths: ['genesis/**', 'storefront/public/field-catalogue/**', '.github/workflows/genesis-kit.yml']
+permissions:
+  contents: read
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: genesis
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Inventory
+        run: python3 check-inventory.py
+      - name: Byte-for-byte rebuild of the five founder plates
+        run: python3 rebuild.py
+      - name: Independent Python reader
+        run: python3 qa/check.py public .
+      - name: Independent audio reader and negative cases
+        run: node check-audio.mjs
+      - name: Catalogue Trench draft is deterministic
+        working-directory: genesis/claude-parcels
+        run: |
+          node render.mjs 3132 43 9 6
+          cp out/founders.json /tmp/first.json
+          node render.mjs 3132 43 9 6
+          cmp out/founders.json /tmp/first.json
