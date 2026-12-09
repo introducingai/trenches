@@ -1,6 +1,7 @@
 """Generate the Genesis plate's shared outlined Archivo colophon. No third-party packages."""
 import json
 from pathlib import Path
+from palette import INK
 
 ATLAS = json.loads(Path(__file__).with_name('archivo-atlas.json').read_bytes())['faces']
 
@@ -38,6 +39,6 @@ def colophon(title, subtitle, status='Unsigned Genesis proposal', credit='The Tr
                      + ''.join(glyphs) + '</g>')
     label = escaped(' / '.join(labels))
     paths = ''.join(definitions[key] for key in sorted(definitions))
-    return (f'<g id="genesis-colophon" role="img" aria-label="{label}" fill="#171613" '
+    return (f'<g id="genesis-colophon" role="img" aria-label="{label}" fill="{INK}" '
             'xmlns:xlink="http://www.w3.org/1999/xlink"><title>' + label + '</title>'
             + '<defs>' + paths + '</defs>' + ''.join(lines) + '</g>')

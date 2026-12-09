@@ -120,12 +120,12 @@
     "bytes": 914
   },
   "parcels/relief.py": {
-    "sha256": "36ea788274f864810b84c32e78bf5d93189c418f40542228669585c2ee708576",
-    "bytes": 6033
+    "sha256": "69d65fb6bfdae741d326f32c618303489890ab45860c87403f35208c140455aa",
+    "bytes": 6127
   },
   "parcels/render.py": {
-    "sha256": "9712f8d26c092a805e6f63729f4cb9b16ec19d0df5323ede5e1ebadc2a84bb29",
-    "bytes": 3362
+    "sha256": "d4daf95bd59c1d4f6cff3b86edbd47aa0c26fc11e05de865665fdce5764d8918",
+    "bytes": 3392
   },
   "parcels/sample.py": {
     "sha256": "3ca68d3031e6da9e0fd1313908d47718c96664c99b77eb8b2eb74bc539c9118f",
@@ -136,11 +136,11 @@
     "bytes": 198776
   },
   "public/avozinha/inputs.json": {
-    "sha256": "3c7290a934c5498c4bbdb08e939f80da218483b37c571e1771dfc9a124deda67",
-    "bytes": 1258
+    "sha256": "70bad939047f0e1c1a83496c6d66f15dd772e045bf5c3e6d0f865de099695aaa",
+    "bytes": 1553
   },
   "public/avozinha/manifest.json": {
-    "sha256": "97633e995f9fed1c04f0fa49747745b447a8e259e84b10f544cb587409e467dd",
+    "sha256": "3275bad5560ed8f5ed504a3ca0fc4b8233416558a58cef18b34786b0692a3295",
     "bytes": 1238
   },
   "public/avozinha/plate.svg": {
@@ -160,11 +160,11 @@
     "bytes": 198776
   },
   "public/comb/inputs.json": {
-    "sha256": "45dbc40f2a509ba69f2bd76e902e96023d0f552884f372e59c0b66598d1829f3",
-    "bytes": 1536
+    "sha256": "7f4e91b45050c7123c231b1c31356b7c08f42b48f027b7e48ec528b253df1b0d",
+    "bytes": 1831
   },
   "public/comb/manifest.json": {
-    "sha256": "fc86f839a25a425c1530bc46ecf66f79e7559847f53fd45affc388d8e815969f",
+    "sha256": "732060f53ca65aaef96dfed2dd5ad7890498efd6f8f1978406e452775a33a452",
     "bytes": 1135
   },
   "public/comb/plate.svg": {
@@ -184,11 +184,11 @@
     "bytes": 199030
   },
   "public/console/inputs.json": {
-    "sha256": "6f3057705c5ecb301184d58fcd0c1896651a1cd1e3cfbf8b1af4682ad5da2dfe",
-    "bytes": 1430
+    "sha256": "c7ecbd064d7bdee51d770e1a54fa1404fc639aeb248513a3c7096b13f8c4047f",
+    "bytes": 1725
   },
   "public/console/manifest.json": {
-    "sha256": "5fab8c66b34749760d308aadf32350d9bb8af1ae3b8741aab635e5c4785aa328",
+    "sha256": "382268d482721a084e810e53c90bc70027bb7c0a96d03b34044506aa1b1fecb8",
     "bytes": 2239
   },
   "public/console/plate.svg": {
@@ -208,11 +208,11 @@
     "bytes": 198776
   },
   "public/court/inputs.json": {
-    "sha256": "aba9ddf271319a9aa8ef3f07bec22f8af9802986198b681dcc6cab6a33ab8953",
-    "bytes": 1536
+    "sha256": "f8addc138a98d2f9bb6134735684fed64261416f0fa4c3ea83600a17894ed1c4",
+    "bytes": 1831
   },
   "public/court/manifest.json": {
-    "sha256": "393d2279547c19745d0be69260285731aaffb71a3052650a514727ab0140f4a7",
+    "sha256": "eb9c49f965446b1473b1b850c089797f7385a799632ab9fe4cb1d9a7adcbe595",
     "bytes": 1135
   },
   "public/court/plate.svg": {
@@ -232,11 +232,11 @@
     "bytes": 198776
   },
   "public/graft/inputs.json": {
-    "sha256": "7a5144dd9f659be60d61a6711e3dc614cf682ebdcd0095705a619e24917dcdfb",
-    "bytes": 1249
+    "sha256": "06fb58dae98a0a37a12d0dc66d50cfa580ea97a2f6c0feee099f67cfa2b1069d",
+    "bytes": 1544
   },
   "public/graft/manifest.json": {
-    "sha256": "d9c48e3b40ead1b5cbf0777eb632c396bf12641b8a7e6ac758be992ac0ff4d54",
+    "sha256": "9f9337022220b8d8e1e9eee495d33c51424438035913494969eeaedc2c58c66f",
     "bytes": 1237
   },
   "public/graft/plate.svg": {
@@ -256,11 +256,11 @@
     "bytes": 198776
   },
   "public/traverse/inputs.json": {
-    "sha256": "3733ebb36b919a4c3ba4e6323248eb039fedbf045630e562252af7fe6c9ab40a",
-    "bytes": 1539
+    "sha256": "dc5a37ccb0f37e7f67652736222870b05b592e5a0d19f253d8c1c611f415a578",
+    "bytes": 1834
   },
   "public/traverse/manifest.json": {
-    "sha256": "9ffa2d7d6ca897689bb01616dbe38273372f9fc0cc9d637e41fef3f7f1ce201d",
+    "sha256": "5f5c8b00141b962d22a3243c3f4a1294cecc11805531f3bce6664dc847b75c9a",
     "bytes": 1138
   },
   "public/traverse/plate.svg": {
@@ -280,11 +280,11 @@
     "bytes": 199030
   },
   "public/trench/inputs.json": {
-    "sha256": "02afa9220059df24575b57484159b9aa5ba453f030a5eaf39b888ea92a1926c1",
-    "bytes": 1537
+    "sha256": "393830c0d16977ac9c6106b62063b6ad84fa2e01916c59c76225e82f6c48a1c6",
+    "bytes": 1832
   },
   "public/trench/manifest.json": {
-    "sha256": "a95e9809abcbf2c081035401116b2357bd05c3e77c0b3a566cc976f1ac764d82",
+    "sha256": "80f0af9f2fc130afe39e8e5b815d7e3d7b66735859ce7c07d28df2624895bf6d",
     "bytes": 2233
   },
   "public/trench/plate.svg": {
@@ -304,12 +304,12 @@
     "bytes": 10111
   },
   "qa/palette.py": {
-    "sha256": "55c21bb55fa550dc550fe71f869490c8e865f4733fc65879e7f98b01c3f2dde9",
-    "bytes": 917
+    "sha256": "1a58f91751b4083271c6c259b4cd7c6c3b6e546293474f343355c7fceb41f411",
+    "bytes": 4638
   },
   "rebuild.py": {
-    "sha256": "94bb9085dab8e56ab9a794bd7eff745ada4e5e68819c6f9c0b7d16d62e54bdcb",
-    "bytes": 3406
+    "sha256": "b2ce16897fa503322e4a869bcdd444593ed376ca5e0d24fcabe451bd6ce6eecb",
+    "bytes": 3454
   },
   "resident-inputs.json": {
     "sha256": "ccc849c285e7b44032106dbd77579daac2b2257d6d72fd24a62dd1f1f0abf813",
@@ -320,8 +320,8 @@
     "bytes": 2181
   },
   "residents/build.py": {
-    "sha256": "5023a396d36200f6dfae16d1cef22bfed70d36ddb797639949191a9014cbe9eb",
-    "bytes": 6897
+    "sha256": "2a07ad87a950f2fe62d6a1b73a2effee60770f73835b96a89ed1b009f736eebc",
+    "bytes": 6948
   },
   "residents/recipes/avozinha.cut": {
     "sha256": "555a76bf9d01008a30d2ecd6393f735f204bcde5e2b26b5eb365dad309cbe861",
@@ -372,12 +372,16 @@
     "bytes": 1976
   },
   "type/colophon.py": {
-    "sha256": "30cc321d5a3ed8f4fb7967fed2eb011dc0059805c1080264b1e847a1bc5622a3",
-    "bytes": 2014
+    "sha256": "e9d7891c46ad8e0a268f899f6aae1f24bf0b16f9765afd6eb3b00b7be67da43e",
+    "bytes": 2036
   },
   "type/make-atlas.py": {
     "sha256": "a6a7290d7be6e54b4586970c250ac1b9a504fc7c37033be6dfc51e8b0370bdb0",
     "bytes": 1328
+  },
+  "type/palette.py": {
+    "sha256": "a0a16cd19cb6bcaef01669041c4621d31765c5295bd25086704d1e0da9226bb3",
+    "bytes": 347
   },
   "verify-design-wave.mjs": {
     "sha256": "c5f9f40471e1a97c527f79554f10168434ad66074957d95bae72d1f16c6778a5",

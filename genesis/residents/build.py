@@ -16,7 +16,8 @@ sys.path.insert(0, str(HERE.parent / 'type'))
 from colophon import colophon
 
 RECIPE = HERE / 'recipes'
-PALETTE = {'i':'#171613', 'b':'#F3E7D2','o':'#B88D48','r':'#F24723','v':'#4D7062'}
+from palette import BONE, INK, SIGNAL, OCHRE, VERDIGRIS
+PALETTE = {'i':INK, 'b':BONE, 'o':OCHRE, 'r':SIGNAL, 'v':VERDIGRIS}
 
 def coordinate(value):
     x,y = map(int,value.split(','))
@@ -129,13 +130,13 @@ def build(slug):
         table=b''.join(struct.pack('<hh',*pair) for pair in coords)
     assert len(table)==2048
     frame=('<path d="M708 82H968V322H948V342H928V362H668V122H688V102H708Z"/>'
-           '<path id="carrier-trace" fill="none" stroke="#F24723" stroke-width="7" '
+           '<path id="carrier-trace" fill="none" stroke="'+SIGNAL+'" stroke-width="7" '
            'transform="matrix(.32 0 0 .32 662 61)" d="'+trace_path(pixels)+'"/>'
-           '<path fill="none" stroke="#171613" stroke-width="2" d="M56 56H968M56 896H968"/>')
-    style='<style>.b{fill:#F3E7D2}.o{fill:#B88D48}.r{fill:#F24723}</style>' if slug=='console' else ''
+           '<path fill="none" stroke="'+INK+'" stroke-width="2" d="M56 56H968M56 896H968"/>')
+    style='<style>.b{fill:'+BONE+'}.o{fill:'+OCHRE+'}.r{fill:'+SIGNAL+'}</style>' if slug=='console' else ''
     plate=('<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" '
-           'viewBox="0 0 1024 1024" fill="#171613"><title>'+escape(title+' / '+subtitle)+'</title>'+
-           style+'<rect width="1024" height="1024" fill="#F3E7D2"/>'+body+frame+
+           'viewBox="0 0 1024 1024" fill="'+INK+'"><title>'+escape(title+' / '+subtitle)+'</title>'+
+           style+'<rect width="1024" height="1024" fill="'+BONE+'"/>'+body+frame+
            colophon(title,subtitle)+'</svg>').encode()
     out=HERE/slug
     out.mkdir(exist_ok=True)

@@ -28,7 +28,7 @@
   "editionInputBytes": 123,
   "recipeBytes": 123,
   "traceBytes": 2048,
-  "generatorSha256": "dc5d60602d9f02ba85a851bc826e0b7ea1eb5fddbb5384f9b146bcdebd5ea47d",
-  "inputSha256": "45dbc40f2a509ba69f2bd76e902e96023d0f552884f372e59c0b66598d1829f3",
+  "generatorSha256": "1d833c6bcd9a4d3474a876e807cc54ebebd9413094d713bc92cd7e27faebdd3e",
+  "inputSha256": "7f4e91b45050c7123c231b1c31356b7c08f42b48f027b7e48ec528b253df1b0d",
   "sourceCredit": "The Trenches by Mr G"
 }

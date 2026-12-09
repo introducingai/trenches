@@ -14,7 +14,7 @@ ROOT=Path(__file__).resolve().parent
 PUBLIC=ROOT/'public'
 KEYS=('trench','console','graft','avozinha','comb','traverse','court')
 PARCELS={'trench':'3132','comb':'43','traverse':'9','court':'6'}
-TYPE=['type/colophon.py','type/archivo-atlas.json']
+TYPE=['type/colophon.py','type/archivo-atlas.json','type/palette.py','palette.json']
 PARCEL=['parcels/'+x for x in ('render.py','relief.py','lines.py','sample.py')] + TYPE
 
 def json_bytes(data):
@@ -54,7 +54,7 @@ def clean_build(work):
         if path=='residents':
             excluded.extend(['console','graft','avozinha'])
         shutil.copytree(src,work/path,ignore=shutil.ignore_patterns(*excluded))
-    for name in ('resident-inputs.json','account.py','rebuild.py'):
+    for name in ('resident-inputs.json','account.py','rebuild.py','palette.json'):
         shutil.copyfile(ROOT/name,work/name)
     run(work,'residents/build.py')
     assemble(work,KEYS)

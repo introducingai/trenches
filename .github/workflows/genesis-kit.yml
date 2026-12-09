@@ -31,5 +31,7 @@ jobs:
         run: python3 qa/check.py public .
       - name: Independent audio reader and negative cases
         run: node check-audio.mjs
-      - name: Locked palette, no translucency
+      - name: Install rsvg-convert for the signal-area check
+        run: sudo apt-get update -q && sudo apt-get install -y -q librsvg2-bin
+      - name: Locked palette, colour syntax, no translucency, signal within 8%
         run: python3 qa/palette.py

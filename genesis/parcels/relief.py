@@ -3,9 +3,11 @@ All coordinates in the input are signed 1/4096 model units. Output is in whole
 plate pixels. The four bands are illustrative materials, independent of protocol depth.
 """
 import struct
+import sys
 from itertools import pairwise
-
-INK, BONE, OCHRE, GREEN = '#171613','#F3E7D2','#B88D48','#4D7062'
+from pathlib import Path
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]/'type'))
+from palette import INK, BONE, OCHRE, VERDIGRIS as GREEN
 FAMILIES=('Folded traverse','Sounding court','Returned enclosure','Evaluation comb')
 UNIT=4096
 STEP=241

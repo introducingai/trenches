@@ -13,19 +13,24 @@
   "countedDerived": [],
   "shared": [
     {
+      "path": "palette.json",
+      "bytes": 257,
+      "sha256": "f13d24f8470aa4fce64e6927dc54d96740f366df1e275fbfa7d3025ebebfab30"
+    },
+    {
       "path": "parcels/lines.py",
       "bytes": 3963,
       "sha256": "35a030d4a2d0d6ec0a9eb6397ecce631a448d88582c745cc0c477560a9b49b3f"
     },
     {
       "path": "parcels/relief.py",
-      "bytes": 6033,
-      "sha256": "36ea788274f864810b84c32e78bf5d93189c418f40542228669585c2ee708576"
+      "bytes": 6127,
+      "sha256": "69d65fb6bfdae741d326f32c618303489890ab45860c87403f35208c140455aa"
     },
     {
       "path": "parcels/render.py",
-      "bytes": 3362,
-      "sha256": "9712f8d26c092a805e6f63729f4cb9b16ec19d0df5323ede5e1ebadc2a84bb29"
+      "bytes": 3392,
+      "sha256": "d4daf95bd59c1d4f6cff3b86edbd47aa0c26fc11e05de865665fdce5764d8918"
     },
     {
       "path": "parcels/sample.py",
@@ -39,12 +44,17 @@
     },
     {
       "path": "type/colophon.py",
-      "bytes": 2014,
-      "sha256": "30cc321d5a3ed8f4fb7967fed2eb011dc0059805c1080264b1e847a1bc5622a3"
+      "bytes": 2036,
+      "sha256": "e9d7891c46ad8e0a268f899f6aae1f24bf0b16f9765afd6eb3b00b7be67da43e"
+    },
+    {
+      "path": "type/palette.py",
+      "bytes": 347,
+      "sha256": "a0a16cd19cb6bcaef01669041c4621d31765c5295bd25086704d1e0da9226bb3"
     }
   ],
-  "sharedBytes": 105209,
-  "generatorSha256": "dc5d60602d9f02ba85a851bc826e0b7ea1eb5fddbb5384f9b146bcdebd5ea47d",
+  "sharedBytes": 105959,
+  "generatorSha256": "1d833c6bcd9a4d3474a876e807cc54ebebd9413094d713bc92cd7e27faebdd3e",
   "editionInputSha256": "e7628229182c4c83c9ca0f0ddcc78887c3680dc8dd8e88adee527406b09b8a59",
   "hashConvention": "SHA-256 over UTF-8 JSON with sorted keys, no whitespace, in path order."
 }

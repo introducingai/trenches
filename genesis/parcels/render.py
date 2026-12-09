@@ -6,6 +6,7 @@ from lines import layer_grid,contour_walk
 from sample import prepare
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'type'))
 from colophon import colophon
+from palette import SIGNAL
 
 def path(points,close):
     a,*rest=points
@@ -34,7 +35,7 @@ def plate(model,cmds,xy):
     span_x,span_y=hi-lo,top-bottom
     num,den=(238,span_x) if 238*span_y<=210*span_x else (210,span_y)
     window=[(818+((2*x-lo-hi)*num+den)//(2*den),222+((top+bottom-2*y)*num+den)//(2*den)) for x,y in xy]
-    tags.append('<path id="carrier-trace" fill="none" stroke="#F24723" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="'+path(window,True)+'"/>')
+    tags.append('<path id="carrier-trace" fill="none" stroke="'+SIGNAL+'" stroke-width="2" stroke-linejoin="round" stroke-linecap="round" d="'+path(window,True)+'"/>')
     tags.extend([colophon(title,FAMILIES[family]),'</svg>\n'])
     return ''.join(tags).encode('utf8')
 

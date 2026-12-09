@@ -23,9 +23,14 @@
   "countedDerived": [],
   "shared": [
     {
+      "path": "palette.json",
+      "bytes": 257,
+      "sha256": "f13d24f8470aa4fce64e6927dc54d96740f366df1e275fbfa7d3025ebebfab30"
+    },
+    {
       "path": "residents/build.py",
-      "bytes": 6897,
-      "sha256": "5023a396d36200f6dfae16d1cef22bfed70d36ddb797639949191a9014cbe9eb"
+      "bytes": 6948,
+      "sha256": "2a07ad87a950f2fe62d6a1b73a2effee60770f73835b96a89ed1b009f736eebc"
     },
     {
       "path": "type/archivo-atlas.json",
@@ -34,12 +39,17 @@
     },
     {
       "path": "type/colophon.py",
-      "bytes": 2014,
-      "sha256": "30cc321d5a3ed8f4fb7967fed2eb011dc0059805c1080264b1e847a1bc5622a3"
+      "bytes": 2036,
+      "sha256": "e9d7891c46ad8e0a268f899f6aae1f24bf0b16f9765afd6eb3b00b7be67da43e"
+    },
+    {
+      "path": "type/palette.py",
+      "bytes": 347,
+      "sha256": "a0a16cd19cb6bcaef01669041c4621d31765c5295bd25086704d1e0da9226bb3"
     }
   ],
-  "sharedBytes": 95399,
-  "generatorSha256": "9a4c86b75ad3ba993b250815cfba3e0ff40b1dba5a23103d900dc06dc8221574",
+  "sharedBytes": 96076,
+  "generatorSha256": "891592e11eaf59df87123b401adfd6a7b94697f10fca2c37e97f8bf15c0c5b1d",
   "editionInputSha256": "4372b19ae63667437fe82176a29543e25c82ab967df06c1a96e3981aeb8c4902",
   "hashConvention": "SHA-256 over UTF-8 JSON with sorted keys, no whitespace, in path order."
 }
