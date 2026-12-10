@@ -37,6 +37,6 @@ export function colophon(title, subtitle, status = 'Unsigned Genesis proposal', 
   }
   const label = escaped([title, subtitle, status, credit].join(' / '));
   const paths = [...definitions.keys()].sort().map(key => definitions.get(key)).join('');
-  return '<g id="genesis-colophon" role="img" aria-label="' + label + '" fill="#171613" xmlns:xlink="http://www.w3.org/1999/xlink"><title>' +
+  return '<g id="genesis-colophon" role="img" aria-label="' + label + '" fill="#231A23" xmlns:xlink="http://www.w3.org/1999/xlink"><title>' +
     label + '</title><defs>' + paths + '</defs>' + lines.join('') + '</g>';
 }

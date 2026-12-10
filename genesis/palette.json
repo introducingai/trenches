@@ -1,8 +1,13 @@
 {
-  "note": "The only inks a Genesis plate may use. Locked 9 Dec 2026. Changing a value is an art decision and needs a new standard revision.",
+  "note": "Genesis palette v2, locked 9 Dec 2026 by Mr G from the Gemini portrait and trench studies. The only inks a plate may use. Signal is the single accent; terracotta is a body colour. Changing a value is an art decision and needs a new standard revision.",
   "bone": "#F3E7D2",
-  "ink": "#171613",
-  "signal": "#F24723",
-  "ochre": "#B88D48",
-  "verdigris": "#4D7062"
+  "sand": "#CCB8A0",
+  "ink": "#231A23",
+  "plum": "#3B2C3F",
+  "navy": "#2B425F",
+  "mint": "#70C78D",
+  "mustard": "#CC893B",
+  "terracotta": "#BE4E29",
+  "rust": "#933621",
+  "signal": "#F24723"
 }
