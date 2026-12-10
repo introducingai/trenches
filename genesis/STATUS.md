@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | Founder plates: Trenches #3132, #0043, #0009, #0006; Residents Console, Graft, Avózinha, Lobo | 40 canonical files rebuild byte for byte from recipes | `python3 rebuild.py`, `python3 qa/check.py public .`, `node check-audio.mjs` |
 | Trench recipes | 99, 123, 485 and 145 bytes, all under 512 | `parcels/recipes/*.json` |
-| Palette | Locked to five inks in `palette.json`; no translucency | `python3 qa/palette.py` |
+| Palette | v2, ten inks from the Gemini studies, locked in `palette.json` (PR #42); no translucency | `python3 qa/palette.py` |
 | Single Trench renderer | `parcels/render.py` only, cuts at true catalogue width | — |
 | Lobo (Assembly, Splicer) | `residents/recipes/lobo.cut` traced from `archive/targets/lobo-target.jpg` (PR #37, two eye slits): 2,630 recipe bytes, 4,678 with its table, signal 0.09% | `python3 residents/build.py` |
 | Paid mint (PR #36) | Revisions and agent mandates added; testnet rehearsal passed 9 Dec (sale, drand draw, two mints, withdraw, a revision and a scoped mandate) | `nft/launch/rehearsal-genesis/RUNBOOK.md` |
