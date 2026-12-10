@@ -9,7 +9,9 @@ A part file holds cut lines on the 256-unit grid:
   l <ink> <width> x,y x,y ...       stroked polyline
   c <ink> cx cy r                   filled circle
   eye cx cy r                       an eye the face check keeps visible (heads only)
-An ink is a palette letter (b s i p n m u t k r) or a role ($body $trim $inner $skin $skin2 $skin3).
+An ink is a palette letter (b s i p n m u t k r) or a role ($body $trim $inner $skin $skin2 $skin3 $mask $plate).
+$mask (dark masks) is ink, or sand on a dark-faced kin; $plate (light masks) is bone, or sand on a bone-faced kin.
+So a mask never melts into the face.
 Variants are files named <item>.<class>: masks by face class, headgear by crown class, markings by kin.
 An item with no file for a class is not available to that class.
 """
@@ -127,7 +129,8 @@ def compose(g):
     cw = RIG['colourways'][g['bed']]
     body, trim, inner = cw[g['colourway']]
     roles = {'body': body, 'trim': trim, 'inner': inner,
-             'skin': kin['skin'], 'skin2': kin['skin2'], 'skin3': kin['skin3']}
+             'skin': kin['skin'], 'skin2': kin['skin2'], 'skin3': kin['skin3'],
+             'mask': 's' if kin['skin'] == 'i' else 'i', 'plate': 's' if kin['skin'] == 'b' else 'b'}
     layers, eyes, used = [], [], {}
 
     def add(layer, name):

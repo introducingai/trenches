@@ -5,8 +5,9 @@ Checks (Trait System v1, "Fit rules above the neck"):
   1. availability is read from the part files: an item fits a class only if it has a drawing for it;
   2. zones: head-side parts stay above the head line, garments below the garment line;
   3. both eyes stay visible: the composite matches the bare head inside each eye;
-  4. exactly one signal element per Resident, and only palette inks (qa/palette.py rules);
-  5. kin stay distinct: silhouettes of different kin at 64 px overlap less than 90%.
+  4. the mask's main ink differs from the face's;
+  5. exactly one signal element per Resident, and only palette inks (qa/palette.py rules);
+  6. kin stay distinct: silhouettes of different kin at 64 px overlap less than 90%.
 Writes residents/rig/compat.json, the generated compatibility table.
 """
 import itertools, json, subprocess, sys, tempfile
@@ -73,6 +74,9 @@ def main():
             errors += [f'{label}: {e}' for e in QP['colour_errors'](svg)]
             if svg.count(f'"{C.P.SIGNAL}"') != 1:
                 errors.append(f'{label}: {svg.count(chr(34) + C.P.SIGNAL + chr(34))} signal elements, need exactly 1')
+            mask_ops = dict(info['layers']).get('mask', [])
+            if mask_ops and C.ink(mask_ops[0][1], info['roles']) == C.ink('$skin', info['roles']):
+                errors.append(f'{label}: mask and face share an ink')
             full = raster(svg, 256)
             bare = raster(strip(svg, ('head',), info['layers'], info['roles']), 256)
             for (ex, ey, er) in info['eyes']:
