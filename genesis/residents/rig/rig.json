@@ -1,0 +1,36 @@
+{
+  "note": "Resident rig v1 (Trait System v1, 10 Dec 2026). One bust canvas on the 256-unit cut grid, drawn at x4 into a 1024 square. Every garment is drawn once against this rig and fits every kin.",
+  "grid": 256,
+  "scale": 4,
+  "disc": {"cx": 128, "cy": 112, "r": 108},
+  "zones": {
+    "head": {"maxY": 194},
+    "garment": {"minY": 168},
+    "hand": {"minX": 150, "minY": 120}
+  },
+  "neckSocket": {"y": 186, "slender": [110, 146], "broad": [102, 154]},
+  "collarSocket": {"y": 180},
+  "handSocket": {"x": 200, "y": 238},
+  "layers": ["field", "disc", "garment", "overlay", "neck", "collar", "head", "markings", "mask", "headgear", "tool", "accent", "overprint", "texture", "sticker", "wear"],
+  "kin": {
+    "anvil": {"crown": "wide", "face": "flat", "neck": "broad", "skin": "b", "skin2": "s", "skin3": "t"},
+    "crest": {"crown": "swept", "face": "beaked", "neck": "slender", "skin": "i", "skin2": "p", "skin3": "u"},
+    "fan":   {"crown": "tall", "face": "flat", "neck": "slender", "skin": "b", "skin2": "s", "skin3": "m"},
+    "dome":  {"crown": "tall", "face": "flat", "neck": "slender", "skin": "b", "skin2": "s", "skin3": "s"}
+  },
+  "crafts": {
+    "vandal":     {"lineage": "contour",  "tools": ["blade"],     "accent": "slash"},
+    "captionist": {"lineage": "contour",  "tools": ["brush"],     "accent": null},
+    "billposter": {"lineage": "assembly", "tools": ["pastepot"],  "accent": null},
+    "splicer":    {"lineage": "assembly", "tools": ["filmloop"],  "accent": null}
+  },
+  "garments": {"contour": ["wraprobe", "cowlrobe"], "assembly": ["highcoat", "strapcoat"]},
+  "colourways": {
+    "chalk":       {"A": ["s", "m", "b"], "B": ["b", "n", "s"], "C": ["s", "t", "b"], "disc": ["m", "n"]},
+    "ironstone":   {"A": ["t", "k", "u"], "B": ["k", "u", "s"], "C": ["t", "n", "u"], "disc": ["u", "t"]},
+    "grey marl":   {"A": ["n", "m", "b"], "B": ["p", "t", "u"], "C": ["n", "t", "s"], "disc": ["u", "m"]},
+    "ochre shale": {"A": ["u", "t", "b"], "B": ["u", "p", "s"], "C": ["u", "m", "p"], "disc": ["m", "t"]}
+  },
+  "colourwayRoles": ["body", "trim", "inner"],
+  "families": {"0": "fractured", "1": "rings", "2": "squares", "3": "tines"}
+}
