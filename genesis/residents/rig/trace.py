@@ -57,7 +57,7 @@ def find_eyes(lab):
         ys, xs = sl
         bh, bw = ys.stop - ys.start, xs.stop - xs.start
         area = (comp[sl] == i).sum()
-        if 0.002 * w * h > area > 0.0002 * w * h and 1.3 < bw / max(bh, 1) < 5 and ys.start < 0.75 * h:
+        if 0.008 * w * h > area > 0.0002 * w * h and 1.3 < bw / max(bh, 1) < 5 and ys.start < 0.75 * h:
             cands.append(((xs.start + xs.stop) / 2, (ys.start + ys.stop) / 2, area))
     best, score = None, 1e9
     for a in range(len(cands)):
@@ -106,6 +106,7 @@ def main():
     ap.add_argument('--island', type=int, default=14)
     ap.add_argument('--align', choices=['eyes', 'none'], default='none')
     ap.add_argument('--eyes', default=None, help='x1,y1,x2,y2 in panel px, when auto-detection cannot see the eyes (dark faces)')
+    ap.add_argument('--eye-gap', type=float, default=None, help='scale so the eyes sit this many 256-grid units apart (52 = founders)')
     ap.add_argument('--neck-y', type=float, default=None, help='neck bottom in panel px, for vertical scale')
     ap.add_argument('--grid', type=int, default=512, help='output coordinate grid (viewBox is 1024)')
     a = ap.parse_args()
@@ -113,7 +114,7 @@ def main():
     img = Image.open(a.src).convert('RGB').crop(box)
     img = img.resize((img.width * 2, img.height * 2), Image.LANCZOS)
     lab = snap(img)
-    lab = np.asarray(Image.fromarray(lab).filter(ImageFilter.ModeFilter(5)))
+    lab = np.asarray(Image.fromarray(lab).filter(ImageFilter.ModeFilter(3)))
     lab = despeckle(lab, a.island * 4)
     h, w = lab.shape
     unit = 1024 / a.grid
@@ -124,7 +125,12 @@ def main():
             raise SystemExit('no eye pair found; pass --align none')
         mx, my = (eyes[0][0] + eyes[1][0]) / 2, (eyes[0][1] + eyes[1][1]) / 2
         ey, sy = RIG['disc']['cy'] + 3, RIG['neckSocket']['y']   # eye line y=115, neck socket y=186 (256 grid)
-        s = ((sy - ey) * 4 / ((a.neck_y * 2 - my))) if a.neck_y else 1024 / w
+        if a.eye_gap:
+            s = a.eye_gap * 4 / (eyes[1][0] - eyes[0][0])
+        elif a.neck_y:
+            s = (sy - ey) * 4 / (a.neck_y * 2 - my)
+        else:
+            s = 1024 / w
         tx, ty = 512 - mx * s, ey * 4 - my * s
     else:
         s, tx, ty = 1024 / w, 0, 0
