@@ -22,6 +22,7 @@ Working files for the multi-model setup:
 - [HANDOFF](HANDOFF.md): the brief a worker gets and the report it returns
 - [ledger/](ledger/): one line per delegated task, the evidence ROUTING is built from
 - [AUDIT](AUDIT.md): the weekly check that keeps all of this true
+- [proposals/](proposals/): designs waiting for Mr G; not canon until a DECISIONS row says so
 
 ## Who writes what
 

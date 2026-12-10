@@ -31,4 +31,5 @@ The Trenches Genesis: paired NFTs (a Trench cut from a real excavation + the mas
 - Three Safe signers; who receives the 30 and the 70; what the 70% funds now there is no token
 - Revision steward
 - Independent mint reviewer
+- Cut Room judging and prize money: see `proposals/cut-room-judging.md` (4 decisions)
 - Spine Blanks: is the Meter canon; who owns an agent's memory when a piece is sold
