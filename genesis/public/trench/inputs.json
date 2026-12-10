@@ -14,8 +14,8 @@
   "shared": [
     {
       "path": "palette.json",
-      "bytes": 257,
-      "sha256": "f13d24f8470aa4fce64e6927dc54d96740f366df1e275fbfa7d3025ebebfab30"
+      "bytes": 487,
+      "sha256": "58c70e7acd79c8b591048761d52309d51b9e04d355b4a7089b8dec16322c5ec9"
     },
     {
       "path": "parcels/lines.py",
@@ -49,12 +49,12 @@
     },
     {
       "path": "type/palette.py",
-      "bytes": 347,
-      "sha256": "a0a16cd19cb6bcaef01669041c4621d31765c5295bd25086704d1e0da9226bb3"
+      "bytes": 582,
+      "sha256": "54d37bd88d9b29fcb4b95465859316f866d8ca02307c72307edbe39a7dd47f18"
     }
   ],
-  "sharedBytes": 105959,
-  "generatorSha256": "1d833c6bcd9a4d3474a876e807cc54ebebd9413094d713bc92cd7e27faebdd3e",
+  "sharedBytes": 106424,
+  "generatorSha256": "542367b7918feadfc406e4c901e5d15317bb881b850fcebf4a6468fbfe96e95d",
   "editionInputSha256": "e7628229182c4c83c9ca0f0ddcc78887c3680dc8dd8e88adee527406b09b8a59",
   "hashConvention": "SHA-256 over UTF-8 JSON with sorted keys, no whitespace, in path order."
 }
