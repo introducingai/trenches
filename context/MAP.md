@@ -1,0 +1,31 @@
+# MAP
+
+Updated 2026-12-10. Where everything lives and whether to trust it. **Current** = matches DECISIONS. **History** = keep for evidence, don't build from it.
+
+## Repo: github.com/introducingai/trenches
+
+| Path or branch | What | Status |
+| --- | --- | --- |
+| `context/` | This vault | Current |
+| `genesis/` on `genesis/production-kit` (PR #35) + stacked PRs #41 Lobo, #42 palette v2, #43 rig, #44 palette-v2 targets | Genesis art pipeline; its own `AGENTS.md`, `STATUS.md`, production standard | Current (STATUS says "five inks" in renderer notes: stale) |
+| `launch/open-doors` (PR #36) | Paid mint, revisions, mandates | Current code, Robinhood config: needs HyperEVM port |
+| `research/strataproof-fleet-v01` | Proof mining (Digs) | Research |
+| `nft/`, `strata/winning-print-v2/` | Strata reader spec 0.3, whitepaper 0.2, Terms 0.4, paired NFT proof | Current spec; Terms pending 0.5 |
+| `cut-room/`, `agents/`, `pilot/` | The game, agent players, private pilot | Current |
+| `field/`, `storefront/` | World map, Strata Market | Current; market needs Eye Level skin |
+| `README.md` on main | Repo front page | Stale in places (links Bible v0.4 as working bible) |
+| `docs/TRENCHES-BIBLE-v0.2..v0.4.md` | Old bibles | History (token, Robinhood) |
+| `field/evm/` wallet-bound studies, `study/*` branches | Comparative experiments | History |
+| ~50 other branches | Mixed | Unsorted: see AUDIT |
+
+## Outside the repo
+
+| Where | What | Who can read it |
+| --- | --- | --- |
+| Claude Doc "The Trenches — Spine v0.1" ([link](https://claude.ai/artifact/SbzFrwdhGPNWVobYPdB3e4)) | Spine; exported to `canon/spine.md` | Claude only; others read the export |
+| Claude Doc "Resident Trait System v1" ([link](https://claude.ai/artifact/CJ335Tg2qb9uTJ5BSQ86tY)) | Traits; exported to `canon/traits.md` | Claude only; others read the export |
+| Claude project "trenches": 23 docs under `claude/` | Reviews and specs (carrier v4, reader reviews, production state) | Claude only. Findings that matter get copied into NOW / DECISIONS |
+| Robinhood rehearsal gallery ([link](https://claude.ai/artifact/4brL2RKjKhiLro6rqDo3oR)) | 9 Dec testnet evidence | History |
+| Field rehearsal site, Strata Market site (`*.z3c4.chatgpt.site`) | Live demos | Built under OpenAI; check they still serve |
+| Kyun machine | Backend | Mr G (SSH) |
+| Each model's own chat memory | Whatever it remembers | Not canon. Never trusted over this vault |

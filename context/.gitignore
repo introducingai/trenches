@@ -1,0 +1,4 @@
+dist/
+.obsidian/workspace*.json
+.obsidian/cache
+.trash/

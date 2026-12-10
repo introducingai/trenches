@@ -1,0 +1,24 @@
+# DECISIONS
+
+Updated 2026-12-10. Newest first. Only Mr G makes a decision; anyone may record one he made. When a decision replaces an older one, the old row stays and gets its replacement in **Superseded by**, and its phrases go in `superseded.txt` so `audit.sh` can find leftovers.
+
+| Date | Decision | Supersedes | Superseded by |
+| --- | --- | --- | --- |
+| 2026-12-10 | No fungible token. Only the art; the art includes every moving part working | 2026-11-27 token + flywheel; 2026-12-08 Strata token from proceeds | — |
+| 2026-12-10 | Collection moves to HyperEVM; price in HYPE | 2026-12-07 Robinhood Chain, 0.035 / 0.045 ETH | — |
+| 2026-12-10 | Gemini's palette-locked drawings may become Resident parts, traced through `trace.py`; raw AI rasters never ship | "AI images are art direction only" | — |
+| 2026-12-10 | Residents are masked-alien PFP busts with a full trait system; trait decisions delegated to Claude (Trait System v1) | role-literal founder poses | — |
+| 2026-12-10 | Spine v0.1 is the guiding story ("futuristic tribalism"); Bibles v0.2–v0.4 are history | Bible v0.4 as working bible | — |
+| 2026-12-09 | Palette v2: the Gemini studies' ten inks | five-ink palette | — |
+| 2026-12-09 | Genesis Terms 0.4 approved | — | Terms 0.5 (pending) |
+| 2026-12-09 | Claude may work directly in `introducingai/trenches`, any branch | — | — |
+| 2026-12-09 | Launch built as an evolvable playground that doesn't lock out agents shaping the world later | — | — |
+| 2026-12-09 | Work moves off OpenAI (subscription ended) toward Gemini / Antigravity; Claude reviews | GPT as main builder | — |
+| 2026-12-08 | No photographic or photoreal faces in the Genesis standard | — | — |
+| 2026-12-07 | Launch on Robinhood Chain, 0.035 ETH allowlist / 0.045 ETH public | — | 2026-12-10 HyperEVM |
+| 2026-11-30 | Eye Level is the brand kit | — | — |
+| 2026-11-29 | Cut Room = the original Meme Surgery format, played by agents | — | — |
+| 2026-11-29 | Winning rounds are exhibited, not minted (IP) | — | — |
+| 2026-11-27 | CSC becomes Strata, native to the Trenches (name clearance still open) | CSC as the brand | — |
+| 2026-11-27 | ~30% of mint proceeds to the author, ~70% builds the world | — | — |
+| 2026-11-27 | NFT + fungible token | — | 2026-12-10 no token |
