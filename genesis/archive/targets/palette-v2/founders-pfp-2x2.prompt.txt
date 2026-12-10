@@ -1,0 +1,10 @@
+Canonical 4-founder PFP target sheet in Genesis Palette v2 (bone #F3E7D2, sand #CCB8A0, ink #231A23, plum #3B2C3F, navy #2B425F, mint #70C78D, mustard #CC893B, terracotta #BE4E29, rust #933621, signal #F24723).
+
+Base generation (Nano Banana, 2x2 sheet):
+Flat cut-paper PFP bust quartet on bone paper ground with solid plum-black behind-head discs and sparse craft-specific geometric rule-lines, hard cut edges, no gradients, no transparency, no liquid-glass orb, no busy birth background, no text. Four distinct founders with distinct props and single signal-red accent per craft:
+- Top-left: Console (Anvil kin, Captionist, Contour) — wide anvil skull, riveted grill mask with mint grate, brush with signal-red tip.
+- Top-right: Dr. Graft (Crest kin, Vandal, Contour) — diagonal stitched plum-and-mustard hood, stitched bone mask with single signal-red diagonal slash, scalpel/blade.
+- Bottom-left: Avózinha (Fan kin, Billposter, Assembly) — replaced with avozinha-assembly.png so her garment matches Assembly lineage (riveted terracotta/mustard work jacket, stitched navy collar, buckled plum straps, folded mint/bone paper-fan crown, flat riveted mask with no grin, paste pot & spatula with signal-red seal band, parallel comb-tine disc).
+- Bottom-right: Lobo (Dome kin, Splicer, Assembly) — stitched dome skull, flat circular head mirror, pleated plum mask, riveted terracotta/mint collar, film strip loop.
+
+Post-processing: 4x supersampled nearest-ink quantization to the exact 10 hexes in genesis/palette.json (v2) + 3x3 ModeFilter despeckle + Lanczos downscale to 1024x1024 so edges anti-alias strictly between locked inks.
