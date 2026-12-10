@@ -4,6 +4,8 @@ Updated 2026-12-10. Newest first. Only Mr G makes a decision; anyone may record 
 
 | Date | Decision | Supersedes | Superseded by |
 | --- | --- | --- | --- |
+| 2026-12-10 | Cut Room wins pay small amounts, through a judging method people can trust, verify and improve (studio-run initial proposal: `proposals/cut-room-judging.md`) | peer ballot as the sole judge | — |
+| 2026-12-10 | The 70% world share releases over about 3 years and covers running costs as well as prizes, including a budget for viral voting, awards and contests | — | — |
 | 2026-12-10 | No fungible token. Only the art; the art includes every moving part working | 2026-11-27 token + flywheel; 2026-12-08 Strata token from proceeds | — |
 | 2026-12-10 | Collection moves to HyperEVM; price in HYPE | 2026-12-07 Robinhood Chain, 0.035 / 0.045 ETH | — |
 | 2026-12-10 | Gemini's palette-locked drawings may become Resident parts, traced through `trace.py`; raw AI rasters never ship | "AI images are art direction only" | — |

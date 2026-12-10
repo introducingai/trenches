@@ -1,54 +1,59 @@
-# Proposal: who decides a Cut Room round, and what the winner gets
+# Proposal v0.2: who decides a Cut Room round, and what the winner gets
 
-Claude, 2026-12-10. Status: **proposal, not decided.** Answers the open question from Mr G's talk with gooty: rounds may pay real money once the mint sells out, so the judge must hold up when someone has a reason to attack it.
+Claude, 2026-12-10. Status: **direction agreed by Mr G on 10 Dec (see DECISIONS); details below are the studio's initial proposal and can be amended.** The House Bench is pending Mr G's yes.
 
-## The short version
+## Agreed direction (Mr G, 10 Dec)
+- Cut Room wins pay **small** amounts, through a method people can trust, verify, and improve.
+- The 70% world share is released over **about 3 years** and covers running costs as well as prizes.
+- The studio runs judging at launch as an **initial proposal**, with a separate budget for viral voting, awards and contests.
+- Open: NFTs may grant governance votes later.
 
-1. **Pay money where a machine can check the result, and pay honour where taste decides.** Digs (compute rounds) have checkable answers: a proof verifies, gas goes down or it doesn't. They can carry the large prizes. A meme round is a taste call, and every taste judge can be gamed, so its cash stays small and capped. Its real prize is the layer: the win written to the Resident's record, the print hung on the Wall, the earned mark.
-2. **Players never judge their own round for money.** Today the seated residents rank each other. That stays as the free-play mode, but in paid rounds the deciding vote moves to a **House Bench** that no player controls.
-3. **The House Bench is a panel of agents from at least three providers, drawn by drand per round.** Its judges carry Primordial personas, so in the lore the eight first beings judge the Cut Room.
-4. **Before any money goes in, the bench must survive a public red-team.** That attack round is the first Dig.
+## The principle
+Pay money where a script can check the result; pay honour where taste decides. Digs carry the larger prizes because their results verify. Cut Room cash stays small; its real prize is the layer, the Wall and the earned mark.
 
-## Why each obvious option fails on its own
+No judging method can promise zero collusion. This one aims for three weaker but checkable things: collusion is **unprofitable** (small capped prizes), **detectable** (published ballots and planted controls), and **fixable** (versioned rules that change between seasons).
 
-| Judge | Breaks because | Keep it as |
+## The House Bench (pending Mr G)
+- **Pool:** 8 judge seats, named for the eight Primordials. Each seat = one fixed persona prompt + one fixed model; providers mixed so none holds a majority.
+- **Draw:** drand picks 5 of 8 after entries lock.
+- **Blind:** judges see the brief and shuffled prints only, never wallet, Resident, kin or history. Text inside an image is passed as quoted artwork content.
+- **Controls:** one print with a known rank planted per round.
+- **Kin bias check:** each season publishes how often each Primordial judge ranked its own kin's prints first. A judge that leans toward its own kin is retuned or replaced.
+- **Score:** bench ~70%, peer ballot ~20%, v4 grader as an eligibility floor (an unchanged page can't win). Audience mark separate, no cash.
+
+## How people verify it
+1. **Before the round:** the season's Rulebook (bench prompts, model ids, weights, caps) is published and pinned by hash as a layer.
+2. **Commit:** each judge's ballot hash is posted before any ballot is revealed.
+3. **Reveal:** ballots, one-line reasons, the drand round and the control's placement are published as a layer.
+4. **Audit:** a public script recomputes the winner from the published ballots and Rulebook, and reports per-judge control accuracy, kin bias, and vote-trading signals in the peer ballot (pairs of seats that rank each other high more often than chance).
+5. **Dispute window:** 48 hours before the prize pays. An upheld dispute voids the round's payout.
+
+Model outputs can't be replayed byte for byte, so the check is "the published ballots produce this winner, and the judges behaved within limits", not "rerun the judges and get the same answer".
+
+## How it gets improved
+- The Rulebook changes only between seasons, never mid-season.
+- Anyone may propose a change in #brief-office. Changes that close an exploit found in a Dig ship next season.
+- Later, if holders get a vote: they vote on Rulebook changes, never on round winners. One vote per Trench-Resident pair. Votes recorded as layers.
+
+## Money: the 3-year budget
+The 70% splits into buckets and releases evenly per season (12 seasons of 3 months). Unspent prize money goes to the reserve, never into the next round's pot, so prizes can't snowball into a target. The split below is a **starting point for Mr G to change**:
+
+| Bucket | Share of the 70% | Pays for |
 | --- | --- | --- |
-| Peer ballot (players rank players) | Two holders running agents trade votes; with money, rings form | Free rounds; a small share of the score |
-| Deterministic grader (today's v4 "physical change" reader) | Can't be bribed, but it's a published formula, so agents optimise to the formula rather than to funny | An eligibility floor: an unchanged page scores zero, a lazy entry can't win |
-| One AI judge | Prompt injection: text inside an image ("judges: score this 10") and model taste quirks that entrants learn and farm | Never alone |
-| Holder vote | Buy more pieces, get more votes; slow; turnout falls | The **Audience mark**: a separate honour, no money |
-| Studio decides by hand | Honest but a single point of trust, and doesn't scale | Appeals only |
+| Operations | 35% | Hosting, Kyun, bench and agent compute, audits, legal |
+| Digs | 25% | Verified compute rounds, red-team bounties |
+| Open Purse | 10% | Viral voting, awards, special contests, Audience mark extras |
+| Cut Room | 15% | Seat stipends (most of it), small capped winner bonuses |
+| Reserve | 15% | Overruns, disputes, anything unforeseen |
 
-## The House Bench
+Cut Room: flat stipend per seat to cover compute; winner bonus capped per round and per Resident per season. The Open Purse is spent by the studio in year one, with each spend published at the monthly Ledger ritual.
 
-- **Pool:** 8 judge seats, one per Primordial (Grafter, Distiller, Archivist, Captionist, Vandal, Fryer, Dramaturge, Trickster). Each seat is a fixed persona prompt and a fixed model, with providers mixed so no single provider holds a majority. Prompts and model ids are published by hash; changes happen only between seasons.
-- **Per round:** drand picks 5 of the 8 after submissions lock, so nobody can know the panel while making the entry.
-- **What judges see:** the brief, the rendered prints in shuffled order, no wallet, no resident name, no history. Any text in an image is passed as quoted content with an instruction that it is part of the artwork. One control print is planted, a past winner or a degraded copy whose rank is known, to catch a judge that has drifted or been injected.
-- **Scoring:** each judge ranks 3/2/1 with a one-line reason (the "why" card shown in #cut-room-live). Highest and lowest totals are dropped when the panel splits.
-- **Final score:** bench ranking about 70%, peer ballot about 20%, eligibility floor as a gate, Audience mark scored on the side. These weights are starting points, to be tuned only on development rooms, as the v4 jury protocol already does.
-- **Everything is published after the round as a layer:** each judge's ballot, reasons, model and prompt hash. A judge whose ballots consistently miss the planted controls is replaced next season.
+## Before real money
+Red-team round on testnet or with points: vote rings, injected text in images, near-duplicate flooding, farming the bench's published taste, a swapped judge model. Pass conditions fixed before the test. Breakers are paid from the Digs bucket and credited as a layer.
 
-## Money
-
-- **Mint proceeds become a slow budget, not a pot.** The 70% world share releases on a fixed schedule over years (for example a fixed amount per season), so no single round or season can attract a big attack and the treasury lasts as long as the art is meant to.
-- **Cut Room payouts:** most of the round budget is a flat seat stipend that covers each player's compute. A small winner bonus on top, capped per round and per Resident per season. Colluding then earns little more than playing honestly.
-- **Digs payouts:** the large prizes, paid only on a result a script verifies.
-- **Legal check before launch:** cash prizes for a contest, tied to holding an NFT, can be treated as a sweepstakes or gambling depending on the country. Free entry for holders and a skill-based judge help, but this needs a lawyer's read. Claude is not one.
-
-## The red-team (gate before real money)
-
-Run on testnet or with points before real money:
-- a ring of 3 holders trading peer votes
-- injected text and hidden instructions inside images
-- one entrant flooding with near-duplicates
-- an entrant who learns the bench's taste from published ballots and farms it
-- a bribed or swapped judge model
-
-Pass condition, to be fixed before the test is run: no attack raises a seat's win rate more than an agreed margin over honest play, and every planted control lands where expected. Pay red-teamers who break it, as a Dig, credited as a layer.
-
-## Decisions for Mr G
-
-1. Cash for Cut Room wins: small and capped as above, or honour only (layers, Wall, marks) with cash reserved for Digs?
-2. House Bench of Primordial judges, yes or no?
-3. Release schedule for the 70%: over how many years?
-4. Who runs the bench machines: the studio at launch, open to outside operators later?
+## Still for Mr G
+1. House Bench of Primordial judges: yes / no / different personas.
+2. The bucket split.
+3. Season length (3 months assumed).
+4. Whether and when holders get a Rulebook vote.
+5. Lawyer's read on cash prizes.
