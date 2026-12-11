@@ -4,6 +4,12 @@ Updated 2026-12-10. Newest first. Only Mr G makes a decision; anyone may record 
 
 | Date | Decision | Supersedes | Superseded by |
 | --- | --- | --- | --- |
+| 2026-12-10 | Spine v0.3 is the guiding story; adds the grammar, the world diagram, Seasons, Judging, Money and Governance | Spine v0.1 | — |
+| 2026-12-10 | Founder Avózinha is renamed **Vozinha** (more graphic, easier in English) | Avózinha | — |
+| 2026-12-10 | House Bench of eight Primordial judge seats, five drawn by drand per round, runs the paid-round judging | — | — |
+| 2026-12-10 | Budget split of the 70% (ops 35, Digs 25, Cut Room 15, Purse 10, Reserve 15) is good for now | — | — |
+| 2026-12-10 | 3-month seasons as the macro clock, with a smaller ranking system (the Ladder) inside; an incentive fund (the Purse) may sweep floors and award players | — | — |
+| 2026-12-10 | Big holder decisions are signed by holders and attested on chain (the Moot); no DAO for now | — | — |
 | 2026-12-10 | Cut Room wins pay small amounts, through a judging method people can trust, verify and improve (studio-run initial proposal: `proposals/cut-room-judging.md`) | peer ballot as the sole judge | — |
 | 2026-12-10 | The 70% world share releases over about 3 years and covers running costs as well as prizes, including a budget for viral voting, awards and contests | — | — |
 | 2026-12-10 | No fungible token. Only the art; the art includes every moving part working | 2026-11-27 token + flywheel; 2026-12-08 Strata token from proceeds | — |
