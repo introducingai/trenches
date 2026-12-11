@@ -1,0 +1,12 @@
+# One phrase per line. audit.sh lists repo files that still contain any of these
+# (case-insensitive). Lines starting with # are ignored. Add a phrase whenever a
+# DECISIONS row gets "Superseded by".
+fungible token
+token allocation
+vesting
+Robinhood Chain
+0.035 ETH
+0.045 ETH
+five-ink
+five inks
+TRENCHES-BIBLE-v0.4
