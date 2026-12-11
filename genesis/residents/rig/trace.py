@@ -24,8 +24,13 @@ RIG = json.loads((HERE / 'rig.json').read_text())
 
 
 def snap(img):
+    """Nearest ink, except that dark anti-aliased pixels of thin outlines stay ink instead of melting into sand."""
     a = np.asarray(img.convert('RGB')).astype(int)
-    return ((a[:, :, None, :] - RGB[None, None]) ** 2).sum(3).argmin(2).astype(np.uint8)
+    lab = ((a[:, :, None, :] - RGB[None, None]) ** 2).sum(3).argmin(2).astype(np.uint8)
+    lum = a @ np.array([299, 587, 114]) // 1000
+    light = np.isin(lab, [NAMES.index('bone'), NAMES.index('sand')])
+    lab[light & (lum < 165)] = NAMES.index('ink')
+    return lab
 
 
 def despeckle(lab, island):
