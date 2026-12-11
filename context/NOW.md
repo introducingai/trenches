@@ -1,6 +1,6 @@
 # NOW
 
-Updated 2026-12-10 (evening) by Claude. Replace this file, don't append. One page.
+Updated 2026-12-10 (night) by Claude. Replace this file, don't append. One page.
 
 ## The project in one line
 
@@ -26,6 +26,10 @@ The Trenches Genesis: paired NFTs (a Trench cut from a real excavation + the mas
 4. Art: masks sheet, garments, tools, chaos parts, open-edition kin; close-block Trench renderer.
 5. Kyun backend sync; domains.
 6. Rename Avózinha → Vozinha in code, file names and art (`./audit.sh` lists the files).
+
+## Queued for workers
+
+Briefs T-001 to T-007 wait in `ledger/inbox/` with their model and reviewer (menu in ROUTING): HyperEVM port, masks sheet, open-edition heads, Vozinha rename, Terms 0.5 drafts, Field log paging, texture patterns in the palette check.
 
 ## Blocked on Mr G
 
