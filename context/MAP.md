@@ -1,6 +1,6 @@
 # MAP
 
-Updated 2026-12-10. Where everything lives and whether to trust it. **Current** = matches DECISIONS. **History** = keep for evidence, don't build from it.
+Updated 2026-12-12. Where everything lives and whether to trust it. **Current** = matches DECISIONS. **History** = keep for evidence, don't build from it.
 
 ## Repo: github.com/introducingai/trenches
 
@@ -9,6 +9,10 @@ Updated 2026-12-10. Where everything lives and whether to trust it. **Current** 
 | `context/` | This vault | Current |
 | `genesis/` on `genesis/production-kit` (PR #35) + stacked PRs #41 Lobo, #42 palette v2, #43 rig, #44 palette-v2 targets | Genesis art pipeline; its own `AGENTS.md`, `STATUS.md`, production standard | Current (STATUS says "five inks" in renderer notes: stale) |
 | `launch/open-doors` (PR #36) | Paid mint, revisions, mandates | Current code, Robinhood config: needs HyperEVM port |
+| `launch/hyperevm-port` | The launch contracts ported to HyperEVM (T-001b) | Current |
+| `launch/below-sealed` (from `launch/hyperevm-port`) | Reserves `Below: Sealed` on Trench metadata for Season 2 | Proposal, awaiting Mr G |
+| `context/proposals/listening-array.md`, `season-2-underground.md` | Heartbeat module and Season 2 underground | Proposal (directions decided 12 Dec) |
+| `context/ledger/briefs-*.md` | Briefs as sent to workers | Current |
 | `research/strataproof-fleet-v01` | Proof mining (Digs) | Research |
 | `nft/`, `strata/winning-print-v2/` | Strata reader spec 0.3, whitepaper 0.2, Terms 0.4, paired NFT proof | Current spec; Terms pending 0.5 |
 | `cut-room/`, `agents/`, `pilot/` | The game, agent players, private pilot | Current |

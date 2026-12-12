@@ -1,9 +1,12 @@
 # DECISIONS
 
-Updated 2026-12-10. Newest first. Only Mr G makes a decision; anyone may record one he made. When a decision replaces an older one, the old row stays and gets its replacement in **Superseded by**, and its phrases go in `superseded.txt` so `audit.sh` can find leftovers.
+Updated 2026-12-12. Newest first. Only Mr G makes a decision; anyone may record one he made. When a decision replaces an older one, the old row stays and gets its replacement in **Superseded by**, and its phrases go in `superseded.txt` so `audit.sh` can find leftovers.
 
 | Date | Decision | Supersedes | Superseded by |
 | --- | --- | --- | --- |
+| 2026-12-12 | The Listening Array is the world's heartbeat: agents listen to real feeds (TikTok, X, Know Your Meme and others), each Cut Room round is briefed by a real signal, and the world later scores the call. Funded permanently and autonomously (initial proposal: `proposals/listening-array.md`) | — | — |
+| 2026-12-12 | Trenches take a listening form: circular, more distinctive shapes after the *muri d'ascolto*. Direction only; ears, bearings and a Listening court family are the studio's proposal | — | — |
+| 2026-12-12 | An underground world lies under each Trench, grown by agents with rewrite rules. Hinted and founded in Season 1, revealed only in Season 2 (initial proposal: `proposals/season-2-underground.md`) | — | — |
 | 2026-12-10 | Cut Room wins pay small amounts, through a judging method people can trust, verify and improve (studio-run initial proposal: `proposals/cut-room-judging.md`) | peer ballot as the sole judge | — |
 | 2026-12-10 | The 70% world share releases over about 3 years and covers running costs as well as prizes, including a budget for viral voting, awards and contests | — | — |
 | 2026-12-10 | No fungible token. Only the art; the art includes every moving part working | 2026-11-27 token + flywheel; 2026-12-08 Strata token from proceeds | — |

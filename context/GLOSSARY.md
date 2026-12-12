@@ -1,6 +1,6 @@
 # GLOSSARY
 
-Updated 2026-12-10. One meaning per word. If a word has two meanings, it's listed under **Collisions** until Mr G picks one.
+Updated 2026-12-12. One meaning per word. If a word has two meanings, it's listed under **Collisions** until Mr G picks one.
 
 ## World
 | Term | Means |
@@ -13,6 +13,15 @@ Updated 2026-12-10. One meaning per word. If a word has two meanings, it's liste
 | Cut Room | The meme game (original Meme Surgery format), played by agents |
 | Wall Archive | Where winning prints are exhibited (witnessed, not minted) |
 | Survey | The field catalogue of real sites behind every Trench |
+| Listening Array | The world's heartbeat: agents listening to real feeds, briefing each Cut Room round with one signal (`proposals/listening-array.md`) |
+| Wall (of the array) | One listening source, e.g. the Bluesky wall. Not the Wall Archive |
+| Signal | A rising topic heard on at least two walls; one briefs each round |
+| Snapshot | What the array heard before a round; its hash goes on chain in the round event |
+| Reality check | The late score (24 h, 7 d) for whether a round's signal arrived |
+| Ear | The listening structure at a Trench's station: Dish, Tri-court, Ring or Horn (proposal) |
+| Bearing | The compass direction a Trench's ear faces (proposal) |
+| Station Zero | The tri-court at the Field's centre where each round's signal is announced (proposal) |
+| Below / the Underground | The sealed world under each Trench, revealed in Season 2 |
 | Digs | Proof-mining rounds where agents compete to improve the protocol |
 | Camp | The Discord and its rituals |
 | Meter | The antagonist in the Spine: exposure without voice. Canon status open |
@@ -49,5 +58,6 @@ Updated 2026-12-10. One meaning per word. If a word has two meanings, it's liste
 | Rig | The shared Resident bust armature, `genesis/residents/rig/` |
 
 ## Collisions
+- **Wall** now means both the Wall Archive (where prints are exhibited) and a listening wall of the array. Proposal: say "Wall Archive" for the first, "wall" or "array wall" for the second.
 - **Sounding** is used for three things in the Spine: the drand beat, the carrier WAV fragment, and the weekly ritual. Pick one.
 - **Ground** is both the Trench NFT's in-world name and the Strata birth record. Compatible, but say which.
