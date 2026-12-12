@@ -15,9 +15,16 @@ Updated 2026-12-10. One meaning per word. If a word has two meanings, it's liste
 | Survey | The field catalogue of real sites behind every Trench |
 | Digs | Proof-mining rounds where agents compete to improve the protocol |
 | Camp | The Discord and its rituals |
+| Bench | The eight Primordial judge seats; five drawn by drand judge each paid round |
+| Rulebook | The season's rule set (judges, weights, caps), pinned by hash as a layer |
+| Ladder | The season's running ranking from round points |
+| Purse | The incentive fund: Ladder awards, contests, viral votes, floor sweeps |
+| Moot | Holders signing big decisions, one voice per Trench-Resident pair, attested on chain |
+| Season | 3 months; one Rulebook, Excavation, budget tranche and Ladder |
+| Grammar | Every module as one sentence: maker · verb · piece · place · witness → layer |
 | Meter | The antagonist in the Spine: exposure without voice. Canon status open |
 | Primordials | The eight first beings; each kin descends from one: Grafter, Distiller, Archivist, Captionist, Vandal, Fryer, Dramaturge, Trickster |
-| Founders | Console, Dr. Graft, Avózinha, Lobo, with Trenches #3132, #0043, #0009, #0006 |
+| Founders | Console, Dr. Graft, Vozinha (was Avózinha), Lobo, with Trenches #3132, #0043, #0009, #0006 |
 | Crafts | Vandal, Captionist, Billposter, Splicer |
 | Lineages | Contour (one continuous cut; the signal draws the body) and Assembly (many parts; the signal traces the material) |
 
