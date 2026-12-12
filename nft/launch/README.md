@@ -31,49 +31,51 @@ The art manifest records both the original Field SVG and the exact PNG SHA-256. 
 
 The deterministic draw operates independently for Trench (kind 0) and Resident (kind 1). Let i be the zero-based assignment position and w the cabinet size minus i. Sample the uint256 Keccak of ABI-encoded (bytes32 seed,uint8 kind,uint16 i). Reject values below 2^256 modulo w; for retries append an incrementing uint256 starting at 1. Use i + hash modulo w as the index to draw from the remaining suffix of the original upload order, and exchange the selected element with i. The contract stores only modified positions. The seed is the Keccak of standard ABI encoding (uint256 chainId,address collection,bytes32 sealedCatalogueHash,uint16 reserved,bytes32 drandRandomness).
 
-## Pinned Robinhood preflight
+## Pinned HyperEVM preflight
 
-The [simulation report](./robinhood-preflight.json) records 21 successful calls against block 163050152 on chain 46630. The canonical ERC-6551 registry runtime matched, four study PNGs registered, the catalogue sealed, and the Trench account implementation, revision book and collection deployed in simulated state. An ordinary reservation returned a zero commitment, an opted-in reservation returned the SHA-256 of the supplied public key, and the collection reported the deployed account implementation and revision book. Collection creation used 9,377,598 simulated gas. No transaction was broadcast. The report stops at reservation; pair delivery, custody, revisions, mandates and transfer were exercised on the separate local EVM runs. Reproduce with `node nft/launch/simulate-robinhood.mjs 163050152` against an archival RPC, or pass a recent block number for a fresh snapshot. Set `TRENCHES_TESTNET_RPC_URL` to choose a supporting endpoint.
+The [simulation report](./hyperevm-preflight.json) records a full 21-transaction lifecycle against a local Ganache fork of HyperEVM Testnet (chain `998`, block `72026098`, live drand evmnet round `23176341`). The live on-chain ERC-6551 registry runtime matched, four study PNGs registered, the catalogue sealed, and the Trench account implementation, revision book and collection deployed in forked state. An ordinary reservation (`73,363` gas) returned a zero commitment, an opted-in ML-DSA-65 reservation (`109,173` gas) returned the SHA-256 of the supplied public key, live drand `reveal` (`275,914` gas), `assign(1)` (`139,897` / `96,149` gas), `mint` (`320,204` / `342,904` gas), `withdraw` (`37,193` gas), paged `eth_getLogs` (≤ 50 blocks per window), and independent Strata 0.3 recovery all succeeded. Collection creation used `9,377,886` gas and large `addPage` uploads used up to `2,898,336` gas — those studio deploy steps require HyperEVM big blocks (`30M` gas). Ordinary buyer and keeper calls (`reserve`, `reveal`, `assign` in small batches, `mint`, `withdraw`) fit within small blocks (`2–3M` gas). No transaction was broadcast. Reproduce with `node nft/launch/simulate.mjs --write nft/launch/hyperevm-preflight.json` (pass `--network hyperevm-mainnet` for chain `999` or `--block <N>` to pin a block, or set `TRENCHES_RPC_URL`).
 
-## Robinhood rehearsal with a dedicated testnet payer
+## HyperEVM rehearsal with a dedicated testnet payer
 
-`robinhood.mjs` only reads chain 46630, compiles pinned sources, checks the canonical ERC-6551 registry and estimates the next explicit transaction. It writes unsigned calldata. Use a dedicated testnet payer in a local Foundry keystore (or another reviewable wallet). No previous project wallet or steward key participates. Review the calldata, expected signer, target, value and estimate before each wallet submission.
+Network defaults live in `networks.mjs` (`hyperevm-testnet` chain `998` at `https://rpc.hyperliquid-testnet.xyz/evm` and `hyperevm-mainnet` chain `999` at `https://rpc.hyperliquid.xyz/evm`, gas token `HYPE`, 18 decimals). `prepare.mjs` reads the configured HyperEVM chain, compiles pinned sources, checks the canonical ERC-6551 registry, enforces `eth_usingBigBlocks` early on studio deploy steps, and estimates the next explicit unsigned transaction. Use a dedicated testnet payer in a local Foundry keystore (or another reviewable wallet). No previous project wallet or steward key participates. Review the calldata, expected signer, target, value in HYPE wei, big-block requirement, and estimate before each wallet submission.
 
-Create your own JSON config outside the repository. Start with `rpc`, `payer` (your dedicated testnet address), and `artManifest` (absolute path to the approved manifest). Add the remaining fields as the sequence progresses. The helper resolves relative filenames from the config directory. The following commands illustrate the operator's local workflow. Values in uppercase are placeholders.
+Before running studio deploy steps (`desk`, `revisions`, `catalogue`, `next-art`, `press`), enable HyperEVM big blocks (`30M` gas, ~1 block/min) for the deployer wallet with the HyperCore action `evmUserModify {"usingBigBlocks": true}`. `prepare.mjs` queries `eth_usingBigBlocks` and fails early if the deployer is still on small blocks (`2–3M` gas). Any log reader on HyperEVM must use `getLogsPaged` in `networks.mjs` (capped at `50` blocks per `eth_getLogs` query).
+
+Create your own JSON config outside the repository. Start with `network` (`"hyperevm-testnet"` or `"hyperevm-mainnet"`), optional `rpc`, `payer` (your dedicated wallet address), and `artManifest` (absolute path to the approved manifest). Add the remaining fields as the sequence progresses. The helper resolves relative filenames from the config directory. Values in uppercase are placeholders.
 
 ```sh
-node nft/launch/robinhood.mjs catalogue CONFIG.json > unsigned.json
+node nft/launch/prepare.mjs catalogue CONFIG.json > unsigned.json
 jq 'del(.data)' unsigned.json
 # Verify Foundry's keystore wallet address matches .from before signing.
-cast send --rpc-url "$TESTNET_RPC" --chain 46630 --account "$TESTNET_KEYSTORE" --create "$(jq -r .data unsigned.json)"
+cast send --rpc-url "$HYPEREVM_RPC" --chain 998 --account "$TESTNET_KEYSTORE" --create "$(jq -r .data unsigned.json)"
 ```
 
 Copy the **mined** receipt's `contractAddress` into the config as `catalogue`. Verify chain ID, status and code. For calls to an existing address use:
 
 ```sh
-node nft/launch/robinhood.mjs next-art CONFIG.json > unsigned.json
+node nft/launch/prepare.mjs next-art CONFIG.json > unsigned.json
 jq 'del(.data)' unsigned.json
 # Only sign a result containing a .to and .data; a finished cabinet returns a digest instead.
-cast send --rpc-url "$TESTNET_RPC" --chain 46630 --account "$TESTNET_KEYSTORE" \
+cast send --rpc-url "$HYPEREVM_RPC" --chain 998 --account "$TESTNET_KEYSTORE" \
   --value "$(jq -r .valueWei unsigned.json)" --data "$(jq -r .data unsigned.json)" "$(jq -r .to unsigned.json)"
 ```
 
 Repeat `next-art` after each mined receipt. It recomputes the entire order-sensitive catalogue digest from the local manifest and resumes from registered page and design digests. When complete, independently review the full manifest, paired counts, code and cryptographic artwork hashes, then put the approved digest into `approvedCatalogueHash`. Use the following stages with the same preview/sign/receipt pattern:
 
-| Command after `node nft/launch/robinhood.mjs` | Operator checkpoint |
+| Command after `node nft/launch/prepare.mjs` | Operator checkpoint |
 | --- | --- |
-| `seal CONFIG.json` | After cabinet approval, execute the irreversible seal on the testnet catalogue. |
-| `desk CONFIG.json` | Deploy the Trench account implementation once. Confirm its runtime Keccak equals `DESK_CODEHASH` in the press source and record the address as `desk`. |
-| `revisions CONFIG.json` | Set `revisionSteward` to the studio's release Safe. Deploy the append-only revision book and record it as `revisions`. The steward can only add revisions, never edit or remove them. |
-| `press CONFIG.json` | Requires `desk` and `revisions`. Set `rightsFile` to the exact rights bytes (1–2,048), `approvedRightsSha256` to their 0x-prefixed SHA-256, `priceWei` as a decimal string, `treasury`, `closesAt` and `refundAt` as future UTC ISO datetimes. Review the refund window. Use the creation form of cast send and record the separate collection address as `press`. |
-| `reserve CONFIG.json [RAW_PUBLIC_KEY.bin]` | Verify creation transaction input byte-for-byte against the prepared `press` data, confirm mined status, address, cabinet, settings, and pin the deployed code's Keccak in `approvedPressRuntimeHash`. Set `payer` to the actual buyer for this step. Omit the filename for ordinary purchase. Supply a file of exactly 1,952 public bytes to opt in. The reservation value is the same. |
-| `reveal CONFIG.json ROUND.json` | Fetch the exact `targetRound()` from evmnet chain hash `04f1e9062b8a81f848fded9c12306733282b2727ecced50032187751166ec8c3` after `roundTime()` and before `refundAt()`. Save JSON with `round`, `signature`, `randomness`. The on-chain BLS verifier authenticates the round. |
-| `assign CONFIG.json 16` | Any payer can advance the next seats. Repeat only while `assigned() < reserved()`. |
-| `mint CONFIG.json 1` | Finalize the intended seat. Save the receipt and recover the PNG at its finalized block with the CLI above. Test a marketplace operator transfer, receiver acceptance and buyer key enrollment. |
+| `seal CONFIG.json` | After cabinet approval, execute the irreversible seal on the catalogue. |
+| `desk CONFIG.json` | **Requires big blocks.** Deploy the Trench account implementation once. Confirm its runtime Keccak equals `DESK_CODEHASH` in the press source and record the address as `desk`. |
+| `revisions CONFIG.json` | **Requires big blocks.** Set `revisionSteward` to the studio's release Safe. Deploy the append-only revision book and record it as `revisions`. The steward can only add revisions, never edit or remove them. |
+| `press CONFIG.json` | **Requires big blocks (~9.4M gas).** Requires `desk` and `revisions`. Set `rightsFile` to the exact rights bytes (1–2,048), `approvedRightsSha256` to their 0x-prefixed SHA-256, `priceWei` as a decimal HYPE wei string, `treasury`, `closesAt` and `refundAt` as future UTC ISO datetimes. Review the refund window. Use the creation form of `cast send` and record the separate collection address as `press`. |
+| `reserve CONFIG.json [RAW_PUBLIC_KEY.bin]` | Fits small blocks. Verify creation transaction input byte-for-byte against the prepared `press` data, confirm mined status, address, cabinet, settings, and pin the deployed code's Keccak in `approvedPressRuntimeHash`. Set `payer` to the actual buyer for this step. Omit the filename for ordinary purchase. Supply a file of exactly 1,952 public bytes to opt in. The reservation value in HYPE is the same. |
+| `reveal CONFIG.json ROUND.json` | Fits small blocks. Fetch the exact `targetRound()` from evmnet chain hash `04f1e9062b8a81f848fded9c12306733282b2727ecced50032187751166ec8c3` after `roundTime()` and before `refundAt()`. Save JSON with `round`, `signature`, `randomness`. The on-chain BLS verifier authenticates the round using HyperEVM's `0x06`/`0x08` precompiles. |
+| `assign CONFIG.json 16` | Fits small blocks at ≤ 16 seats per batch (large batches need big blocks). Any payer can advance the next seats. Repeat only while `assigned() < reserved()`. |
+| `mint CONFIG.json 1` | Fits small blocks. Finalize the intended seat. Save the receipt and recover the PNG at its finalized block with the CLI above. Test a marketplace operator transfer, receiver acceptance and buyer key enrollment. |
 
-The helper also accepts `nominate CONFIG.json SEAT.json` or `refund CONFIG.json SEAT.json` with `{"seat":1,"recipient":"0x…"}`. A nominee accepts with `accept CONFIG.json SEAT.json` and `{"seat":1}`. Adding `"keyFile":"raw-buyer.pub"` opts into a birth commitment. After delivery, the current owner can prepare `enroll CONFIG.json SEAT.json` with `{"seat":1,"keyFile":"raw-buyer.pub"}`. The `withdraw CONFIG.json` action pays the configured treasury. Save every mined receipt, including failed or retried attempts.
+The helper also accepts `nominate CONFIG.json SEAT.json` or `refund CONFIG.json SEAT.json` with `{"seat":1,"recipient":"0x…"}`. A nominee accepts with `accept CONFIG.json SEAT.json` and `{"seat":1}`. Adding `"keyFile":"raw-buyer.pub"` opts into a birth commitment. After delivery, the current owner can prepare `enroll CONFIG.json SEAT.json` with `{"seat":1,"keyFile":"raw-buyer.pub"}`. The `withdraw CONFIG.json` action pays the configured treasury in HYPE. Save every mined receipt, including failed or retried attempts.
 
-The actual block's gas paid, endpoints, addresses, sale decisions, production review and funded first sale come from the release operator. Verify OpenZeppelin 5.0.2, the canonical registry runtime and the drand BN254 precompiles on the chosen deployment chain. Mainnet deployment is outside this rehearsal helper. No immutable instance can be upgraded.
+The actual block's gas paid, endpoints, addresses, sale decisions, production review and funded first sale come from the release operator. Verify OpenZeppelin 5.0.2, the canonical registry runtime and the drand BN254 precompiles on the chosen HyperEVM network (`998` or `999`). No immutable instance can be upgraded.
 
 ## Doors kept open
 

@@ -23,5 +23,5 @@ jobs:
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - name: Compile and check size and pinned code hashes
         run: node launch/compile.mjs
-      - name: Paired mint, revisions and agent mandates
-        run: node --test test/public-strata-mint.mjs test/open-doors.mjs
+      - name: Paired mint, revisions, agent mandates and HyperEVM launch checks
+        run: node --test test/public-strata-mint.mjs test/open-doors.mjs test/hyperevm-launch.mjs
