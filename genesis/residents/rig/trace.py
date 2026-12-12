@@ -76,11 +76,33 @@ def find_eyes(lab):
     return best
 
 
-def trace(lab, tol, min_area, transform):
+def isolate_below_eyes(lab, eyes):
+    """Keep only the worn part on a dummy head: below the eyes, not the head's sand, not ground bone
+    (bone outside the dummy head's convex outline), and no thin head outlines away from the part's body."""
+    h, w = lab.shape
+    SAND, BONE, INKI = NAMES.index('sand'), NAMES.index('bone'), NAMES.index('ink')
+    eye_r = abs(eyes[1][0] - eyes[0][0]) * 0.2
+    top = int(max(eyes[0][1], eyes[1][1]) + eye_r)
+    from skimage.morphology import convex_hull_image
+    head = convex_hull_image(lab == SAND)          # dummy head and neck outline
+    ground_bone = (lab == BONE) & ~head
+    keep = (lab != SAND) & ~ground_bone
+    keep[:top] = False
+    core = ndimage.binary_opening(keep, iterations=4)
+    comp, n = ndimage.label(core)
+    if n:
+        sizes = ndimage.sum(core, comp, range(1, n + 1))
+        core = comp == (np.argmax(sizes) + 1)
+    near = ndimage.binary_dilation(core, iterations=8)
+    keep &= near
+    return keep
+
+
+def trace(lab, tol, min_area, transform, keep=None):
     order = np.argsort(-np.bincount(lab.ravel(), minlength=len(RGB)))
     paths = []
-    for k in order[1:]:
-        m = np.pad((lab == k).astype(float), 1)
+    for k in (order if keep is not None else order[1:]):
+        m = np.pad(((lab == k) & (keep if keep is not None else True)).astype(float), 1)
         if not m.any():
             continue
         d = []
@@ -113,6 +135,7 @@ def main():
     ap.add_argument('--eyes', default=None, help='x1,y1,x2,y2 in panel px, when auto-detection cannot see the eyes (dark faces)')
     ap.add_argument('--eye-gap', type=float, default=None, help='scale so the eyes sit this many 256-grid units apart (52 = founders)')
     ap.add_argument('--neck-y', type=float, default=None, help='neck bottom in panel px, for vertical scale')
+    ap.add_argument('--isolate', choices=['none', 'below-eyes'], default='none', help='keep only a worn part (mask) on a dummy head')
     ap.add_argument('--grid', type=int, default=512, help='output coordinate grid (viewBox is 1024)')
     a = ap.parse_args()
     box = tuple(int(v) for v in a.box.split(','))
@@ -140,9 +163,14 @@ def main():
     else:
         s, tx, ty = 1024 / w, 0, 0
     transform = lambda x, y: (round((x * s + tx) / unit) * int(unit), round((y * s + ty) / unit) * int(unit))
-    bg, paths = trace(lab, a.tol, 6 * unit * unit, transform)
-    svg = (f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">'
-           f'<rect width="1024" height="1024" fill="{INKS[bg]}"/>'
+    keep = None
+    if a.isolate == 'below-eyes':
+        if a.align != 'eyes':
+            raise SystemExit('--isolate below-eyes needs --align eyes')
+        keep = isolate_below_eyes(lab, eyes)
+    bg, paths = trace(lab, a.tol, 6 * unit * unit, transform, keep)
+    head = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">'
+    svg = (head + ('' if keep is not None else f'<rect width="1024" height="1024" fill="{INKS[bg]}"/>')
            + ''.join(f'<path fill="{INKS[n]}" stroke="{INKS[n]}" stroke-width="2" stroke-linejoin="round" fill-rule="evenodd" d="{d}"/>' for n, d in paths)
            + '</svg>\n')
     Path(a.out).write_text(svg)
