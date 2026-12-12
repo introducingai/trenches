@@ -13,7 +13,7 @@ The Trenches Genesis: paired NFTs (a Trench cut from a real excavation + the mas
 | Resident art | Masked-alien PFP busts on a shared rig. All eight kin heads (Sheets 1 and 3, PR #48) and eight masks (Sheet 2, PR #47) traced and archived; every mask fits every head. Next: load traced parts into compose and the compat check (contrast swap, drape zone for Cowl and Spire), then garments, collars, tools, headgear, chaos parts | PR #43 `genesis/resident-rig`, Trait System v1 (canon/traits.md) |
 | Palette | v2, ten inks, locked | PR #42, `genesis/palette.json` |
 | Trench art | Founder plates rebuild byte for byte. Next: polygon extrusion, rock beds as band orders (format STP2), section windows | `genesis/parcels/render.py` |
-| Chain | Moving Robinhood → HyperEVM (999 mainnet, 998 testnet, gas HYPE). Robinhood rehearsal passed 9 Dec, now historical | PR #36 `launch/open-doors`; HyperEVM port in PR #49 `launch/hyperevm-port` (998-fork preflight passes; review fixes in; ready to merge, then the 998 rehearsal) |
+| Chain | Moving Robinhood → HyperEVM (999 mainnet, 998 testnet, gas HYPE). Robinhood rehearsal passed 9 Dec, now historical | PR #36 `launch/open-doors`; HyperEVM port in PR #49 `launch/hyperevm-port` (998-fork preflight passes; review fixes in; merged into launch/open-doors 12 Dec; next: the 998 rehearsal) |
 | Terms | 0.4 approved 9 Dec; 0.5 needed (Hyperliquid, no allocation clauses, price in HYPE) | `strata/winning-print-v2/reference/` |
 | Lore | Spine v0.3 (grammar, world diagram, seasons, judging, money, governance) | canon/spine.md |
 | Judging | Bench, Rulebook, Ladder, Purse, Moot agreed in outline; nothing built | proposals/cut-room-judging.md |

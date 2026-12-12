@@ -4,7 +4,7 @@ Briefs waiting for a worker, one file per task, in the HANDOFF format. Open a fr
 
 | Id | Type | Task | Worker | Reviewer |
 | --- | --- | --- | --- | --- |
-| ~~T-001~~ review: fix | SOL | the paid-mint launch scripts target HyperEVM testnet 998 and mainnet 999 i… | Gemini 4 Neon High (experiment) | Claude Opus 5.5 |
+| ~~T-001~~ done (merged) | SOL | the paid-mint launch scripts target HyperEVM testnet 998 and mainnet 999 i… | Gemini 4 Neon High (experiment) | Claude Opus 5.5 |
 | ~~T-002~~ done | IMG | Sheet 2, eight masks fitted to the traced Sheet 1 heads, ready to trace in… | Gemini 4 Neon High (Nano Banana) | Mr G + Claude (trace and qa/compat.py) |
 | ~~T-003~~ done | IMG | Sheet 3, the four open-edition bare heads (Heart, Cowl, Spire, Hook), plus… | Gemini 4 Neon High (Nano Banana) | Mr G + Claude |
 | T-004 | MECH | the founder Avózinha is called Vozinha everywhere a name is shown or used … | Orchestrator (Neon) or Gemini 4 Hydrogen (experiment) | context/audit.sh + Genesis kit CI |
