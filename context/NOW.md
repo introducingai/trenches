@@ -10,7 +10,7 @@ The Trenches Genesis: paired NFTs (a Trench cut from a real excavation + the mas
 
 | Track | State | Where |
 | --- | --- | --- |
-| Resident art | Masked-alien PFP busts on a shared rig. All eight kin heads (Sheets 1 and 3, PR #48) and eight masks (Sheet 2, PR #47) traced and archived; every mask fits every head. Next: load traced parts into compose and the compat check (contrast swap, drape zone for Cowl and Spire), then masks, garments, tools, chaos parts, four open-edition kin | PR #43 `genesis/resident-rig`, Trait System v1 (canon/traits.md) |
+| Resident art | Masked-alien PFP busts on a shared rig. All eight kin heads (Sheets 1 and 3, PR #48) and eight masks (Sheet 2, PR #47) traced and archived; every mask fits every head. Next: load traced parts into compose and the compat check (contrast swap, drape zone for Cowl and Spire), then garments, collars, tools, headgear, chaos parts | PR #43 `genesis/resident-rig`, Trait System v1 (canon/traits.md) |
 | Palette | v2, ten inks, locked | PR #42, `genesis/palette.json` |
 | Trench art | Founder plates rebuild byte for byte. Next: polygon extrusion, rock beds as band orders (format STP2), section windows | `genesis/parcels/render.py` |
 | Chain | Moving Robinhood → HyperEVM (999 mainnet, 998 testnet, gas HYPE). Robinhood rehearsal passed 9 Dec, now historical | PR #36 `launch/open-doors` (scripts still target Robinhood) |
