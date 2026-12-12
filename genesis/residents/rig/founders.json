@@ -1,0 +1,6 @@
+{
+  "console":  {"name": "Console",   "kin": "anvil", "craft": "captionist", "garment": "cowlrobe",  "overlay": null,  "collar": "cowl",  "mask": "grill",    "headgear": null,     "tool": "brush",    "trench": 3132, "family": 2, "bed": "ironstone", "colourway": "A", "markings": null},
+  "graft":    {"name": "Dr. Graft", "kin": "crest", "craft": "vandal",     "garment": "wraprobe",  "overlay": "sash", "collar": "wrap",  "mask": "stitched", "headgear": null,     "tool": "blade",    "trench": 9,    "family": 0, "bed": "grey marl", "colourway": "B", "markings": null},
+  "avozinha": {"name": "Avózinha",  "kin": "fan",   "craft": "billposter", "garment": "strapcoat", "overlay": "straps","collar": "wrap", "mask": "riveted",  "headgear": null,     "tool": "pastepot", "trench": 43,   "family": 3, "bed": "ironstone", "colourway": "C", "markings": "brow"},
+  "lobo":     {"name": "Lobo",      "kin": "dome",  "craft": "splicer",    "garment": "highcoat",  "overlay": null,  "collar": "high",  "mask": "pleated",  "headgear": "mirror", "tool": "filmloop", "trench": 6,    "family": 1, "bed": "chalk",     "colourway": "A", "markings": "dome"}
+}
