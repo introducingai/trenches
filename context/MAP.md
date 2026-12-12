@@ -29,3 +29,8 @@ Updated 2026-12-10. Where everything lives and whether to trust it. **Current** 
 | Field rehearsal site, Strata Market site (`*.z3c4.chatgpt.site`) | Live demos | Built under OpenAI; check they still serve |
 | Kyun machine | Backend | Mr G (SSH) |
 | Each model's own chat memory | Whatever it remembers | Not canon. Never trusted over this vault |
+
+## Part sheets
+- `genesis/archive/targets/part-sheets/sheet1/`: bare heads (PR #43)
+- `genesis/archive/targets/part-sheets/sheet2/`: masks, flat and beaked (PR #47)
+- Traced parts: `genesis/residents/rig/traced/` (PR #43)
