@@ -1,0 +1,169 @@
+{
+  "method": "ganache-fork",
+  "network": "HyperEVM Testnet",
+  "networkKey": "hyperevm-testnet",
+  "chainId": 998,
+  "currency": "HYPE",
+  "rpc": "https://rpc.hyperliquid-testnet.xyz/evm",
+  "baseBlock": 72026098,
+  "baseBlockHash": "0x9569bfe3093e9a40cebfffb736a1e32244bd5807dafb052b9f74fab53f8bac0c",
+  "baseTimestamp": 1797049753,
+  "smallBlockGasLimit": 3000000,
+  "smallBlockSafeThreshold": 2000000,
+  "bigBlockGasLimit": 30000000,
+  "bigBlocksAction": "evmUserModify {\"usingBigBlocks\": true}",
+  "maxLogRange": 50,
+  "drandRound": 23176341,
+  "drandRandomness": "0x8aca28a284f93a952d8747611ac1c8fdb0bccad59ed3ef53b6b26c72d5805bc8",
+  "scope": "Live HyperEVM fork: catalogue, both original Trench/Resident pairs, account implementation, revision book, mint creation, two paid reservations (ordinary and opted in), live drand reveal, assignment, pair mints, HYPE withdrawal, paged event read and Strata ground recovery.",
+  "deskRuntimeHash": "0xf64cfe5ccf3710ca4d254742cc91f6e88128edd3dfed6071f00d6e904eea8e5e",
+  "broadcastTransactions": 0,
+  "chainStatePersisted": false,
+  "registry": "0x000000006551c19487814612e58FE06813775758",
+  "registryCodeHash": "0xda1d5b06e579f9e42e59b00fbc22939896ecb38dc8830d40de0a2508fecd6735",
+  "creationCodeHash": "0x537b14f201450584ec477892d34ded74dc718afb450cc8861b2f35f6924f8d8e",
+  "simulatedRuntimeHash": "0x5c1bb43b36d98f6aee06e54b2aa2964a2855f4364cdaee53398075f9c456d778",
+  "samplePublicKeySha256": "0x58a5ca7854b71fb51304271d7793ccd7c7a8b5e2432a7524059f326ac3dfa741",
+  "summary": {
+    "deployPress": {
+      "gasUsed": 9377886,
+      "needsBigBlocks": true
+    },
+    "reserveOrdinary": {
+      "gasUsed": 73363,
+      "needsBigBlocks": false
+    },
+    "reserveWithKey": {
+      "gasUsed": 109173,
+      "needsBigBlocks": false
+    },
+    "reveal": {
+      "gasUsed": 275914,
+      "needsBigBlocks": false
+    },
+    "assignSingle": {
+      "gasUsed": 139897,
+      "secondSeatGasUsed": 96149,
+      "needsBigBlocks": false
+    },
+    "mintOrdinary": {
+      "gasUsed": 320204,
+      "needsBigBlocks": false
+    },
+    "mintWithKey": {
+      "gasUsed": 342904,
+      "needsBigBlocks": false
+    },
+    "withdraw": {
+      "gasUsed": 37193,
+      "needsBigBlocks": false
+    }
+  },
+  "calls": [
+    {
+      "action": "Deploy artwork catalogue",
+      "gasUsed": 988389,
+      "needsBigBlocks": true
+    },
+    {
+      "action": "Store trench-2.png",
+      "gasUsed": 1097682,
+      "needsBigBlocks": true
+    },
+    {
+      "action": "Register trench-2.png",
+      "gasUsed": 186428,
+      "needsBigBlocks": true
+    },
+    {
+      "action": "Store resident-2.png",
+      "gasUsed": 2898336,
+      "needsBigBlocks": true
+    },
+    {
+      "action": "Register resident-2.png",
+      "gasUsed": 210109,
+      "needsBigBlocks": true
+    },
+    {
+      "action": "Store trench-3.png",
+      "gasUsed": 990006,
+      "needsBigBlocks": true
+    },
+    {
+      "action": "Register trench-3.png",
+      "gasUsed": 150861,
+      "needsBigBlocks": true
+    },
+    {
+      "action": "Store resident-3.png",
+      "gasUsed": 2883159,
+      "needsBigBlocks": true
+    },
+    {
+      "action": "Register resident-3.png",
+      "gasUsed": 175731,
+      "needsBigBlocks": true
+    },
+    {
+      "action": "Seal catalogue",
+      "gasUsed": 34556,
+      "needsBigBlocks": false
+    },
+    {
+      "action": "Deploy Trench account implementation",
+      "gasUsed": 757392,
+      "needsBigBlocks": true
+    },
+    {
+      "action": "Deploy revision book",
+      "gasUsed": 954661,
+      "needsBigBlocks": true
+    },
+    {
+      "action": "Deploy paired public mint",
+      "gasUsed": 9377886,
+      "needsBigBlocks": true
+    },
+    {
+      "action": "Reserve an ordinary seat",
+      "gasUsed": 73363,
+      "needsBigBlocks": false
+    },
+    {
+      "action": "Reserve with optional ML-DSA-65 key",
+      "gasUsed": 109173,
+      "needsBigBlocks": false
+    },
+    {
+      "action": "Reveal committed drand round",
+      "gasUsed": 275914,
+      "needsBigBlocks": false
+    },
+    {
+      "action": "Assign seat 1 (count=1)",
+      "gasUsed": 139897,
+      "needsBigBlocks": false
+    },
+    {
+      "action": "Assign seat 2 (count=1)",
+      "gasUsed": 96149,
+      "needsBigBlocks": false
+    },
+    {
+      "action": "Mint seat 1 (ordinary)",
+      "gasUsed": 320204,
+      "needsBigBlocks": false
+    },
+    {
+      "action": "Mint seat 2 (with ML-DSA-65 key)",
+      "gasUsed": 342904,
+      "needsBigBlocks": false
+    },
+    {
+      "action": "Withdraw HYPE proceeds",
+      "gasUsed": 37193,
+      "needsBigBlocks": false
+    }
+  ]
+}

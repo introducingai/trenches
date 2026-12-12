@@ -6,7 +6,8 @@ import {Base64} from "@openzeppelin/contracts/utils/Base64.sol";
 import {Strings} from "@openzeppelin/contracts/utils/Strings.sol";
 import {ReentrancyGuard} from "@openzeppelin/contracts/utils/ReentrancyGuard.sol";
 import {IGenesisCustody} from "../../contracts/IGenesisCustody.sol";
-import {CutAccount} from "../../contracts/CutAccount.sol";
+import {TrenchDesk} from "./TrenchDesk.sol";
+import {TrenchesRevisions} from "./TrenchesRevisions.sol";
 import {GenesisBoundResident, IGenesisAccountRegistry} from "../../contracts/GenesisCustodyPrototype.sol";
 import {PublicDrawBeacon} from "../../rehearsal/public-draw/PublicDraw.sol";
 import {TrenchesPngCatalogue} from "./TrenchesPngCatalogue.sol";
@@ -24,15 +25,20 @@ contract TrenchesResident is GenesisBoundResident {
 }
 
 /// The payer reserves a seat before the draw. Attaching a birth key is optional.
+/// The birth image is sealed forever (revision 0). Later revisions come only from the append-only
+/// revision book, and each holder can follow the latest or pin any revision, including the birth.
 contract PublicTrenchesMint is ERC721, TrenchesGround, ReentrancyGuard {
     using Strings for uint256;
     address public constant REGISTRY = 0x000000006551c19487814612e58FE06813775758;
     uint256 private constant BEACON_GENESIS = 1727521075;
     uint256 private constant PERIOD = 3;
     uint256 private constant MIN_LEAD = 300;
+    // solc 0.8.30, shared release settings. compile.mjs checks this pin independently.
+    bytes32 public constant DESK_CODEHASH = 0xf64cfe5ccf3710ca4d254742cc91f6e88128edd3dfed6071f00d6e904eea8e5e;
 
     TrenchesResident public immutable resident;
-    CutAccount public immutable implementation;
+    TrenchDesk public immutable implementation;
+    TrenchesRevisions public immutable revisionBook;
     PublicDrawBeacon public immutable beacon;
     address payable public immutable treasury;
     uint96 public immutable price;
@@ -55,6 +61,8 @@ contract PublicTrenchesMint is ERC721, TrenchesGround, ReentrancyGuard {
     mapping(uint256 => address) private desks;
     mapping(address => bool) public isDesk;
     mapping(uint8 => mapping(uint16 => uint16)) private permutation;
+    /// 0 follows the latest revision; n shows revision n - 1 (so 1 is the birth image).
+    mapping(uint256 => mapping(uint8 => uint16)) public pinnedRevision;
 
     event Reserved(uint256 indexed id, address indexed recipient, bytes32 keyCommitment);
     event DrawRevealed(uint64 indexed round, bytes32 randomness, bytes32 seed);
@@ -64,11 +72,14 @@ contract PublicTrenchesMint is ERC721, TrenchesGround, ReentrancyGuard {
     event CurrentKeyChanged(uint256 indexed id, address indexed owner, bytes32 commitment);
     event Refunded(uint256 indexed id, address indexed recipient, uint96 value);
     event Withdrawn(address indexed treasury, uint256 value);
+    event RevisionPinned(uint256 indexed id, uint8 indexed kind, uint16 choice);
 
     constructor(TrenchesPngCatalogue cabinet, bytes memory rightsDocument, uint96 priceWei,
-        address payable proceedsAddress, uint48 reservationClose, uint48 refundDeadline)
+        address payable proceedsAddress, uint48 reservationClose, uint48 refundDeadline,
+        TrenchDesk deskImplementation, TrenchesRevisions revisions)
         ERC721("The Trenches", "TRENCH") TrenchesGround(cabinet, rightsDocument) {
         require(REGISTRY.codehash == 0xda1d5b06e579f9e42e59b00fbc22939896ecb38dc8830d40de0a2508fecd6735, "unexpected registry");
+        require(address(deskImplementation).codehash == DESK_CODEHASH && address(revisions).code.length != 0, "desk or revisions");
         require(proceedsAddress != address(0) && reservationClose > block.timestamp && reservationClose >= BEACON_GENESIS, "sale parameters");
         targetRound = uint64(1 + (uint256(reservationClose) + MIN_LEAD - BEACON_GENESIS + PERIOD - 1) / PERIOD);
         roundTime = BEACON_GENESIS + (uint256(targetRound) - 1) * PERIOD;
@@ -78,7 +89,8 @@ contract PublicTrenchesMint is ERC721, TrenchesGround, ReentrancyGuard {
         treasury = proceedsAddress;
         price = priceWei;
         capacity = cabinet.size();
-        implementation = new CutAccount();
+        implementation = deskImplementation;
+        revisionBook = revisions;
         resident = new TrenchesResident();
         beacon = new PublicDrawBeacon();
     }
@@ -161,7 +173,7 @@ contract PublicTrenchesMint is ERC721, TrenchesGround, ReentrancyGuard {
     function _deliver(uint256 id, address recipient, bytes32 key) private {
         require(id != 0 && id <= assigned && _ownerOf(id) == address(0), "mint unavailable");
         address desk = IGenesisAccountRegistry(REGISTRY).createAccount(address(implementation), bytes32(0), block.chainid, address(this), id);
-        (uint256 chain, address collection, uint256 boundId) = CutAccount(payable(desk)).token();
+        (uint256 chain, address collection, uint256 boundId) = TrenchDesk(payable(desk)).token();
         require(chain == block.chainid && collection == address(this) && boundId == id, "invalid desk");
         isDesk[desk] = true;
         desks[id] = desk;
@@ -176,7 +188,7 @@ contract PublicTrenchesMint is ERC721, TrenchesGround, ReentrancyGuard {
         // All pair fields and the locked Resident exist before the receiver callback;
         // a rejecting wallet rolls back registration, child mint and proceeds together.
         _safeMint(recipient, id);
-        require(CutAccount(payable(desk)).owner() == ownerOf(id), "desk controller");
+        require(TrenchDesk(payable(desk)).owner() == ownerOf(id), "desk controller");
     }
     function deskOf(uint256 id) external view returns (address) { _requireOwned(id); return desks[id]; }
     function residentIdOf(uint256 id) external view returns (uint256) { _requireOwned(id); return id; }
@@ -214,14 +226,33 @@ contract PublicTrenchesMint is ERC721, TrenchesGround, ReentrancyGuard {
         emit Withdrawn(treasury, value);
     }
 
+    function pinRevision(uint256 id, uint8 kind, uint16 choice) external {
+        require(ownerOf(id) == msg.sender && kind < 2, "owner only");
+        uint16 design = kind == 0 ? trenchDesign[id] : residentDesign[id];
+        require(choice == 0 || choice - 1 <= revisionBook.count(kind, design), "unknown revision");
+        pinnedRevision[id][kind] = choice;
+        emit RevisionPinned(id, kind, choice);
+    }
+    function revisionShown(uint256 id, uint8 kind) public view returns (uint16) {
+        uint16 choice = pinnedRevision[id][kind];
+        if (choice != 0) return choice - 1;
+        return revisionBook.count(kind, kind == 0 ? trenchDesign[id] : residentDesign[id]);
+    }
+    function _image(uint8 kind, uint16 design, uint16 shown) private view returns (string memory) {
+        if (shown == 0) return string.concat("data:image/png;base64,", Base64.encode(catalogue.image(kind, design)));
+        (,,, bool svg) = revisionBook.revisionAt(kind, design, shown);
+        return string.concat(svg ? "data:image/svg+xml;base64," : "data:image/png;base64,",
+            Base64.encode(revisionBook.image(kind, design, shown)));
+    }
     function _uri(uint8 kind, uint256 id) private view returns (string memory) {
         _requireOwned(id);
         uint16 design = kind == 0 ? trenchDesign[id] : residentDesign[id];
-        bytes memory png = catalogue.image(kind, design);
-        bytes memory metadata = abi.encodePacked('{"name":"', kind == 0 ? "Trench #" : "Resident #", id.toString(),
-            '","attributes":[{"trait_type":"Field design","value":', uint256(design).toString(),
-            '}],"image":"data:image/png;base64,', Base64.encode(png), '"}');
-        return string.concat("data:application/json;base64,", Base64.encode(metadata));
+        uint16 shown = revisionShown(id, kind);
+        string memory head = string.concat('{"name":"', kind == 0 ? "Trench #" : "Resident #", id.toString(),
+            '","attributes":[{"trait_type":"Field design","value":', uint256(design).toString());
+        string memory body = string.concat(head, '},{"trait_type":"Revision","value":', uint256(shown).toString(),
+            '}],"image":"', _image(kind, design, shown), '"}');
+        return string.concat("data:application/json;base64,", Base64.encode(bytes(body)));
     }
     function tokenURI(uint256 id) public view override returns (string memory) { return _uri(0, id); }
     function residentURI(uint256 id) external view returns (string memory) { return _uri(1, id); }

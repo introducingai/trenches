@@ -6,6 +6,7 @@ import ganache from 'ganache';
 import solc from 'solc';
 import {BrowserProvider,Contract,ContractFactory,ZeroHash,hexlify,sha256,toUtf8Bytes} from 'ethers';
 import {compileLaunch} from '../launch/compile.mjs';
+import {DEFAULT_NETWORK,resolveNetwork} from '../launch/networks.mjs';
 import {trenchPlate,residentPlate} from '../rehearsal/catalogue/pair-profile.mjs';
 import {registry,registryCode} from '../scripts/registry.mjs';
 import {recoverPublicMint} from '../scripts/recover-public-mint.mjs';
@@ -44,7 +45,7 @@ async function deliveryWallets() {
 test('a buyer reserves a paired Trench, independently recovers the original on-chain art, then transfers it',async t=>{
   const manifest=JSON.parse(await read('../launch/art/manifest.json'));
   const chain=ganache.provider({logging:{quiet:true},wallet:{deterministic:true},miner:{timestampIncrement:1},
-    chain:{chainId:46630,hardfork:'shanghai',time:new Date((closes-600)*1000)}});
+    chain:{chainId:Number(resolveNetwork(DEFAULT_NETWORK).chainId),hardfork:'shanghai',time:new Date((closes-600)*1000)}});
   const provider=new BrowserProvider(chain,undefined,{cacheTimeout:-1});
   provider.pollingInterval=10;
   t.after(async()=>{provider.destroy();await chain.disconnect()});
@@ -76,9 +77,13 @@ test('a buyer reserves a paired Trench, independently recovers the original on-c
   }
   await confirmed(catalogue.seal());
   await rejected(catalogue.addPage.staticCall('0xff'));
-  const pair=await deploy(compiled.press,catalogue.target,rights,price,artist.address,closes,release+86400);
-  const missedDraw=await deploy(compiled.press,catalogue.target,rights,price,artist.address,closes,release+86400);
-  const deliveryDraw=await deploy(compiled.press,catalogue.target,rights,price,artist.address,closes,release+86400);
+  const deskImplementation=await deploy(compiled.desk);
+  const revisionBook=await deploy(compiled.revisions,artist.address);
+  const press=()=>deploy(compiled.press,catalogue.target,rights,price,artist.address,closes,release+86400,deskImplementation.target,revisionBook.target);
+  await rejected(new ContractFactory(compiled.press.abi,compiled.press.bytecode,artist).deploy(catalogue.target,rights,price,artist.address,closes,release+86400,revisionBook.target,revisionBook.target));
+  const pair=await press();
+  const missedDraw=await press();
+  const deliveryDraw=await press();
   const [reserving,receiving]=await deliveryWallets();
   const payerWallet=await deploy(reserving), receivingWallet=await deploy(receiving);
   const pub1=disposablePublicKey(),pub2=disposablePublicKey(),replacement=disposablePublicKey();
