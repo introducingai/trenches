@@ -250,8 +250,11 @@ contract PublicTrenchesMint is ERC721, TrenchesGround, ReentrancyGuard {
         uint16 shown = revisionShown(id, kind);
         string memory head = string.concat('{"name":"', kind == 0 ? "Trench #" : "Resident #", id.toString(),
             '","attributes":[{"trait_type":"Field design","value":', uint256(design).toString());
+        // "Below" is reserved for Season 2: each Trench's underground starts sealed. Its seed is derived
+        // off chain as keccak256(abi.encode(seed, "trenches/underground/v1", id)); nothing extra is stored.
         string memory body = string.concat(head, '},{"trait_type":"Revision","value":', uint256(shown).toString(),
-            '}],"image":"', _image(kind, design, shown), '"}');
+            kind == 0 ? '},{"trait_type":"Below","value":"Sealed"}],"image":"' : '}],"image":"',
+            _image(kind, design, shown), '"}');
         return string.concat("data:application/json;base64,", Base64.encode(bytes(body)));
     }
     function tokenURI(uint256 id) public view override returns (string memory) { return _uri(0, id); }
