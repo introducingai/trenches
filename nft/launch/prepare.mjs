@@ -1,13 +1,13 @@
-// Prepare one unsigned transaction for an operator's own Robinhood testnet wallet.
+// Prepare one unsigned transaction for an operator's own HyperEVM wallet (testnet 998 or mainnet 999).
 import assert from 'node:assert/strict';
 import {readFile} from 'node:fs/promises';
 import {resolve,dirname} from 'node:path';
 import {pathToFileURL} from 'node:url';
 import {AbiCoder,Contract,ContractFactory,JsonRpcProvider,ZeroAddress,getAddress,id,keccak256,sha256} from 'ethers';
 import {compileLaunch} from './compile.mjs';
+import {STUDIO_BIG_BLOCK_ACTIONS,assertBigBlocksEnabled,needsBigBlocks,resolveNetwork} from './networks.mjs';
 import {registry,registryCode} from '../scripts/registry.mjs';
 
-const chainId=46630n;
 const bytesAt=(dir,file)=>readFile(resolve(dir,file));
 const rawPublicKey=async(base,file)=>{
   const key=await bytesAt(base,file);
@@ -39,27 +39,34 @@ async function reviewedManifest(base,config){
   return {records,digest,size:seen[0].size};
 }
 export async function prepare(config,base,action,arg,provider){
+  const network=resolveNetwork(config);
   const [{chainId:connected},registryRuntime,block]=await Promise.all([provider.getNetwork(),provider.getCode(registry),provider.getBlock('latest')]);
-  assert.equal(connected,chainId,'Only Robinhood Chain Testnet is supported');
+  assert.equal(connected,network.chainId,`Connected chain ${connected} does not match configured ${network.name} (${network.chainId})`);
   assert.equal(keccak256(registryRuntime),keccak256(registryCode),'Unexpected ERC-6551 registry code');
   const payer=getAddress(config.payer);
   assert.notEqual(payer,ZeroAddress);
+  // Fail early when a studio deploy/upload step runs from a deployer still on small blocks (2-3M gas).
+  let bigBlocksChecked=false;
+  if(STUDIO_BIG_BLOCK_ACTIONS.has(action)){
+    await assertBigBlocksEnabled(provider,payer,network,action);
+    bigBlocksChecked=true;
+  }
   const compiled=compileLaunch();
   let tx,description;
   if(action==='desk'){
     assert(!config.desk,'Desk implementation already configured');
     tx=await new ContractFactory(compiled.desk.abi,compiled.desk.bytecode).getDeployTransaction();
-    description='Deploy the Trench account implementation (owner calls plus scoped agent mandates)';
+    description='Deploy the Trench account implementation (owner calls plus scoped agent mandates; requires HyperEVM big blocks)';
   }else if(action==='revisions'){
     assert(!config.revisions,'Revision book already configured');
     const steward=getAddress(config.revisionSteward);
     assert.notEqual(steward,ZeroAddress);
     tx=await new ContractFactory(compiled.revisions.abi,compiled.revisions.bytecode).getDeployTransaction(steward);
-    description='Deploy the append-only revision book stewarded by '+steward;
+    description='Deploy the append-only revision book stewarded by '+steward+' (requires HyperEVM big blocks)';
   }else if(action==='catalogue'){
     assert(!config.catalogue,'Catalogue address already configured');
     tx=await new ContractFactory(compiled.catalogue.abi,compiled.catalogue.bytecode).getDeployTransaction();
-    description='Deploy empty PNG catalogue';
+    description='Deploy empty PNG catalogue (requires HyperEVM big blocks)';
   }else{
     const cabinet=new Contract(getAddress(config.catalogue),compiled.catalogue.abi,provider);
     assert.equal(keccak256(await provider.getCode(cabinet.target)),keccak256(compiled.catalogue.runtime),'Catalogue implementation mismatch');
@@ -76,18 +83,18 @@ export async function prepare(config,base,action,arg,provider){
           const page=await cabinet.pageByDigest(sha256(chunk));
           if(page===ZeroAddress){
             tx=await cabinet.addPage.populateTransaction(chunk);
-            description='Store '+sample.file+' page at byte '+at;
+            description='Store '+sample.file+' page at byte '+at+' (requires HyperEVM big blocks)';
             break;
           }
           pages.push(page);
         }
-        if(!tx){tx=await cabinet.addDesign.populateTransaction(kind,sample.design,pages);description='Register '+sample.file}
+        if(!tx){tx=await cabinet.addDesign.populateTransaction(kind,sample.design,pages);description='Register '+sample.file+' (studio upload step; big blocks enabled)'}
         break;
       }
       if(!tx){
         assert.equal(Number(await cabinet.size()),manifest.size,'Unexpected artwork already registered');
         assert.equal(await cabinet.catalogueHash(),manifest.digest,'Uploaded order differs from the reviewed manifest');
-        return {chainId:String(chainId),description:'Manifest complete. Independently review both cabinets, then explicitly seal.',catalogueHash:await cabinet.catalogueHash()};
+        return {network:network.key,chainId:String(network.chainId),currency:network.currency.symbol,description:'Manifest complete. Independently review both cabinets, then explicitly seal.',catalogueHash:await cabinet.catalogueHash()};
       }
     }else if(action==='seal'){
       assert.equal(await cabinet.curator(),payer);
@@ -108,7 +115,7 @@ export async function prepare(config,base,action,arg,provider){
       assert.equal((await new Contract(revisions,compiled.revisions.abi,provider).steward()),getAddress(config.revisionSteward),'Revision steward mismatch');
       tx=await new ContractFactory(compiled.press.abi,compiled.press.bytecode)
         .getDeployTransaction(cabinet.target,rights,uint(config.priceWei),getAddress(config.treasury),close,refund,desk,revisions);
-      description='Deploy The Trenches public mint with the reviewed settings';
+      description='Deploy The Trenches public mint with the reviewed settings (requires HyperEVM big blocks)';
     }else{
       const press=new Contract(getAddress(config.press),compiled.press.abi,provider);
       const runtimeHash=keccak256(await provider.getCode(press.target));
@@ -118,10 +125,10 @@ export async function prepare(config,base,action,arg,provider){
         const value=await press.price();
         if(arg===undefined){
           tx=await press['reserve()'].populateTransaction({value});
-          description='Reserve for the paying wallet';
+          description='Reserve for the paying wallet (value in HYPE)';
         }else{
           tx=await press['reserve(bytes)'].populateTransaction(await rawPublicKey(base,arg),{value});
-          description='Reserve and commit the paying wallet’s public key';
+          description='Reserve and commit the paying wallet’s public key (value in HYPE)';
         }
       }else if(action==='reveal'){
         const receipt=JSON.parse(await readFile(resolve(base,arg),'utf8'));
@@ -150,19 +157,38 @@ export async function prepare(config,base,action,arg,provider){
           description='Enroll the current token holder’s public key';
         }
       }else if(action==='withdraw'){
-        tx=await press.withdraw.populateTransaction();description='Pay earned proceeds to '+await press.treasury();
+        tx=await press.withdraw.populateTransaction();description='Pay earned HYPE proceeds to '+await press.treasury();
       }else throw Error('Unknown command');
     }
   }
   const request={from:payer,...tx};
   const gas=await provider.estimateGas(request);
-  return {chainId:String(chainId),block:block.number,description,from:payer,to:tx.to??null,data:tx.data,valueWei:String(tx.value??0n),estimatedGas:String(gas)};
+  assert(gas<=network.bigBlockGasLimit,`Estimated gas ${gas} exceeds HyperEVM big-block limit (${network.bigBlockGasLimit})`);
+  const requiresBigBlocks=needsBigBlocks(action,gas,network);
+  if(requiresBigBlocks&&!bigBlocksChecked){
+    await assertBigBlocksEnabled(provider,payer,network,action,gas);
+  }
+  return {
+    network:network.key,
+    chainId:String(network.chainId),
+    currency:network.currency.symbol,
+    block:block.number,
+    description,
+    requiresBigBlocks,
+    ...(requiresBigBlocks?{bigBlocksAction:network.bigBlocksAction}:{}),
+    from:payer,
+    to:tx.to??null,
+    data:tx.data,
+    valueWei:String(tx.value??0n),
+    estimatedGas:String(gas),
+  };
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
   const [action,file,arg]=process.argv.slice(2);
-  assert(file&&action,'Usage: node nft/launch/robinhood.mjs catalogue|next-art|seal|press|reserve|reveal|assign|mint|nominate|accept|enroll|refund|withdraw CONFIG.json [input]');
+  assert(file&&action,'Usage: node nft/launch/prepare.mjs desk|revisions|catalogue|next-art|seal|press|reserve|reveal|assign|mint|nominate|accept|enroll|refund|withdraw CONFIG.json [input]');
   const config=JSON.parse(await readFile(file,'utf8'));
-  const provider=new JsonRpcProvider(config.rpc);
+  const network=resolveNetwork(config);
+  const provider=new JsonRpcProvider(config.rpc??network.rpc);
   try {console.log(JSON.stringify(await prepare(config,dirname(resolve(file)),action,arg,provider),null,2))}
   finally {provider.destroy()}
 }

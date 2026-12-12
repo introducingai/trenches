@@ -1,5 +1,6 @@
 {
-  "rpc": "https://rpc.testnet.chain.robinhood.com",
+  "network": "hyperevm-testnet",
+  "rpc": "https://rpc.hyperliquid-testnet.xyz/evm",
   "payer": "0xYOUR_TESTNET_ADDRESS",
   "revisionSteward": "0xYOUR_TESTNET_ADDRESS_OR_SAFE",
   "artManifest": "/ABSOLUTE/PATH/nft/launch/rehearsal-genesis/manifest.json",

@@ -7,6 +7,7 @@ import ganache from 'ganache';
 import solc from 'solc';
 import {BrowserProvider,Contract,ContractFactory,id,sha256,toUtf8Bytes} from 'ethers';
 import {compileLaunch} from '../launch/compile.mjs';
+import {DEFAULT_NETWORK,resolveNetwork} from '../launch/networks.mjs';
 import {registry,registryCode} from '../scripts/registry.mjs';
 import {recoverPublicMint} from '../scripts/recover-public-mint.mjs';
 
@@ -40,7 +41,7 @@ contract Wall {
 test('the birth image is permanent, revisions are append-only, and each holder chooses what their token shows',async t=>{
   const manifest=JSON.parse(await read('../launch/art/manifest.json'));
   const chain=ganache.provider({logging:{quiet:true},wallet:{deterministic:true},miner:{timestampIncrement:1},
-    chain:{chainId:46630,hardfork:'shanghai',time:new Date((closes-600)*1000)}});
+    chain:{chainId:Number(resolveNetwork(DEFAULT_NETWORK).chainId),hardfork:'shanghai',time:new Date((closes-600)*1000)}});
   const provider=new BrowserProvider(chain,undefined,{cacheTimeout:-1});
   provider.pollingInterval=10;
   t.after(async()=>{provider.destroy();await chain.disconnect()});
