@@ -33,4 +33,5 @@ Updated 2026-12-10. Where everything lives and whether to trust it. **Current** 
 ## Part sheets
 - `genesis/archive/targets/part-sheets/sheet1/`: bare heads (PR #43)
 - `genesis/archive/targets/part-sheets/sheet2/`: masks, flat and beaked (PR #47)
+- `genesis/archive/targets/part-sheets/sheet3/`: open-edition heads + clean Crest (PR #48)
 - Traced parts: `genesis/residents/rig/traced/` (PR #43)

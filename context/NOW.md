@@ -10,7 +10,7 @@ The Trenches Genesis: paired NFTs (a Trench cut from a real excavation + the mas
 
 | Track | State | Where |
 | --- | --- | --- |
-| Resident art | Masked-alien PFP busts on a shared rig. Sheet 1 heads and Sheet 2 masks (8, flat + beaked, PR #47) traced and archived. Next: load traced parts into compose and the compat check, then masks, garments, tools, chaos parts, four open-edition kin | PR #43 `genesis/resident-rig`, Trait System v1 (canon/traits.md) |
+| Resident art | Masked-alien PFP busts on a shared rig. All eight kin heads (Sheets 1 and 3, PR #48) and eight masks (Sheet 2, PR #47) traced and archived; every mask fits every head. Next: load traced parts into compose and the compat check (contrast swap, drape zone for Cowl and Spire), then masks, garments, tools, chaos parts, four open-edition kin | PR #43 `genesis/resident-rig`, Trait System v1 (canon/traits.md) |
 | Palette | v2, ten inks, locked | PR #42, `genesis/palette.json` |
 | Trench art | Founder plates rebuild byte for byte. Next: polygon extrusion, rock beds as band orders (format STP2), section windows | `genesis/parcels/render.py` |
 | Chain | Moving Robinhood → HyperEVM (999 mainnet, 998 testnet, gas HYPE). Robinhood rehearsal passed 9 Dec, now historical | PR #36 `launch/open-doors` (scripts still target Robinhood) |
@@ -29,7 +29,7 @@ The Trenches Genesis: paired NFTs (a Trench cut from a real excavation + the mas
 
 ## Queued for workers
 
-Briefs T-001 and T-003 to T-007 wait in `ledger/inbox/` (T-002 done) with their model and reviewer (menu in ROUTING): HyperEVM port, masks sheet, open-edition heads, Vozinha rename, Terms 0.5 drafts, Field log paging, texture patterns in the palette check.
+Briefs T-001 and T-004 to T-007 wait in `ledger/inbox/` (T-002, T-003 done) with their model and reviewer (menu in ROUTING): HyperEVM port, masks sheet, open-edition heads, Vozinha rename, Terms 0.5 drafts, Field log paging, texture patterns in the palette check.
 
 ## Blocked on Mr G
 
