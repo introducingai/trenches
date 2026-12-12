@@ -103,12 +103,27 @@ export async function assertBigBlocksEnabled(provider, payer, network, action, e
   return true;
 }
 
-async function resolveBlockBound(provider, bound, fallback) {
-  if (bound === undefined || bound === null) return fallback;
-  if (bound === 'earliest') return 0;
-  if (bound === 'latest') return Number(await provider.getBlockNumber());
-  const num = Number(bound);
-  assert(Number.isSafeInteger(num) && num >= 0, `Invalid block bound: ${bound}`);
+function requireExplicitFromBlock(bound) {
+  assert(
+    bound !== undefined && bound !== null && typeof bound !== 'string',
+    `getLogsPaged requires an explicit numeric fromBlock (got ${JSON.stringify(bound)}); ` +
+    'HyperEVM defaults like 0 or "earliest" would scan tens of millions of blocks in 50-block windows.'
+  );
+  const num = typeof bound === 'bigint' ? Number(bound) : bound;
+  assert(
+    typeof num === 'number' && Number.isSafeInteger(num) && num >= 0,
+    `getLogsPaged requires a non-negative integer fromBlock (got ${bound})`
+  );
+  return num;
+}
+
+async function resolveToBlock(provider, bound) {
+  if (bound === undefined || bound === null || bound === 'latest') {
+    return Number(await provider.getBlockNumber());
+  }
+  assert(typeof bound !== 'string', `Invalid toBlock: ${JSON.stringify(bound)}`);
+  const num = typeof bound === 'bigint' ? Number(bound) : bound;
+  assert(typeof num === 'number' && Number.isSafeInteger(num) && num >= 0, `Invalid toBlock: ${bound}`);
   return num;
 }
 
@@ -120,11 +135,8 @@ export async function getLogsPaged(provider, filter, options = {}) {
     Number.isInteger(maxRange) && maxRange >= 1 && maxRange <= MAX_LOG_RANGE,
     `HyperEVM eth_getLogs window must be between 1 and ${MAX_LOG_RANGE} blocks (got ${maxRange})`
   );
-  const latest = filter.toBlock === undefined || filter.toBlock === 'latest'
-    ? Number(await provider.getBlockNumber())
-    : undefined;
-  const fromBlock = await resolveBlockBound(provider, filter.fromBlock, 0);
-  const toBlock = await resolveBlockBound(provider, filter.toBlock, latest);
+  const fromBlock = requireExplicitFromBlock(filter?.fromBlock);
+  const toBlock = await resolveToBlock(provider, filter?.toBlock);
   if (fromBlock > toBlock) return [];
 
   const logs = [];

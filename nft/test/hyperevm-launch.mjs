@@ -74,6 +74,12 @@ test('getLogsPaged pages every query in windows of at most 50 blocks and retries
 
   // Rejects window sizes > 50.
   await assert.rejects(()=>getLogsPaged(mockProvider,{fromBlock:0,toBlock:100},{maxRange:51}),/between 1 and 50/);
+
+  // Rejects missing, null, string ('earliest'/'latest'), negative, or non-integer fromBlock.
+  for(const badFrom of [undefined,null,'earliest','latest','0',-1,1.5]){
+    const filter=badFrom===undefined?{address:registry,toBlock:'latest'}:{address:registry,fromBlock:badFrom,toBlock:'latest'};
+    await assert.rejects(()=>getLogsPaged(mockProvider,filter,{retryDelayMs:0}),/explicit numeric fromBlock|non-negative integer fromBlock/);
+  }
 });
 
 test('prepare.mjs enforces HyperEVM big blocks early for studio deploys while allowing buyer calls on small blocks',async t=>{

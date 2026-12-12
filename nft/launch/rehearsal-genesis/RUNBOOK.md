@@ -6,17 +6,43 @@ A full rehearsal of the paid mint with three founder pairs: Trenches #3132, #004
 
 1. Install Foundry (`curl -L https://foundry.paradigm.xyz | bash`, then `foundryup`) and `jq`.
 2. Make a dedicated testnet wallet: `cast wallet new`, then `cast wallet import trenches-testnet --private-key …`. Fund it with test HYPE from the HyperEVM testnet faucet.
-3. **Enable HyperEVM big blocks for the studio deployer wallet.** Small blocks carry 2–3M gas; big blocks carry 30M gas (~1 block/min) and are required for studio deploys (`catalogue`, `desk`, `revisions`, `next-art`, `press`). Opt in on HyperCore with:
-   ```json
-   evmUserModify {"usingBigBlocks": true}
-   ```
-   Verify with:
-   ```sh
-   curl -s -X POST -H 'content-type: application/json' \
-     -d '{"jsonrpc":"2.0","id":1,"method":"eth_usingBigBlocks","params":["0xYOUR_TESTNET_ADDRESS"]}' \
-     https://rpc.hyperliquid-testnet.xyz/evm
-   ```
-   `prepare.mjs` checks `eth_usingBigBlocks` automatically and fails early if the deployer is still on small blocks.
+3. **Enable HyperEVM big blocks for the studio deployer wallet (signed by you locally — no agent ever signs or touches keys).**
+   - Small blocks carry 2–3M gas (~1 s); big blocks carry 30M gas (~1 min) and are required for studio deploys (`desk`, `revisions`, `catalogue`, `next-art`, `press`).
+   - **Prerequisite — the deployer address must exist on HyperCore first.** Funding HYPE on HyperEVM alone does not activate a HyperCore account. Claim testnet USDC on HyperCore for the same deployer address (for example from the Hyperliquid testnet faucet at `https://app.hyperliquid-testnet.xyz/drip`, or by receiving a small HyperCore transfer).
+   - **Switch on big blocks** by submitting the signed HyperCore action `evmUserModify {"usingBigBlocks": true}` from your own machine using the official `hyperliquid-python-sdk` (decrypting your local Foundry keystore in memory; for mainnet later, replace `constants.TESTNET_API_URL` with `constants.MAINNET_API_URL`):
+     ```sh
+     python3 -m venv /tmp/hl-toggle && /tmp/hl-toggle/bin/pip install -q hyperliquid-python-sdk eth-account
+     /tmp/hl-toggle/bin/python - <<'PY'
+     import subprocess
+     from eth_account import Account
+     from hyperliquid.exchange import Exchange
+     from hyperliquid.utils import constants
+
+     key = subprocess.check_output(["cast", "wallet", "decrypt-keystore", "trenches-testnet"], text=True).strip().split()[-1]
+     exchange = Exchange(Account.from_key(key), constants.TESTNET_API_URL)
+     print(exchange.use_big_blocks(True))
+     PY
+     ```
+   - **Verify** that HyperEVM sees the flag (`"result": true`):
+     ```sh
+     curl -s -X POST -H 'content-type: application/json' \
+       -d '{"jsonrpc":"2.0","id":1,"method":"eth_usingBigBlocks","params":["0xYOUR_TESTNET_ADDRESS"]}' \
+       https://rpc.hyperliquid-testnet.xyz/evm
+     ```
+     `prepare.mjs` queries `eth_usingBigBlocks` automatically and fails early if the deployer is still on small blocks.
+   - **Switch back to small blocks after step 3 (deploying `press`) finishes.** The flag persists on the HyperCore user, so leaving it on makes every later transaction from that wallet wait up to ~1 minute. Run the same snippet with `exchange.use_big_blocks(False)` and re-run the `curl` check above to confirm `"result": false`:
+     ```sh
+     /tmp/hl-toggle/bin/python - <<'PY'
+     import subprocess
+     from eth_account import Account
+     from hyperliquid.exchange import Exchange
+     from hyperliquid.utils import constants
+
+     key = subprocess.check_output(["cast", "wallet", "decrypt-keystore", "trenches-testnet"], text=True).strip().split()[-1]
+     exchange = Exchange(Account.from_key(key), constants.TESTNET_API_URL)
+     print(exchange.use_big_blocks(False))
+     PY
+     ```
 4. From the repository root: `cd nft && npm ci && cd ..`
 5. Copy `config.example.json` to a folder **outside** the repository, for example `~/trenches-rehearsal/config.json`. Keep `"network": "hyperevm-testnet"`, set `payer` and `revisionSteward` to your testnet address (or to the testnet Safe once it exists), set `artManifest` to the absolute path of `nft/launch/rehearsal-genesis/manifest.json`, and `rightsFile` to the absolute path of `rights.txt`.
 
@@ -52,6 +78,7 @@ Before every signature, read the printed `network`, `chainId`, `currency`, `requ
 2. Set `"closesAt"` to about 40 minutes from now and `"refundAt"` to one day after that, both as UTC ending in `Z`, for example `2026-12-12T15:00:00Z`.
 3. `prep press && create`, then set `"press": "<contractAddress>"`.
 4. Pin the runtime: `cast keccak $(cast code <press> --rpc-url $TESTNET_RPC)`. Put it in `"approvedPressRuntimeHash"`.
+5. Switch your deployer wallet back to small blocks (`exchange.use_big_blocks(False)` from step 0.3) and verify `eth_usingBigBlocks` returns `false`, so step 4 calls land in 1-second small blocks.
 
 ## 4. Buy, draw and mint (all fit HyperEVM small blocks)
 
