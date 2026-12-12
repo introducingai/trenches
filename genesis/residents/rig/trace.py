@@ -88,6 +88,12 @@ def isolate_below_eyes(lab, eyes):
     ground_bone = (lab == BONE) & ~head
     keep = (lab != SAND) & ~ground_bone
     keep[:top] = False
+    # bone is plate only inside the outline of the part's own coloured pieces; elsewhere it is
+    # background caught between the head and neck
+    body = keep & (lab != BONE)
+    if body.any():
+        inside = ndimage.binary_dilation(convex_hull_image(body), iterations=2)
+        keep &= ~((lab == BONE) & ~inside)
     core = ndimage.binary_opening(keep, iterations=4)
     comp, n = ndimage.label(core)
     if n:
