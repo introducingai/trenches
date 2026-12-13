@@ -64,7 +64,7 @@ The 24 Specials and any change to the founders are Mr G's to direct. They are no
 ### Names for the new parts (first pass, Mr G may rename)
 
 - **Contour garments (one cut):** wrap robe, cowl robe, split robe, folded cape, poncho, tabard, stole drape, bias robe.
-- **Assembly garments (built):** high coat, strap coat, riveted vest, buckled cloak (Vozinha's), patched jacket, plate coat, bandolier coat, toggle duster.
+- **Assembly garments (built):** high coat, strap coat, riveted vest, buckled cloak (Vozinha's), patched jacket, plate coat, bandolier coat, toggle duster; added 13 Dec: windbreaker, oversized jersey, white suit (and the Contour sarong wrap). More parts per layer: `proposals/trait-inspiration-malokera.md`.
 - **Collars:** band, wrap, high, cowl, strip ruff, toggle collar.
 - **Overlays, Contour:** sash, rope belt, cord wrap, shoulder drape, pinned panel. **Assembly:** straps, harness, bandolier, buckle belt, rivet yoke.
 - **Tools:** as Trait System v1 (Vandal: blade, needle, scalpel, stitch hook; Captionist: brush, stamp, quill, type stick; Billposter: paste pot, spatula, roller, poster roll; Splicer: film loop, reel, splicer, tape).
