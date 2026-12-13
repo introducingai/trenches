@@ -4,6 +4,8 @@ Updated 2026-12-13. Newest first. Only Mr G makes a decision; anyone may record 
 
 | Date | Decision | Supersedes | Superseded by |
 | --- | --- | --- | --- |
+| 2026-12-13 | Trait inspiration pass adopted (`proposals/trait-inspiration-malokera.md`): crafts read as street-letter trades; new headgear, masks, markings, garments, collars, overlays and chaos pieces; pushed-up shades, rooftop dish and tooth grill as rare items; Ore and Chimera skin as rare traits. Each piece must still fit the world and premise | — | — |
+| 2026-12-13 | All trait and part names are in English. No Portuguese names in metadata, files or art | — | — |
 | 2026-12-13 | Claude is the only orchestrator. Other agents (Antigravity, Muse, Duet and others) work as workers or reviewers and never write briefs or edit the vault. Duet's T-008 to T-015 briefs stay as written | — | — |
 | 2026-12-12 | The Listening Array is the world's heartbeat: agents listen to real feeds (TikTok, X, Know Your Meme and others), each Cut Room round is briefed by a real signal, and the world later scores the call. Funded permanently and autonomously (initial proposal: `proposals/listening-array.md`) | — | — |
 | 2026-12-12 | Trenches take a listening form: circular, more distinctive shapes after the *muri d'ascolto*. Direction only; ears, bearings and a Listening court family are the studio's proposal | — | — |
