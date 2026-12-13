@@ -4,7 +4,7 @@ import { CHAIN_GOBLIN_KIT, LOCAL_DEMO_KITS } from "@/lib/game/demo";
 import { calculateRanking, hasScoredResult, medalPoints, resultPayload as buildResultPayload } from "@/lib/game/ranking";
 import { isTextFontFamily } from "@/lib/game/text-fonts";
 import { kitForRoom } from "@/lib/game/asset-safety";
-import { calculateRoomEconomy, DEVNET_FEE_RESERVE_LAMPORTS, settlementRecipients } from "@/lib/game/economy";
+import { DEVNET_FEE_RESERVE_LAMPORTS, settlementPlan } from "@/lib/game/economy";
 import { getRuntimeBindings } from "@/lib/server/runtime-bindings";
 import { isLikelySolanaAddress, solanaRpc } from "@/lib/solana/rpc";
 import { SystemInstruction, SystemProgram, Transaction } from "@solana/web3.js";
@@ -838,14 +838,14 @@ export async function recordSharedDevnetSettlement(
   if (bundle.settlement) return bundle;
   if (!bundle.battle.escrowAddress) throw new Error("Room escrow is missing.");
   const ranking = calculateRanking(bundle);
-  const recipients = settlementRecipients(bundle, ranking);
-  const economy = calculateRoomEconomy(bundle.battle.entryFeeLamports ?? 0, (bundle.stakes ?? []).length, bundle.battle.rakeBps ?? 0);
-  if (recipients.length !== economy.payouts.length || recipients.some((recipient) => !recipient.walletAddress)) throw new Error("Every payout wallet must be funded before settlement.");
+  const economy = settlementPlan(bundle, ranking);
+  const { recipients } = economy;
+  if (!recipients.length || recipients.some((recipient) => !recipient.walletAddress)) throw new Error("Every payout wallet must be funded before settlement.");
   const hostWallet = (bundle.stakes ?? []).find((stake) => stake.userId === bundle.battle.hostUserId)?.walletAddress;
   if (!hostWallet) throw new Error("The host treasury wallet is missing.");
   const expected = new Map<string, number>();
   recipients.forEach((recipient) => expected.set(recipient.walletAddress!, (expected.get(recipient.walletAddress!) ?? 0) + recipient.amountLamports));
-  if (economy.rakeLamports > DEVNET_FEE_RESERVE_LAMPORTS) {
+  if (economy.mode === "payout" && economy.rakeLamports > DEVNET_FEE_RESERVE_LAMPORTS) {
     expected.set(hostWallet, (expected.get(hostWallet) ?? 0) + economy.rakeLamports - DEVNET_FEE_RESERVE_LAMPORTS);
   }
   const transfers = await verifiedDevnetTransfers(txSignature, rawTransaction);
@@ -861,7 +861,7 @@ export async function recordSharedDevnetSettlement(
       "INSERT INTO battle_settlements (id, battle_id, tx_signature, gross_lamports, rake_lamports, payout_lamports, created_at) VALUES (?1, ?2, ?3, ?4, ?5, ?6, ?7)",
     ).bind(crypto.randomUUID(), bundle.battle.id, txSignature, economy.grossLamports, economy.rakeLamports, JSON.stringify(economy.payouts), new Date().toISOString()),
     db().prepare("UPDATE battle_economies SET settlement_status = 'settled' WHERE battle_id = ?1").bind(bundle.battle.id),
-    db().prepare("UPDATE battle_stakes SET status = 'paid' WHERE battle_id = ?1").bind(bundle.battle.id),
+    db().prepare("UPDATE battle_stakes SET status = ?2 WHERE battle_id = ?1").bind(bundle.battle.id, economy.mode === "refund" ? "refunded" : "paid"),
   ]);
   return loadSharedBundle(bundle.battle.id);
 }
