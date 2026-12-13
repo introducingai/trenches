@@ -20,13 +20,13 @@
   "shared": [
     {
       "path": "palette.json",
-      "bytes": 257,
-      "sha256": "f13d24f8470aa4fce64e6927dc54d96740f366df1e275fbfa7d3025ebebfab30"
+      "bytes": 487,
+      "sha256": "58c70e7acd79c8b591048761d52309d51b9e04d355b4a7089b8dec16322c5ec9"
     },
     {
       "path": "residents/build.py",
-      "bytes": 6955,
-      "sha256": "fb02f49cfb6f6a2c35f1ab919c7fd746d445b2585284f95429f9fc918eb7580e"
+      "bytes": 7096,
+      "sha256": "bab46cf6f06fcd1a757c44789252b0802ee4c9f6162c57e1486506af8a19fc35"
     },
     {
       "path": "type/archivo-atlas.json",
@@ -40,12 +40,12 @@
     },
     {
       "path": "type/palette.py",
-      "bytes": 347,
-      "sha256": "a0a16cd19cb6bcaef01669041c4621d31765c5295bd25086704d1e0da9226bb3"
+      "bytes": 582,
+      "sha256": "54d37bd88d9b29fcb4b95465859316f866d8ca02307c72307edbe39a7dd47f18"
     }
   ],
-  "sharedBytes": 96083,
-  "generatorSha256": "8dcb8282c91878baa1dd8aa7e91b2b0d7e29484fe90deeeb19075e8f855bc7be",
+  "sharedBytes": 96689,
+  "generatorSha256": "786e4e90efbbe9053066758e523fd96e55426e6a05aecdde1392db5a0c118409",
   "editionInputSha256": "37f67f7565c654cdb8c7ab4e5566c2343031b630956095c0767f6f0c21c8a443",
   "hashConvention": "SHA-256 over UTF-8 JSON with sorted keys, no whitespace, in path order."
 }
