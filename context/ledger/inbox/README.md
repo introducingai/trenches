@@ -23,5 +23,6 @@ Briefs waiting for a worker, one file per task, in the HANDOFF format. Open a fr
 | T-021 | PIPE | an optional ear layer in the Trench renderer, so a recipe can place one of … | Gemini 4 Neon High (Antigravity) | Claude Opus 5.5 |
 | T-022 | REV | an independent review of the Listening Array proposal, finding what breaks.… | Muse swarm | Claude Opus 5.5 checks the findings |
 | T-023 | WEB | current, sourced access terms and monthly cost for each wall of the array, … | Muse swarm (web research) | Claude spot-checks five rows |
-| T-024 | REV | independent review of the Claude-built Genesis stack: #41 Lobo plate, #42 palette v2, #43 rig… | Gemini 4 Neon High (Antigravity) | Claude applies findings |
+| ~~T-024~~ done | REV | independent review of the Claude-built Genesis stack: #41 Lobo plate, #42 palette v2, #43 rig… | Gemini 4 Neon High (Antigravity) | Claude applies findings |
 | T-025 | REV | independent review of Claude-built #51 (Below: Sealed) and #52 (launch docs, Cut Room payouts)… | Gemini 4 Neon High (Antigravity) | Claude applies findings |
+| T-024b | REV | re-check PR #43 after the fixes for T-024 (compat.py, trace.py, hand zone, Vozinha)… | Gemini 4 Neon High (Antigravity) | Claude merges on a pass |
