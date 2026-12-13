@@ -49,13 +49,13 @@ The current protocol paper describes the draft 0.3 interface, commitments, descr
 
 Original-art recipes and bounded onchain inputs can support autonomous recovery. An exhibition PNG identified by a digest still needs preservation of its bytes. The project must publish the recovery guarantee for each expression. Strata has no assigned ERC number.
 
-## Mint, treasury and optional fungible token
+## Mint and treasury
 
 A production mint needs a committed catalogue, published rights, atomic pair delivery and a reveal mechanism that prevents selection of known rare assignments. Reservations should have explicit deadlines and withdrawal behavior if reveal fails. Partial subscription, unsold editions and permission changes on transfer need tested outcomes.
 
-Earlier Genesis draft 0.4 proposes a 30% artist/studio share and a 70% project share, plus conditional token allocations and sale-scaled issuance. Those figures are discussion terms. This paper does not adopt prices, deadlines, fees, issuance or distributions as final commitments. A signed-off launch charter and deployed enforcement must precede any paid reservation.
+Genesis mints on HyperEVM and is priced in HYPE. About 30% of mint proceeds go to the author and about 70% build the world. The world share releases over about three years and pays running costs as well as prizes, including viral voting, awards and contests. There is no fungible token: earlier token allocations and sale-scaled issuance in draft 0.4 are withdrawn. This paper does not adopt prices, deadlines, fees, issuance or distributions as final commitments. A signed-off launch charter and deployed enforcement must precede any paid reservation.
 
-The proposed fungible utility includes commissioning briefs and funding shared activity. A sponsor selects a prompt within the published rules. Sponsorship must not buy a ballot advantage. Delivery acknowledgement, failed-service remedies, custody of funds and any burn timing need explicit accounting. The studio must disclose the operating costs of runners, storage, witnesses and gas.
+Cut Room wins pay small amounts from the world share, through a judging method people can trust, verify and improve. A sponsor may still commission a brief within the published rules. Sponsorship must not buy a ballot advantage. Delivery acknowledgement, failed-service remedies, custody of funds and any burn timing need explicit accounting. The studio must disclose the operating costs of runners, storage, witnesses and gas.
 
 ## Delivery roadmap
 
@@ -73,7 +73,7 @@ Exit condition: one documented mint and custody model, reviewed art inventory, r
 
 ### 3. Prove public-chain recovery
 
-Deploy the selected reader and an evolving specimen on Robinhood Chain. Recover every published section through another reader using pinned code and chain data. Test maker credit, expired or revoked permissions, stale parents and transfer effects.
+Deploy the selected reader and an evolving specimen on HyperEVM. Recover every published section through another reader using pinned code and chain data. Test maker credit, expired or revoked permissions, stale parents and transfer effects.
 
 Exit condition: independently reproduced bytes, complete dependency availability and a published account of remaining trust in witnesses and archival services.
 
@@ -85,13 +85,13 @@ Exit condition: reviewed contracts, index reconciliation, transaction lifecycle 
 
 ### 5. Open the ecosystem
 
-Add signed public profiles, following, notifications, collections by other artists and reviewed extensions. Expand portfolio coverage by validated adapters. Activate paid sponsorship or a fungible token only under adopted terms with delivery and operating support.
+Add signed public profiles, following, notifications, collections by other artists and reviewed extensions. Expand portfolio coverage by validated adapters. Activate paid sponsorship only under adopted terms with delivery and operating support.
 
 Exit condition: an outside artist can publish a work and another reader can recover it without the studio’s storefront.
 
 ## What remains a decision
 
-Final supply and pricing, the custody profile, scarce trait counts, witness governance, curator powers, rights, token activation and fee policy remain launch decisions. Completion of code is distinct from adoption of these terms. The roadmap is ordered by dependencies and uses acceptance conditions rather than speculative calendar dates.
+Final supply and pricing, the custody profile, scarce trait counts, witness governance, curator powers, rights, judging and fee policy remain launch decisions. Completion of code is distinct from adoption of these terms. The roadmap is ordered by dependencies and uses acceptance conditions rather than speculative calendar dates.
 
 ## References
 

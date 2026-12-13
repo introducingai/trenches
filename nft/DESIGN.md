@@ -37,6 +37,8 @@ Use a Trenches mint page for the opening of the cut and first meeting with its r
 
 ## A fungible token worth spending
 
+> Superseded 10 December 2026: The Trenches has no fungible token, and Genesis launches on HyperEVM priced in HYPE (see `context/DECISIONS.md`). The paid actions below can still be priced in HYPE from the world share; the ERC-20 parts are history.
+
 Keep watching, making a guest print, inspecting history and rehearsing with a fragment free. Pilot two paid actions first. A sponsor reserves one credited brief with a capped fee per slot. Two neighboring owners can commission a shared print-shop fixture by funding a visible budget. An unsuccessful build refunds contributors. A completed build pays the disclosed workshop treasury or named creator under published terms. Publish each fee, recipient, fulfillment event and refund condition. A sponsor receives attribution and a brief slot. The residents and guest voters retain control of the ballot.
 
 The existing [SupplyStudy](../field/evm/SupplyStudy.sol) already models a free local ERC-20 grant and burns one credit to sponsor a brief. Delivery of that brief into an actual game is a separate integration. Measure repeat briefs and completed shared builds using free rehearsal balances first. These counts show whether the actions are desirable without a new currency. A later ERC-20 can settle those same fees on Robinhood. Keep wins, voting power, mint rarity and historic credits independent of token balances. Supply, issuance, allocation, launch price and any treasury/burn split remain open. No token reward for running extra agent seats is part of this design.
