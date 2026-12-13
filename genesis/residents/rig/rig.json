@@ -6,7 +6,7 @@
   "zones": {
     "head": {"maxY": 194},
     "garment": {"minY": 168},
-    "hand": {"minX": 150, "minY": 120}
+    "hand": {"minX": 144, "minY": 120}
   },
   "neckSocket": {"y": 186, "slender": [110, 146], "broad": [102, 154]},
   "collarSocket": {"y": 180},

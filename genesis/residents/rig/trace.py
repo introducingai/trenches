@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """Trace a palette-locked part sheet panel into a flat SVG part (authoring tool, not run in CI).
 
-Steps: snap every pixel to the ten inks, remove islands smaller than --island px, smooth, trace one
-even-odd path per ink, simplify (--tol px), then write compact relative coordinates on the output grid.
+Steps: refuse sheets with large off-palette areas (unless --snap-raw), snap every pixel to the inks
+(signal red excluded unless --allow-signal: part sheets never carry it), smooth with a 3 px mode filter,
+remove islands smaller than --island px, trace one even-odd path per ink, simplify (--tol px), then write
+compact relative coordinates on the output grid.
 With --align, the part is scaled and moved so the eye midpoint lands on the rig's eye line and the
 neck bottom on the neck socket: alignment is done here, never trusted to the image model.
 
-Usage: trace.py SRC OUT --box x0,y0,x1,y1 [--tol 2.2] [--island 14] [--align eyes [--eyes x1,y1,x2,y2]] [--neck-y PX]
+Usage: trace.py SRC OUT --box x0,y0,x1,y1 [--tol 2.2] [--island 14] [--allow-signal] [--snap-raw] [--align eyes [--eyes x1,y1,x2,y2]] [--neck-y PX]
 Needs numpy, scipy, scikit-image and Pillow.
 """
 import argparse, json
@@ -23,10 +25,25 @@ RGB = np.array([[int(h[i:i + 2], 16) for i in (1, 3, 5)] for h in HEXES])
 RIG = json.loads((HERE / 'rig.json').read_text())
 
 
-def snap(img):
-    """Nearest ink, except that dark anti-aliased pixels of thin outlines stay ink instead of melting into sand."""
+OFF_PALETTE = 80          # RGB distance beyond which a pixel matches no ink
+OFF_PALETTE_SHARE = 0.005  # share of the panel allowed to be off-palette after edge pixels are ignored
+
+
+def off_palette_share(img):
+    """Share of pixels far from every ink, ignoring the 2 px anti-aliased edges between inks."""
     a = np.asarray(img.convert('RGB')).astype(int)
-    lab = ((a[:, :, None, :] - RGB[None, None]) ** 2).sum(3).argmin(2).astype(np.uint8)
+    far = np.sqrt(((a[:, :, None, :] - RGB[None, None]) ** 2).sum(3)).min(2) > OFF_PALETTE
+    return ndimage.binary_erosion(far, iterations=2).mean()
+
+
+def snap(img, allow_signal=False):
+    """Nearest ink, except that dark anti-aliased pixels of thin outlines stay ink instead of melting into sand.
+    Signal red is never chosen unless allow_signal: part sheets are drawn without it."""
+    a = np.asarray(img.convert('RGB')).astype(int)
+    dist = ((a[:, :, None, :] - RGB[None, None]) ** 2).sum(3)
+    if not allow_signal:
+        dist[:, :, NAMES.index('signal')] = np.iinfo(dist.dtype).max
+    lab = dist.argmin(2).astype(np.uint8)
     lum = a @ np.array([299, 587, 114]) // 1000
     light = np.isin(lab, [NAMES.index('bone'), NAMES.index('sand')])
     lab[light & (lum < 165)] = NAMES.index('ink')
@@ -143,11 +160,16 @@ def main():
     ap.add_argument('--neck-y', type=float, default=None, help='neck bottom in panel px, for vertical scale')
     ap.add_argument('--isolate', choices=['none', 'below-eyes'], default='none', help='keep only a worn part (mask) on a dummy head')
     ap.add_argument('--grid', type=int, default=512, help='output coordinate grid (viewBox is 1024)')
+    ap.add_argument('--allow-signal', action='store_true', help='keep signal red (accent parts only)')
+    ap.add_argument('--snap-raw', action='store_true', help='snap a sheet with large off-palette areas anyway')
     a = ap.parse_args()
     box = tuple(int(v) for v in a.box.split(','))
     img = Image.open(a.src).convert('RGB').crop(box)
     img = img.resize((img.width * 2, img.height * 2), Image.LANCZOS)
-    lab = snap(img)
+    share = off_palette_share(img)
+    if share > OFF_PALETTE_SHARE and not a.snap_raw:
+        raise SystemExit(f'{share:.1%} of the panel matches no palette ink; palette-snap the sheet first or pass --snap-raw')
+    lab = snap(img, a.allow_signal)
     lab = np.asarray(Image.fromarray(lab).filter(ImageFilter.ModeFilter(3)))
     lab = despeckle(lab, a.island * 4)
     h, w = lab.shape

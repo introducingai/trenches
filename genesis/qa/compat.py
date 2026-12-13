@@ -3,12 +3,14 @@
 
 Checks (Trait System v1, "Fit rules above the neck"):
   1. availability is read from the part files: an item fits a class only if it has a drawing for it;
-  2. zones: head-side parts stay above the head line, garments below the garment line;
+  2. zones: head-side parts stay above the head line; garments, overlays and collars below the garment
+     line; tools inside the hand zone. Checked on every part file, every combination and every founder;
   3. both eyes stay visible: the composite matches the bare head inside each eye;
   4. the mask's main ink differs from the face's;
   5. exactly one signal element per Resident, and only palette inks (qa/palette.py rules);
-  6. kin stay distinct: silhouettes of different kin at 64 px overlap less than 90%.
-Writes residents/rig/compat.json, the generated compatibility table.
+  6. kin stay distinct: silhouettes of different kin at 64 px overlap less than 90%;
+  7. every composed Resident and founder SVG is at most 24 KB (LOCKED).
+Writes residents/rig/compat.json, the generated compatibility table, only when every check passes.
 """
 import itertools, json, subprocess, sys, tempfile
 from pathlib import Path
@@ -23,7 +25,8 @@ QP = {'__file__': str(ROOT / 'qa' / 'palette.py')}; exec(src, QP)
 RIG = C.RIG
 items = lambda d: sorted({p.stem.split('.')[0] for p in (RIGDIR / 'parts' / d).glob('*.part')})
 MASKS, HEADGEAR, COLLARS = items('mask'), items('headgear'), items('collar')
-HEAD_SIDE, GARMENT_SIDE = ('head', 'markings', 'mask', 'headgear'), ('garment', 'overlay')
+HEAD_SIDE, GARMENT_SIDE = ('head', 'markings', 'mask', 'headgear'), ('garment', 'overlay', 'collar')
+SVG_BUDGET = 24 * 1024
 BASE = {'craft': 'captionist', 'garment': 'cowlrobe', 'overlay': None, 'tool': 'brush',
         'trench': 3132, 'family': 2, 'bed': 'ironstone', 'colourway': 'A', 'markings': None}
 
@@ -44,6 +47,57 @@ def ys(ops):
                 yield y
         elif op[0] == 'c':
             yield op[3] - op[4]; yield op[3] + op[4]
+        elif op[0] == 'ring':
+            yield op[4] - op[5]; yield op[4] + op[5]
+
+
+def xs(ops):
+    for op in ops:
+        if op[0] in ('p', 'l'):
+            for x, _ in op[-1]:
+                yield x
+        elif op[0] == 'c':
+            yield op[2] - op[4]; yield op[2] + op[4]
+        elif op[0] == 'ring':
+            yield op[3] - op[5]; yield op[3] + op[5]
+
+
+def zone_errors(label, name, ops, zones):
+    """The zone rules for one layer or part, by its kind."""
+    out, y, x = [], list(ys(ops)), list(xs(ops))
+    if not y:
+        return out
+    if name in HEAD_SIDE and max(y) > zones['head']['maxY']:
+        out.append(f'{label}: {name} reaches below the head line')
+    if name in GARMENT_SIDE and min(y) < zones['garment']['minY']:
+        out.append(f'{label}: {name} reaches above the garment line')
+    if name == 'tool' and (min(x) < zones['hand']['minX'] or min(y) < zones['hand']['minY']):
+        out.append(f'{label}: tool leaves the hand zone')
+    return out
+
+
+def check_composite(label, svg, info, zones):
+    """Zones, palette, one signal, mask contrast, open eyes and byte budget for one composed Resident."""
+    errors = []
+    for name, ops in info['layers']:
+        errors += zone_errors(label, name, ops, zones)
+    errors += [f'{label}: {e}' for e in QP['colour_errors'](svg)]
+    if svg.count(f'"{C.P.SIGNAL}"') != 1:
+        errors.append(f'{label}: {svg.count(chr(34) + C.P.SIGNAL + chr(34))} signal elements, need exactly 1')
+    if len(svg.encode('utf-8')) > SVG_BUDGET:
+        errors.append(f'{label}: SVG is {len(svg.encode("utf-8"))} bytes, over the 24 KB budget')
+    mask_ops = dict(info['layers']).get('mask', [])
+    if mask_ops and C.ink(mask_ops[0][1], info['roles']) == C.ink('$skin', info['roles']):
+        errors.append(f'{label}: mask and face share an ink')
+    full = raster(svg, 256)
+    bare = raster(strip(svg, ('head',), info['layers'], info['roles']), 256)
+    for (ex, ey, er) in info['eyes']:
+        pts = [(x, y) for x in range(ex - er, ex + er + 1) for y in range(ey - er, ey + er + 1)
+               if (x - ex) ** 2 + (y - ey) ** 2 <= er * er]
+        same = sum(full[y][x] == bare[y][x] for x, y in pts) / len(pts)
+        if same < 0.9:
+            errors.append(f'{label}: eye at {ex},{ey} is {100 - same * 100:.0f}% covered')
+    return errors
 
 
 def strip(svg, keep_layers, layers, roles):
@@ -66,46 +120,31 @@ def main():
             g = {**BASE, 'kin': kin_name, 'mask': mask, 'headgear': hg, 'collar': collar}
             label = f'{kin_name}/{mask}/{hg or "none"}/{collar}'
             svg, info = C.compose(g)
-            for name, ops in info['layers']:
-                if name in HEAD_SIDE and max(ys(ops)) > zones['head']['maxY']:
-                    errors.append(f'{label}: {name} reaches below the head line')
-                if name in GARMENT_SIDE and min(ys(ops)) < zones['garment']['minY']:
-                    errors.append(f'{label}: {name} reaches above the garment line')
-            errors += [f'{label}: {e}' for e in QP['colour_errors'](svg)]
-            if svg.count(f'"{C.P.SIGNAL}"') != 1:
-                errors.append(f'{label}: {svg.count(chr(34) + C.P.SIGNAL + chr(34))} signal elements, need exactly 1')
-            mask_ops = dict(info['layers']).get('mask', [])
-            if mask_ops and C.ink(mask_ops[0][1], info['roles']) == C.ink('$skin', info['roles']):
-                errors.append(f'{label}: mask and face share an ink')
-            full = raster(svg, 256)
-            bare = raster(strip(svg, ('head',), info['layers'], info['roles']), 256)
-            for (ex, ey, er) in info['eyes']:
-                pts = [(x, y) for x in range(ex - er, ex + er + 1) for y in range(ey - er, ey + er + 1)
-                       if (x - ex) ** 2 + (y - ey) ** 2 <= er * er]
-                same = sum(full[y][x] == bare[y][x] for x, y in pts) / len(pts)
-                if same < 0.9:
-                    errors.append(f'{label}: eye at {ex},{ey} is {100 - same * 100:.0f}% covered')
+            errors += check_composite(label, svg, info, zones)
         g = {**BASE, 'kin': kin_name, 'mask': av['mask'][0], 'headgear': None, 'collar': 'band'}
         svg, info = C.compose(g)
         px = raster(strip(svg, ('head', 'neck', 'collar', 'garment'), info['layers'], info['roles']), 64)
         bone = px[0][0]
         silh[kin_name] = {(x, y) for y in range(64) for x in range(64) if px[y][x] != bone}
+    # Every part file on its own, so parts no combination above uses (other garments, overlays, tools) are held to their zone too.
+    for kind in ('garment', 'overlay', 'collar', 'tool', 'markings', 'mask', 'headgear'):
+        for f in sorted((RIGDIR / 'parts' / kind).glob('*.part')):
+            _, ops, _ = C.parse(f.read_text(encoding='utf-8'))
+            errors += zone_errors(f'part {kind}/{f.stem}', kind, ops, zones)
     founders = json.loads((RIGDIR / 'founders.json').read_text(encoding='utf-8'))
     for key, g in founders.items():
-        svg, _ = C.compose(g)
-        errors += [f'founder {key}: {e}' for e in QP['colour_errors'](svg)]
-        if svg.count(f'"{C.P.SIGNAL}"') != 1:
-            errors.append(f'founder {key}: needs exactly one signal element')
+        svg, info = C.compose(g)
+        errors += check_composite(f'founder {key}', svg, info, zones)
     for a, b in itertools.combinations(silh, 2):
         iou = len(silh[a] & silh[b]) / len(silh[a] | silh[b])
         if iou >= 0.9:
             errors.append(f'{a} and {b} silhouettes overlap {iou:.0%} at 64 px')
-    (RIGDIR / 'compat.json').write_text(json.dumps(table, indent=1) + '\n', encoding='utf-8')
     combos = sum(len(t['mask']) * (len(t['headgear']) + 1) * len(t['collar']) for t in table.values())
     if errors:
         print('\n'.join(errors)); sys.exit(1)
+    (RIGDIR / 'compat.json').write_text(json.dumps(table, indent=1) + '\n', encoding='utf-8')
     print(f'{combos} kin x mask x headgear x collar renders pass zones, eyes, signal and palette; '
-          f'{len(silh)} kin silhouettes distinct at 64 px; {len(founders)} founders pass.')
+          f'{len(silh)} kin silhouettes distinct at 64 px; {len(founders)} founders pass; every part file in its zone; all SVGs within 24 KB.')
 
 
 if __name__ == '__main__':
