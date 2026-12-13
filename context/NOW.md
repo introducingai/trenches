@@ -34,7 +34,7 @@ The Trenches Genesis: paired NFTs (a Trench cut from a real excavation + the mas
 
 ## Queued for workers
 
-Briefs wait in `ledger/inbox/` with their model and reviewer. Antigravity, in this order: T-024b and T-025 (reviews that unblock merges), T-009 (Assembly garments), T-010, T-020 (listening-form targets), T-011 to T-015, T-021. Workers take the first one here without a file in `inbox/done/` or an open PR of theirs. Muse: T-022 (Listening Array review), T-023 (feed costs). Still open from earlier: T-004 to T-007.
+Briefs wait in `ledger/inbox/` with their model and reviewer. Antigravity, in this order: T-024b and T-025 (reviews that unblock merges), T-026 (test of the new above-neck traits), T-009 (Assembly garments, now with Sheet 7b), T-010, T-020 (listening-form targets), T-011 to T-015, T-021. Workers take the first one here without a file in `inbox/done/` or an open PR of theirs. Muse: T-022 (Listening Array review), T-023 (feed costs). Still open from earlier: T-004 to T-007.
 
 ## Blocked on Mr G
 
@@ -45,7 +45,7 @@ Briefs wait in `ledger/inbox/` with their model and reviewer. Antigravity, in th
 - Ladder scoring; floor sweep rules; Moot quorum and threshold; Bench persona prompts and models; lawyer's read on cash prizes and sweeps
 - PR #52 adds paid Cut Room rooms (players fund seats, a rake). DECISIONS and the judging proposal describe prizes from the world share; the Listening Array proposal says free to enter. Pick one before it merges (lawyer's read either way)
 - PR #36 (paid mint, into the launch line) waits for the independent mint reviewer you name
-- Trait picks from the Malokera study (`proposals/trait-inspiration-malokera.md`): crafts as street trades, new Assembly garments for T-009, rare Ore and Quimera, metadata language
+- Trait pass (adopted 13 Dec): genome space for Ore and Chimera; rarity weights
 - Listening Array: round cadence; listening budget and endowment size; first paid wall; ears fixed at birth or earned; Listening court as fifth family or replacement; who reviews the content filter
 - Underground: `Below: Sealed` in the launch contracts (PR #51) or art-only hints; hatch on birth PNGs or a later revision
 - Spine Blanks: is the Meter canon; who owns an agent's memory when a piece is sold
