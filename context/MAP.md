@@ -10,8 +10,9 @@ Updated 2026-12-13. Where everything lives and whether to trust it. **Current** 
 | `genesis/` on `genesis/production-kit` (PR #35) + stacked PRs #41 Lobo, #42 palette v2, #43 rig, #44 palette-v2 targets | Genesis art pipeline; its own `AGENTS.md`, `STATUS.md`, production standard | Current (STATUS says "five inks" in renderer notes: stale) |
 | `launch/open-doors` (PR #36) | Paid mint, revisions, mandates | Current code, Robinhood config: needs HyperEVM port |
 | `launch/hyperevm-port` (PR #49, merged into `launch/open-doors` 12 Dec) | Launch contracts on HyperEVM | Current |
-| `launch/below-sealed` (PR #51, into `launch/hyperevm-port`) | Reserves `Below: Sealed` on Trench metadata for Season 2 | Proposal, awaiting Mr G |
-| `genesis/sheets-4-5-contour-garments` (PR #54) | Sheets 4–5, eight Contour garments (T-008) | Reviewed, ready to trace; awaiting Mr G's merge |
+| `launch/below-sealed` (PR #51, into `launch/open-doors`) | Reserves `Below: Sealed` on Trench metadata for Season 2 | Proposal, awaiting Mr G |
+| `genesis/production-kit` (PR #35 into main) | Now holds every target and part sheet (Sheets 2–5, Gemini sheets) | Current; #41 → #42 → #43 (Lobo, palette v2, rig) stack on it, waiting for the T-024 review |
+| PRs #8–#34 (2–8 Dec) | Robinhood- and token-era work (Codex/GPT) | History: don't merge; close when Mr G agrees |
 | `context/proposals/listening-array.md`, `season-2-underground.md` | Heartbeat module and Season 2 underground | Proposal (directions decided 12 Dec) |
 | `research/strataproof-fleet-v01` | Proof mining (Digs) | Research |
 | `nft/`, `strata/winning-print-v2/` | Strata reader spec 0.3, whitepaper 0.2, Terms 0.4, paired NFT proof | Current spec; Terms pending 0.5 |
