@@ -1,0 +1,51 @@
+{
+  "canonical": "plate.svg",
+  "studyKey": "lobo",
+  "editionInputs": [
+    {
+      "path": "residents/recipes/lobo.cut",
+      "bytes": 2630,
+      "sha256": "a09bf128f9317bcc6084c52c1f097dbf71e447e50fb718c8b857ef7b454e41e4"
+    }
+  ],
+  "bytes": 4678,
+  "recipeOnlyBytes": 2630,
+  "countedDerived": [
+    {
+      "path": "public/lobo/trace.bin",
+      "bytes": 2048,
+      "sha256": "1c5329dc12b675de531da28423087764bdeb296ab1d5c37d9e3d41a66ee10935"
+    }
+  ],
+  "shared": [
+    {
+      "path": "palette.json",
+      "bytes": 257,
+      "sha256": "f13d24f8470aa4fce64e6927dc54d96740f366df1e275fbfa7d3025ebebfab30"
+    },
+    {
+      "path": "residents/build.py",
+      "bytes": 6955,
+      "sha256": "fb02f49cfb6f6a2c35f1ab919c7fd746d445b2585284f95429f9fc918eb7580e"
+    },
+    {
+      "path": "type/archivo-atlas.json",
+      "bytes": 86488,
+      "sha256": "5228f4c3da8c8f17bf49f6c588dc61e0855d78c1f9f988fc1646246471ef883d"
+    },
+    {
+      "path": "type/colophon.py",
+      "bytes": 2036,
+      "sha256": "e9d7891c46ad8e0a268f899f6aae1f24bf0b16f9765afd6eb3b00b7be67da43e"
+    },
+    {
+      "path": "type/palette.py",
+      "bytes": 347,
+      "sha256": "a0a16cd19cb6bcaef01669041c4621d31765c5295bd25086704d1e0da9226bb3"
+    }
+  ],
+  "sharedBytes": 96083,
+  "generatorSha256": "8dcb8282c91878baa1dd8aa7e91b2b0d7e29484fe90deeeb19075e8f855bc7be",
+  "editionInputSha256": "37f67f7565c654cdb8c7ab4e5566c2343031b630956095c0767f6f0c21c8a443",
+  "hashConvention": "SHA-256 over UTF-8 JSON with sorted keys, no whitespace, in path order."
+}

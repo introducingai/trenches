@@ -25,8 +25,8 @@
     },
     {
       "path": "residents/build.py",
-      "bytes": 6948,
-      "sha256": "2a07ad87a950f2fe62d6a1b73a2effee60770f73835b96a89ed1b009f736eebc"
+      "bytes": 6955,
+      "sha256": "fb02f49cfb6f6a2c35f1ab919c7fd746d445b2585284f95429f9fc918eb7580e"
     },
     {
       "path": "type/archivo-atlas.json",
@@ -44,8 +44,8 @@
       "sha256": "a0a16cd19cb6bcaef01669041c4621d31765c5295bd25086704d1e0da9226bb3"
     }
   ],
-  "sharedBytes": 96076,
-  "generatorSha256": "891592e11eaf59df87123b401adfd6a7b94697f10fca2c37e97f8bf15c0c5b1d",
+  "sharedBytes": 96083,
+  "generatorSha256": "8dcb8282c91878baa1dd8aa7e91b2b0d7e29484fe90deeeb19075e8f855bc7be",
   "editionInputSha256": "aad3f0d08806b8c418dc929c09d821125ebd35bdec87d07ad8244e1eea1fe6ea",
   "hashConvention": "SHA-256 over UTF-8 JSON with sorted keys, no whitespace, in path order."
 }

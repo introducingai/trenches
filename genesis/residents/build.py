@@ -152,5 +152,5 @@ def build(slug):
     print(slug,encoded,'source bytes;',with_table,'including an explicit table;',len(plate),'SVG bytes')
 
 if __name__=='__main__':
-    for slug in ('console','graft','avozinha'):
+    for slug in ('console','graft','avozinha','lobo'):
         build(slug)

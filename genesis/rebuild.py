@@ -12,7 +12,7 @@ from account import make
 
 ROOT=Path(__file__).resolve().parent
 PUBLIC=ROOT/'public'
-KEYS=('trench','console','graft','avozinha','comb','traverse','court')
+KEYS=('trench','console','graft','avozinha','lobo','comb','traverse','court')
 PARCELS={'trench':'3132','comb':'43','traverse':'9','court':'6'}
 TYPE=['type/colophon.py','type/archivo-atlas.json','type/palette.py','palette.json']
 PARCEL=['parcels/'+x for x in ('render.py','relief.py','lines.py','sample.py')] + TYPE
@@ -52,7 +52,7 @@ def clean_build(work):
         src=ROOT/path
         excluded=['__pycache__','outputs']
         if path=='residents':
-            excluded.extend(['console','graft','avozinha'])
+            excluded.extend(['console','graft','avozinha','lobo'])
         shutil.copytree(src,work/path,ignore=shutil.ignore_patterns(*excluded))
     for name in ('resident-inputs.json','account.py','rebuild.py','palette.json'):
         shutil.copyfile(ROOT/name,work/name)

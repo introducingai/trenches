@@ -31,5 +31,16 @@
     "countedDerived": [
       "public/avozinha/trace.bin"
     ]
+  },
+  "lobo": {
+    "edition": [
+      "residents/recipes/lobo.cut"
+    ],
+    "shared": [
+      "residents/build.py"
+    ],
+    "countedDerived": [
+      "public/lobo/trace.bin"
+    ]
   }
 }
