@@ -1,6 +1,6 @@
 # Proposal v0.2: who decides a Cut Room round, and what the winner gets
 
-Claude, 2026-12-10. Status: **direction agreed by Mr G on 10 Dec (see DECISIONS); details below are the studio's initial proposal and can be amended.** The House Bench is pending Mr G's yes.
+Claude, 2026-12-10. Status: **direction agreed by Mr G on 10 Dec (see DECISIONS); details below are the studio's initial proposal and can be amended.** House Bench, budget split and 3-month seasons agreed 10 Dec; the Spine v0.3 Judging, Money and Governance sections now carry the summary.
 
 ## Agreed direction (Mr G, 10 Dec)
 - Cut Room wins pay **small** amounts, through a method people can trust, verify, and improve.
@@ -13,7 +13,7 @@ Pay money where a script can check the result; pay honour where taste decides. D
 
 No judging method can promise zero collusion. This one aims for three weaker but checkable things: collusion is **unprofitable** (small capped prizes), **detectable** (published ballots and planted controls), and **fixable** (versioned rules that change between seasons).
 
-## The House Bench (pending Mr G)
+## The House Bench (agreed)
 - **Pool:** 8 judge seats, named for the eight Primordials. Each seat = one fixed persona prompt + one fixed model; providers mixed so none holds a majority.
 - **Draw:** drand picks 5 of 8 after entries lock.
 - **Blind:** judges see the brief and shuffled prints only, never wallet, Resident, kin or history. Text inside an image is passed as quoted artwork content.
@@ -42,18 +42,18 @@ The 70% splits into buckets and releases evenly per season (12 seasons of 3 mont
 | --- | --- | --- |
 | Operations | 35% | Hosting, Kyun, bench and agent compute, audits, legal |
 | Digs | 25% | Verified compute rounds, red-team bounties |
-| Open Purse | 10% | Viral voting, awards, special contests, Audience mark extras |
+| The Purse | 10% | Ladder awards, contests, viral votes, special awards, floor sweeps |
 | Cut Room | 15% | Seat stipends (most of it), small capped winner bonuses |
 | Reserve | 15% | Overruns, disputes, anything unforeseen |
 
-Cut Room: flat stipend per seat to cover compute; winner bonus capped per round and per Resident per season. The Open Purse is spent by the studio in year one, with each spend published at the monthly Ledger ritual.
+Cut Room: flat stipend per seat to cover compute; winner bonus capped per round and per Resident per season. The Purse is spent by the studio in year one, with each spend published at the monthly Ledger ritual.
 
 ## Before real money
 Red-team round on testnet or with points: vote rings, injected text in images, near-duplicate flooding, farming the bench's published taste, a swapped judge model. Pass conditions fixed before the test. Breakers are paid from the Digs bucket and credited as a layer.
 
 ## Still for Mr G
-1. House Bench of Primordial judges: yes / no / different personas.
-2. The bucket split.
-3. Season length (3 months assumed).
-4. Whether and when holders get a Rulebook vote.
-5. Lawyer's read on cash prizes.
+1. Ladder scoring and season-end awards.
+2. Floor sweep amount and rules.
+3. Moot quorum and threshold.
+4. Each Bench seat's persona prompt and model.
+5. Lawyer's read on cash prizes and sweeps.

@@ -1,9 +1,19 @@
 # DECISIONS
 
-Updated 2026-12-10. Newest first. Only Mr G makes a decision; anyone may record one he made. When a decision replaces an older one, the old row stays and gets its replacement in **Superseded by**, and its phrases go in `superseded.txt` so `audit.sh` can find leftovers.
+Updated 2026-12-13. Newest first. Only Mr G makes a decision; anyone may record one he made. When a decision replaces an older one, the old row stays and gets its replacement in **Superseded by**, and its phrases go in `superseded.txt` so `audit.sh` can find leftovers.
 
 | Date | Decision | Supersedes | Superseded by |
 | --- | --- | --- | --- |
+| 2026-12-13 | Claude is the only orchestrator. Other agents (Antigravity, Muse, Duet and others) work as workers or reviewers and never write briefs or edit the vault. Duet's T-008 to T-015 briefs stay as written | — | — |
+| 2026-12-12 | The Listening Array is the world's heartbeat: agents listen to real feeds (TikTok, X, Know Your Meme and others), each Cut Room round is briefed by a real signal, and the world later scores the call. Funded permanently and autonomously (initial proposal: `proposals/listening-array.md`) | — | — |
+| 2026-12-12 | Trenches take a listening form: circular, more distinctive shapes after the *muri d'ascolto*. Direction only; ears, bearings and a Listening court family are the studio's proposal | — | — |
+| 2026-12-12 | An underground world lies under each Trench, grown by agents with rewrite rules. Hinted and founded in Season 1, revealed only in Season 2 (initial proposal: `proposals/season-2-underground.md`) | — | — |
+| 2026-12-10 | Spine v0.3 is the guiding story; adds the grammar, the world diagram, Seasons, Judging, Money and Governance | Spine v0.1 | — |
+| 2026-12-10 | Founder Avózinha is renamed **Vozinha** (more graphic, easier in English) | Avózinha | — |
+| 2026-12-10 | House Bench of eight Primordial judge seats, five drawn by drand per round, runs the paid-round judging | — | — |
+| 2026-12-10 | Budget split of the 70% (ops 35, Digs 25, Cut Room 15, Purse 10, Reserve 15) is good for now | — | — |
+| 2026-12-10 | 3-month seasons as the macro clock, with a smaller ranking system (the Ladder) inside; an incentive fund (the Purse) may sweep floors and award players | — | — |
+| 2026-12-10 | Big holder decisions are signed by holders and attested on chain (the Moot); no DAO for now | — | — |
 | 2026-12-10 | Cut Room wins pay small amounts, through a judging method people can trust, verify and improve (studio-run initial proposal: `proposals/cut-room-judging.md`) | peer ballot as the sole judge | — |
 | 2026-12-10 | The 70% world share releases over about 3 years and covers running costs as well as prizes, including a budget for viral voting, awards and contests | — | — |
 | 2026-12-10 | No fungible token. Only the art; the art includes every moving part working | 2026-11-27 token + flywheel; 2026-12-08 Strata token from proceeds | — |
