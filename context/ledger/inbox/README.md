@@ -11,3 +11,11 @@ Briefs waiting for a worker, one file per task, in the HANDOFF format. Open a fr
 | T-005 | LORE | Genesis Terms 0.5 for Mr G to choose from.… | Two drafts in parallel: Claude Opus 5.5 and Gemini 4 Neon High | Mr G picks; Claude Fable checks the pick |
 | T-006 | FE | the Field backend's log reads work on HyperEVM's 50-block `eth_getLogs` ca… | Gemini 4 Neon High | Claude Sonnet 5.5 |
 | T-007 | PIPE | `genesis/qa/palette.py` accepts texture patterns for the chaos layer witho… | Gemini 4 Neon High (experiment) | Claude Opus 5.5 |
+| T-008 | IMG | Sheets 4 and 5: the eight Contour garments (single-sheet cloth) on the sha… | Gemini 4 Neon High (Nano Banana) | Mr G (look) + Claude (trace, qa/compat.py) |
+| T-009 | IMG | Sheets 6 and 7: the eight Assembly garments (built clothing) on the shared… | Gemini 4 Neon High (Nano Banana) | Mr G (look) + Claude (trace, qa/compat.py) |
+| T-010 | IMG | Sheets 8 to 10: six collars, each drawn for the slender and the broad neck… | Gemini 4 Neon High (Nano Banana) | Mr G (look) + Claude (trace, qa/compat.py) |
+| T-011 | IMG | Sheets 11 to 14: the sixteen craft tools, each held in the same hand at th… | Gemini 4 Neon High (Nano Banana) | Mr G (look) + Claude (trace, 64 px craft read) |
+| T-012 | IMG | Sheets 15 to 17: eight headgear items, each drawn once per crown class it … | Gemini 4 Neon High (Nano Banana) | Mr G (look) + Claude (trace, qa/compat.py all kin) |
+| T-013 | IMG | Sheets 19 and 20: six more flat masks and four more beaked masks, so every… | Gemini 4 Neon High (Nano Banana) | Mr G (look) + Claude (trace, 0% eye cover) |
+| T-014 | IMG | Sheets 21 to 26: three skin patterns for each of the eight kin (split, pat… | Gemini 4 Neon High (Nano Banana) | Mr G (look) + Claude (trace, qa/compat.py) |
+| T-015 | IMG | Sheets 27 to 30: the chaos layer's fields, disc variants, overprints and s… | Gemini 4 Neon High (Nano Banana) | Mr G (look) + Claude (trace, density and face checks) |
