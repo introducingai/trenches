@@ -1,6 +1,6 @@
 # NOW
 
-Updated 2026-12-13 by Claude. Replace this file, don't append. One page.
+Updated 2026-12-13 (evening) by Claude. Replace this file, don't append. One page.
 
 ## The project in one line
 
@@ -10,7 +10,7 @@ The Trenches Genesis: paired NFTs (a Trench cut from a real excavation + the mas
 
 | Track | State | Where |
 | --- | --- | --- |
-| Resident art | Masked-alien PFP busts on a shared rig. All eight kin heads (Sheets 1 and 3, PR #48) and eight masks (Sheet 2, PR #47) traced and archived; every mask fits every head. Next: load traced parts into compose and the compat check (contrast swap, drape zone for Cowl and Spire), Contour garments (Sheets 4–5, T-008, PR #54) reviewed: fit every kin, 5 role inks; next trace them, then Assembly garments (T-009), collars, tools, headgear, chaos parts | PR #43 `genesis/resident-rig`, Trait System v1 (canon/traits.md) |
+| Resident art | Masked-alien PFP busts on a shared rig. All eight kin heads (Sheets 1 and 3, PR #48) and eight masks (Sheet 2, PR #47) traced and archived; every mask fits every head. Next: load traced parts into compose and the compat check (contrast swap, drape zone for Cowl and Spire), Sheets 2–5 and all Gemini target sheets merged into `genesis/production-kit` 13 Dec (#37–40, #44, #47, #48, #54). Next: trace the Contour garments, then Assembly garments (T-009), collars, tools, headgear, chaos parts | PR #43 `genesis/resident-rig`, Trait System v1 (canon/traits.md) |
 | Palette | v2, ten inks, locked | PR #42, `genesis/palette.json` |
 | Trench art | Founder plates rebuild byte for byte. Next: polygon extrusion, rock beds as band orders (format STP2), section windows | `genesis/parcels/render.py` |
 | Chain | Moving Robinhood → HyperEVM (999 mainnet, 998 testnet, gas HYPE). Robinhood rehearsal passed 9 Dec, now historical | PR #36 `launch/open-doors`; HyperEVM port in PR #49 `launch/hyperevm-port` (998-fork preflight passes; review fixes in; merged into launch/open-doors 12 Dec; next: the 998 rehearsal) |
@@ -34,7 +34,7 @@ The Trenches Genesis: paired NFTs (a Trench cut from a real excavation + the mas
 
 ## Queued for workers
 
-Briefs wait in `ledger/inbox/` with their model and reviewer. Antigravity next: T-009 (Assembly garments), then T-010 to T-015 in order, with T-020 (listening-form targets) after T-010. Muse: T-022 (Listening Array review), T-023 (feed costs). Still open from earlier: T-004 to T-007.
+Briefs wait in `ledger/inbox/` with their model and reviewer. Antigravity, in this order: T-024 and T-025 (reviews that unblock merges), T-009 (Assembly garments), T-010, T-020 (listening-form targets), T-011 to T-015, T-021. Workers take the first one here without a file in `inbox/done/` or an open PR of theirs. Muse: T-022 (Listening Array review), T-023 (feed costs). Still open from earlier: T-004 to T-007.
 
 ## Blocked on Mr G
 
@@ -43,7 +43,8 @@ Briefs wait in `ledger/inbox/` with their model and reviewer. Antigravity next: 
 - Revision steward
 - Independent mint reviewer
 - Ladder scoring; floor sweep rules; Moot quorum and threshold; Bench persona prompts and models; lawyer's read on cash prizes and sweeps
-- Merge PR #54 (Contour garments)
+- PR #52 adds paid Cut Room rooms (players fund seats, a rake). DECISIONS and the judging proposal describe prizes from the world share; the Listening Array proposal says free to enter. Pick one before it merges (lawyer's read either way)
+- PR #36 (paid mint, into the launch line) waits for the independent mint reviewer you name
 - Listening Array: round cadence; listening budget and endowment size; first paid wall; ears fixed at birth or earned; Listening court as fifth family or replacement; who reviews the content filter
 - Underground: `Below: Sealed` in the launch contracts (PR #51) or art-only hints; hatch on birth PNGs or a later revision
 - Spine Blanks: is the Meter canon; who owns an agent's memory when a piece is sold
