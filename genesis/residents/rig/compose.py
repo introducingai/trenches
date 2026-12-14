@@ -8,6 +8,8 @@ A part file holds cut lines on the 256-unit grid:
   p <ink> x,y x,y ...               filled polygon
   l <ink> <width> x,y x,y ...       stroked polyline
   c <ink> cx cy r                   filled circle
+  d <ink> <path data>               traced shape: even-odd path in 1024 viewBox units (M x y, l dx dy..., z),
+                                    written by import_traced.py from a traced SVG
   eye cx cy r                       an eye the face check keeps visible (heads only)
 An ink is a palette letter (b s i p n m u t k r) or a role ($body $trim $inner $skin $skin2 $skin3 $mask $plate).
 $mask (dark masks) is ink, or sand on a dark-faced kin; $plate (light masks) is bone, or sand on a bone-faced kin.
@@ -51,9 +53,25 @@ def parse(text):
             ops.append(('c', w[1], int(w[2]), int(w[3]), int(w[4])))
         elif w[0] == 'ring':
             ops.append(('ring', w[1], int(w[2]), int(w[3]), int(w[4]), int(w[5])))
+        elif w[0] == 'd':
+            ops.append(('d', w[1], ' '.join(w[2:])))
         else:
             raise ValueError('unknown cut line: ' + line)
     return tags, ops, eyes
+
+
+def path_points(d):
+    """Every vertex of a traced path (M absolute, l relative, z), in 256-grid units."""
+    import re
+    pts, x, y = [], 0, 0
+    for cmd, nums in re.findall(r'([MlZz])([^MlZz]*)', d):
+        v = [int(n) for n in re.findall(r'-?\d+', nums)]
+        if cmd == 'M':
+            x, y = v[0], v[1]; pts.append((x / S, y / S)); v = v[2:]
+        if cmd in 'Ml':
+            for i in range(0, len(v) - 1, 2):
+                x += v[i]; y += v[i + 1]; pts.append((x / S, y / S))
+    return pts
 
 
 def ink(code, roles):
@@ -77,6 +95,10 @@ def emit(ops, roles):
         elif op[0] == 'ring':
             out.append(f'<circle fill="none" stroke="{ink(op[1], roles)}" stroke-width="{op[2]*S}" '
                        f'cx="{op[3]*S}" cy="{op[4]*S}" r="{op[5]*S}"/>')
+        elif op[0] == 'd':
+            c = ink(op[1], roles)
+            out.append(f'<path fill="{c}" stroke="{c}" stroke-width="2" stroke-linejoin="round" '
+                       f'fill-rule="evenodd" d="{op[2]}"/>')
     return out
 
 
