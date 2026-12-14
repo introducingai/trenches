@@ -88,10 +88,13 @@ def convert(svg, clothing, tags, under=None, close=8, hull=False, mask=False):
         if fill == P.SIGNAL.upper():
             raise SystemExit('signal red in a traced part; the accent is a separate part')
         if mask:
-            if fill == P.BONE.upper():
-                d = ''.join(sp for sp in subpaths(d) if inside(sp, box))
-                if not d:
-                    continue
+            # Pieces of the stand-in head (its neck, its bone edge) hang below the head line; a mask never does.
+            from compose import path_points, RIG
+            line = RIG['zones']['head']['maxY']
+            d = ''.join(sp for sp in subpaths(d)
+                        if max(y for _, y in path_points(sp)) <= line and (fill != P.BONE.upper() or inside(sp, box)))
+            if not d:
+                continue
             code = {k.upper(): v for k, v in MASK.items()}.get(fill) or {k.upper(): v for k, v in LETTER.items()}[fill]
             lines.append(f'd {code} {d}')
             continue
