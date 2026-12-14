@@ -148,6 +148,10 @@ test('a buyer reserves a paired Trench, independently recovers the original on-c
     assert(await resident.locked(token));
     const residentMetadata=JSON.parse(Buffer.from((await resident.tokenURI(token)).split(',')[1],'base64').toString('utf8'));
     assert(residentMetadata.image.startsWith('data:image/png;base64,'));
+    // Season 2 is reserved: every Trench says its underground is sealed; the Resident card does not.
+    assert(!residentMetadata.attributes.some(a=>a.trait_type==='Below'));
+    const trenchMetadata=JSON.parse(Buffer.from((await pair.tokenURI(token)).split(',')[1],'base64').toString('utf8'));
+    assert.deepEqual(trenchMetadata.attributes.find(a=>a.trait_type==='Below'),{trait_type:'Below',value:'Sealed'});
     const portrait=Buffer.from(residentMetadata.image.split(',')[1],'base64');
     const residentArt=images.get(sha256(portrait).slice(2));
     assert.equal(residentArt.kind,'resident');
