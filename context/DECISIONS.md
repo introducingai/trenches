@@ -4,6 +4,7 @@ Updated 2026-12-13. Newest first. Only Mr G makes a decision; anyone may record 
 
 | Date | Decision | Supersedes | Superseded by |
 | --- | --- | --- | --- |
+| 2026-12-13 | Trait pass details: Ore and Chimera skin get one trait-code byte each; the street-trade tools (pole roller, liner brush, bucket brush, burned disc) join each craft as a fifth tool; item pools draw common 60%, uncommon 30%, rare 9%, legendary 1%; the caramel street dog replaces the survey dog | — | — |
 | 2026-12-13 | Trait inspiration pass adopted (`proposals/trait-inspiration-malokera.md`): crafts read as street-letter trades; new headgear, masks, markings, garments, collars, overlays and chaos pieces; pushed-up shades, rooftop dish and tooth grill as rare items; Ore and Chimera skin as rare traits. Each piece must still fit the world and premise | — | — |
 | 2026-12-13 | All trait and part names are in English. No Portuguese names in metadata, files or art | — | — |
 | 2026-12-13 | Claude is the only orchestrator. Other agents (Antigravity, Muse, Duet and others) work as workers or reviewers and never write briefs or edit the vault. Duet's T-008 to T-015 briefs stay as written | — | — |
