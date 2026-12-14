@@ -24,7 +24,7 @@
     "billposter": {"lineage": "assembly", "tools": ["pastepot"],  "accent": null},
     "splicer":    {"lineage": "assembly", "tools": ["filmloop"],  "accent": null}
   },
-  "garments": {"contour": ["wraprobe", "cowlrobe"], "assembly": ["highcoat", "strapcoat"]},
+  "garments": {"contour": ["wraprobe", "cowlrobe", "splitrobe", "foldedcape", "poncho", "tabard", "stoledrape", "biasrobe"], "assembly": ["highcoat", "strapcoat"]},
   "colourways": {
     "chalk":       {"A": ["s", "m", "b"], "B": ["b", "n", "s"], "C": ["s", "t", "b"], "disc": ["m", "n"]},
     "ironstone":   {"A": ["t", "k", "u"], "B": ["k", "u", "s"], "C": ["t", "n", "u"], "disc": ["u", "t"]},

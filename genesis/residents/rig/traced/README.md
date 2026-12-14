@@ -31,3 +31,22 @@ Every mask on all eight traced heads leaves both eyes uncovered (36 pairs checke
 
 Known: on bone-faced kin the stitched plate needs its bone recoloured to sand, and on Crest the dark masks need a
 lighter body ink (the $plate / $mask contrast rule). Next: load traced parts into compose.py and qa/compat.py.
+
+## Contour garments (Sheets 4–5, T-008, PR #54)
+
+Traced with `--align none` from the palette-snapped panels (each 510 px panel maps to the 256 grid, so the collar line
+lands at y≈180), then turned into parts with `import_traced.py --clothing --tags lineage=contour`: terracotta, rust and
+mustard become `$body`, `$trim` and `$inner`, so the colourway recolours them; bone is dropped. These are the first
+traced parts loaded into `compose.py` and checked by `qa/compat.py` (via the `d` cut line). The hand-cut wrap robe and
+cowl robe they replace are kept in `../handcut/garment/`.
+
+| Part | Source panel | Box |
+| --- | --- | --- |
+| garments/wraprobe.svg | sheet4-contour-garments-2x2.png, 1 | 0,0,510,510 |
+| garments/cowlrobe.svg | sheet4, 2 | 514,0,1024,510 |
+| garments/splitrobe.svg | sheet4, 3 | 0,514,510,1024 |
+| garments/foldedcape.svg | sheet4, 4 | 514,514,1024,1024 |
+| garments/poncho.svg | sheet5-contour-garments-2x2.png, 1 | 0,0,510,510 |
+| garments/tabard.svg | sheet5, 2 | 514,0,1024,510 |
+| garments/stoledrape.svg | sheet5, 3 | 0,514,510,1024 |
+| garments/biasrobe.svg | sheet5, 4 | 514,514,1024,1024 |

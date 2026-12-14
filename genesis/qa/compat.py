@@ -49,6 +49,8 @@ def ys(ops):
             yield op[3] - op[4]; yield op[3] + op[4]
         elif op[0] == 'ring':
             yield op[4] - op[5]; yield op[4] + op[5]
+        elif op[0] == 'd':
+            yield from (y for _, y in C.path_points(op[2]))
 
 
 def xs(ops):
@@ -60,6 +62,8 @@ def xs(ops):
             yield op[2] - op[4]; yield op[2] + op[4]
         elif op[0] == 'ring':
             yield op[3] - op[5]; yield op[3] + op[5]
+        elif op[0] == 'd':
+            yield from (x for x, _ in C.path_points(op[2]))
 
 
 def zone_errors(label, name, ops, zones):
