@@ -40,6 +40,7 @@ These go into every IMG brief word for word, so no model has to remember them.
 - **Framing.** Straight-on, front-facing, symmetric unless the part is asymmetric by design. Same scale as the founders sheet (`archive/targets/palette-v2/founders-pfp-2x2.png`). Clean bone ground, nothing in the panel but the part (and the neutral stand-in it sits on, where the brief says).
 - **Zones.** Heads stop at the neck socket; garments and collars never rise above the collar socket; tools sit at the lower-right hand socket. Drapes on Cowl and Spire are part of the head and stop at the same cut height.
 - **Prompt text.** No artist, studio, brand or franchise names. No text, logos, numbers or letters in the image (chaos-layer text is added later as outlined Archivo paths).
+- **Never in the stand-in's ink.** No piece of a part, its shadow side included, is drawn in the stand-in head's sand #CCB8A0: the tracer reads sand as head and drops it (this cost the stitched mask its right half and the riveted mask half its mouth plate). Shade the part with plum or ink instead, and give it a closed ink outline all round.
 - **Every part names its class.** A headgear item is drawn once per crown class it claims (wide, tall, swept). A mask is drawn flat and, where it can be, beaked. A collar is drawn for both neck widths. A missing variant means the tag is dropped, not faked.
 
 ## The sheets, in order
