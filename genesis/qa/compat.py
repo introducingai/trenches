@@ -6,10 +6,12 @@ Checks (Trait System v1, "Fit rules above the neck"):
   2. zones: head-side parts stay above the head line; garments, overlays and collars below the garment
      line; tools inside the hand zone. Checked on every part file, every combination and every founder;
   3. both eyes stay visible: the composite matches the bare head inside each eye;
-  4. the mask's main ink differs from the face's;
+  4. the mask's main ink (the one covering most area) differs from the face's ink;
   5. exactly one signal element per Resident, and only palette inks (qa/palette.py rules);
   6. kin stay distinct: silhouettes of different kin at 64 px overlap less than 90%;
-  7. every composed Resident and founder SVG is at most 24 KB (LOCKED).
+  7. every composed Resident and founder SVG is at most 24 KB (LOCKED), including each kin's heaviest
+     genome (heaviest mask, headgear, garment, overlay, collar, tool and disc family per craft);
+  8. every head declares exactly two eyes, so the open-eyes check can never pass by having nothing to check.
 Writes residents/rig/compat.json, the generated compatibility table, only when every check passes.
 """
 import itertools, json, re, subprocess, sys, tempfile
@@ -25,7 +27,7 @@ QP = {'__file__': str(ROOT / 'qa' / 'palette.py')}; exec(src, QP)
 RIG = C.RIG
 items = lambda d: sorted({p.stem.split('.')[0] for p in (RIGDIR / 'parts' / d).glob('*.part')})
 MASKS, HEADGEAR, COLLARS = items('mask'), items('headgear'), items('collar')
-HEAD_SIDE, GARMENT_SIDE = ('head', 'markings', 'mask', 'headgear'), ('garment', 'overlay', 'collar')
+HEAD_SIDE, GARMENT_SIDE = ('markings', 'mask', 'headgear'), ('garment', 'overlay', 'collar')
 SVG_BUDGET = 24 * 1024
 BASE = {'craft': 'captionist', 'garment': 'cowlrobe', 'overlay': None, 'tool': 'brush',
         'trench': 3132, 'family': 2, 'bed': 'ironstone', 'colourway': 'A', 'markings': None}
@@ -71,6 +73,8 @@ def zone_errors(label, name, ops, zones):
     out, y, x = [], list(ys(ops)), list(xs(ops))
     if not y:
         return out
+    if name == 'head' and max(y) > zones['head']['neckMaxY']:
+        out.append(f'{label}: head reaches below the neck line, where the garment no longer covers it')
     if name in HEAD_SIDE and max(y) > zones['head']['maxY']:
         out.append(f'{label}: {name} reaches below the head line')
     if name in GARMENT_SIDE and min(y) < zones['garment']['minY']:
@@ -78,6 +82,26 @@ def zone_errors(label, name, ops, zones):
     if name == 'tool' and (min(x) < zones['hand']['minX'] or min(y) < zones['hand']['minY']):
         out.append(f'{label}: tool leaves the hand zone')
     return out
+
+
+def area(op):
+    """Rough area of one cut line in grid units (each traced subpath counted whole)."""
+    def shoelace(pts):
+        return abs(sum(x1 * y2 - x2 * y1 for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1]))) / 2
+    if op[0] == 'p':
+        return shoelace(list(op[-1]))
+    if op[0] == 'c':
+        return 3.1416 * op[4] ** 2
+    if op[0] == 'd':
+        return sum(shoelace(C.path_points('M' + sub)) for sub in op[2].split('M') if sub.strip())
+    return 0
+
+
+def main_ink(ops, roles):
+    by = {}
+    for op in ops:
+        by[C.ink(op[1], roles)] = by.get(C.ink(op[1], roles), 0) + area(op)
+    return max(by, key=by.get)
 
 
 def stand_in(kind, name, tags):
@@ -102,8 +126,10 @@ def check_composite(label, svg, info, zones):
         errors.append(f'{label}: {signal} signal elements, need exactly 1')
     if len(svg.encode('utf-8')) > SVG_BUDGET:
         errors.append(f'{label}: SVG is {len(svg.encode("utf-8"))} bytes, over the 24 KB budget')
+    if len(info['eyes']) != 2:
+        errors.append(f'{label}: head declares {len(info["eyes"])} eyes, need exactly 2')
     mask_ops = dict(info['layers']).get('mask', [])
-    if mask_ops and C.ink(mask_ops[0][1], info['roles']) == C.ink('$skin', info['roles']):
+    if mask_ops and main_ink(mask_ops, info['roles']) == C.ink('$face', info['roles']):
         errors.append(f'{label}: mask and face share an ink')
     full = raster(svg, 256)
     bare = raster(strip(svg, ('head',), info['layers'], info['roles']), 256)
@@ -124,8 +150,36 @@ def strip(svg, keep_layers, layers, roles):
     return svg.split('<rect')[0] + f'<rect width="1024" height="1024" fill="{C.P.BONE}"/>' + ''.join(body) + '</svg>\n'
 
 
+def heaviest(kin_name):
+    """Per craft, the kin's heaviest valid genome: each slot set to its heaviest option in turn, until nothing grows.
+    Part strings add up independently, so this finds the true maximum without composing every combination."""
+    kin = RIG['kin'][kin_name]
+    out = []
+    for craft, cv in RIG['crafts'].items():
+        lin = cv['lineage']
+        opts = {'mask': [m for m in MASKS if C.load(f'mask/{m}.{kin["face"]}')],
+                'headgear': [None] + [h for h in HEADGEAR if C.load(f'headgear/{h}.{kin["crown"]}')],
+                'garment': RIG['garments'][lin],
+                'overlay': [None] + [o for o in items('overlay')
+                                     if C.parse(C.load('overlay/' + o))[0].get('lineage') in (None, lin)],
+                'collar': COLLARS, 'tool': cv['tools'], 'family': [0, 1, 2, 3]}
+        g = {**BASE, 'kin': kin_name, 'craft': craft, 'tool': cv['tools'][0], 'garment': opts['garment'][0],
+             'mask': opts['mask'][0], 'headgear': None, 'collar': COLLARS[0]}
+        size = lambda g: len(C.compose(g)[0].encode('utf-8'))
+        best, grew = size(g), True
+        while grew:
+            grew = False
+            for slot, choices in opts.items():
+                for v in choices:
+                    n = size({**g, slot: v})
+                    if n > best:
+                        best, g, grew = n, {**g, slot: v}, True
+        out.append((best, g))
+    return out
+
+
 def main():
-    errors, table, silh = [], {}, {}
+    errors, table, silh, worst = [], {}, {}, (0, '')
     zones = RIG['zones']
     for kin_name, kin in RIG['kin'].items():
         av = {'mask': [m for m in MASKS if C.load(f'mask/{m}.{kin["face"]}')],
@@ -137,20 +191,27 @@ def main():
             label = f'{kin_name}/{mask}/{hg or "none"}/{collar}'
             svg, info = C.compose(g)
             errors += check_composite(label, svg, info, zones)
+        for size, hg in heaviest(kin_name):
+            label = f'heaviest {kin_name}/{hg["craft"]}/{hg["mask"]}/{hg["headgear"] or "none"}/{hg["garment"]}/' \
+                    f'{hg["overlay"] or "none"}/{hg["collar"]}/{hg["tool"]}/family {hg["family"]}'
+            errors += check_composite(label, *C.compose(hg), zones)
+            worst = max(worst, (size, label))
         g = {**BASE, 'kin': kin_name, 'mask': av['mask'][0], 'headgear': None, 'collar': 'band'}
         svg, info = C.compose(g)
         px = raster(strip(svg, ('head', 'neck', 'collar', 'garment'), info['layers'], info['roles']), 64)
         bone = px[0][0]
         silh[kin_name] = {(x, y) for y in range(64) for x in range(64) if px[y][x] != bone}
     # Every part file on its own, so parts no combination above uses (other garments, overlays, tools) are held to their zone too.
-    for kind in ('garment', 'overlay', 'collar', 'tool', 'markings', 'mask', 'headgear'):
+    for kind in ('head', 'garment', 'overlay', 'collar', 'tool', 'markings', 'mask', 'headgear'):
         for f in sorted((RIGDIR / 'parts' / kind).glob('*.part')):
             label = f'part {kind}/{f.stem}'
             try:
-                tags, ops, _ = C.parse(f.read_text(encoding='utf-8'))
+                tags, ops, eyes = C.parse(f.read_text(encoding='utf-8'))
             except Exception as e:
                 errors.append(f'{label}: {e}'); continue
             errors += zone_errors(label, kind, ops, zones)
+            if kind == 'head' and len(eyes) != 2:
+                errors.append(f'{label}: declares {len(eyes)} eyes, need exactly 2')
             for op in ops:
                 code = op[1]
                 if code == 'r' and kind != 'tool':   # tools may carry the craft's signal tip; one per bust is checked below
@@ -174,7 +235,8 @@ def main():
         print('\n'.join(errors)); sys.exit(1)
     (RIGDIR / 'compat.json').write_text(json.dumps(table, indent=1) + '\n', encoding='utf-8')
     print(f'{combos} kin x mask x headgear x collar renders pass zones, eyes, signal and palette; '
-          f'{len(silh)} kin silhouettes distinct at 64 px; {len(founders)} founders pass; every part file in its zone and inks; every garment, overlay and tool composed; all SVGs within 24 KB.')
+          f'{len(silh)} kin silhouettes distinct at 64 px; {len(founders)} founders pass; every part file in its zone and inks; every garment, overlay and tool composed; '
+          f'heaviest genome per kin and craft {worst[0]:,} of {SVG_BUDGET:,} bytes ({worst[1].split("/")[0].split()[-1]}); all SVGs within 24 KB.')
 
 
 if __name__ == '__main__':

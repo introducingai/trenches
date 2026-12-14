@@ -9,7 +9,7 @@ the rig eye line (y=115 on the 256 grid), centred on x=128, eyes 46 grid units a
 | heads/anvil.svg | sheet1-bare-heads-2x2.jpg, panel 1 | `--box 6,6,506,506 --align eyes --eye-gap 56 --island 6` (wide-set eyes, so a wider gap keeps Anvil at founder scale) | see file |
 | heads/crest.svg | sheet3-crest-clean.png (brow patch removed) | `--box 0,0,1024,1024 --align eyes --eyes 398,448,600,450 --eye-gap 46` | see file |
 | heads/fan.svg | sheet1-bare-heads-2x2.jpg, panel 3 | `--box 6,518,506,1018 --align eyes --eye-gap 46` | see file |
-| heads/dome.svg | sheet1-dome-front.jpg | `--box 0,0,1024,1024 --align eyes --eye-gap 46` | see file |
+| heads/dome.svg | sheet1-dome-front.jpg | `--box 0,0,1024,1024 --align eyes --eye-gap 46 --tol 4 --island 30` (the source is a full 1024 frame, twice the detail of a sheet panel; the default tolerance made an 11 KB head and put 305 Dome genomes over 24 KB, T-027) | see file |
 
 ## Open-edition heads (Sheet 3, PR #48)
 
@@ -28,6 +28,13 @@ Traced from `archive/targets/part-sheets/sheet2/sheet2-masks-{flat,beaked}-2x2.p
 `--align eyes --eye-gap 46 --isolate below-eyes` (keeps only the worn mask: below the eyes, not the dummy head's sand,
 not ground bone outside the head's outline, no bone outside the mask's own coloured outline, no stray head outlines). Panels: grill, stitched, riveted, pleated.
 Every mask on all eight traced heads leaves both eyes uncovered (36 pairs checked).
+
+**Lost sand halves (14 Dec).** The sheets draw masks on sand stand-in heads, and the masks' shadow side is drawn in
+sand too, so the tracer drops it as head. Riveted lost the right half of its mouth plate, which left a hole the face
+showed through. Its parts are imported with `--mask --underlay '$plate' --close 4`, which fills the hole in the plate's
+ink (the other masks have no hole; on them the fill only adds a pale rim, so they keep the plain `--mask` import).
+Stitched lost its whole right half and its trace holds no outline to fill from: it is redrawn as T-028. Sheet rule from
+now on: no mask or trait part is drawn in the stand-in head's ink.
 
 Known: on bone-faced kin the stitched plate needs its bone recoloured to sand, and on Crest the dark masks need a
 lighter body ink (the $plate / $mask contrast rule). Next: load traced parts into compose.py and qa/compat.py.
@@ -50,3 +57,46 @@ cowl robe they replace are kept in `../handcut/garment/`.
 | garments/tabard.svg | sheet5, 2 | 514,0,1024,510 |
 | garments/stoledrape.svg | sheet5, 3 | 0,514,510,1024 |
 | garments/biasrobe.svg | sheet5, 4 | 514,514,1024,1024 |
+
+## Heads and masks in the composer (14 Dec)
+
+All eight traced heads are now parts (`parts/head/*.part`), imported with
+`import_traced.py --tags kin=<kin> slot=neck --underlay <skin ink> --close 10` (Anvil adds `--hull`, its outline is
+open under the left ear) plus two `eye` lines at y=115 (eye gap 56 Anvil, 54 Heart, 46 the rest). A traced head
+carries its own neck, so it is drawn in the neck's place, under the collar. Known: a small square notch at the top
+left of Anvil's skull, where its traced outline is dashed; the Dome head was 11 KB; re-traced at `--tol 4 --island 30` it is 8 KB, and the heaviest Dome genome is 23.3 KB
+(was 26.4 KB). `qa/compat.py` now checks each kin's heaviest genome per craft.
+
+The eight traced masks are parts too (`import_traced.py --mask`): plum becomes `$shade` (plum on light faces, sand on
+dark ones), bone becomes `$plate`, stray bone from the stand-in head is dropped. Hand-cut heads and masks are kept
+under `../handcut/`.
+
+Cowl was traced with typed-in eye positions (its hood hides the eyes from detection) that sat about 4 grid units
+right of centre, so its masks looked off-centre. `heads/cowl.svg` is shifted 14 px left (1024 scale) so its face
+centres on x=128 (Mr G spotted it, 14 Dec).
+
+## Trait-test parts (Sheets 31, 31b, 32; approved by Mr G 14 Dec)
+
+Traced with `trace.py --align eyes --eye-gap <56 Anvil, 46 others> --isolate part`: the new `part` mode keeps
+whatever isn't the plain sand stand-in head, its ground or its two eyes, plus sand islands the part edges all round
+(lens highlights). Imported with `import_traced.py`: headgear and bandanas as drawn; tooth grill and toothpick with
+`--mask`; the toothpick also with `--underlay s --close 4`, since its sand pick touches the stand-in's face.
+
+| Part | Source | Box |
+| --- | --- | --- |
+| headgear/shades.wide | sheet31b, left | 10,10,662,746 (gap 56) |
+| headgear/shades.tall | sheet31, panel 2 | 518,6,1018,506 |
+| headgear/shades.swept | sheet31, panel 3 | 6,518,506,1018 |
+| headgear/dish.tall | sheet31b, right | 682,10,1334,746 |
+| masks/bandana.flat | sheet32, panel 1 | 6,6,506,506 (gap 56) |
+| masks/bandana.beaked | sheet32, panel 2 | 518,6,1018,506 |
+| masks/toothgrill.flat | sheet32, panel 3 | 6,518,506,1018 (gap 56) |
+| masks/toothpick.flat | sheet32, panel 4 | 518,518,1018,1018 (gap 56) |
+
+Known: the dish reads small, and the toothpick is thin at thumbnail size.
+
+## Face ink (T-027, 14 Dec)
+
+Spire and Hook are imported with a bone underlay (their hood and drapes), but their faces are dark. `rig.json` gives
+them `"faceInk": "i"`, and `compose.py` picks the mask roles ($mask, $plate, $shade) from the face ink, so dark
+masks turn sand on their faces instead of melting in. Kin without `faceInk` use their skin.
