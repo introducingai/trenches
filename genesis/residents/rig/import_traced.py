@@ -21,9 +21,9 @@ import palette as P
 LETTER = {P.BONE: 'b', P.SAND: 's', P.INK: 'i', P.PLUM: 'p', P.NAVY: 'n', P.MINT: 'm',
           P.MUSTARD: 'u', P.TERRACOTTA: 't', P.RUST: 'k'}
 CLOTHING = {P.TERRACOTTA: '$body', P.RUST: '$trim', P.MUSTARD: '$inner', P.INK: 'i'}
-# Masks: plum becomes $shade (plum on light faces, sand on dark ones) and bone becomes $plate, so a mask
-# never melts into the face; bone pieces lying outside the mask's own outline (the stand-in head) are dropped.
-MASK = {P.PLUM: '$shade', P.BONE: '$plate'}
+# Masks: ink becomes $line (sand on an ink face), plum becomes $shade (sand on a plum face) and bone becomes
+# $plate, so a mask never melts into the face; bone pieces lying outside the mask's own outline (the stand-in head) are dropped.
+MASK = {P.INK: '$line', P.PLUM: '$shade', P.BONE: '$plate'}
 
 
 def subpaths(d):
@@ -117,7 +117,7 @@ def main():
     ap.add_argument('src'); ap.add_argument('out')
     ap.add_argument('--clothing', action='store_true', help='map clothing inks to $body/$trim/$inner roles')
     ap.add_argument('--tags', nargs='*', default=[], help='tags the part claims, e.g. lineage=contour')
-    ap.add_argument('--mask', action='store_true', help='mask inks: plum -> $shade, bone -> $plate; drop stray bone')
+    ap.add_argument('--mask', action='store_true', help='mask inks: ink -> $line, plum -> $shade, bone -> $plate; drop stray bone')
     ap.add_argument('--underlay', help='write the filled silhouette first in this ink (a palette letter or role)')
     ap.add_argument('--close', type=int, default=8, help='px of outline gap to close before filling (1024 scale)')
     ap.add_argument('--hull', action='store_true', help='fill the orthogonal hull, for outlines open on one side')
