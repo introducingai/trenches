@@ -25,5 +25,6 @@ Briefs waiting for a worker, one file per task, in the HANDOFF format. Open a fr
 | T-023 | WEB | current, sourced access terms and monthly cost for each wall of the array, … | Muse swarm (web research) | Claude spot-checks five rows |
 | ~~T-024~~ done | REV | independent review of the Claude-built Genesis stack: #41 Lobo plate, #42 palette v2, #43 rig… | Gemini 4 Neon High (Antigravity) | Claude applies findings |
 | T-025 | REV | independent review of Claude-built #51 (Below: Sealed) and #52 (launch docs, Cut Room payouts)… | Gemini 4 Neon High (Antigravity) | Claude applies findings |
-| T-024b | REV | re-check PR #43 after the fixes for T-024 (compat.py, trace.py, hand zone, Vozinha)… | Gemini 4 Neon High (Antigravity) | Claude merges on a pass |
+| ~~T-024b~~ done | REV | re-check PR #43 after the fixes for T-024 (compat.py, trace.py, hand zone, Vozinha)… | Gemini 4 Neon High (Antigravity) | Claude merges on a pass |
 | T-026 | IMG | test sheet for the new above-neck traits: pushed-up shades ×3 crowns, rooftop dish, bandana mask ×2 faces, tooth grill, toothpick… | Gemini 4 Neon High (Nano Banana) | Mr G (look) + Claude (trace, compat all kin) |
+| T-024c | REV | re-check PR #61 (traced garments) after the fixes for T-024b… | Gemini 4 Neon High (Antigravity) | Claude merges on a pass |
