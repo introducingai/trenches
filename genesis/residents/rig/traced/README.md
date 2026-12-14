@@ -63,3 +63,7 @@ before Dome kin wear traced headgear (Lobo's bust is 21 KB of the 24 KB budget).
 The eight traced masks are parts too (`import_traced.py --mask`): plum becomes `$shade` (plum on light faces, sand on
 dark ones), bone becomes `$plate`, stray bone from the stand-in head is dropped. Hand-cut heads and masks are kept
 under `../handcut/`.
+
+Cowl was traced with typed-in eye positions (its hood hides the eyes from detection) that sat about 4 grid units
+right of centre, so its masks looked off-centre. `heads/cowl.svg` is shifted 14 px left (1024 scale) so its face
+centres on x=128 (Mr G spotted it, 14 Dec).
