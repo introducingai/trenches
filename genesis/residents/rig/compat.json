@@ -1,0 +1,82 @@
+{
+ "anvil": {
+  "crown": "wide",
+  "face": "flat",
+  "neck": "broad",
+  "mask": [
+   "grill",
+   "pleated",
+   "riveted",
+   "stitched"
+  ],
+  "headgear": [
+   "mirror"
+  ],
+  "collar": [
+   "band",
+   "cowl",
+   "high",
+   "wrap"
+  ]
+ },
+ "crest": {
+  "crown": "swept",
+  "face": "beaked",
+  "neck": "slender",
+  "mask": [
+   "grill",
+   "pleated",
+   "riveted",
+   "stitched"
+  ],
+  "headgear": [
+   "mirror"
+  ],
+  "collar": [
+   "band",
+   "cowl",
+   "high",
+   "wrap"
+  ]
+ },
+ "fan": {
+  "crown": "tall",
+  "face": "flat",
+  "neck": "slender",
+  "mask": [
+   "grill",
+   "pleated",
+   "riveted",
+   "stitched"
+  ],
+  "headgear": [
+   "mirror"
+  ],
+  "collar": [
+   "band",
+   "cowl",
+   "high",
+   "wrap"
+  ]
+ },
+ "dome": {
+  "crown": "tall",
+  "face": "flat",
+  "neck": "slender",
+  "mask": [
+   "grill",
+   "pleated",
+   "riveted",
+   "stitched"
+  ],
+  "headgear": [
+   "mirror"
+  ],
+  "collar": [
+   "band",
+   "cowl",
+   "high",
+   "wrap"
+  ]
+ }
+}

@@ -4,6 +4,10 @@
 
 Founder template revision 2, 8 December 2026. This document reconciles the supplied visual studies for the first four pairs. Use the December 8 parcel amendment in *Trenches Genesis Visual and Technical Standard (2)* and the studio’s 0% photoreal decision. The older identity-board HTML still recommends a 55% photographic face and is an archival reference.
 
+### Amendment, 10 December 2026
+
+Residents are full-bleed busts composed on one shared rig from a traced parts library (`residents/rig/`), per the Resident Trait System v1. Parts may be traced from palette-locked AI targets through `residents/rig/trace.py`; raw AI rasters never ship. The catalogue plate, with its trace window and colophon, becomes the card in the reader and storefront. The full-body founder plates below are archival once the busts are approved.
+
 ### The hand behind the work
 
 Build every token image from flat sheets with hard cuts. A mask belongs to the face, a tool fits the hand and a cut in the ground reveals the material beneath it. Silhouette comes first at wallet size. Keep the photoreal raster Captionist #0744 readable as archival revision 0. Carry its slit eyes, beak and head mirror into the new work through shape.

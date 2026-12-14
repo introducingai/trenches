@@ -35,3 +35,5 @@ jobs:
         run: sudo apt-get update -q && sudo apt-get install -y -q librsvg2-bin
       - name: Locked palette, colour syntax, no translucency, signal within 8%
         run: python3 qa/palette.py
+      - name: Resident rig compatibility matrix (zones, eyes, signal, 64 px kin)
+        run: python3 qa/compat.py
