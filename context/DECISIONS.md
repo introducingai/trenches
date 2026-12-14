@@ -4,7 +4,8 @@ Updated 2026-12-14. Newest first. Only Mr G makes a decision; anyone may record 
 
 | Date | Decision | Supersedes | Superseded by |
 | --- | --- | --- | --- |
-| 2026-12-14 | The half-face stitched mask stays as a rare variant; a full-face stitched mask (flat and beaked) becomes the common one | — | — |
+| 2026-12-14 | No mask covers half the face or half the mouth. The half-face stitched mask is withdrawn (it was a tracing loss, not the drawing: Sheet 2 draws a full mask whose sand half the tracer dropped); the full-face stitched mask (T-028) replaces it. Riveted's half plate fixed in the rig the same day | 2026-12-14: half-face stitched as a rare variant | — |
+| 2026-12-14 | The half-face stitched mask stays as a rare variant; a full-face stitched mask (flat and beaked) becomes the common one | — | 2026-12-14: no half-face masks; full-face stitched replaces it |
 | 2026-12-14 | Cut Room rounds are free to enter; prizes come from the world share. No player-funded rooms and no rake. The devnet paid rooms in `cut-room/` are removed | — | — |
 | 2026-12-14 | Every Trench's on-chain metadata carries `Below: Sealed` from launch (PR #51, merged into `launch/open-doors`) | — | — |
 | 2026-12-13 | Trait pass details: Ore and Chimera skin get one trait-code byte each; the street-trade tools (pole roller, liner brush, bucket brush, burned disc) join each craft as a fifth tool; item pools draw common 60%, uncommon 30%, rare 9%, legendary 1%; the caramel street dog replaces the survey dog | — | — |

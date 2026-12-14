@@ -31,4 +31,4 @@ Briefs waiting for a worker, one file per task, in the HANDOFF format. Open a fr
 | ~~T-025b~~ done | REV | re-check PR #52 after the paid-room changes were dropped and the PDFs rebuilt… | Gemini 4 Neon High (Antigravity) | Claude merges on a pass |
 | ~~T-026b~~ done | IMG | redraw two Sheet 31 panels: shades on the wide crown, rooftop dish on top of the head… | Gemini 4 Neon High (Nano Banana) | Mr G (look) + Claude |
 | T-027 | REV | independent review of PR #72: eight traced heads and eight traced masks in the composer… | Gemini 4 Neon High (Antigravity) | Claude merges on a pass |
-| T-028 | IMG | full-face stitched mask, flat and beaked (Sheet 2b); the half plate stays as a rare variant… | Gemini 4 Neon High (Nano Banana) | Mr G (look) + Claude |
+| T-028 | IMG | full-face stitched mask, flat and beaked (Sheet 2b); replaces the half one (no half-face masks, 14 Dec) | Gemini 4 Neon High (Nano Banana) | Mr G (look) + Claude |
