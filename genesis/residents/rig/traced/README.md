@@ -50,3 +50,16 @@ cowl robe they replace are kept in `../handcut/garment/`.
 | garments/tabard.svg | sheet5, 2 | 514,0,1024,510 |
 | garments/stoledrape.svg | sheet5, 3 | 0,514,510,1024 |
 | garments/biasrobe.svg | sheet5, 4 | 514,514,1024,1024 |
+
+## Heads and masks in the composer (14 Dec)
+
+All eight traced heads are now parts (`parts/head/*.part`), imported with
+`import_traced.py --tags kin=<kin> slot=neck --underlay <skin ink> --close 10` (Anvil adds `--hull`, its outline is
+open under the left ear) plus two `eye` lines at y=115 (eye gap 56 Anvil, 54 Heart, 46 the rest). A traced head
+carries its own neck, so it is drawn in the neck's place, under the collar. Known: a small square notch at the top
+left of Anvil's skull, where its traced outline is dashed; the Dome head is 11 KB and should be re-traced lighter
+before Dome kin wear traced headgear (Lobo's bust is 21 KB of the 24 KB budget).
+
+The eight traced masks are parts too (`import_traced.py --mask`): plum becomes `$shade` (plum on light faces, sand on
+dark ones), bone becomes `$plate`, stray bone from the stand-in head is dropped. Hand-cut heads and masks are kept
+under `../handcut/`.

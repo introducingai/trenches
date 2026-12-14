@@ -21,6 +21,23 @@ import palette as P
 LETTER = {P.BONE: 'b', P.SAND: 's', P.INK: 'i', P.PLUM: 'p', P.NAVY: 'n', P.MINT: 'm',
           P.MUSTARD: 'u', P.TERRACOTTA: 't', P.RUST: 'k'}
 CLOTHING = {P.TERRACOTTA: '$body', P.RUST: '$trim', P.MUSTARD: '$inner', P.INK: 'i'}
+# Masks: plum becomes $shade (plum on light faces, sand on dark ones) and bone becomes $plate, so a mask
+# never melts into the face; bone pieces lying outside the mask's own outline (the stand-in head) are dropped.
+MASK = {P.PLUM: '$shade', P.BONE: '$plate'}
+
+
+def subpaths(d):
+    import re
+    return re.findall(r'M[^M]*', d)
+
+
+def inside(sub, box):
+    import sys as _s
+    _s.path.insert(0, str(HERE))
+    from compose import path_points
+    pts = path_points(sub)
+    cx = sum(x for x, _ in pts) / len(pts) * 4; cy = sum(y for _, y in pts) / len(pts) * 4
+    return box[0] <= cx <= box[2] and box[1] <= cy <= box[3]
 
 
 def underlay(svg, code, close, hull=False):
@@ -52,8 +69,16 @@ def underlay(svg, code, close, hull=False):
     return f'd {code} {out}' if out else None
 
 
-def convert(svg, clothing, tags, under=None, close=8, hull=False):
+def convert(svg, clothing, tags, under=None, close=8, hull=False, mask=False):
     lines = ['tags ' + ' '.join(tags)] if tags else []
+    box = None
+    if mask:
+        import sys as _s
+        _s.path.insert(0, str(HERE))
+        from compose import path_points
+        pts = [p for f, d in re.findall(r'<path fill="(#[0-9A-Fa-f]{6})"[^>]*?\sd="([^"]+)"', svg)
+               if f.upper() != P.BONE.upper() for p in path_points(d)]
+        box = (min(x for x, _ in pts) * 4, min(y for _, y in pts) * 4, max(x for x, _ in pts) * 4, max(y for _, y in pts) * 4)
     if under:
         u = underlay(svg, under, close, hull)
         if u:
@@ -62,6 +87,14 @@ def convert(svg, clothing, tags, under=None, close=8, hull=False):
         fill = fill.upper()
         if fill == P.SIGNAL.upper():
             raise SystemExit('signal red in a traced part; the accent is a separate part')
+        if mask:
+            if fill == P.BONE.upper():
+                d = ''.join(sp for sp in subpaths(d) if inside(sp, box))
+                if not d:
+                    continue
+            code = {k.upper(): v for k, v in MASK.items()}.get(fill) or {k.upper(): v for k, v in LETTER.items()}[fill]
+            lines.append(f'd {code} {d}')
+            continue
         if clothing:
             if fill == P.BONE.upper():
                 continue
@@ -81,11 +114,12 @@ def main():
     ap.add_argument('src'); ap.add_argument('out')
     ap.add_argument('--clothing', action='store_true', help='map clothing inks to $body/$trim/$inner roles')
     ap.add_argument('--tags', nargs='*', default=[], help='tags the part claims, e.g. lineage=contour')
+    ap.add_argument('--mask', action='store_true', help='mask inks: plum -> $shade, bone -> $plate; drop stray bone')
     ap.add_argument('--underlay', help='write the filled silhouette first in this ink (a palette letter or role)')
     ap.add_argument('--close', type=int, default=8, help='px of outline gap to close before filling (1024 scale)')
     ap.add_argument('--hull', action='store_true', help='fill the orthogonal hull, for outlines open on one side')
     a = ap.parse_args()
-    text = convert(Path(a.src).read_text(encoding='utf-8'), a.clothing, a.tags, a.underlay, a.close, a.hull)
+    text = convert(Path(a.src).read_text(encoding='utf-8'), a.clothing, a.tags, a.underlay, a.close, a.hull, a.mask)
     Path(a.out).write_text(text, encoding='utf-8')
     print(f'{a.out}: {len(text.encode())} bytes, {text.count(chr(10) + "d ") + text.startswith("d ")} shapes')
 

@@ -11,7 +11,7 @@ A part file holds cut lines on the 256-unit grid:
   d <ink> <path data>               traced shape: even-odd path in 1024 viewBox units (M x y, l dx dy..., z),
                                     written by import_traced.py from a traced SVG
   eye cx cy r                       an eye the face check keeps visible (heads only)
-An ink is a palette letter (b s i p n m u t k r) or a role ($body $trim $inner $skin $skin2 $skin3 $mask $plate).
+An ink is a palette letter (b s i p n m u t k r) or a role ($body $trim $inner $skin $skin2 $skin3 $mask $plate $shade).
 $mask (dark masks) is ink, or sand on a dark-faced kin; $plate (light masks) is bone, or sand on a bone-faced kin.
 So a mask never melts into the face.
 Variants are files named <item>.<class>: masks by face class, headgear by crown class, markings by kin.
@@ -155,7 +155,8 @@ def compose(g):
     body, trim, inner = cw[g['colourway']]
     roles = {'body': body, 'trim': trim, 'inner': inner,
              'skin': kin['skin'], 'skin2': kin['skin2'], 'skin3': kin['skin3'],
-             'mask': 's' if kin['skin'] in DARK else 'i', 'plate': 's' if kin['skin'] == 'b' else 'b'}
+             'mask': 's' if kin['skin'] in DARK else 'i', 'plate': 's' if kin['skin'] == 'b' else 'b',
+             'shade': 's' if kin['skin'] in DARK else 'p'}
     layers, eyes, used = [], [], {}
 
     def add(layer, name):
