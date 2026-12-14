@@ -29,4 +29,4 @@ Briefs waiting for a worker, one file per task, in the HANDOFF format. Open a fr
 | ~~T-026~~ done | IMG | test sheet for the new above-neck traits: pushed-up shades ×3 crowns, rooftop dish, bandana mask ×2 faces, tooth grill, toothpick… | Gemini 4 Neon High (Nano Banana) | Mr G (look) + Claude (trace, compat all kin) |
 | ~~T-024c~~ done | REV | re-check PR #61 (traced garments) after the fixes for T-024b… | Gemini 4 Neon High (Antigravity) | Claude merges on a pass |
 | ~~T-025b~~ done | REV | re-check PR #52 after the paid-room changes were dropped and the PDFs rebuilt… | Gemini 4 Neon High (Antigravity) | Claude merges on a pass |
-| T-026b | IMG | redraw two Sheet 31 panels: shades on the wide crown, rooftop dish on top of the head… | Gemini 4 Neon High (Nano Banana) | Mr G (look) + Claude |
+| ~~T-026b~~ done | IMG | redraw two Sheet 31 panels: shades on the wide crown, rooftop dish on top of the head… | Gemini 4 Neon High (Nano Banana) | Mr G (look) + Claude |
