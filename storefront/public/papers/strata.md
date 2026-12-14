@@ -53,14 +53,14 @@ The archived game entry existed. Its mapping to specimen token 1 was a local reh
 
 ## Compatibility and evolution
 ### Ownership, market display and hooks
-ERC-721 supplies token ownership and metadata access. ERC-5192 exposes a Resident transfer lock. ERC-4906 lets a collection signal that a current preview changed. An ERC-6551 token-bound account can hold a house Resident where that custody profile is chosen. ERC-20 brief sponsorship is a Trenches game mechanism. A historical reader needs no auction, storefront or fungible token to replay a section.
+ERC-721 supplies token ownership and metadata access. ERC-5192 exposes a Resident transfer lock. ERC-4906 lets a collection signal that a current preview changed. An ERC-6551 token-bound account can hold a house Resident where that custody profile is chosen. The Trenches has no fungible token. A historical reader needs no auction, storefront or token to replay a section.
 
 A work can permit future practices or presses through its Ground policy. A collection adopting a new press must identify the exact definition and dependencies at the adoption depth, preserve prior definitions, and keep earlier sections readable. Accountability requires the action, grant and policy in effect at acceptance. A mutable URL, silently replaced renderer or current council roster alone cannot establish that history.
 
 ### Implementation status
 **Historical reader.** Draft 0.3 publishes the ABI, errors and vectors. An external reader reproduced its offline examples. The legacy Captionist checkpoint has its own signing domain and encoding. Its 109-byte recipe reproduces a 3,450-byte SVG under the winning-print definition.
 
-**Chain studies.** The Robinhood Trench and Resident canaries exercise NFT display. The historical print, founder WAVs and full Billposter transition have separate local evidence. Public-chain replay of the full Billposter carrier and a blind external implementation of that archive profile remain open. Strata-1 is a proposed interface with no assigned ERC number.
+**Chain studies.** The Robinhood Trench and Resident canaries exercise NFT display. Genesis itself mints on HyperEVM. The historical print, founder WAVs and full Billposter transition have separate local evidence. Public-chain replay of the full Billposter carrier and a blind external implementation of that archive profile remain open. Strata-1 is a proposed interface with no assigned ERC number.
 
 ### Public implementation references
 [Strata-1 historical reader 0.3 · public ABI and commitment specification](https://strata-market.z3c4.chatgpt.site/papers/reader-spec-0.3.html)

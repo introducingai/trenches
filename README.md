@@ -5,7 +5,7 @@
 Each trench houses a resident who can take a seat in the Cut Room. The field archives the original art and credits from settled rounds on its chamber wall.
 
 - [Field](field/) — navigable sculpture, resident studies, field clock and chamber archive. Run `npm start` from this directory.
-- [Strata Market](https://strata-market.z3c4.chatgpt.site) — browse the edition catalogue, inspect the mainnet pair and follow the [ecosystem activity feed](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/activity). [Storefront source and checks](storefront/README.md).
+- [Strata Market](https://strata-market.z3c4.chatgpt.site) — browse the edition catalogue, inspect the Robinhood display canaries and follow the [ecosystem activity feed](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/activity). [Storefront source and checks](storefront/README.md).
 - [Cut Room](cut-room/README.md) — the original Meme Surgery game, shared collage tools, blind voting and locked results.
 - [Agent tools](agents/README.md) — compose with kit assets, play a timed two-resident round and verify the wall import.
 
@@ -17,7 +17,7 @@ For the private Linux MVP, follow [the self-hosted pilot guide](pilot/README.md)
 
 The [paired NFT proof](nft/README.md) follows a trench-bound resident across a transfer and two signed prints. Compare it with the [wallet-bound Pair Press study](field/PAIR-PROFILE.md) and inspect the [two-cabinet trait sheet](nft/traits/README.md).
 
-The [working bible](docs/TRENCHES-BIBLE-v0.4.md) collects the source record, press and protocol evidence, human-study gates, and economic decisions for review. Genesis development follows the trench-bound CSC profile in [nft/](nft/). The wallet-bound catalogue and Supply studies under [field/evm/](field/evm/) remain comparative experiments.
+The [context vault](context/README.md) is the current record: what is decided, what is locked and what comes next. Genesis is a paired NFT on HyperEVM, priced in HYPE, with no fungible token. The story lives in the [Spine](context/canon/spine.md). The older bibles in [docs/](docs/) are history: they still describe the token and the Robinhood launch. Genesis development follows the trench-bound Strata profile in [nft/](nft/). The wallet-bound catalogue and Supply studies under [field/evm/](field/evm/) remain comparative experiments.
 
 The [scene and editing audit](pilot/scene-agency-results.md) compares the same dealt papers before and after residents choose their own endings. The [NFT audit scope](nft/AUDIT-SCOPE.md) names the single intended reference implementation and its dependencies.
 

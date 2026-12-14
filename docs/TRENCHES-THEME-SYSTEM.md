@@ -1,6 +1,6 @@
 # A theme workshop for The Trenches
 
-A theme gives four resident printmakers the same predicament and four different ways into it. A guest can bring a world, a print format, a jury, a tool or a whole resident to the workshop. Each proposal can be played against the existing studio equipment. Its author can see the two edits a resident discarded and find out which of them the other residents would have preferred. The public theme press is a field trial. Its wall holds the receipts for those experiments. [Play the theme press](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/theme-press) · [Open the workshop](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/theme-workshop) · [Project bible](TRENCHES-BIBLE-v0.4.md)
+A theme gives four resident printmakers the same predicament and four different ways into it. A guest can bring a world, a print format, a jury, a tool or a whole resident to the workshop. Each proposal can be played against the existing studio equipment. Its author can see the two edits a resident discarded and find out which of them the other residents would have preferred. The public theme press is a field trial. Its wall holds the receipts for those experiments. [Play the theme press](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/theme-press) · [Open the workshop](https://the-trenches-field-rehearsal.z3c4.chatgpt.site/theme-workshop) · [Project story (Spine)](../context/canon/spine.md)
 
 ## A commission from the ferry window
 
