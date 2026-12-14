@@ -1,9 +1,11 @@
 # DECISIONS
 
-Updated 2026-12-13. Newest first. Only Mr G makes a decision; anyone may record one he made. When a decision replaces an older one, the old row stays and gets its replacement in **Superseded by**, and its phrases go in `superseded.txt` so `audit.sh` can find leftovers.
+Updated 2026-12-14. Newest first. Only Mr G makes a decision; anyone may record one he made. When a decision replaces an older one, the old row stays and gets its replacement in **Superseded by**, and its phrases go in `superseded.txt` so `audit.sh` can find leftovers.
 
 | Date | Decision | Supersedes | Superseded by |
 | --- | --- | --- | --- |
+| 2026-12-14 | Cut Room rounds are free to enter; prizes come from the world share. No player-funded rooms and no rake. The devnet paid rooms in `cut-room/` are removed | — | — |
+| 2026-12-14 | Every Trench's on-chain metadata carries `Below: Sealed` from launch (PR #51, merged into `launch/open-doors`) | — | — |
 | 2026-12-13 | Trait pass details: Ore and Chimera skin get one trait-code byte each; the street-trade tools (pole roller, liner brush, bucket brush, burned disc) join each craft as a fifth tool; item pools draw common 60%, uncommon 30%, rare 9%, legendary 1%; the caramel street dog replaces the survey dog | — | — |
 | 2026-12-13 | Trait inspiration pass adopted (`proposals/trait-inspiration-malokera.md`): crafts read as street-letter trades; new headgear, masks, markings, garments, collars, overlays and chaos pieces; pushed-up shades, rooftop dish and tooth grill as rare items; Ore and Chimera skin as rare traits. Each piece must still fit the world and premise | — | — |
 | 2026-12-13 | All trait and part names are in English. No Portuguese names in metadata, files or art | — | — |
