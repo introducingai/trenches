@@ -29,6 +29,13 @@ Traced from `archive/targets/part-sheets/sheet2/sheet2-masks-{flat,beaked}-2x2.p
 not ground bone outside the head's outline, no bone outside the mask's own coloured outline, no stray head outlines). Panels: grill, stitched, riveted, pleated.
 Every mask on all eight traced heads leaves both eyes uncovered (36 pairs checked).
 
+**Lost sand halves (14 Dec).** The sheets draw masks on sand stand-in heads, and the masks' shadow side is drawn in
+sand too, so the tracer drops it as head. Riveted lost the right half of its mouth plate, which left a hole the face
+showed through. Its parts are imported with `--mask --underlay '$plate' --close 4`, which fills the hole in the plate's
+ink (the other masks have no hole; on them the fill only adds a pale rim, so they keep the plain `--mask` import).
+Stitched lost its whole right half and its trace holds no outline to fill from: it is redrawn as T-028. Sheet rule from
+now on: no mask or trait part is drawn in the stand-in head's ink.
+
 Known: on bone-faced kin the stitched plate needs its bone recoloured to sand, and on Crest the dark masks need a
 lighter body ink (the $plate / $mask contrast rule). Next: load traced parts into compose.py and qa/compat.py.
 

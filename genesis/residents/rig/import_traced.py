@@ -40,8 +40,8 @@ def inside(sub, box):
     return box[0] <= cx <= box[2] and box[1] <= cy <= box[3]
 
 
-def underlay(svg, code, close, hull=False):
-    """The filled outer silhouette of a traced SVG as one path line, in 1024 units."""
+def underlay(svg, code, close, hull=False, max_y=None):
+    """The filled outer silhouette of a traced SVG as one path line, in 1024 units; cut at max_y (256 grid) if given."""
     import io, cairosvg, numpy as np
     from PIL import Image
     from scipy import ndimage
@@ -58,6 +58,8 @@ def underlay(svg, code, close, hull=False):
         for x in np.flatnonzero(m.any(0)):
             ys = np.flatnonzero(m[:, x]); cols[ys[0]:ys[-1] + 1, x] = True
         m = rows & cols
+    if max_y is not None:   # a mask's fill stops above the head line, like its pieces
+        m[int(max_y * 4) - 1:] = False
     m = ndimage.binary_opening(m, st, iterations=2)
     out = ''
     for c in measure.find_contours(np.pad(m, 1).astype(float), 0.5):
@@ -80,7 +82,11 @@ def convert(svg, clothing, tags, under=None, close=8, hull=False, mask=False):
                if f.upper() != P.BONE.upper() for p in path_points(d)]
         box = (min(x for x, _ in pts) * 4, min(y for _, y in pts) * 4, max(x for x, _ in pts) * 4, max(y for _, y in pts) * 4)
     if under:
-        u = underlay(svg, under, close, hull)
+        limit = None
+        if mask:
+            from compose import RIG
+            limit = RIG['zones']['head']['maxY']
+        u = underlay(svg, under, close, hull, limit)
         if u:
             lines.append(u)
     for fill, d in re.findall(r'<path fill="(#[0-9A-Fa-f]{6})"[^>]*?\sd="([^"]+)"', svg):
