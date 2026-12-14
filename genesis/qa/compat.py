@@ -25,7 +25,7 @@ QP = {'__file__': str(ROOT / 'qa' / 'palette.py')}; exec(src, QP)
 RIG = C.RIG
 items = lambda d: sorted({p.stem.split('.')[0] for p in (RIGDIR / 'parts' / d).glob('*.part')})
 MASKS, HEADGEAR, COLLARS = items('mask'), items('headgear'), items('collar')
-HEAD_SIDE, GARMENT_SIDE = ('head', 'markings', 'mask', 'headgear'), ('garment', 'overlay', 'collar')
+HEAD_SIDE, GARMENT_SIDE = ('markings', 'mask', 'headgear'), ('garment', 'overlay', 'collar')
 SVG_BUDGET = 24 * 1024
 BASE = {'craft': 'captionist', 'garment': 'cowlrobe', 'overlay': None, 'tool': 'brush',
         'trench': 3132, 'family': 2, 'bed': 'ironstone', 'colourway': 'A', 'markings': None}
@@ -71,6 +71,8 @@ def zone_errors(label, name, ops, zones):
     out, y, x = [], list(ys(ops)), list(xs(ops))
     if not y:
         return out
+    if name == 'head' and max(y) > zones['head']['neckMaxY']:
+        out.append(f'{label}: head reaches below the neck line, where the garment no longer covers it')
     if name in HEAD_SIDE and max(y) > zones['head']['maxY']:
         out.append(f'{label}: {name} reaches below the head line')
     if name in GARMENT_SIDE and min(y) < zones['garment']['minY']:

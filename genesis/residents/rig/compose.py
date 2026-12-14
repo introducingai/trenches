@@ -15,6 +15,8 @@ An ink is a palette letter (b s i p n m u t k r) or a role ($body $trim $inner $
 $mask (dark masks) is ink, or sand on a dark-faced kin; $plate (light masks) is bone, or sand on a bone-faced kin.
 So a mask never melts into the face.
 Variants are files named <item>.<class>: masks by face class, headgear by crown class, markings by kin.
+A head tagged slot=neck is a traced head with its own neck: it is drawn in the neck's place (under the collar
+and garment edge) and no separate neck part is drawn.
 An item with no file for a class is not available to that class.
 """
 import json, sys
@@ -28,6 +30,7 @@ RIG = json.loads((HERE / 'rig.json').read_text(encoding='utf-8'))
 INK = {'b': P.BONE, 's': P.SAND, 'i': P.INK, 'p': P.PLUM, 'n': P.NAVY, 'm': P.MINT,
        'u': P.MUSTARD, 't': P.TERRACOTTA, 'k': P.RUST, 'r': P.SIGNAL}
 S = RIG['scale']
+DARK = {'i', 'p', 'n'}   # face inks a dark mask would melt into
 
 
 def load(name):
@@ -152,7 +155,7 @@ def compose(g):
     body, trim, inner = cw[g['colourway']]
     roles = {'body': body, 'trim': trim, 'inner': inner,
              'skin': kin['skin'], 'skin2': kin['skin2'], 'skin3': kin['skin3'],
-             'mask': 's' if kin['skin'] == 'i' else 'i', 'plate': 's' if kin['skin'] == 'b' else 'b'}
+             'mask': 's' if kin['skin'] in DARK else 'i', 'plate': 's' if kin['skin'] == 'b' else 'b'}
     layers, eyes, used = [], [], {}
 
     def add(layer, name):
@@ -163,6 +166,8 @@ def compose(g):
             raise LookupError(f'{name} has no drawing for this kin')
         tags, ops, e = parse(text)
         for k in ('kin', 'neck', 'lineage', 'craft'):
+            if k == 'neck' and tags.get('slot') == 'neck':
+                continue
             want = {'kin': g['kin'], 'neck': kin['neck'], 'lineage': craft['lineage'], 'craft': g['craft']}[k]
             if k in tags and tags[k] != want:
                 raise LookupError(f'{name} is tagged {k}={tags[k]}, not {want}')
@@ -175,9 +180,15 @@ def compose(g):
     layers.append(('disc', [('c', 'i', d['cx'], d['cy'], d['r'])] + disc_lines(family, g['trench'], cw['disc'])))
     add('garment', 'garment/' + g['garment'])
     add('overlay', g.get('overlay') and 'overlay/' + g['overlay'])
-    add('neck', 'neck/' + kin['neck'])
+    head_text = load('head/' + g['kin']) or ''
+    whole = 'slot=neck' in head_text.split('\n', 1)[0]
+    if whole:
+        add('head', 'head/' + g['kin'])
+    else:
+        add('neck', 'neck/' + kin['neck'])
     add('collar', g.get('collar') and 'collar/' + g['collar'])
-    add('head', 'head/' + g['kin'])
+    if not whole:
+        add('head', 'head/' + g['kin'])
     add('markings', g.get('markings') and f"markings/{g['markings']}.{g['kin']}")
     add('mask', g.get('mask') and f"mask/{g['mask']}.{kin['face']}")
     add('headgear', g.get('headgear') and f"headgear/{g['headgear']}.{kin['crown']}")

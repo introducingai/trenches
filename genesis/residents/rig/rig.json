@@ -4,7 +4,7 @@
   "scale": 4,
   "disc": {"cx": 128, "cy": 112, "r": 108},
   "zones": {
-    "head": {"maxY": 194},
+    "head": {"maxY": 194, "neckMaxY": 240},
     "garment": {"minY": 168},
     "hand": {"minX": 144, "minY": 120}
   },
@@ -16,7 +16,11 @@
     "anvil": {"crown": "wide", "face": "flat", "neck": "broad", "skin": "b", "skin2": "s", "skin3": "t"},
     "crest": {"crown": "swept", "face": "beaked", "neck": "slender", "skin": "i", "skin2": "p", "skin3": "u"},
     "fan":   {"crown": "tall", "face": "flat", "neck": "slender", "skin": "b", "skin2": "s", "skin3": "m"},
-    "dome":  {"crown": "tall", "face": "flat", "neck": "slender", "skin": "b", "skin2": "s", "skin3": "s"}
+    "dome":  {"crown": "tall", "face": "flat", "neck": "slender", "skin": "b", "skin2": "s", "skin3": "s"},
+    "heart": {"crown": "wide", "face": "flat", "neck": "slender", "skin": "b", "skin2": "s", "skin3": "s"},
+    "cowl":  {"crown": "none", "face": "flat", "neck": "broad", "skin": "p", "skin2": "i", "skin3": "u"},
+    "spire": {"crown": "tall", "face": "flat", "neck": "slender", "skin": "b", "skin2": "s", "skin3": "t"},
+    "hook":  {"crown": "swept", "face": "flat", "neck": "slender", "skin": "b", "skin2": "p", "skin3": "s"}
   },
   "crafts": {
     "vandal":     {"lineage": "contour",  "tools": ["blade"],     "accent": "slash"},
