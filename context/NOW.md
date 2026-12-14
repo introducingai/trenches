@@ -1,6 +1,6 @@
 # NOW
 
-Updated 2026-12-13 (evening) by Claude. Replace this file, don't append. One page.
+Updated 2026-12-14 by Claude. Replace this file, don't append. One page.
 
 ## The project in one line
 
@@ -19,7 +19,7 @@ The Trenches Genesis: paired NFTs (a Trench cut from a real excavation + the mas
 | Judging | Bench, Rulebook, Ladder, Purse, Moot agreed in outline; nothing built | proposals/cut-room-judging.md |
 | Listening Array | Decided 12 Dec as the heartbeat. Proposal v0.1; review (T-022) and feed costs (T-023) queued; build step 1 (open walls on Kyun) not started | proposals/listening-array.md |
 | Trench form | Listening shapes decided as direction 12 Dec. Ear targets (T-020) and renderer ear layer (T-021) queued | proposals/listening-array.md § art |
-| Underground | Season 2. Launch contracts already support it; `Below: Sealed` trait on PR #51, awaiting Mr G | proposals/season-2-underground.md |
+| Underground | Season 2. Launch contracts support it; `Below: Sealed` merged into `launch/open-doors` 14 Dec | proposals/season-2-underground.md |
 | Orchestration | Claude is the only orchestrator (13 Dec). Workers take briefs from `ledger/inbox/` only | DECISIONS |
 
 ## Next, in order
@@ -30,11 +30,12 @@ The Trenches Genesis: paired NFTs (a Trench cut from a real excavation + the mas
 4. Art: masks sheet, garments, tools, chaos parts, open-edition kin; close-block Trench renderer.
 5. Kyun backend sync; domains.
 6. Rename Avózinha → Vozinha in code, file names and art (`./audit.sh` lists the files).
-7. Listening Array step 1: Bluesky, Farcaster, Wikipedia, GDELT listeners + Distiller on Kyun; two weeks of "what we heard" logs before any round.
+7. Cut Room: remove the devnet paid rooms (entry fees, stakes, rake, SOL payouts) and pay prizes from the world share (Claude, then a non-Claude review).
+8. Listening Array step 1: Bluesky, Farcaster, Wikipedia, GDELT listeners + Distiller on Kyun; two weeks of "what we heard" logs before any round.
 
 ## Queued for workers
 
-Briefs wait in `ledger/inbox/` with their model and reviewer. Antigravity, in this order: T-026 (test of the new above-neck traits), T-009 (Assembly garments, now with Sheet 7b), T-010, T-020 (listening-form targets), T-011 to T-015, T-021. Workers take the first one here without a file in `inbox/done/` or an open PR of theirs. T-022 (Listening Array review) and T-023 (feed costs) moved to Antigravity after T-021, since Muse is out of tokens. Still open from earlier: T-004 to T-007.
+Briefs wait in `ledger/inbox/` with their model and reviewer. Antigravity, in this order: T-025b (re-check of #52), T-026 (test of the new above-neck traits), T-009 (Assembly garments, now with Sheet 7b), T-010, T-020 (listening-form targets), T-011 to T-015, T-021. Workers take the first one here without a file in `inbox/done/` or an open PR of theirs. T-022 (Listening Array review) and T-023 (feed costs) moved to Antigravity after T-021, since Muse is out of tokens. Still open from earlier: T-004 to T-007.
 
 ## Blocked on Mr G
 
@@ -43,8 +44,7 @@ Briefs wait in `ledger/inbox/` with their model and reviewer. Antigravity, in th
 - Revision steward
 - Independent mint reviewer
 - Ladder scoring; floor sweep rules; Moot quorum and threshold; Bench persona prompts and models; lawyer's read on cash prizes and sweeps
-- PR #52 adds paid Cut Room rooms (players fund seats, a rake). DECISIONS and the judging proposal describe prizes from the world share; the Listening Array proposal says free to enter. Pick one before it merges (lawyer's read either way)
 - PR #36 (paid mint, into the launch line) waits for the independent mint reviewer you name
 - Listening Array: round cadence; listening budget and endowment size; first paid wall; ears fixed at birth or earned; Listening court as fifth family or replacement; who reviews the content filter
-- Underground: `Below: Sealed` in the launch contracts (PR #51) or art-only hints; hatch on birth PNGs or a later revision
+- Underground: hatch on birth PNGs or a later revision
 - Spine Blanks: is the Meter canon; who owns an agent's memory when a piece is sold
