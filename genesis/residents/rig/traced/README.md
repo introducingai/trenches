@@ -33,7 +33,12 @@ Every mask on all eight traced heads leaves both eyes uncovered (36 pairs checke
 sand too, so the tracer drops it as head. Riveted lost the right half of its mouth plate, which left a hole the face
 showed through. Its parts are imported with `--mask --underlay '$plate' --close 4`, which fills the hole in the plate's
 ink (the other masks have no hole; on them the fill only adds a pale rim, so they keep the plain `--mask` import).
-Stitched lost its whole right half and its trace holds no outline to fill from: it is redrawn as T-028. Sheet rule from
+Stitched lost its whole right half and its trace held no outline to fill from, so it was redrawn as Sheet 2b
+(T-028, PR #80): one bone plate, no sand. Traced from `sheet2b/sheet2b-stitched-mask-1x2.png` with `--align eyes
+--isolate part`, flat `--box 10,10,662,746 --eye-gap 56`, beaked `--box 682,10,1334,746 --eye-gap 40.5` (at 46 the
+beak tip crosses the head line and the import drops the plate), then `import_traced.py --mask --keep-ink --underlay
+'$plate' --close 4`. `--keep-ink` keeps its stitches and outline in ink: the plate is bone on dark faces, so the
+ink-to-sand swap is not needed and would wash the stitches out. Sheet rule from
 now on: no mask or trait part is drawn in the stand-in head's ink.
 
 Known: on bone-faced kin the stitched plate needs its bone recoloured to sand, and on Crest the dark masks need a

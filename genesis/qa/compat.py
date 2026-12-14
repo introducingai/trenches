@@ -85,16 +85,25 @@ def zone_errors(label, name, ops, zones):
 
 
 def area(op):
-    """Rough area of one cut line in grid units (each traced subpath counted whole)."""
-    def shoelace(pts):
-        return abs(sum(x1 * y2 - x2 * y1 for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1]))) / 2
-    if op[0] == 'p':
-        return shoelace(list(op[-1]))
+    """Filled area of one cut line in grid units, even-odd like the renderer (an outline ring counts as a ring)."""
+    import numpy as np
+    from PIL import Image, ImageDraw
     if op[0] == 'c':
         return 3.1416 * op[4] ** 2
-    if op[0] == 'd':
-        return sum(shoelace(C.path_points('M' + sub)) for sub in op[2].split('M') if sub.strip())
-    return 0
+    if op[0] == 'p':
+        polys = [list(op[-1])]
+    elif op[0] == 'd':
+        polys = [C.path_points('M' + sub) for sub in op[2].split('M') if sub.strip()]
+    else:
+        return 0
+    acc = np.zeros((512, 512), bool)
+    for pts in polys:
+        if len(pts) < 3:
+            continue
+        im = Image.new('1', (512, 512), 0)
+        ImageDraw.Draw(im).polygon([(x * 2, y * 2) for x, y in pts], fill=1)
+        acc ^= np.asarray(im, bool)
+    return acc.sum() / 4
 
 
 def main_ink(ops, roles):
