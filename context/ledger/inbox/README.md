@@ -30,3 +30,4 @@ Briefs waiting for a worker, one file per task, in the HANDOFF format. Open a fr
 | ~~T-024c~~ done | REV | re-check PR #61 (traced garments) after the fixes for T-024b… | Gemini 4 Neon High (Antigravity) | Claude merges on a pass |
 | ~~T-025b~~ done | REV | re-check PR #52 after the paid-room changes were dropped and the PDFs rebuilt… | Gemini 4 Neon High (Antigravity) | Claude merges on a pass |
 | ~~T-026b~~ done | IMG | redraw two Sheet 31 panels: shades on the wide crown, rooftop dish on top of the head… | Gemini 4 Neon High (Nano Banana) | Mr G (look) + Claude |
+| T-027 | REV | independent review of PR #72: eight traced heads and eight traced masks in the composer… | Gemini 4 Neon High (Antigravity) | Claude merges on a pass |
