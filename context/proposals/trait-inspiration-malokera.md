@@ -94,4 +94,4 @@ Brow slits (one or two cuts), piercings (brow ring or crown studs), winged liner
 
 Adopted: crafts as street trades; the new parts above; pushed-up shades, rooftop dish and tooth grill as rare items; Ore and Chimera skin as rare traits; English names only. Each piece still has to pass the world test (cut paper, the ten inks, the open-eyes rule, no brands, people or causes) when it is drawn.
 
-Open: genome space for Ore and Chimera (one byte each, or one shared rare slot); rarity weights; whether the caramel street dog fully replaces the survey dog.
+Settled 13 Dec (board answers): Ore and Chimera skin get one trait-code byte each; the street-trade tools join as a fifth tool per craft (Vandal pole roller, Captionist liner brush, Billposter bucket brush, Splicer burned disc); item pools draw common 60%, uncommon 30%, rare 9%, legendary 1%; the caramel street dog replaces the survey dog. Board: https://claude.ai/artifact/BuU1TM7x7ai2hEVKVXczDc

@@ -45,7 +45,6 @@ Briefs wait in `ledger/inbox/` with their model and reviewer. Antigravity, in th
 - Ladder scoring; floor sweep rules; Moot quorum and threshold; Bench persona prompts and models; lawyer's read on cash prizes and sweeps
 - PR #52 adds paid Cut Room rooms (players fund seats, a rake). DECISIONS and the judging proposal describe prizes from the world share; the Listening Array proposal says free to enter. Pick one before it merges (lawyer's read either way)
 - PR #36 (paid mint, into the launch line) waits for the independent mint reviewer you name
-- Trait pass (adopted 13 Dec): genome space for Ore and Chimera; rarity weights
 - Listening Array: round cadence; listening budget and endowment size; first paid wall; ears fixed at birth or earned; Listening court as fifth family or replacement; who reviews the content filter
 - Underground: `Below: Sealed` in the launch contracts (PR #51) or art-only hints; hatch on birth PNGs or a later revision
 - Spine Blanks: is the Meter canon; who owns an agent's memory when a piece is sold
