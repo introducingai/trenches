@@ -1,0 +1,5 @@
+The Trenches Genesis, testnet rehearsal on HyperEVM Testnet (998). No value. Not an offer.
+Terms: The Trenches Genesis launch terms, draft 0.4 (28 November 2026), approved by the artist for launch preparation on 9 December 2026.
+Terms SHA-256: cdc7ee8b20ee3090ac42fe92a52031e74e27677ccf2a805a3d0fe75b7adb67b0
+Source: https://github.com/introducingai/trenches/blob/main/strata/winning-print-v2/reference/Trenches-Genesis-Terms-0.4.md
+Holding a Trench transfers control of its account and paired Resident. Artist rights reserved. Display, reproduction, remix and commercial-use terms follow the published licence.

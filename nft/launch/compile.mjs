@@ -13,7 +13,9 @@ const read=name=>readFileSync(name.startsWith('@openzeppelin/')?require.resolve(
 export function compileLaunch(){
   const input={language:'Solidity',sources:{[source]:{content:read(source)}},settings:{...compilerSettings,
     outputSelection:{[source]:{PublicTrenchesMint:['abi','evm.bytecode.object','evm.deployedBytecode.object']},
-      'launch/contracts/TrenchesPngCatalogue.sol':{TrenchesPngCatalogue:['abi','evm.bytecode.object','evm.deployedBytecode.object']}}}};
+      'launch/contracts/TrenchesPngCatalogue.sol':{TrenchesPngCatalogue:['abi','evm.bytecode.object','evm.deployedBytecode.object']},
+      'launch/contracts/TrenchDesk.sol':{TrenchDesk:['abi','evm.bytecode.object','evm.deployedBytecode.object']},
+      'launch/contracts/TrenchesRevisions.sol':{TrenchesRevisions:['abi','evm.bytecode.object','evm.deployedBytecode.object']}}}};
   const {contracts,errors}=JSON.parse(solc.compile(JSON.stringify(input),{import:name=>{
     try{return {contents:read(name)}}catch{return {error:'Unknown import '+name}}
   }}));
@@ -26,12 +28,17 @@ export function compileLaunch(){
   };
   const press=artifact(source,'PublicTrenchesMint');
   const catalogue=artifact('launch/contracts/TrenchesPngCatalogue.sol','TrenchesPngCatalogue');
+  const desk=artifact('launch/contracts/TrenchDesk.sol','TrenchDesk');
+  const revisions=artifact('launch/contracts/TrenchesRevisions.sol','TrenchesRevisions');
+  if(!read(source).includes('DESK_CODEHASH = '+keccak256(desk.runtime)+';')){
+    throw Error('Review and update the pinned desk runtime hash: '+keccak256(desk.runtime));
+  }
   if(!read('launch/contracts/TrenchesGround.sol').includes('CATALOGUE_CODEHASH = '+keccak256(catalogue.runtime)+';')){
     throw Error('Review and update the pinned catalogue runtime hash');
   }
-  // Six constructor slots, one dynamic length, and the largest rights document.
-  if((press.bytecode.length-2)/2+7*32+2048>49152)throw Error('Press with maximum constructor arguments exceeds the initcode limit');
-  return {press,catalogue};
+  // Eight constructor slots, one dynamic length, and the largest rights document.
+  if((press.bytecode.length-2)/2+9*32+2048>49152)throw Error('Press with maximum constructor arguments exceeds the initcode limit');
+  return {press,catalogue,desk,revisions};
 }
 if(process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url){
   const out=compileLaunch();

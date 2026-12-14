@@ -19,7 +19,9 @@ const abi = [
   'function mintRecipient(uint256) view returns(address)',
   'function trenchDesign(uint256) view returns(uint16)',
   'function residentDesign(uint256) view returns(uint16)',
-  'function catalogue() view returns(address)'
+  'function catalogue() view returns(address)',
+  'function revisionShown(uint256,uint8) view returns(uint16)',
+  'function revisionBook() view returns(address)'
 ];
 const coder = AbiCoder.defaultAbiCoder();
 const descriptorTypes = ['string','string','address','bytes32','bytes32','bytes32'];
@@ -124,14 +126,30 @@ export async function recoverPublicMint(provider, collectionAddress, tokenId, bl
   const image=Buffer.from(getBytes(section));
   assert.equal(image.subarray(0,8).toString('hex'),'89504e470d0a1a0a');
   const metadata=JSON.parse(decodeDataURI(uri,'application/json').toString('utf8'));
-  assert.deepEqual(decodeDataURI(metadata.image,mimeType),image);
+  // Revision 0 is the sealed birth image. A later revision must match the append-only revision book.
+  const shownRevision=Number(await collection.revisionShown(tokenId,0,call));
+  const revisionAttribute=metadata.attributes.find(entry=>entry.trait_type==='Revision');
+  assert.equal(revisionAttribute?.value,shownRevision);
+  let shownMime=mimeType,shown=image;
+  if(shownRevision!==0){
+    const book=new Contract(await collection.revisionBook(call),[
+      'function revisionAt(uint8,uint16,uint16) view returns(bytes32,bytes32,uint32,bool)',
+      'function image(uint8,uint16,uint16) view returns(bytes)'
+    ],provider);
+    const [digest,,,svg]=await book.revisionAt(0,trench,shownRevision,call);
+    shown=Buffer.from(getBytes(await book.image(0,trench,shownRevision,call)));
+    assert.equal(sha256(shown),digest);
+    shownMime=svg?'image/svg+xml':'image/png';
+  }
+  assert.deepEqual(decodeDataURI(metadata.image,shownMime),shown);
   const final=await provider.getBlock(blockNumber);
   assert.equal(final?.hash,block.hash,'Pinned block changed during replay');
   return {chainId:network.chainId.toString(),collection:collection.target,tokenId:String(tokenId),blockNumber,blockHash:block.hash,
     owner,beneficiary,mintRecipient,commitment,mintKey,currentKey,catalogue:catalogueAddress,catalogueHash,
     keyAtMint:mintKey!==ZeroHash,keyCurrentlyEnrolled:currentKey!==ZeroHash,
     trenchDesign:Number(trench),residentDesign:Number(resident),profile,renderer:press,rendererCodeHash:codeHash,recipeSha256:sha256(recipe),sectionSha256:sha256(section),
-    rightsSha256:sha256(rights),definition:toUtf8String(definition),mimeType,sectionBytes:image.length,image};
+    rightsSha256:sha256(rights),definition:toUtf8String(definition),mimeType,sectionBytes:image.length,image,
+    shownRevision,shownImageSha256:sha256(shown)};
 }
 
 if (process.argv[1]&&pathToFileURL(resolve(process.argv[1])).href===import.meta.url) {
