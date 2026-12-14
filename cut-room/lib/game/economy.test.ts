@@ -80,6 +80,7 @@ test("a room with no valid entries refunds every stake with no rake", () => {
     const feeShare = Math.ceil(DEVNET_FEE_RESERVE_LAMPORTS / 3);
     assert.ok(plan.recipients.every((recipient) => recipient.amountLamports === FEE - feeShare));
     assert.ok(plan.grossLamports - plan.recipients.reduce((sum, recipient) => sum + recipient.amountLamports, 0) >= DEVNET_FEE_RESERVE_LAMPORTS);
+    assert.equal(plan.distributableLamports, plan.recipients.reduce((sum, recipient) => sum + recipient.amountLamports, 0));
   }
 });
 

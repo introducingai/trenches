@@ -75,7 +75,8 @@ export function settlementPlan(bundle: BattleBundle, ranking: RankedSubmission[]
       mode: "refund",
       grossLamports,
       rakeLamports: 0,
-      distributableLamports: grossLamports,
+      // What actually leaves the escrow: the stakes minus the kept-back network fee shares.
+      distributableLamports: recipients.reduce((sum, recipient) => sum + recipient.amountLamports, 0),
       payouts: recipients.map((recipient) => recipient.amountLamports),
       recipients,
     };

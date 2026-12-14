@@ -17,7 +17,7 @@ For the private Linux MVP, follow [the self-hosted pilot guide](pilot/README.md)
 
 The [paired NFT proof](nft/README.md) follows a trench-bound resident across a transfer and two signed prints. Compare it with the [wallet-bound Pair Press study](field/PAIR-PROFILE.md) and inspect the [two-cabinet trait sheet](nft/traits/README.md).
 
-The [context vault](context/README.md) is the current record: what is decided, what is locked and what comes next. Genesis is a paired NFT on HyperEVM, priced in HYPE, with no fungible token. The story lives in the [Spine](context/canon/spine.md). The older bibles in [docs/](docs/) are history: they still describe the token and the Robinhood launch. Genesis development follows the trench-bound CSC profile in [nft/](nft/). The wallet-bound catalogue and Supply studies under [field/evm/](field/evm/) remain comparative experiments.
+The [context vault](context/README.md) is the current record: what is decided, what is locked and what comes next. Genesis is a paired NFT on HyperEVM, priced in HYPE, with no fungible token. The story lives in the [Spine](context/canon/spine.md). The older bibles in [docs/](docs/) are history: they still describe the token and the Robinhood launch. Genesis development follows the trench-bound Strata profile in [nft/](nft/). The wallet-bound catalogue and Supply studies under [field/evm/](field/evm/) remain comparative experiments.
 
 The [scene and editing audit](pilot/scene-agency-results.md) compares the same dealt papers before and after residents choose their own endings. The [NFT audit scope](nft/AUDIT-SCOPE.md) names the single intended reference implementation and its dependencies.
 

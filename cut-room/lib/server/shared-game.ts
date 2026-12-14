@@ -841,11 +841,12 @@ export async function recordSharedDevnetSettlement(
   const economy = settlementPlan(bundle, ranking);
   const { recipients } = economy;
   if (!recipients.length || recipients.some((recipient) => !recipient.walletAddress)) throw new Error("Every payout wallet must be funded before settlement.");
-  const hostWallet = (bundle.stakes ?? []).find((stake) => stake.userId === bundle.battle.hostUserId)?.walletAddress;
-  if (!hostWallet) throw new Error("The host treasury wallet is missing.");
   const expected = new Map<string, number>();
   recipients.forEach((recipient) => expected.set(recipient.walletAddress!, (expected.get(recipient.walletAddress!) ?? 0) + recipient.amountLamports));
+  // Only a payout with a rake above the fee reserve sends anything to the host; a refund never does.
   if (economy.mode === "payout" && economy.rakeLamports > DEVNET_FEE_RESERVE_LAMPORTS) {
+    const hostWallet = (bundle.stakes ?? []).find((stake) => stake.userId === bundle.battle.hostUserId)?.walletAddress;
+    if (!hostWallet) throw new Error("The host treasury wallet is missing.");
     expected.set(hostWallet, (expected.get(hostWallet) ?? 0) + economy.rakeLamports - DEVNET_FEE_RESERVE_LAMPORTS);
   }
   const transfers = await verifiedDevnetTransfers(txSignature, rawTransaction);
