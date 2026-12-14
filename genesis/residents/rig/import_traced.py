@@ -35,6 +35,8 @@ def convert(svg, clothing, tags):
         else:
             code = {k.upper(): v for k, v in LETTER.items()}[fill]
         lines.append(f'd {code} {d}')
+    if not any(l.startswith('d ') for l in lines):
+        raise SystemExit('no traced paths found')
     return '\n'.join(lines) + '\n'
 
 
@@ -46,7 +48,7 @@ def main():
     a = ap.parse_args()
     text = convert(Path(a.src).read_text(encoding='utf-8'), a.clothing, a.tags)
     Path(a.out).write_text(text, encoding='utf-8')
-    print(f'{a.out}: {len(text.encode())} bytes, {text.count(chr(10)) - bool(a.tags)} shapes')
+    print(f'{a.out}: {len(text.encode())} bytes, {text.count(chr(10) + "d ") + text.startswith("d ")} shapes')
 
 
 if __name__ == '__main__':

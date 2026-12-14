@@ -12,7 +12,7 @@ Checks (Trait System v1, "Fit rules above the neck"):
   7. every composed Resident and founder SVG is at most 24 KB (LOCKED).
 Writes residents/rig/compat.json, the generated compatibility table, only when every check passes.
 """
-import itertools, json, subprocess, sys, tempfile
+import itertools, json, re, subprocess, sys, tempfile
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -80,14 +80,26 @@ def zone_errors(label, name, ops, zones):
     return out
 
 
+def stand_in(kind, name, tags):
+    """A plain genome wearing one part, with a craft that matches the part's tags."""
+    g = dict(json.loads((RIGDIR / 'founders.json').read_text(encoding='utf-8'))['console'])
+    lineage = tags.get('lineage')
+    craft = tags.get('craft') or next(c for c, v in RIG['crafts'].items() if lineage in (None, v['lineage']))
+    lin = RIG['crafts'][craft]['lineage']
+    g.update(craft=craft, tool=RIG['crafts'][craft]['tools'][0], garment=RIG['garments'][lin][0], overlay=None)
+    g[kind] = name
+    return g
+
+
 def check_composite(label, svg, info, zones):
     """Zones, palette, one signal, mask contrast, open eyes and byte budget for one composed Resident."""
     errors = []
     for name, ops in info['layers']:
         errors += zone_errors(label, name, ops, zones)
     errors += [f'{label}: {e}' for e in QP['colour_errors'](svg)]
-    if svg.count(f'"{C.P.SIGNAL}"') != 1:
-        errors.append(f'{label}: {svg.count(chr(34) + C.P.SIGNAL + chr(34))} signal elements, need exactly 1')
+    signal = sum(C.P.SIGNAL.upper() in el.upper() for el in re.findall(r'<[^>]+>', svg))
+    if signal != 1:
+        errors.append(f'{label}: {signal} signal elements, need exactly 1')
     if len(svg.encode('utf-8')) > SVG_BUDGET:
         errors.append(f'{label}: SVG is {len(svg.encode("utf-8"))} bytes, over the 24 KB budget')
     mask_ops = dict(info['layers']).get('mask', [])
@@ -133,8 +145,22 @@ def main():
     # Every part file on its own, so parts no combination above uses (other garments, overlays, tools) are held to their zone too.
     for kind in ('garment', 'overlay', 'collar', 'tool', 'markings', 'mask', 'headgear'):
         for f in sorted((RIGDIR / 'parts' / kind).glob('*.part')):
-            _, ops, _ = C.parse(f.read_text(encoding='utf-8'))
-            errors += zone_errors(f'part {kind}/{f.stem}', kind, ops, zones)
+            label = f'part {kind}/{f.stem}'
+            try:
+                tags, ops, _ = C.parse(f.read_text(encoding='utf-8'))
+            except Exception as e:
+                errors.append(f'{label}: {e}'); continue
+            errors += zone_errors(label, kind, ops, zones)
+            for op in ops:
+                code = op[1]
+                if code == 'r' and kind != 'tool':   # tools may carry the craft's signal tip; one per bust is checked below
+                    errors.append(f'{label}: signal red outside the craft accent')
+                elif not (code.startswith('$') or code in C.INK):
+                    errors.append(f'{label}: unknown ink {code}')
+            # Garments, overlays and tools are composed on their own too, so every one of them meets the
+            # palette, signal, eye and 24 KB checks, not only those a founder or BASE happens to wear.
+            if kind in ('garment', 'overlay', 'tool') and not any(e.startswith(label) for e in errors):
+                errors += check_composite(label, *C.compose(stand_in(kind, f.stem, tags)), zones)
     founders = json.loads((RIGDIR / 'founders.json').read_text(encoding='utf-8'))
     for key, g in founders.items():
         svg, info = C.compose(g)
@@ -148,7 +174,7 @@ def main():
         print('\n'.join(errors)); sys.exit(1)
     (RIGDIR / 'compat.json').write_text(json.dumps(table, indent=1) + '\n', encoding='utf-8')
     print(f'{combos} kin x mask x headgear x collar renders pass zones, eyes, signal and palette; '
-          f'{len(silh)} kin silhouettes distinct at 64 px; {len(founders)} founders pass; every part file in its zone; all SVGs within 24 KB.')
+          f'{len(silh)} kin silhouettes distinct at 64 px; {len(founders)} founders pass; every part file in its zone and inks; every garment, overlay and tool composed; all SVGs within 24 KB.')
 
 
 if __name__ == '__main__':
