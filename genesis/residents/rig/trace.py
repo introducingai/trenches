@@ -121,6 +121,37 @@ def isolate_below_eyes(lab, eyes):
     return keep
 
 
+def isolate_part(lab, eyes):
+    """Keep only the worn part (headgear or mask) on a plain sand stand-in head: drop the head's sand, the
+    ground and the stand-in's two eyes; keep sand pieces that belong to the part (a lens highlight, a
+    toothpick), which are the sand islands apart from the head itself."""
+    SAND, BONE, INKI = NAMES.index('sand'), NAMES.index('bone'), NAMES.index('ink')
+    sand, n = ndimage.label(lab == SAND)
+    head = sand == (np.argmax(ndimage.sum(lab == SAND, sand, range(1, n + 1))) + 1) if n else lab == SAND
+    keep = lab != SAND
+    # a sand island is part of the part (lens highlight, toothpick) only if the part's own inks edge it all round;
+    # pieces of the head the part cuts off (crown above shades, neck below a bandana) touch the ground
+    ground = ndimage.binary_dilation(lab == BONE, iterations=1)
+    for i in range(1, n + 1):
+        isl = sand == i
+        if not (isl & head).any() and not (isl & ground).any():
+            keep |= isl
+    keep &= lab != BONE
+    ink, m = ndimage.label(lab == INKI)
+    for (ex, ey) in eyes:
+        i = ink[int(round(ey)), int(round(ex))]
+        if i:
+            blob = ink == i
+            if blob.sum() < 0.004 * lab.size:      # the stand-in's eye, not a frame touching it
+                keep &= ~blob
+    core = ndimage.binary_opening(keep, iterations=2)
+    comp, k = ndimage.label(ndimage.binary_dilation(core, iterations=6))
+    if k:
+        sizes = ndimage.sum(core, comp, range(1, k + 1))
+        keep &= comp == (np.argmax(sizes) + 1)
+    return keep
+
+
 def trace(lab, tol, min_area, transform, keep=None):
     order = np.argsort(-np.bincount(lab.ravel(), minlength=len(RGB)))
     paths = []
@@ -158,7 +189,9 @@ def main():
     ap.add_argument('--eyes', default=None, help='x1,y1,x2,y2 in panel px, when auto-detection cannot see the eyes (dark faces)')
     ap.add_argument('--eye-gap', type=float, default=None, help='scale so the eyes sit this many 256-grid units apart (52 = founders)')
     ap.add_argument('--neck-y', type=float, default=None, help='neck bottom in panel px, for vertical scale')
-    ap.add_argument('--isolate', choices=['none', 'below-eyes'], default='none', help='keep only a worn part (mask) on a dummy head')
+    ap.add_argument('--isolate', choices=['none', 'below-eyes', 'part'], default='none',
+                    help='keep only a worn part: below-eyes for masks on a shaded dummy head (Sheet 2); part for any '
+                         'headgear or mask on a plain sand stand-in head (Sheets 31 onward)')
     ap.add_argument('--grid', type=int, default=512, help='output coordinate grid (viewBox is 1024)')
     ap.add_argument('--allow-signal', action='store_true', help='keep signal red (accent parts only)')
     ap.add_argument('--snap-raw', action='store_true', help='snap a sheet with large off-palette areas anyway')
@@ -192,10 +225,10 @@ def main():
         s, tx, ty = 1024 / w, 0, 0
     transform = lambda x, y: (round((x * s + tx) / unit) * int(unit), round((y * s + ty) / unit) * int(unit))
     keep = None
-    if a.isolate == 'below-eyes':
+    if a.isolate in ('below-eyes', 'part'):
         if a.align != 'eyes':
-            raise SystemExit('--isolate below-eyes needs --align eyes')
-        keep = isolate_below_eyes(lab, eyes)
+            raise SystemExit(f'--isolate {a.isolate} needs --align eyes')
+        keep = isolate_below_eyes(lab, eyes) if a.isolate == 'below-eyes' else isolate_part(lab, eyes)
     bg, paths = trace(lab, a.tol, 6 * unit * unit, transform, keep)
     head = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">'
     svg = (head + ('' if keep is not None else f'<rect width="1024" height="1024" fill="{INKS[bg]}"/>')

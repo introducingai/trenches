@@ -4,13 +4,17 @@
   "face": "flat",
   "neck": "broad",
   "mask": [
+   "bandana",
    "grill",
    "pleated",
    "riveted",
-   "stitched"
+   "stitched",
+   "toothgrill",
+   "toothpick"
   ],
   "headgear": [
-   "mirror"
+   "mirror",
+   "shades"
   ],
   "collar": [
    "band",
@@ -24,13 +28,15 @@
   "face": "beaked",
   "neck": "slender",
   "mask": [
+   "bandana",
    "grill",
    "pleated",
    "riveted",
    "stitched"
   ],
   "headgear": [
-   "mirror"
+   "mirror",
+   "shades"
   ],
   "collar": [
    "band",
@@ -44,13 +50,18 @@
   "face": "flat",
   "neck": "slender",
   "mask": [
+   "bandana",
    "grill",
    "pleated",
    "riveted",
-   "stitched"
+   "stitched",
+   "toothgrill",
+   "toothpick"
   ],
   "headgear": [
-   "mirror"
+   "dish",
+   "mirror",
+   "shades"
   ],
   "collar": [
    "band",
@@ -64,13 +75,18 @@
   "face": "flat",
   "neck": "slender",
   "mask": [
+   "bandana",
    "grill",
    "pleated",
    "riveted",
-   "stitched"
+   "stitched",
+   "toothgrill",
+   "toothpick"
   ],
   "headgear": [
-   "mirror"
+   "dish",
+   "mirror",
+   "shades"
   ],
   "collar": [
    "band",
@@ -84,13 +100,17 @@
   "face": "flat",
   "neck": "slender",
   "mask": [
+   "bandana",
    "grill",
    "pleated",
    "riveted",
-   "stitched"
+   "stitched",
+   "toothgrill",
+   "toothpick"
   ],
   "headgear": [
-   "mirror"
+   "mirror",
+   "shades"
   ],
   "collar": [
    "band",
@@ -104,10 +124,13 @@
   "face": "flat",
   "neck": "broad",
   "mask": [
+   "bandana",
    "grill",
    "pleated",
    "riveted",
-   "stitched"
+   "stitched",
+   "toothgrill",
+   "toothpick"
   ],
   "headgear": [],
   "collar": [
@@ -122,13 +145,18 @@
   "face": "flat",
   "neck": "slender",
   "mask": [
+   "bandana",
    "grill",
    "pleated",
    "riveted",
-   "stitched"
+   "stitched",
+   "toothgrill",
+   "toothpick"
   ],
   "headgear": [
-   "mirror"
+   "dish",
+   "mirror",
+   "shades"
   ],
   "collar": [
    "band",
@@ -142,13 +170,17 @@
   "face": "flat",
   "neck": "slender",
   "mask": [
+   "bandana",
    "grill",
    "pleated",
    "riveted",
-   "stitched"
+   "stitched",
+   "toothgrill",
+   "toothpick"
   ],
   "headgear": [
-   "mirror"
+   "mirror",
+   "shades"
   ],
   "collar": [
    "band",

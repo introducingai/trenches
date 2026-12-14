@@ -67,3 +67,23 @@ under `../handcut/`.
 Cowl was traced with typed-in eye positions (its hood hides the eyes from detection) that sat about 4 grid units
 right of centre, so its masks looked off-centre. `heads/cowl.svg` is shifted 14 px left (1024 scale) so its face
 centres on x=128 (Mr G spotted it, 14 Dec).
+
+## Trait-test parts (Sheets 31, 31b, 32; approved by Mr G 14 Dec)
+
+Traced with `trace.py --align eyes --eye-gap <56 Anvil, 46 others> --isolate part`: the new `part` mode keeps
+whatever isn't the plain sand stand-in head, its ground or its two eyes, plus sand islands the part edges all round
+(lens highlights). Imported with `import_traced.py`: headgear and bandanas as drawn; tooth grill and toothpick with
+`--mask`; the toothpick also with `--underlay s --close 4`, since its sand pick touches the stand-in's face.
+
+| Part | Source | Box |
+| --- | --- | --- |
+| headgear/shades.wide | sheet31b, left | 10,10,662,746 (gap 56) |
+| headgear/shades.tall | sheet31, panel 2 | 518,6,1018,506 |
+| headgear/shades.swept | sheet31, panel 3 | 6,518,506,1018 |
+| headgear/dish.tall | sheet31b, right | 682,10,1334,746 |
+| masks/bandana.flat | sheet32, panel 1 | 6,6,506,506 (gap 56) |
+| masks/bandana.beaked | sheet32, panel 2 | 518,6,1018,506 |
+| masks/toothgrill.flat | sheet32, panel 3 | 6,518,506,1018 (gap 56) |
+| masks/toothpick.flat | sheet32, panel 4 | 518,518,1018,1018 (gap 56) |
+
+Known: the dish reads small, and the toothpick is thin at thumbnail size.
