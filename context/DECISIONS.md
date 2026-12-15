@@ -1,9 +1,10 @@
 # DECISIONS
 
-Updated 2026-12-14. Newest first. Only Mr G makes a decision; anyone may record one he made. When a decision replaces an older one, the old row stays and gets its replacement in **Superseded by**, and its phrases go in `superseded.txt` so `audit.sh` can find leftovers.
+Updated 2026-12-15. Newest first. Only Mr G makes a decision; anyone may record one he made. When a decision replaces an older one, the old row stays and gets its replacement in **Superseded by**, and its phrases go in `superseded.txt` so `audit.sh` can find leftovers.
 
 | Date | Decision | Supersedes | Superseded by |
 | --- | --- | --- | --- |
+| 2026-12-15 | Masks fit the wearer: the rig scales each mask to the kin's eye gap (height stops at the head line). Sheet 2b's full-face stitched mask approved; founder Console keeps the wider grill this gives him | — | — |
 | 2026-12-14 | No mask covers half the face or half the mouth. The half-face stitched mask is withdrawn (it was a tracing loss, not the drawing: Sheet 2 draws a full mask whose sand half the tracer dropped); the full-face stitched mask (T-028) replaces it. Riveted's half plate fixed in the rig the same day | 2026-12-14: half-face stitched as a rare variant | — |
 | 2026-12-14 | The half-face stitched mask stays as a rare variant; a full-face stitched mask (flat and beaked) becomes the common one | — | 2026-12-14: no half-face masks; full-face stitched replaces it |
 | 2026-12-14 | Cut Room rounds are free to enter; prizes come from the world share. No player-funded rooms and no rake. The devnet paid rooms in `cut-room/` are removed | — | — |
