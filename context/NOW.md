@@ -35,7 +35,7 @@ The Trenches Genesis: paired NFTs (a Trench cut from a real excavation + the mas
 
 ## Queued for workers
 
-Briefs wait in `ledger/inbox/` with their model and reviewer. Antigravity, in this order: T-010b (once the image quota resets: collars Sheet 8, and overlays redrawn at bust framing, Sheets 9b and 10b, on draft #87), T-010, T-020 (listening-form targets), T-011 to T-015, T-021. Workers take the first one here without a file in `inbox/done/` or an open PR of theirs. T-009 (Assembly garments, Sheets 6, 7, 7b) is delivered as #74 and waits for Mr G's look and Claude's trace check. T-022 (Listening Array review) and T-023 (feed costs) moved to Antigravity after T-021, since Muse is out of tokens. Still open from earlier: T-004 to T-007.
+Briefs wait in `ledger/inbox/` with their model and reviewer. Antigravity, in this order: T-010b (once the image quota resets: collars Sheet 8, and overlays redrawn at bust framing, Sheets 9b and 10b, on draft #87), T-020 (listening-form targets), T-011 to T-015, T-021. Workers take the first one here without a file in `inbox/done/` or an open PR of theirs. T-009 (Assembly garments, Sheets 6, 7, 7b) is delivered as #74 and waits for Mr G's look and Claude's trace check. T-022 (Listening Array review) and T-023 (feed costs) moved to Antigravity after T-021, since Muse is out of tokens. Still open from earlier: T-004 to T-007.
 
 ## Blocked on Mr G
 
