@@ -71,7 +71,7 @@ def underlay(svg, code, close, hull=False, max_y=None):
     return f'd {code} {out}' if out else None
 
 
-def convert(svg, clothing, tags, under=None, close=8, hull=False, mask=False):
+def convert(svg, clothing, tags, under=None, close=8, hull=False, mask=False, keep_ink=False):
     lines = ['tags ' + ' '.join(tags)] if tags else []
     box = None
     if mask:
@@ -101,7 +101,8 @@ def convert(svg, clothing, tags, under=None, close=8, hull=False, mask=False):
                         if max(y for _, y in path_points(sp)) <= line and (fill != P.BONE.upper() or inside(sp, box)))
             if not d:
                 continue
-            code = {k.upper(): v for k, v in MASK.items()}.get(fill) or {k.upper(): v for k, v in LETTER.items()}[fill]
+            table = {k: v for k, v in MASK.items() if not (keep_ink and k == P.INK)}
+            code = {k.upper(): v for k, v in table.items()}.get(fill) or {k.upper(): v for k, v in LETTER.items()}[fill]
             lines.append(f'd {code} {d}')
             continue
         if clothing:
@@ -123,12 +124,13 @@ def main():
     ap.add_argument('src'); ap.add_argument('out')
     ap.add_argument('--clothing', action='store_true', help='map clothing inks to $body/$trim/$inner roles')
     ap.add_argument('--tags', nargs='*', default=[], help='tags the part claims, e.g. lineage=contour')
+    ap.add_argument('--keep-ink', action='store_true', help='with --mask: ink stays ink (for a light plate whose ink is detail, not body)')
     ap.add_argument('--mask', action='store_true', help='mask inks: ink -> $line, plum -> $shade, bone -> $plate; drop stray bone')
     ap.add_argument('--underlay', help='write the filled silhouette first in this ink (a palette letter or role)')
     ap.add_argument('--close', type=int, default=8, help='px of outline gap to close before filling (1024 scale)')
     ap.add_argument('--hull', action='store_true', help='fill the orthogonal hull, for outlines open on one side')
     a = ap.parse_args()
-    text = convert(Path(a.src).read_text(encoding='utf-8'), a.clothing, a.tags, a.underlay, a.close, a.hull, a.mask)
+    text = convert(Path(a.src).read_text(encoding='utf-8'), a.clothing, a.tags, a.underlay, a.close, a.hull, a.mask, a.keep_ink)
     Path(a.out).write_text(text, encoding='utf-8')
     print(f'{a.out}: {len(text.encode())} bytes, {text.count(chr(10) + "d ") + text.startswith("d ")} shapes')
 

@@ -6,7 +6,8 @@ Checks (Trait System v1, "Fit rules above the neck"):
   2. zones: head-side parts stay above the head line; garments, overlays and collars below the garment
      line; tools inside the hand zone. Checked on every part file, every combination and every founder;
   3. both eyes stay visible: the composite matches the bare head inside each eye;
-  4. the mask's main ink (the one covering most area) differs from the face's ink;
+  4. the mask's main ink (counted in rendered pixels) differs from the face ink, and each kin's declared face ink
+     matches the picture: the mouth zone is dark when the face ink is dark, light when it is light;
   5. exactly one signal element per Resident, and only palette inks (qa/palette.py rules);
   6. kin stay distinct: silhouettes of different kin at 64 px overlap less than 90%;
   7. every composed Resident and founder SVG is at most 24 KB (LOCKED), including each kin's heaviest
@@ -31,6 +32,16 @@ HEAD_SIDE, GARMENT_SIDE = ('markings', 'mask', 'headgear'), ('garment', 'overlay
 SVG_BUDGET = 24 * 1024
 BASE = {'craft': 'captionist', 'garment': 'cowlrobe', 'overlay': None, 'tool': 'brush',
         'trench': 3132, 'family': 2, 'bed': 'ironstone', 'colourway': 'A', 'markings': None}
+
+
+SENTINEL = '#00FF00'   # not a palette ink: marks where the mask is not
+MOUTH = (108, 130, 148, 165)   # 256-grid box below the eyes where every mask sits
+
+
+def lum(c):
+    c = [v / 255 for v in c]
+    c = [v / 12.92 if v <= 0.04045 else ((v + 0.055) / 1.055) ** 2.4 for v in c]
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2]
 
 
 def raster(svg, size):
@@ -84,26 +95,6 @@ def zone_errors(label, name, ops, zones):
     return out
 
 
-def area(op):
-    """Rough area of one cut line in grid units (each traced subpath counted whole)."""
-    def shoelace(pts):
-        return abs(sum(x1 * y2 - x2 * y1 for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1]))) / 2
-    if op[0] == 'p':
-        return shoelace(list(op[-1]))
-    if op[0] == 'c':
-        return 3.1416 * op[4] ** 2
-    if op[0] == 'd':
-        return sum(shoelace(C.path_points('M' + sub)) for sub in op[2].split('M') if sub.strip())
-    return 0
-
-
-def main_ink(ops, roles):
-    by = {}
-    for op in ops:
-        by[C.ink(op[1], roles)] = by.get(C.ink(op[1], roles), 0) + area(op)
-    return max(by, key=by.get)
-
-
 def stand_in(kind, name, tags):
     """A plain genome wearing one part, with a craft that matches the part's tags."""
     g = dict(json.loads((RIGDIR / 'founders.json').read_text(encoding='utf-8'))['console'])
@@ -128,8 +119,7 @@ def check_composite(label, svg, info, zones):
         errors.append(f'{label}: SVG is {len(svg.encode("utf-8"))} bytes, over the 24 KB budget')
     if len(info['eyes']) != 2:
         errors.append(f'{label}: head declares {len(info["eyes"])} eyes, need exactly 2')
-    mask_ops = dict(info['layers']).get('mask', [])
-    if mask_ops and main_ink(mask_ops, info['roles']) == C.ink('$face', info['roles']):
+    if dict(info['layers']).get('mask') and mask_ink(svg, info) == C.ink('$face', info['roles']):
         errors.append(f'{label}: mask and face share an ink')
     full = raster(svg, 256)
     bare = raster(strip(svg, ('head',), info['layers'], info['roles']), 256)
@@ -142,12 +132,38 @@ def check_composite(label, svg, info, zones):
     return errors
 
 
-def strip(svg, keep_layers, layers, roles):
+def mask_ink(svg, info):
+    """The mask's main ink, counted in pixels of the mask rendered alone (anti-aliased edge pixels skipped)."""
+    from collections import Counter
+    alone = raster(strip(svg, ('mask',), info['layers'], info['roles'], ground=SENTINEL), 256)
+    inks = {tuple(int(C.INK[k][i:i + 2], 16) for i in (1, 3, 5)): C.INK[k] for k in C.INK}
+    n = Counter(inks[px] for row in alone for px in row if px in inks)
+    return n.most_common(1)[0][0] if n else None
+
+
+def face_errors(kin_name, svg, info):
+    """The declared face ink ($face: faceInk, else skin) must match the picture: the main ink drawn in the mouth zone,
+    where every mask sits, under the mask (the head, or the disc showing through a hood) must be dark when the face
+    ink is dark and light when it is light. Otherwise the mask roles are picked for the wrong face and masks melt."""
+    from collections import Counter
+    names = [n for n, _ in info['layers']]
+    under = raster(strip(svg, names[:names.index('mask')], info['layers'], info['roles']), 256)
+    x0, y0, x1, y1 = MOUTH
+    main = Counter(under[y][x] for y in range(y0, y1) for x in range(x0, x1)).most_common(1)[0][0]
+    face = C.ink('$face', info['roles'])
+    dark = lambda c: lum(c) < 0.2
+    if dark(main) != dark(tuple(int(face[i:i + 2], 16) for i in (1, 3, 5))):
+        return [f'kin {kin_name}: declared face ink {face} is {"dark" if dark(tuple(int(face[i:i + 2], 16) for i in (1, 3, 5))) else "light"}'
+                f' but the mouth zone is mostly #{main[0]:02X}{main[1]:02X}{main[2]:02X}; set faceInk in rig.json']
+    return []
+
+
+def strip(svg, keep_layers, layers, roles, ground=None):
     body = []
     for name, ops in layers:
         if name in keep_layers:
             body += C.emit(ops, roles)
-    return svg.split('<rect')[0] + f'<rect width="1024" height="1024" fill="{C.P.BONE}"/>' + ''.join(body) + '</svg>\n'
+    return svg.split('<rect')[0] + f'<rect width="1024" height="1024" fill="{ground or C.P.BONE}"/>' + ''.join(body) + '</svg>\n'
 
 
 def heaviest(kin_name):
@@ -198,6 +214,7 @@ def main():
             worst = max(worst, (size, label))
         g = {**BASE, 'kin': kin_name, 'mask': av['mask'][0], 'headgear': None, 'collar': 'band'}
         svg, info = C.compose(g)
+        errors += face_errors(kin_name, svg, info)
         px = raster(strip(svg, ('head', 'neck', 'collar', 'garment'), info['layers'], info['roles']), 64)
         bone = px[0][0]
         silh[kin_name] = {(x, y) for y in range(64) for x in range(64) if px[y][x] != bone}

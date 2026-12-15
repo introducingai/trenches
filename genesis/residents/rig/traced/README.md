@@ -33,7 +33,12 @@ Every mask on all eight traced heads leaves both eyes uncovered (36 pairs checke
 sand too, so the tracer drops it as head. Riveted lost the right half of its mouth plate, which left a hole the face
 showed through. Its parts are imported with `--mask --underlay '$plate' --close 4`, which fills the hole in the plate's
 ink (the other masks have no hole; on them the fill only adds a pale rim, so they keep the plain `--mask` import).
-Stitched lost its whole right half and its trace holds no outline to fill from: it is redrawn as T-028. Sheet rule from
+Stitched lost its whole right half and its trace held no outline to fill from, so it was redrawn as Sheet 2b
+(T-028, PR #80): one bone plate, no sand. Traced from `sheet2b/sheet2b-stitched-mask-1x2.png` with `--align eyes
+--isolate part`, flat `--box 10,10,662,746 --eye-gap 56`, beaked `--box 682,10,1334,746 --eye-gap 40.5` (at 46 the
+beak tip crosses the head line and the import drops the plate), then `import_traced.py --mask --keep-ink --underlay
+'$plate' --close 4`. `--keep-ink` keeps its stitches and outline in ink: the plate is bone on dark faces, so the
+ink-to-sand swap is not needed and would wash the stitches out. Sheet rule from
 now on: no mask or trait part is drawn in the stand-in head's ink.
 
 Known: on bone-faced kin the stitched plate needs its bone recoloured to sand, and on Crest the dark masks need a
@@ -100,3 +105,11 @@ Known: the dish reads small, and the toothpick is thin at thumbnail size.
 Spire and Hook are imported with a bone underlay (their hood and drapes), but their faces are dark. `rig.json` gives
 them `"faceInk": "i"`, and `compose.py` picks the mask roles ($mask, $plate, $shade) from the face ink, so dark
 masks turn sand on their faces instead of melting in. Kin without `faceInk` use their skin.
+
+## Masks fit the wearer (15 Dec)
+
+A mask part is one shape per face class, but kin differ in eye gap (Anvil 56, Heart 54, the rest 46). `compose.py`
+scales each mask about the point between the wearer's eyes by wearer gap / fit gap. The fit gap is the eye gap the
+mask was traced to fit: `rig.json` `fitGap` lists those traced at 56 (stitched.flat, bandana.flat, toothgrill.flat,
+toothpick.flat); every other mask is 46. Before this, Sheet 2b's stitched mask (traced at 56) was a fifth too big on
+the 46 kin (Mr G, 15 Dec), and the 46 masks were small on Anvil and Heart. The part files are unchanged.

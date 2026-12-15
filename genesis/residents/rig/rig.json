@@ -12,7 +12,8 @@
   "collarSocket": {"y": 180},
   "handSocket": {"x": 200, "y": 238},
   "layers": ["field", "disc", "garment", "overlay", "neck", "collar", "head", "markings", "mask", "headgear", "tool", "accent", "overprint", "texture", "sticker", "wear"],
-  "kin": {
+  "fitGap": {"stitched.flat": 56, "bandana.flat": 56, "toothgrill.flat": 56, "toothpick.flat": 56},
+ "kin": {
     "anvil": {"crown": "wide", "face": "flat", "neck": "broad", "skin": "b", "skin2": "s", "skin3": "t"},
     "crest": {"crown": "swept", "face": "beaked", "neck": "slender", "skin": "i", "skin2": "p", "skin3": "u"},
     "fan":   {"crown": "tall", "face": "flat", "neck": "slender", "skin": "b", "skin2": "s", "skin3": "m"},
