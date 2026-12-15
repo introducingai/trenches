@@ -100,11 +100,13 @@ whatever isn't the plain sand stand-in head, its ground or its two eyes, plus sa
 
 Known: the dish reads small, and the toothpick is thin at thumbnail size.
 
-## Face ink (T-027, 14 Dec)
+## Face ink (T-027, 14 Dec; corrected 15 Dec)
 
-Spire and Hook are imported with a bone underlay (their hood and drapes), but their faces are dark. `rig.json` gives
-them `"faceInk": "i"`, and `compose.py` picks the mask roles ($mask, $plate, $shade) from the face ink, so dark
-masks turn sand on their faces instead of melting in. Kin without `faceInk` use their skin.
+`compose.py` picks the mask roles ($mask, $plate, $shade, $line) from the face ink: a kin's `faceInk` in `rig.json`
+if set, otherwise its skin. `qa/compat.py` checks the declared face ink against the rendered mouth zone.
+On 14 Dec Spire and Hook were given `"faceInk": "i"` because their faces rendered dark. That was a fill loss, not
+their drawing: see "Solid necks and faces" below. With the fill fixed their faces are bone like their sources, and
+no kin sets `faceInk` today.
 
 ## Masks fit the wearer (15 Dec)
 
@@ -113,3 +115,12 @@ scales each mask about the point between the wearer's eyes by wearer gap / fit g
 mask was traced to fit: `rig.json` `fitGap` lists those traced at 56 (stitched.flat, bandana.flat, toothgrill.flat,
 toothpick.flat); every other mask is 46. Before this, Sheet 2b's stitched mask (traced at 56) was a fifth too big on
 the 46 kin (Mr G, 15 Dec), and the 46 masks were small on Anvil and Heart. The part files are unchanged.
+
+## Solid necks and faces (15 Dec)
+
+Fan, Dome, Spire and Hook draw their necks (and Spire's and Hook's faces) with strokes that stay open at the
+bottom, so `--underlay b --close 10` could not close the silhouette: the neck stayed hollow and the dark disc and the
+garment's dark inside showed through (Mr G spotted the gap at the neck, 15 Dec). They are now imported like Anvil,
+with `--hull`: `import_traced.py traced/heads/<kin>.svg parts/head/<kin>.part --tags kin=<kin> slot=neck --underlay b
+--close 10 --hull`, plus their two eye lines. Crest, Heart and Cowl close without it and are unchanged.
+Known: Spire shows a thin seam line down its forehead that its source does not have.
