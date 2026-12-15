@@ -105,3 +105,11 @@ Known: the dish reads small, and the toothpick is thin at thumbnail size.
 Spire and Hook are imported with a bone underlay (their hood and drapes), but their faces are dark. `rig.json` gives
 them `"faceInk": "i"`, and `compose.py` picks the mask roles ($mask, $plate, $shade) from the face ink, so dark
 masks turn sand on their faces instead of melting in. Kin without `faceInk` use their skin.
+
+## Masks fit the wearer (15 Dec)
+
+A mask part is one shape per face class, but kin differ in eye gap (Anvil 56, Heart 54, the rest 46). `compose.py`
+scales each mask about the point between the wearer's eyes by wearer gap / fit gap. The fit gap is the eye gap the
+mask was traced to fit: `rig.json` `fitGap` lists those traced at 56 (stitched.flat, bandana.flat, toothgrill.flat,
+toothpick.flat); every other mask is 46. Before this, Sheet 2b's stitched mask (traced at 56) was a fifth too big on
+the 46 kin (Mr G, 15 Dec), and the 46 masks were small on Anvil and Heart. The part files are unchanged.

@@ -80,6 +80,50 @@ def path_points(d):
     return pts
 
 
+def scale_ops(ops, k, cx, cy, ky=None):
+    """Scale cut lines by k (and ky down, if given) about (cx, cy) in the 256 grid; traced paths are re-cut from their
+    scaled vertices."""
+    import re
+    ky = k if ky is None else ky
+    if k == 1 and ky == 1:
+        return ops
+    fx = lambda x: round(cx + (x - cx) * k)
+    fy = lambda y: round(cy + (y - cy) * ky)
+    out = []
+    for op in ops:
+        if op[0] == 'p':
+            out.append(('p', op[1], [(fx(x), fy(y)) for x, y in op[2]]))
+        elif op[0] == 'l':
+            out.append(('l', op[1], max(1, round(op[2] * k)), [(fx(x), fy(y)) for x, y in op[3]]))
+        elif op[0] == 'c':
+            out.append(('c', op[1], fx(op[2]), fy(op[3]), max(1, round(op[4] * k))))
+        elif op[0] == 'ring':
+            out.append(('ring', op[1], fx(op[2]), fy(op[3]), max(1, round(op[4] * k)), max(1, round(op[5] * k))))
+        elif op[0] == 'd':
+            parts = []
+            for sub in re.findall(r'M[^M]*', op[2]):
+                pts = [(round(cx * S + (x * S - cx * S) * k), round(cy * S + (y * S - cy * S) * ky))
+                       for x, y in path_points(sub)]
+                rel = ' '.join(f'{b[0] - a[0]} {b[1] - a[1]}' for a, b in zip(pts, pts[1:]))
+                parts.append(f'M{pts[0][0]} {pts[0][1]}' + (f'l{rel}' if rel else '') + ('z' if 'z' in sub.lower() else ''))
+            out.append(('d', op[1], ''.join(parts)))
+        else:
+            out.append(op)
+    return out
+
+
+def op_ys(ops):
+    for op in ops:
+        if op[0] == 'p':
+            yield from (y for _, y in op[2])
+        elif op[0] == 'l':
+            yield from (y for _, y in op[3])
+        elif op[0] in ('c', 'ring'):
+            yield op[3] + op[4]
+        elif op[0] == 'd':
+            yield from (y for _, y in path_points(op[2]))
+
+
 def ink(code, roles):
     if code.startswith('$'):
         code = roles[code[1:]]
@@ -163,6 +207,8 @@ def compose(g):
              'mask': 's' if face in DARK else 'i', 'plate': 's' if face == 'b' else 'b',
              'line': 's' if face == 'i' else 'i', 'shade': 's' if face in ('p', 'n') else 'p'}
     layers, eyes, used = [], [], {}
+    he = parse(load('head/' + g['kin']) or '')[2]
+    gap = (abs(he[1][0] - he[0][0]), ((he[0][0] + he[1][0]) / 2, he[0][1])) if len(he) == 2 else None
 
     def add(layer, name):
         if not name:
@@ -177,6 +223,13 @@ def compose(g):
             want = {'kin': g['kin'], 'neck': kin['neck'], 'lineage': craft['lineage'], 'craft': g['craft']}[k]
             if k in tags and tags[k] != want:
                 raise LookupError(f'{name} is tagged {k}={tags[k]}, not {want}')
+        if layer == 'mask' and gap:
+            # A mask is drawn for one eye gap (rig.json fitGap, default 46); scale it about the eyes to the wearer's.
+            # A face grows wider, not longer: when a mask grows, its height stops at the head line.
+            k = gap[0] / RIG['fitGap'].get(name.split('/', 1)[1], 46)
+            (cx, cy), low = gap[1], max(y for y in op_ys(ops))
+            ky = min(k, max(1, (RIG['zones']['head']['maxY'] - cy) / (low - cy))) if low > cy else k
+            ops = scale_ops(ops, k, cx, cy, ky)
         eyes.extend(e)
         used[layer] = name
         layers.append((layer, ops))
