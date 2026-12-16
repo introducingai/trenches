@@ -15,3 +15,5 @@ avozinha
 half-face stitched mask stays as a rare variant
 Trench identity = catalogue v3
 Claude is the only orchestrator
+# The following remains correct only for legacy v2 production files.
+v2, ten inks, locked
