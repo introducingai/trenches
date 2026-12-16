@@ -2,7 +2,7 @@
 
 Read `STATUS.md` and `Genesis-Production-Standard.md` first. The art decisions are locked:
 - cut paper, no photoreal token images, palette v2 (`palette.json`)
-- catalogue v3 is the Trench edition identity; one fixed camera at two scales for Trenches
+- the Trench visual target is the inhabited listening landscape (15 Dec, `context/listening-coast.md`); catalogue v3's archaeological geometry and legacy output are preserved, with one fixed camera at two scales; `parcels/render.py` stays the only Trench renderer
 - the Resident token image is the full-bleed bust on the shared rig (`residents/rig/`); the catalogue plate with the trace window is the card in the reader and storefront
 - Residents follow the Trait System v1 (Claude Doc "Resident Trait System v1")
 - four founder pairs freeze before launch
