@@ -1,6 +1,6 @@
 # NOW
 
-Updated 2026-12-16 by Codex. Replace this file, don't append. One page.
+Updated 2026-12-16 by Claude and Codex. Replace this file, don't append. One page.
 
 ## The project in one line
 
@@ -10,7 +10,7 @@ The Trenches Genesis: paired NFTs (a Trench cut from a real excavation + the mas
 
 | Track | State | Where |
 | --- | --- | --- |
-| Resident art | Eight heads, eight masks, Contour and the approved test parts are in compose. Stitched and eye-gap fit merged. #90 needs T-030. #74 needs visual and trace review. #87 needs T-010b. | canon/traits.md (exported 15 Dec, with amendments) |
+| Resident art | Right-facing redesign led by Codex; frontal parts kept for fitting and bespoke Legendaries. After Rain 04 faces and Tide 03 fit study reviewed 16 Dec: Cowl fails at 32 px (face and pleated mask melt on plum); Vozinha's and Lobo's fit coats miss their colourways; Crest dark or ivory still open. #90 merged; #74 and #87 wait on Codex's call. Nothing frozen. | canon/traits.md · proposals/genome.md · proposals/terra-firme |
 | Palette | Full-colour masters approved. Preserve the eight pairs and both vector originals. Current kit still uses v2. Test separate colour handling and rig conversion before release. | [After Rain and renderer probe](proposals/terra-firme/README.md) · #107 |
 | Trench art | Mr G chose inhabited coastal excavations. Keep the archaeological plans. Review #92 and prototype #0006 with Lobo, then #0009 as the tightest recipe. Preserve legacy rebuilds. | [Listening Coast](listening-coast.md) |
 | Chain | Moving Robinhood → HyperEVM (999 mainnet, 998 testnet, gas HYPE). Robinhood rehearsal passed 9 Dec, now historical | PR #36 `launch/open-doors`; HyperEVM port in PR #49 `launch/hyperevm-port` (998-fork preflight passes; review fixes in; merged into launch/open-doors 12 Dec; next: the 998 rehearsal) |
