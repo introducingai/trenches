@@ -30,6 +30,7 @@ Working files for the multi-model setup:
 | --- | --- | --- |
 | Mr G (Zeca) | everything; the only source of decisions | — |
 | Orchestrator | NOW, MAP, ROUTING, ledger; proposes lines for DECISIONS and LOCKED | record a decision Mr G did not make |
+| Codex (Listening Coast lead) | integration status, shared memory and handoff for this workstream at Mr G’s request | decide release, edit unrelated canon or replace the wider queue |
 | Worker models | nothing here directly | edit canon; they return a `PROPOSED CANON` block in their report instead |
 
 Every edit to NOW, LOCKED or DECISIONS changes the date at the top of that file.

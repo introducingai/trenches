@@ -1,6 +1,6 @@
 # LOCKED
 
-Updated 2026-12-10. Do not reopen these in code, prose or a brief. If a task seems to need one changed, stop and ask Mr G.
+Updated 2026-12-15. Do not reopen these in code, prose or a brief. If a task seems to need one changed, stop and ask Mr G.
 
 ## Product
 - No fungible token. No allocation, vesting or LP language anywhere.
@@ -13,7 +13,7 @@ Updated 2026-12-10. Do not reopen these in code, prose or a brief. If a task see
 - Palette v2, ten inks, `genesis/palette.json`. `qa/palette.py` fails on anything else.
 - One signal red per being.
 - Resident token image: full-bleed bust on the shared rig. Catalogue plate with trace window = the card in reader and storefront.
-- Trench identity = catalogue v3; one fixed camera at two scales. `parcels/render.py` is the only Trench renderer.
+- Trench visual target = inhabited listening landscape. Preserve catalogue v3 archaeological geometry and legacy output. Keep one fixed camera at two scales. `parcels/render.py` is the only Trench renderer.
 - AI images are saved under `archive/targets/` with their prompt. They ship only after `residents/rig/trace.py` (palette-snapped, flat paths, on the rig, passing `qa/compat.py`). Raw AI rasters never ship.
 - Other artists' references guide qualities in words, never looks. No artist names in image prompts.
 - Brand: Eye Level kit.
