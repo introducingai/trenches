@@ -1,0 +1,35 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>The Trenches • Press 01</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#151619;color:#f4e6ce;font:15px/1.5 system-ui}main{width:min(1150px,92%);margin:auto;padding:28px 0}header,nav,footer{display:flex;gap:10px;align-items:center;flex-wrap:wrap}header{justify-content:space-between;border-bottom:1px solid #464342;padding-bottom:16px;letter-spacing:.1em}small,summary{font:12px monospace;color:#9cd2bc}h1{font:clamp(32px,4vw,62px)/1 Georgia;margin:24px 0 14px}select,button{background:#26272b;color:inherit;border:1px solid #52504f;border-radius:5px;padding:10px;cursor:pointer;font:inherit}button:hover,button[aria-pressed=true]{background:#f1e1c6;color:#151619}button:disabled{display:none}article{display:grid;grid-template-columns:1fr 1fr;gap:4px;margin:18px 0}img{width:100%;aspect-ratio:1;object-fit:contain;display:block;background:#101115}audio{width:96%;height:38px;margin-top:10px}p{color:#bcb8af}b{display:block;margin:10px 0 3px;text-transform:capitalize}pre{overflow:auto;color:#b8d6ce}footer{justify-content:space-between}summary{cursor:pointer;padding:16px 0}@media(max-width:600px){article{grid-template-columns:1fr}select{max-width:90vw}button,select{font-size:13px}}
+</style>
+<main><header><strong>THE TRENCHES</strong><small>PRESS 01　/　UNSIGNED</small></header>
+<h1 id="title"></h1><nav><button id="art">Art target</button><button id="fit">Fit & plan</button><button id="sound">Archive & audio</button></nav>
+<p id="note"></p><article></article>
+<footer><select id="pick" aria-label="Work ticket"></select><nav><button id="prev">← Previous</button><button id="next">Next →</button></nav></footer>
+<details><summary>MODULE PREVIEW　 /　READ ONLY</summary><pre></pre></details></main>
+<script>
+const {rows,assets}=DATA_HERE
+const $=s=>document.querySelector(s),url=x=>assets[x]||x
+let mode='art'
+const id=n=>'#'+String(n).padStart(4,'0')
+for(const r of rows)$('#pick').add(new Option(id(r.ticket)+' · '+(r.resident.name||r.resident.kin)+' / '+r.trench.form))
+function show(){
+ const r=rows[$('#pick').selectedIndex],i=r.ticket,g=r.resident,t=r.trench,a=r.archiveAudio
+ $('#sound').disabled=!a
+ $('#art').disabled=!assets[i+'p.svg']
+ if($('#'+mode).disabled)mode='fit'
+ for(const k of ['art','fit','sound'])$('#'+k).setAttribute('aria-pressed',k===mode)
+ $('#title').textContent=(g.name||g.kin[0].toUpperCase()+g.kin.slice(1))+'　/　'+id(i)
+ $('#note').textContent={art:'Full-colour study · Surface only · Separate from the production fit test',fit:'Rig and catalogue plan · Test assignments only · No sale allocation',sound:'Original archive plates · 1.024-second stereo traces · Start at low volume'}[mode]
+ document.querySelectorAll('audio').forEach(a=>a.pause())
+ $('article').innerHTML=['resident','trench'].map((k,j)=>{
+ const file=mode==='art'?i+(j?'s':'p')+'.svg':mode==='fit'?(j?'trenches/':'residents/')+i+'.svg':a[k].archive+'/plate.svg'
+ return '<div><img alt="'+k+'" src="'+url(file)+'">'+(mode==='sound'?'<audio controls loop preload="none" src="'+url(a[k].archive+'/carrier.wav')+'"></audio>':'')+'<b>'+(j?t.form:g.kin+' · '+g.craft)+'</b><small>'+(j?t.stone+' / '+t.pigment+' / '+r.recipeBytes+' B recipe':g.garment+' / '+g.mask+' / '+r.portraitBytes+' B rig')+'</small></div>'
+ }).join('')
+ $('pre').textContent=JSON.stringify(r.modules,null,2)
+}
+for(const k of ['fit','sound','art'])$('#'+k).onclick=()=>{mode=k;show()}
+$('#pick').onchange=show
+for(const [s,d] of [['#prev',-1],['#next',1]])$(s).onclick=()=>{$('#pick').selectedIndex=($('#pick').selectedIndex+d+rows.length)%rows.length;show()}
+show()
+</script></html>
