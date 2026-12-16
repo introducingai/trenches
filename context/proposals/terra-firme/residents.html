@@ -1,10 +1,10 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><title>Resident studies • The Trenches</title>
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Rig tests • The Trenches</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
 *{box-sizing:border-box}body{margin:auto;width:min(1400px,94%);background:#19171a;color:#f3e7d2;font:16px/1.4 Arial,sans-serif;padding:28px 0 64px}small,h5{color:#70c78d;letter-spacing:.14em;font:bold 12px monospace}h1,h2{margin:6px 0 12px;line-height:1;letter-spacing:-.055em;font-size:clamp(38px,6vw,88px)}h2{font-size:32px}p{max-width:69ch;color:#ccb8a0}header,nav,.actions{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}nav{margin:24px 0 20px;padding:14px 0;border-block:1px solid #54494d}button,a{font:600 14px Arial;color:inherit;background:none;border:1px solid #6b5e61;padding:10px 15px;border-radius:24px;text-decoration:none;cursor:pointer}button[aria-pressed=true],button:hover,a:hover{background:#f3e7d2;color:#231a23}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 10px}.card{border:none;padding:0;text-align:left;border-radius:0}.card:hover{background:transparent;color:#70c78d}.grid img,dialog img{display:block;width:100%}.circle img{border-radius:50%}b{display:block;margin-top:10px;font-size:18px}i{display:block;font:13px/1.5 monospace;color:#ccb8a0}.mini img{width:var(--px);margin:auto}.mini .card{text-align:center}.mini{margin:72px 0}dialog{color:inherit;background:#19171a;width:min(680px,94vw);max-height:94dvh;overflow:auto;padding:20px;border:1px solid #54494d}dialog::backdrop{background:#07060ada}dialog img{max-height:67dvh;object-fit:contain}dialog header{margin-bottom:10px}#hint{margin:30px 0;border-top:1px solid #54494d;padding-top:19px}a:focus-visible,button:focus-visible{outline:2px solid #70c78d}@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}button,a{font-size:13px;padding:9px 11px}.actions{gap:5px}header>a{margin-bottom:8px}b{font-size:16px}i{font-size:11px}}
 </style>
-<header><small>THE TRENCHES　/　GENESIS</small><a href="./" id="back">← Terra Firme</a></header>
-<h1>Resident studies</h1><p id="lead"></p>
+<header><small>THE TRENCHES　/　GENESIS</small><a href="https://trenches-after-rain-3d.z3c4.chatgpt.site" id="back">← The Field</a></header>
+<h1>Rig tests</h1><p>Technical drawings for checking the fit of parts. The simplified faces and clothes are placeholders. Use the <a href="https://github.com/introducingai/trenches/tree/1ee061eec8366840c234d9bf3d4ea0921de547d6/genesis/archive/targets/after-rain/plates">After Rain illustrations</a> for art direction.</p><p id="lead"></p>
 <nav><div class="actions" id="modes"></div><div class="actions" id="sizes"></div></nav>
 <main class="grid" id="cards"></main>
 <p id="hint">Choose a portrait to inspect the full drawing and save its SVG. These are unsigned studies. The controls change the artwork for review only.</p>
@@ -173,7 +173,7 @@ function founder(name){
 const $=s=>document.getElementById(s)
 if(location.protocol==='file:')$('back').hidden=true
 const groupNames=['Bare faces','Mask fit','Founders']
-const who=['Lobo','Dr. Graft','Console','Vozinha'], homes=['#0006 · O Farol','#0009 · A Sutura','#3132 · O Pórtico','#0043 · A Oficina']
+const who=['Lobo','Dr. Graft','Console','Vozinha'], homes=['#0006 · The Beacon','#0009 · The Suture','#3132 · The Gateway','#0043 · The Printworks']
 const detail=['Dome · Splicer. The mirror, crown seam and red film tab identify Lobo.','Crest · Vandal. The stitched beak carries the red slash.','Anvil · Captionist. The mint grille leaves the signal to the brush tip.','Fan · Billposter. The brow stitching sits above the riveted mask. The seal on the paste pot carries the signal.']
 const descriptions=['Compare the eight silhouettes with the same coat, collar and lighting. The two neck widths follow the rig.','One pleated mask fits seven flat faces. Crest wears a separate stitched beak. Switch back to Bare faces to check the eye line.','Four individual studies connect the Founders to their landmarks. Their clothes, tools and signals are specific to each pair.']
 let mode=0,size=0,circle=false
