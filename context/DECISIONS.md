@@ -1,9 +1,10 @@
 # DECISIONS
 
-Updated 2026-12-15. Newest first. Only Mr G makes a decision; anyone may record one he made. When a decision replaces an older one, the old row stays and gets its replacement in **Superseded by**, and its phrases go in `superseded.txt` so `audit.sh` can find leftovers.
+Updated 2026-12-16. Newest first. Only Mr G makes a decision; anyone may record one he made. When a decision replaces an older one, the old row stays and gets its replacement in **Superseded by**, and its phrases go in `superseded.txt` so `audit.sh` can find leftovers.
 
 | Date | Decision | Supersedes | Superseded by |
 | --- | --- | --- | --- |
+| 2026-12-16 | Preserve the full colour and illustration detail of After Rain for Resident and Trench art. New masters can use more than ten inks. The production kit still enforces v2 pending a separately tested migration. Keep historical rebuilds intact. See [the colour checks](proposals/terra-firme/README.md). | The ten-ink ceiling for new artwork only | — |
 | 2026-12-15 | Open-edition Residents face right. Frontal compositions are reserved for a new tier of bespoke Legendaries. Codex leads the Resident redesign, and decides whether frontal part work continues meanwhile. The separate Primordial art direction is preserved; the adopted Malokera decisions and English metadata stand | Frontal open-edition busts | — |
 | 2026-12-15 | The genome stays 8 bytes, packed as one mixed-radix number (`proposals/genome.md`). Ore stores none, crown or disc, its gem coming from the paired Trench's bed; Chimera is a skin code naming the donor kin; Legendaries take values above the generated range. Rarity weights and deterministic generation unchanged. The radix table freezes at generator lock | Ore and Chimera skin get one trait-code byte each (13 Dec) | — |
 | 2026-12-15 | Mr G approved pursuing inhabited listening landscapes as the primary Trench art direction. Preserve the excavation plan and the paired Resident. Keep v3 as provenance and comparison. See [Listening Coast](listening-coast.md). | The uniform slab as the visual target | — |
@@ -33,7 +34,7 @@ Updated 2026-12-15. Newest first. Only Mr G makes a decision; anyone may record 
 | 2026-12-10 | Gemini's palette-locked drawings may become Resident parts, traced through `trace.py`; raw AI rasters never ship | "AI images are art direction only" | — |
 | 2026-12-10 | Residents are masked-alien PFP busts with a full trait system; trait decisions delegated to Claude (Trait System v1) | role-literal founder poses | — |
 | 2026-12-10 | Spine v0.1 is the guiding story ("futuristic tribalism"); Bibles v0.2–v0.4 are history | Bible v0.4 as working bible | — |
-| 2026-12-09 | Palette v2: the Gemini studies' ten inks | five-ink palette | — |
+| 2026-12-09 | Palette v2: the Gemini studies' ten inks | five-ink palette | 2026-12-16 for new illustration masters only |
 | 2026-12-09 | Genesis Terms 0.4 approved | — | Terms 0.5 (pending) |
 | 2026-12-09 | Claude may work directly in `introducingai/trenches`, any branch | — | — |
 | 2026-12-09 | Launch built as an evolvable playground that doesn't lock out agents shaping the world later | — | — |
