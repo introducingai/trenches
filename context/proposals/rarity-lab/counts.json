@@ -1,0 +1,467 @@
+{
+  "source": "7eb1fbae39054b5c8f5fd7b1ee7a56efdfb2abeb",
+  "digest": "26afd7a25bb822b9c99e8e9f59d211656dc53796033b615640beb3a7b73011ae",
+  "kinds": {
+    "resident": 3972,
+    "founder": 4,
+    "special-placeholder": 24
+  },
+  "overall": {
+    "mask": {
+      "riveted": 555,
+      "stitched": 1209,
+      "pleated": 534,
+      "grill": 544,
+      "bandana": 523,
+      "toothgrill": 305,
+      "toothpick": 302
+    },
+    "headgear": {
+      "none": 2622,
+      "mirror": 1024,
+      "shades": 249,
+      "dish": 77
+    },
+    "garment": {
+      "wraprobe": 227,
+      "splitrobe": 219,
+      "windbreaker": 577,
+      "poncho": 581,
+      "cowlrobe": 229,
+      "highcoat": 360,
+      "jersey": 441,
+      "strapcoat": 377,
+      "stoledrape": 232,
+      "white-suit": 210,
+      "tabard": 241,
+      "biasrobe": 238,
+      "patched-jacket": 21,
+      "foldedcape": 19
+    },
+    "overlay": {
+      "shoulder-drape": 574,
+      "sash": 456,
+      "bandolier": 590,
+      "none": 921,
+      "cord-wrap": 461,
+      "straps": 466,
+      "chest-strap": 472,
+      "rope-collar": 18,
+      "rivet-yoke": 14
+    },
+    "markings": {
+      "none": 1244,
+      "slit": 1188,
+      "liner": 1151,
+      "piercing": 362,
+      "crown-line": 27
+    }
+  },
+  "byKin": {
+    "cowl": {
+      "total": 556,
+      "mask": {
+        "riveted": 75,
+        "stitched": 157,
+        "bandana": 70,
+        "toothgrill": 53,
+        "grill": 73,
+        "toothpick": 61,
+        "pleated": 67
+      },
+      "headgear": {
+        "none": 556
+      },
+      "garment": {
+        "wraprobe": 28,
+        "cowlrobe": 31,
+        "jersey": 56,
+        "highcoat": 42,
+        "stoledrape": 41,
+        "windbreaker": 89,
+        "white-suit": 30,
+        "biasrobe": 31,
+        "strapcoat": 54,
+        "poncho": 98,
+        "tabard": 25,
+        "splitrobe": 25,
+        "patched-jacket": 6
+      },
+      "overlay": {
+        "shoulder-drape": 73,
+        "none": 121,
+        "chest-strap": 77,
+        "bandolier": 85,
+        "sash": 77,
+        "straps": 57,
+        "cord-wrap": 61,
+        "rope-collar": 3,
+        "rivet-yoke": 2
+      },
+      "markings": {
+        "none": 158,
+        "liner": 172,
+        "slit": 179,
+        "piercing": 39,
+        "crown-line": 8
+      }
+    },
+    "crest": {
+      "total": 556,
+      "mask": {
+        "stitched": 177,
+        "pleated": 101,
+        "riveted": 95,
+        "grill": 94,
+        "bandana": 89
+      },
+      "headgear": {
+        "none": 346,
+        "mirror": 159,
+        "shades": 51
+      },
+      "garment": {
+        "splitrobe": 26,
+        "windbreaker": 89,
+        "cowlrobe": 28,
+        "wraprobe": 29,
+        "highcoat": 57,
+        "poncho": 70,
+        "strapcoat": 55,
+        "jersey": 49,
+        "biasrobe": 37,
+        "white-suit": 27,
+        "stoledrape": 40,
+        "tabard": 43,
+        "foldedcape": 5,
+        "patched-jacket": 1
+      },
+      "overlay": {
+        "sash": 70,
+        "bandolier": 76,
+        "cord-wrap": 57,
+        "straps": 72,
+        "none": 131,
+        "shoulder-drape": 82,
+        "chest-strap": 60,
+        "rivet-yoke": 4,
+        "rope-collar": 4
+      },
+      "markings": {
+        "slit": 157,
+        "none": 173,
+        "liner": 163,
+        "piercing": 61,
+        "crown-line": 2
+      }
+    },
+    "anvil": {
+      "total": 553,
+      "mask": {
+        "stitched": 169,
+        "pleated": 75,
+        "bandana": 62,
+        "toothgrill": 46,
+        "riveted": 78,
+        "toothpick": 50,
+        "grill": 73
+      },
+      "headgear": {
+        "mirror": 175,
+        "none": 322,
+        "shades": 56
+      },
+      "garment": {
+        "poncho": 68,
+        "white-suit": 31,
+        "tabard": 26,
+        "biasrobe": 28,
+        "jersey": 65,
+        "splitrobe": 37,
+        "wraprobe": 35,
+        "highcoat": 51,
+        "windbreaker": 79,
+        "strapcoat": 72,
+        "stoledrape": 20,
+        "cowlrobe": 34,
+        "patched-jacket": 2,
+        "foldedcape": 5
+      },
+      "overlay": {
+        "sash": 52,
+        "chest-strap": 70,
+        "shoulder-drape": 70,
+        "cord-wrap": 51,
+        "straps": 66,
+        "none": 151,
+        "bandolier": 89,
+        "rivet-yoke": 2,
+        "rope-collar": 2
+      },
+      "markings": {
+        "slit": 162,
+        "liner": 159,
+        "none": 173,
+        "piercing": 54,
+        "crown-line": 5
+      }
+    },
+    "fan": {
+      "total": 555,
+      "mask": {
+        "pleated": 83,
+        "grill": 77,
+        "toothpick": 33,
+        "bandana": 59,
+        "stitched": 179,
+        "riveted": 74,
+        "toothgrill": 50
+      },
+      "headgear": {
+        "mirror": 175,
+        "shades": 25,
+        "none": 325,
+        "dish": 30
+      },
+      "garment": {
+        "poncho": 79,
+        "wraprobe": 45,
+        "jersey": 68,
+        "highcoat": 44,
+        "tabard": 31,
+        "biasrobe": 38,
+        "cowlrobe": 40,
+        "windbreaker": 80,
+        "strapcoat": 39,
+        "splitrobe": 30,
+        "white-suit": 26,
+        "stoledrape": 33,
+        "foldedcape": 1,
+        "patched-jacket": 1
+      },
+      "overlay": {
+        "none": 120,
+        "shoulder-drape": 87,
+        "bandolier": 78,
+        "sash": 58,
+        "chest-strap": 57,
+        "straps": 67,
+        "cord-wrap": 83,
+        "rope-collar": 3,
+        "rivet-yoke": 2
+      },
+      "markings": {
+        "none": 173,
+        "slit": 163,
+        "liner": 174,
+        "piercing": 41,
+        "crown-line": 4
+      }
+    },
+    "dome": {
+      "total": 558,
+      "mask": {
+        "stitched": 164,
+        "toothgrill": 48,
+        "toothpick": 57,
+        "grill": 78,
+        "pleated": 61,
+        "bandana": 83,
+        "riveted": 67
+      },
+      "headgear": {
+        "mirror": 169,
+        "none": 338,
+        "dish": 31,
+        "shades": 20
+      },
+      "garment": {
+        "windbreaker": 71,
+        "cowlrobe": 29,
+        "stoledrape": 29,
+        "jersey": 77,
+        "wraprobe": 31,
+        "poncho": 86,
+        "strapcoat": 42,
+        "biasrobe": 39,
+        "highcoat": 60,
+        "splitrobe": 26,
+        "white-suit": 30,
+        "tabard": 34,
+        "patched-jacket": 2,
+        "foldedcape": 2
+      },
+      "overlay": {
+        "none": 111,
+        "straps": 69,
+        "cord-wrap": 65,
+        "sash": 66,
+        "chest-strap": 79,
+        "bandolier": 76,
+        "shoulder-drape": 90,
+        "rope-collar": 2
+      },
+      "markings": {
+        "none": 182,
+        "liner": 141,
+        "piercing": 56,
+        "slit": 176,
+        "crown-line": 3
+      }
+    },
+    "heart": {
+      "total": 557,
+      "mask": {
+        "grill": 74,
+        "toothpick": 54,
+        "bandana": 74,
+        "stitched": 156,
+        "toothgrill": 50,
+        "pleated": 69,
+        "riveted": 80
+      },
+      "headgear": {
+        "none": 338,
+        "mirror": 166,
+        "shades": 53
+      },
+      "garment": {
+        "cowlrobe": 32,
+        "wraprobe": 26,
+        "biasrobe": 32,
+        "windbreaker": 74,
+        "splitrobe": 33,
+        "strapcoat": 48,
+        "jersey": 63,
+        "stoledrape": 28,
+        "poncho": 88,
+        "tabard": 38,
+        "highcoat": 52,
+        "white-suit": 40,
+        "patched-jacket": 2,
+        "foldedcape": 1
+      },
+      "overlay": {
+        "sash": 73,
+        "cord-wrap": 62,
+        "chest-strap": 55,
+        "shoulder-drape": 65,
+        "bandolier": 96,
+        "none": 142,
+        "straps": 61,
+        "rope-collar": 2,
+        "rivet-yoke": 1
+      },
+      "markings": {
+        "liner": 160,
+        "none": 180,
+        "slit": 162,
+        "piercing": 53,
+        "crown-line": 2
+      }
+    },
+    "hook": {
+      "total": 317,
+      "mask": {
+        "riveted": 33,
+        "stitched": 105,
+        "toothgrill": 32,
+        "bandana": 48,
+        "grill": 33,
+        "toothpick": 22,
+        "pleated": 44
+      },
+      "headgear": {
+        "mirror": 88,
+        "none": 196,
+        "shades": 33
+      },
+      "garment": {
+        "white-suit": 16,
+        "strapcoat": 38,
+        "poncho": 46,
+        "splitrobe": 21,
+        "windbreaker": 47,
+        "wraprobe": 20,
+        "cowlrobe": 14,
+        "highcoat": 28,
+        "patched-jacket": 3,
+        "jersey": 28,
+        "stoledrape": 16,
+        "tabard": 23,
+        "biasrobe": 16,
+        "foldedcape": 1
+      },
+      "overlay": {
+        "bandolier": 43,
+        "none": 75,
+        "straps": 44,
+        "cord-wrap": 40,
+        "chest-strap": 34,
+        "sash": 30,
+        "shoulder-drape": 49,
+        "rivet-yoke": 1,
+        "rope-collar": 1
+      },
+      "markings": {
+        "liner": 94,
+        "slit": 91,
+        "piercing": 30,
+        "none": 100,
+        "crown-line": 2
+      }
+    },
+    "spire": {
+      "total": 320,
+      "mask": {
+        "riveted": 53,
+        "pleated": 34,
+        "stitched": 102,
+        "toothpick": 25,
+        "toothgrill": 26,
+        "bandana": 38,
+        "grill": 42
+      },
+      "headgear": {
+        "none": 201,
+        "mirror": 92,
+        "dish": 16,
+        "shades": 11
+      },
+      "garment": {
+        "patched-jacket": 4,
+        "stoledrape": 25,
+        "highcoat": 26,
+        "poncho": 46,
+        "biasrobe": 17,
+        "windbreaker": 48,
+        "cowlrobe": 21,
+        "white-suit": 10,
+        "splitrobe": 21,
+        "strapcoat": 29,
+        "tabard": 21,
+        "jersey": 35,
+        "foldedcape": 4,
+        "wraprobe": 13
+      },
+      "overlay": {
+        "bandolier": 47,
+        "cord-wrap": 42,
+        "chest-strap": 40,
+        "sash": 30,
+        "none": 70,
+        "straps": 30,
+        "shoulder-drape": 58,
+        "rivet-yoke": 2,
+        "rope-collar": 1
+      },
+      "markings": {
+        "slit": 98,
+        "none": 105,
+        "liner": 88,
+        "piercing": 28,
+        "crown-line": 1
+      }
+    }
+  }
+}
