@@ -6,6 +6,7 @@ Updated 2026-12-15. Where everything lives and whether to trust it. **Current** 
 
 | Path or branch | What | Status |
 | --- | --- | --- |
+| [Genome v1](proposals/genome.md) | 8-byte mixed-radix genome, fields, Ore and Chimera, Legendary range, lock checklist | Method decided 15 Dec; table freezes at generator lock |
 | [Listening Coast](listening-coast.md) | Founder direction, pairing checks, renderer checks, Kyun rehearsal and handoff | Current; studies and `pairs.py` merged into production-kit (#92, 15 Dec) |
 | `context/` | This vault | Current |
 | `genesis/` on `genesis/production-kit` (PR #35) + stacked PRs #41 Lobo, #42 palette v2, #43 rig, #44 palette-v2 targets | Genesis art pipeline; its own `AGENTS.md`, `STATUS.md`, production standard | Current (STATUS says "five inks" in renderer notes: stale) |

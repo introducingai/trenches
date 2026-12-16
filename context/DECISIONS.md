@@ -4,6 +4,8 @@ Updated 2026-12-15. Newest first. Only Mr G makes a decision; anyone may record 
 
 | Date | Decision | Supersedes | Superseded by |
 | --- | --- | --- | --- |
+| 2026-12-15 | Open-edition Residents face right. Frontal compositions are reserved for a new tier of bespoke Legendaries. Codex leads the Resident redesign, and decides whether frontal part work continues meanwhile. The separate Primordial art direction is preserved; the adopted Malokera decisions and English metadata stand | Frontal open-edition busts | — |
+| 2026-12-15 | The genome stays 8 bytes, packed as one mixed-radix number (`proposals/genome.md`). Ore stores none, crown or disc, its gem coming from the paired Trench's bed; Chimera is a skin code naming the donor kin; Legendaries take values above the generated range. Rarity weights and deterministic generation unchanged. The radix table freezes at generator lock | Ore and Chimera skin get one trait-code byte each (13 Dec) | — |
 | 2026-12-15 | Mr G approved pursuing inhabited listening landscapes as the primary Trench art direction. Preserve the excavation plan and the paired Resident. Keep v3 as provenance and comparison. See [Listening Coast](listening-coast.md). | The uniform slab as the visual target | — |
 | 2026-12-15 | Mr G asked Codex to lead this integration, maintain its repo context and coordinate with Claude and Agy. Kyun remains the host when required. | Sole orchestration for this workstream only | — |
 | 2026-12-15 | Masks fit the wearer: the rig scales each mask to the kin's eye gap (height stops at the head line). Sheet 2b's full-face stitched mask approved; founder Console keeps the wider grill this gives him | — | — |
