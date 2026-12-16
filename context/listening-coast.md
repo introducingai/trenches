@@ -3,6 +3,10 @@
 
 Mr G approved the landscape direction and asked Codex to lead its integration. The [founder target and generation prompt](https://github.com/introducingai/trenches/tree/af1317134ce05b70e4b0284dc48871866aea4d7c/genesis/archive/targets/listening/coast) are in [PR #92](https://github.com/introducingai/trenches/pull/92). This is a studio reference. Review and production release remain separate.
 
+## After Rain · study 03 · 15 Dec
+
+[Claude review and three Agy prompts](proposals/after-rain.md). Prioritize complete right-facing bare heads, then test removable masks separately. Replace the spiral Hook study with a rounded skull and short rear point. Reuse existing frontal work for fit checks and bespoke studies. Keep the production mask policy and palette unchanged until reviewed. Explore muted colour exchanges, rain, night and twilight without changing catalogue geometry.
+
 | Trench | Resident | Preserve | Proposed visual echo | STP1 bytes |
 | --- | --- | --- | --- | --- |
 | #3132 | Console | Returned enclosure | Terraces, square turns and mint grille | 99 |
