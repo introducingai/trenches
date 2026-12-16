@@ -24,3 +24,26 @@ Mr G approved the landscape direction and asked Codex to lead its integration. T
 
 ## Evidence boundary
 Four recipe digests, byte lengths, family IDs and Resident links checked locally. Four focused tests passed. The new renderer work, live listeners, review queue, Kyun rehearsal and end-to-end verification remain open.
+
+## Claude review and renderer checks
+15 December 2026 · Claude. Agreed scope: Codex builds the landscape view; Claude reviews it and does not build renderer code.
+
+**Plan fidelity.** Each study compared with its recipe's v3 plate:
+
+| Trench | Recipe plan | Study | Deviation |
+| --- | --- | --- | --- |
+| #0006 Lobo | Rectilinear: long trench, cross arm, stepped end | Three curved walls round a round court | Largest. The rings are Lobo's disc family, not his cut |
+| #0009 Graft | One narrow zigzag across the block | Zigzag ravine with bridges | Close; bridges must span the real cut |
+| #0043 Vozinha | Parallel sampling slots and a cross cut | Four channels and a gallery | Close |
+| #3132 Console | Enclosure with a returned arm and inner stub | U-trench with terraces | Loose; keep the arm and the stub |
+
+**A landscape view is accepted when:**
+1. It is a mode of `parcels/render.py`. `rebuild.py` still reproduces the 40 canonical files and `qa/check.py` hashes are unchanged.
+2. Its only inputs are the STP1 recipe, palette v2 and the fixed camera. Two rebuilds give the same bytes; report the hashes and the SVG size.
+3. The cut's footprint, projected from the recipe, matches the render's cut from the same camera. Walls, stairs, routes and habitation sit on or beside the cut, never reshape it. Report the overlap.
+4. No recipe format change for the demonstration. Anything new is derived from the recipe, not stored, unless Mr G agrees a format.
+5. Palette v2 only, no translucency, hard edges; one signal mark per scene, within 8%; `qa/palette.py` passes on the output.
+6. It reads at 64 and 1024 px, shown beside the v3 plate and the paired bust.
+7. The Resident side is untouched: rig, parts, `qa/compat.py` and the disc family by Trench family.
+8. Generated pixels from the study sheet never enter the output.
+

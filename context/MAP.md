@@ -6,7 +6,7 @@ Updated 2026-12-15. Where everything lives and whether to trust it. **Current** 
 
 | Path or branch | What | Status |
 | --- | --- | --- |
-| [Listening Coast](listening-coast.md) | Founder direction, pairing checks, Kyun rehearsal and handoff | #92 into production-kit, review pending |
+| [Listening Coast](listening-coast.md) | Founder direction, pairing checks, renderer checks, Kyun rehearsal and handoff | Current; studies and `pairs.py` merged into production-kit (#92, 15 Dec) |
 | `context/` | This vault | Current |
 | `genesis/` on `genesis/production-kit` (PR #35) + stacked PRs #41 Lobo, #42 palette v2, #43 rig, #44 palette-v2 targets | Genesis art pipeline; its own `AGENTS.md`, `STATUS.md`, production standard | Current (STATUS says "five inks" in renderer notes: stale) |
 | `launch/open-doors` (PR #36) | Paid mint, revisions, mandates | Current code, Robinhood config: needs HyperEVM port |
@@ -31,7 +31,7 @@ Updated 2026-12-15. Where everything lives and whether to trust it. **Current** 
 | Where | What | Who can read it |
 | --- | --- | --- |
 | Claude Doc "The Trenches — Spine v0.3" ([link](https://claude.ai/artifact/SbzFrwdhGPNWVobYPdB3e4)) | Spine; exported to `canon/spine.md` | Claude only; others read the export |
-| Claude Doc "Resident Trait System v1" ([link](https://claude.ai/artifact/CJ335Tg2qb9uTJ5BSQ86tY)) | Traits; exported to `canon/traits.md` | Claude only; others read the export |
+| Claude Doc "Resident Trait System v1" ([link](https://claude.ai/artifact/CJ335Tg2qb9uTJ5BSQ86tY)) | Traits; exported to `canon/traits.md` 15 Dec (rev 28, amendments section wins) | Claude only; others read the export |
 | Claude project "trenches": 23 docs under `claude/` | Reviews and specs (carrier v4, reader reviews, production state) | Claude only. Findings that matter get copied into NOW / DECISIONS |
 | Robinhood rehearsal gallery ([link](https://claude.ai/artifact/4brL2RKjKhiLro6rqDo3oR)) | 9 Dec testnet evidence | History |
 | Field rehearsal site, Strata Market site (`*.z3c4.chatgpt.site`) | Live demos | Built under OpenAI; check they still serve |
