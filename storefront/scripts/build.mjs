@@ -1,4 +1,4 @@
-import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
+import {cp,mkdir,readFile,writeFile,rm} from 'node:fs/promises';
 const src=new URL('../public/',import.meta.url),dist=new URL('../dist/',import.meta.url);
 await mkdir(dist,{recursive:true});await cp(src,dist,{recursive:true});
 const template=await readFile(new URL('index.html',src),'utf8');
@@ -29,4 +29,13 @@ for(const name of ['trenches','marketplace-roadmap']) {
  const content=await readFile(new URL('papers/'+name+'.html',src),'utf8');
  const head=template.slice(0,template.indexOf('<body>')).replace('./storefront.mjs','./destinations.mjs').replace(/<title>.*?<\/title>/,'<title>'+name+' / Strata</title>');
  await writeFile(new URL(name+'.html',dist),head+'<body class="destination">'+header+'<main id="main" class="route-content paper">'+content+'</main></body></html>');
+}
+
+if (process.env.PRESS05_HTML) {
+  const {market} = await import('../../preview/press05/install.mjs');
+  await market(dist, process.env.PRESS05_HTML);
+} else {
+  for (const file of ['collection-preview.html','pair-link.mjs']) {
+    await rm(new URL(file,dist),{force:true});
+  }
 }
