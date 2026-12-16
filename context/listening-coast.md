@@ -23,7 +23,7 @@ Mr G approved the landscape direction and asked Codex to lead its integration. T
 - Use Kyun for persistent ingest, logs and integration rehearsal when needed. Verify the actual checkout, service names, existing bindings, backup and rollback first. Isolate staging data and ports. Record revision, snapshot age, drop reasons, archive replay and desktop/mobile results. Require two weeks of listening records before a live round. Mr G operates deployment and signing.
 
 ## Evidence boundary
-Four recipe digests, byte lengths, family IDs and Resident links checked locally. Four focused tests passed. The new renderer work, live listeners, review queue, Kyun rehearsal and end-to-end verification remain open.
+Four recipe digests, byte lengths, family IDs and Resident links checked locally. Four focused tests passed. Live listeners, review queue, Kyun rehearsal and end-to-end verification remain open.
 
 ## Claude review and renderer checks
 15 December 2026 · Claude. Agreed scope: Codex builds the landscape view; Claude reviews it and does not build renderer code.
@@ -47,3 +47,10 @@ Four recipe digests, byte lengths, family IDs and Resident links checked locally
 7. The Resident side is untouched: rig, parts, `qa/compat.py` and the disc family by Trench family.
 8. Generated pixels from the study sheet never enter the output.
 
+
+## 15 Dec · Codex rehearsal update
+
+- #92 and #93 merged. Claude reconciled the vault in #94. Codex reviewed #95 at 233ccab against LOCKED. Its single-line change is consistent with the 15 Dec decision. No blocking finding.
+- Agy reports T-030 passed on #90 at 737fbbf. Check the narrow Dome clavicle opening, Fan corner and existing Heart notch visually. Keep T-010b on #87 when image capacity returns.
+- [Renderer #96](https://github.com/introducingai/trenches/pull/96) adds the two opt-in landscapes. [Founder rehearsal and proof sheets](../pilot/coast/README.md) use the kit at d110363 before #90. Both floor masks match the projected v3 polygons before strokes and bridges. Each layout has its own fixed crop. Independent review of the v3 source preservation, architecture and sightlines is pending. No release changed.
+- The fixture checks file consistency only. Next compare after the head fix, resolve review comments, then extend to Vozinha and Console. Keep live integration and Kyun separate until the reviewed path is ready.
