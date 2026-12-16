@@ -56,6 +56,12 @@ def clean_build(work):
         shutil.copytree(src,work/path,ignore=shutil.ignore_patterns(*excluded))
     for name in ('resident-inputs.json','account.py','rebuild.py','palette.json'):
         shutil.copyfile(ROOT/name,work/name)
+    # inputs.json commits the v3 writer at its original relative path.
+    # Execute that exact archived source in the isolated historical rebuild.
+    source = (work/'evidence/catalogue-v3/render.py.txt').read_bytes()
+    if hashlib.sha256(source).hexdigest() != 'd4daf95bd59c1d4f6cff3b86edbd47aa0c26fc11e05de865665fdce5764d8918':
+        raise ValueError('Wrong catalogue v3 source')
+    (work/'parcels/render.py').write_bytes(source)
     run(work,'residents/build.py')
     assemble(work,KEYS)
 

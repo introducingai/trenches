@@ -8,6 +8,7 @@ sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'type'))
 from colophon import colophon
 from palette import SIGNAL
 
+
 def path(points,close):
     a,*rest=points
     d='M%d %d'%tuple(a)+''.join('L%d %d'%tuple(p) for p in rest)
@@ -54,7 +55,40 @@ def rebuild(recipe,out):
     for name,b in [('plate.svg',svg),('trace.bin',table),('points.json',(json.dumps(pts,separators=(',',':'))+'\n').encode())]:
         (out/name).write_bytes(b)
     print(f'#{model[0]:04d}: {len(recipe)} recipe bytes, {len(svg)} SVG bytes, SHA-256 {hashlib.sha256(svg).hexdigest()}')
+def landscape(recipe):
+    """Unsigned studio view. All polygons use the same path writer as v3."""
+    from coast import Coast
+    from palette import MUSTARD, NAVY, PLUM
+    model = parse(recipe)
+    if (model[0], model[1]) not in {(6, 1), (9, 0)}:
+        raise ValueError('Only the two study founder plans have layouts')
+    scene = Coast(model)
+    scene.compose(draw(model))
+    tags = ['<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">',
+            f'<title>Listening Coast / {model[0]:04d} / study</title>']
+    for name, group in scene.groups:
+        tags.append(f'<g id="{name}">')
+        from itertools import groupby
+        for ink, parts in groupby(group, key=lambda part: part[1]):
+            outline = ''.join(path(points, True) for _, _, points in parts)
+            tags.append(f'<path fill="{ink}" stroke="{ink}" stroke-width="0.75" d="{outline}"/>')
+        tags.append('</g>')
+        if name == 'excavation':
+            tags.append(f'<defs><clipPath id="mouth"><path d="{outline}"/></clipPath></defs>')
+            tags.append('<g clip-path="url(#mouth)">')
+            for offset, ink in [(5, MUSTARD), (8, INK), (scene.depth // 78, NAVY if model[0] == 6 else PLUM)]:
+                tags.append(f'<path transform="translate(0 {offset})" fill="{ink}" d="{outline}"/>')
+            tags.append('</g>')
+    return (''.join(tags) + '</svg>\n').encode()
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('recipe',type=Path);parser.add_argument('output',type=Path);args=parser.parse_args()
-    rebuild(args.recipe.read_bytes(),args.output)
+    parser.add_argument('recipe',type=Path);parser.add_argument('output',type=Path);parser.add_argument('--landscape',action='store_true');args=parser.parse_args()
+    if args.landscape:
+        svg = landscape(args.recipe.read_bytes())
+        args.output.mkdir(parents=True, exist_ok=True)
+        (args.output / 'landscape.svg').write_bytes(svg)
+        print(len(svg), hashlib.sha256(svg).hexdigest())
+    else:
+        rebuild(args.recipe.read_bytes(),args.output)
