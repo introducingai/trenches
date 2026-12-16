@@ -1,0 +1,58 @@
+{
+  "6": {
+    "recipe": 145,
+    "recipeHash": "89a43ba535414e3887bb7baf360023f73eb5c755edf7536e88110356ef174ec1",
+    "resident": {
+      "bytes": 18755,
+      "colours": 20,
+      "sha256": "d249474322489d72b08638d207bd8ffd622909ca68af64c5e6b1b6331c4fb878"
+    },
+    "trench": {
+      "bytes": 164892,
+      "colours": 9,
+      "sha256": "134ad714920e206658bb0accd831814ff08b190cb1c0fa988109a868331dd96b"
+    }
+  },
+  "9": {
+    "recipe": 485,
+    "recipeHash": "62021e4fa41f652847cc35d2ba9e049d3c6056cf511fdf2da2beaa38980ee784",
+    "resident": {
+      "bytes": 13173,
+      "colours": 19,
+      "sha256": "7dc5e335e7193f3cebe1489d259c08a7fdd32e79ad280636fe4801c4b5f811ac"
+    },
+    "trench": {
+      "bytes": 168449,
+      "colours": 9,
+      "sha256": "46d0e6365999e622cb77d70812acbb465ef045a1cc7269a56f66cfe2afc425e6"
+    }
+  },
+  "3132": {
+    "recipe": 99,
+    "recipeHash": "8eb56fd1bdc773a063b1af4c4e5ee2a7e548a0410fdc77e13e443e809c505d4d",
+    "resident": {
+      "bytes": 13927,
+      "colours": 19,
+      "sha256": "95201eb2a16549466dde27ac287aa30353fd4c02e46ccb18c39c93ce622ea803"
+    },
+    "trench": {
+      "bytes": 164725,
+      "colours": 9,
+      "sha256": "46e74182900fbeb7d44b2d922e58fd3327378e4189b8693cd485b3dbdd8bd600"
+    }
+  },
+  "43": {
+    "recipe": 123,
+    "recipeHash": "1dd020b02df4267e5b2fa42d414253d25427fbe6cda72c36141c43cef9b7c5aa",
+    "resident": {
+      "bytes": 14011,
+      "colours": 21,
+      "sha256": "8d3502bdc0ab11e1e43eda5e1925e4f8413876d2efa77d0f9f4c550913f65517"
+    },
+    "trench": {
+      "bytes": 303937,
+      "colours": 9,
+      "sha256": "e197685767d1b0c821286e66f7b9a68d9a98b6cf5a42a992dff6b87534d73a5c"
+    }
+  }
+}
