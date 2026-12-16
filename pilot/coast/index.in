@@ -1,0 +1,83 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Trenches · Listening Coast</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#F3E7D2;color:#231A23;font:16px Arial,sans-serif}
+header,footer,nav,.line{display:flex;align-items:center;justify-content:space-between;gap:8px}
+header,footer{padding:14px 4%;background:#231A23;color:#F3E7D2}
+header strong{font-size:24px;letter-spacing:-1.5px}header strong:before{content:"◩";color:#F24723;margin-right:8px}
+small,footer,dt,.tag{font:12px monospace;text-transform:uppercase;letter-spacing:1px}
+main{max-width:1480px;margin:auto;display:grid;grid-template-columns:minmax(0,1.45fr) minmax(340px,1fr);gap:4vw;padding:3vw 4%}
+button,select{font:inherit;border:1px solid currentColor;background:transparent;color:inherit;cursor:pointer;padding:10px 13px;border-radius:4px}
+button:hover,button[aria-pressed=true],select{background:#231A23;color:#F3E7D2}
+select{border-color:#CCB8A0}img{width:100%;display:block;aspect-ratio:1}figure{margin:0;min-width:0}
+nav{justify-content:start;flex-wrap:wrap}nav button{font-size:14px}aside{min-width:0;align-self:center}
+h1{font-size:clamp(46px,5.4vw,88px);letter-spacing:-.075em;line-height:.94;margin:20px 0}p{line-height:1.45;max-width:46ch}
+#caption{margin-top:14px}article{border-top:1px solid;padding:20px 0;margin-top:22px}
+#who{max-width:84px;border:1px solid}#next{background:#231A23;color:#F3E7D2;font-weight:bold;width:100%;text-align:left;padding:16px}
+#next:hover{background:#3B2C3F}#text{min-height:70px}#verify{color:#933621;font-weight:bold}summary{cursor:pointer;padding-top:12px}
+dd{margin:4px 0 12px;overflow-wrap:anywhere;font:12px monospace}
+canvas{display:block;width:100%}[hidden]{display:none!important}
+@media(max-width:760px){main{display:block;padding:16px}aside{margin:18px 0}header strong{font-size:17px}header small{display:none}select{font-size:14px}h1{font-size:46px}footer{font-size:10px}nav button{padding:10px}#caption{font-size:10px}}
+</style>
+<header><strong>THE TRENCHES</strong><small>Listening Coast / offline studio</small><select aria-label="Founder" id="pick"><option value="0">#0006 · Lobo</option><option value="1">#0009 · Dr. Graft</option></select></header>
+<main><figure><img id="art" alt=""><canvas id="print" width="1024" height="1024" aria-label="Paper parade print" hidden></canvas><div id="caption" class="line tag"></div></figure>
+<aside><nav><button>Landscape</button><button>Resident</button><button>Original plate</button></nav>
+<h1 id="title"></h1><div class="line"><p id="intro"></p><img id="who" alt=""></div>
+<article aria-live="polite"><small id="stage"></small><p id="text"></p><button id="next"></button>
+<p id="verify"></p><details><summary>Inspect the study record</summary><dl id="record"></dl></details></article></aside></main>
+<footer>Fixture round · unsigned<span>Below sealed / 01</span></footer>
+<script>
+const data=__DATA__, $=id=>document.getElementById(id), buttons=[...document.querySelectorAll('nav button')];
+let pair,step,nonce=0;
+function view(i){
+ $('art').hidden=i===3;$('print').hidden=i!==3;
+ buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)));
+ if(i<3)$('art').src=pair.images[i];
+ $('art').alt=pair.name+' · '+buttons[i]?.textContent;
+ $('caption').textContent=['Founder study / '+pair.family,'Resident / '+pair.name,'Catalogue v3 / '+pair.site,'Wall / local proof of concept'][i];
+}
+function draw(){
+ const c=$('print').getContext('2d'),a=pair.id===6;
+ const paper='#F3E7D2',ink='#231A23',accent=a?'#2B425F':'#3B2C3F';
+ c.fillStyle=paper;c.fillRect(0,0,1024,1024);
+ c.fillStyle=accent;c.fillRect(40,40,944,944);
+ c.fillStyle=paper;c.font='bold 112px Arial';c.fillText('YESTERDAY',78,171);
+ c.save();c.translate(512,460);
+ for(let j=0;j<12;j++){c.rotate(Math.PI/6);c.fillStyle=j===0?'#F24723':'#CC893B';c.fillRect(-8,-237,16,61)}
+ c.fillStyle=paper;c.beginPath();c.arc(0,0,157,0,2*Math.PI);c.fill();
+ c.strokeStyle=ink;c.lineWidth=22;c.beginPath();c.moveTo(-101,-64);c.lineTo(0,0);c.lineTo(-33,-127);c.stroke();c.restore();
+ c.fillStyle=a?'#70C78D':'#CC893B';c.fillRect(125,695,774,73);
+ for(let x of [258,766]){c.fillStyle=ink;c.beginPath();c.arc(x,780,73,0,2*Math.PI);c.fill();c.fillStyle=paper;c.beginPath();c.arc(x,780,28,0,2*Math.PI);c.fill()}
+ c.fillStyle=paper;c.font='bold 56px Arial';c.fillText(a?'IS RUNNING LATE.':'HAS LEFT WITHOUT US.',78,933)
+}
+async function verify(){
+ const p=pair, token=++nonce;
+ try{
+ const names=['study','portrait','original'];
+ for(let i=0;i<3;i++){
+ const bytes=Uint8Array.from(atob(p.images[i].split(',')[1]),x=>x.charCodeAt(0));
+ const hash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),x=>x.toString(16).padStart(2,'0')).join('');
+ if(hash!==p[names[i]])throw Error('mismatch')
+ }
+ if(token===nonce)$('verify').textContent='3 / 3 embedded SVG hashes match this file.'
+ }catch(e){if(token===nonce)$('verify').textContent=e.message==='mismatch'?'Image mismatch. Check this file.':'Hash check unavailable in this viewer.'}
+}
+function show(){
+ const s=data.signal;
+ if(s.state!=='rehearsal'){view(0);$('stage').textContent='Quiet window';$('text').textContent='No reviewed signal passed the listening rules.';$('next').hidden=true;return}
+ $('verify').textContent='';nonce++;
+ const stages=[['01 / Listening Array',s.topic+' Heard on '+s.walls.map(i=>['Bluesky','Farcaster','Wikipedia','GDELT'][i]).join(', ')+'.','Open the Cut Room →'],['02 / Cut Room',s.brief,'See the sample print →'],['03 / Wall',pair.name+' exhibits a clock on wheels. This scripted example skips voting and settlement.','Check the artwork →'],['04 / Strata study','The print stays separate from the birth artwork. This local check tests file consistency only.','Replay ↻']];
+ const [stage,text,next]=stages[step];$('stage').textContent=stage;$('text').textContent=text;$('next').textContent=next;
+ if(step===2)draw();view(step===2?3:0);if(step===3)verify()
+}
+function select(){
+ pair=data.pairs[+$('pick').value];step=0;$('title').textContent=pair.title;$('who').src=pair.images[1];$('who').alt=pair.name;
+ $('intro').textContent=pair.id===6?'Lobo hangs film beside the stair. The listening walls surround the stepped cut from Kenan Tepe.':'Three bridges stitch Dr. Graft’s ravine together. The jagged cut follows the original traverse.';
+ $('record').replaceChildren();
+ for(const [key,v] of Object.entries({'Trench':pair.id,'Resident':pair.name,'Recipe bytes':pair.recipeBytes,'Recipe SHA-256':pair.recipe,'Original plate':pair.original,'Resident SVG':pair.portrait,'Landscape SVG':pair.study,'Signal fixture':data.signal.sha256})){
+ for(const [tag,value] of [['dt',key],['dd',v]]){const el=document.createElement(tag);el.textContent=value;$('record').append(el)}}
+ show()
+}
+buttons.forEach((b,i)=>b.onclick=()=>view(i));$('pick').onchange=select;
+$('next').onclick=()=>{step=(step+1)%4;show()};select();
+</script></html>
