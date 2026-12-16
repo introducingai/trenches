@@ -96,6 +96,22 @@ Analysis only. No drop rate is assigned and birth rules are unchanged.
 
 The same tier gives a different rate per face class, because the pools differ in size. Today, uniform picks inside a tier already give the stitched mask (the only uncommon flat mask) 30.0% against 12.2% for each common.
 
+## Proposals in review (After Rain 04, #103, 16 Dec)
+
+Codex's recommendations, reviewed by Claude on #103. None is adopted until Mr G decides; nothing freezes before the conflicts below are settled.
+
+| Proposal | Review |
+| --- | --- |
+| Colourway stored as A/B/C, resolved with the home bed | Agree; founders already match (Console A, Graft B, Vozinha C, Lobo A) |
+| Ore as presence only, at a fixed near-temple site; covering parts filtered out for that draw | Agree. Chimera on the far temple won't read facing right; the rear crown would |
+| Gems: chalk silver, grey marl niobium, ochre shale sapphire, ironstone gold (even homes) or emerald (odd) | Workable; silver on bone skin and niobium on dark heads need an ink keyline and a bone facet |
+| Specials in the ordinary range with exclusive allowlisted fields | Workable; the exclusive values enlarge P and the allowlist lives in the manifest |
+| Eight Legendaries (one per kin, two per craft) at P to P+7; the 1% item tier renamed Relic | Arithmetic holds (991 generated per craft); the manifest must carry each Legendary's kin and craft; the rename needs Mr G |
+| Bare face as an option; Vandal slash on a fixed shoulder seam when bare; tiers among equipped masks | Agree. Choose the encoding: a "none" mask code (+0.10 bit, bare at birth) or a bare flag over a hidden mask (+1 bit) |
+| P after colourway, two-value Ore and a no-mask code | 57.90 bits, about 6 spare |
+
+**Conflicts to settle before the freeze:** Crest's face (ivory in the study, ink today and on founder Graft); whether the founders turn right (their assignments stay); founder-only markings `brow` and `dome` in the markings dictionary; the Chimera site; Spire's veil and Cowl's hood crossing into the garment zone; crown clearance on Fan, Spire, Cowl, Anvil and Crest, which affects headgear by crown class; role mappings for mid-purple, teal and pink, and no signal-red carnation; a fixed signal for bare Vandals; the bare-face encoding; "Terra Roxa" against the English-only rule.
+
 ## Open for Mr G
 
 - Colourway: stored in the genome (3 values, fits in the spare range; founders keep their chosen colourways) or derived from the paired Trench.
