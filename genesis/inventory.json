@@ -47,6 +47,10 @@
     "bytes": 497,
     "sha256": "aa470ee3cb33cf101a7cf77d58ad58fdd5e7047571ec109ebda5e8847316b3c3"
   },
+  "evidence/catalogue-v3/render.py.txt": {
+    "bytes": 3392,
+    "sha256": "d4daf95bd59c1d4f6cff3b86edbd47aa0c26fc11e05de865665fdce5764d8918"
+  },
   "evidence/original-reading.md": {
     "bytes": 4166,
     "sha256": "93e02fc18e12445edecacfdb89d787887bf2811fea025f56486ea68c375f867f"
@@ -78,6 +82,10 @@
   "parcels/catalogue/source.mjs": {
     "bytes": 2655,
     "sha256": "743914c032ce377d841134b2db3871c98fcdb9d3b8f90c2ac5434dfd7137bf4e"
+  },
+  "parcels/coast.py": {
+    "bytes": 8825,
+    "sha256": "84a7c18c61ade98d4ea084df569bfe7d10b4d7a16609de62363101cde23de965"
   },
   "parcels/extract.mjs": {
     "bytes": 2538,
@@ -124,8 +132,8 @@
     "sha256": "69d65fb6bfdae741d326f32c618303489890ab45860c87403f35208c140455aa"
   },
   "parcels/render.py": {
-    "bytes": 3392,
-    "sha256": "d4daf95bd59c1d4f6cff3b86edbd47aa0c26fc11e05de865665fdce5764d8918"
+    "bytes": 5127,
+    "sha256": "5d17eef9aec359a7afa0bd8cc32db7f81008d5a0c5a50c96ce03eb1908d21ff4"
   },
   "parcels/sample.py": {
     "bytes": 3349,
@@ -327,13 +335,17 @@
     "bytes": 10118,
     "sha256": "d13a6cef6412ea3dfc704839d448f2dccfb18fe14d6647548272190bb2efcab7"
   },
+  "qa/check_coast.py": {
+    "bytes": 2402,
+    "sha256": "6bd3ad298e18d9841d48a62eb9dd25a684c085dc3a9f8214e6d83aacd73cb12e"
+  },
   "qa/palette.py": {
     "bytes": 4638,
     "sha256": "1a58f91751b4083271c6c259b4cd7c6c3b6e546293474f343355c7fceb41f411"
   },
   "rebuild.py": {
-    "bytes": 3468,
-    "sha256": "27c610dc798b8b4c7311e5bcd6d68c4bae3b37ef5a2951fe2ff5b5111fe108ae"
+    "bytes": 3905,
+    "sha256": "562cb7e25b6331643dd8cbf9d72f5fe3311874715e610e534a4002fee6d069d2"
   },
   "resident-inputs.json": {
     "bytes": 821,
