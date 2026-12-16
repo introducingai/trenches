@@ -1,0 +1,201 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><title>Resident studies • The Trenches</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+*{box-sizing:border-box}body{margin:auto;width:min(1400px,94%);background:#19171a;color:#f3e7d2;font:16px/1.4 Arial,sans-serif;padding:28px 0 64px}small,h5{color:#70c78d;letter-spacing:.14em;font:bold 12px monospace}h1,h2{margin:6px 0 12px;line-height:1;letter-spacing:-.055em;font-size:clamp(38px,6vw,88px)}h2{font-size:32px}p{max-width:69ch;color:#ccb8a0}header,nav,.actions{display:flex;gap:10px;justify-content:space-between;align-items:center;flex-wrap:wrap}nav{margin:24px 0 20px;padding:14px 0;border-block:1px solid #54494d}button,a{font:600 14px Arial;color:inherit;background:none;border:1px solid #6b5e61;padding:10px 15px;border-radius:24px;text-decoration:none;cursor:pointer}button[aria-pressed=true],button:hover,a:hover{background:#f3e7d2;color:#231a23}.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px 10px}.card{border:none;padding:0;text-align:left;border-radius:0}.card:hover{background:transparent;color:#70c78d}.grid img,dialog img{display:block;width:100%}.circle img{border-radius:50%}b{display:block;margin-top:10px;font-size:18px}i{display:block;font:13px/1.5 monospace;color:#ccb8a0}.mini img{width:var(--px);margin:auto}.mini .card{text-align:center}.mini{margin:72px 0}dialog{color:inherit;background:#19171a;width:min(680px,94vw);max-height:94dvh;overflow:auto;padding:20px;border:1px solid #54494d}dialog::backdrop{background:#07060ada}dialog img{max-height:67dvh;object-fit:contain}dialog header{margin-bottom:10px}#hint{margin:30px 0;border-top:1px solid #54494d;padding-top:19px}a:focus-visible,button:focus-visible{outline:2px solid #70c78d}@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr))}button,a{font-size:13px;padding:9px 11px}.actions{gap:5px}header>a{margin-bottom:8px}b{font-size:16px}i{font-size:11px}}
+</style>
+<header><small>THE TRENCHES　/　GENESIS</small><a href="./" id="back">← Terra Firme</a></header>
+<h1>Resident studies</h1><p id="lead"></p>
+<nav><div class="actions" id="modes"></div><div class="actions" id="sizes"></div></nav>
+<main class="grid" id="cards"></main>
+<p id="hint">Choose a portrait to inspect the full drawing and save its SVG. These are unsigned studies. The controls change the artwork for review only.</p>
+<dialog id="zoom"><header><h2 id="name"></h2><button id="close">Close ×</button></header><img id="full" alt=""><p id="summary"></p><a id="save">Save SVG ↓</a></dialog>
+<script>
+// Studio proof, right turn. Unit paths remain in the 256 grid at all output sizes.
+const inks={b:'#F3E7D2',s:'#CCB8A0',i:'#231A23',p:'#3B2C3F',n:'#2B425F',m:'#70C78D',u:'#CC893B',t:'#BE4E29',k:'#933621',r:'#F24723'}
+const P=(c,d,w=0)=>'<path fill="'+inks[c]+'" d="'+d+'"'+(w?' stroke="'+inks.i+'" stroke-width="'+w+'" stroke-linejoin="round"':'')+'/>'
+const line=(c,w,d)=>'<path fill="none" stroke="'+inks[c]+'" stroke-width="'+w+'" d="'+d+'"/>'
+const dot=(c,x,y,r)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+inks[c]+'"/>'
+const disc=dot('i',128,112,108)+[84,96].map(r=>'<circle cx="128" cy="112" r="'+r+'" fill="none" stroke="'+inks.n+'" stroke-width=".9"/>').join('')+
+Array.from({length:48},(_,j)=>{let a=Math.PI*j/24,r=j%6?97:101;return line(j%6?'s':'m',j%6?.65:1.5,'M'+(128+93*Math.sin(a)).toFixed(1)+' '+(112+93*Math.cos(a)).toFixed(1)+'L'+(128+r*Math.sin(a)).toFixed(1)+' '+(112+r*Math.cos(a)).toFixed(1))}).join('')
+const field=P('b','M0 0H256V256H0Z')
+const neck=P('s','M94 108 Q113 128 110 186 L93 204 132 238 171 204 146 186 Q145 157 165 133Z',2)+
+ P('i','M101 120L161 149 147 174Q130 152 117 152Z')+
+ P('b','M110 141Q118 182 143 217L112 196 104 194Q115 185 110 141')+
+ P('p','M126 156L145 175 146 195Z')
+const lower='L192 107 Q194 116 187 124 L181 139 174 161 Q172 167 164 166 L155 164 123 148 Q113 144 110 132'
+const crowns={
+ dome:'M110 132C105 117 90 104 61 89C34 75 23 64 30 49C38 31 69 22 102 25C144 28 169 46 182 77Q197 94 192 107',
+ hook:'M110 132C98 111 79 105 76 78Q72 51 37 68Q49 43 82 40C108 10 172 19 184 74Q197 92 192 107'}
+const crownShade={
+ dome:P('s','M29 54 Q36 68 83 66 C125 65 143 73 159 88 Q125 73 103 78Q118 84 120 100L104 92 109 113Q87 98 57 86Q28 70 29 54')+
+ P('u','M39 75Q104 95 111 121L96 109 78 98Z')+
+ P('p','M56 85Q97 95 107 114L98 110Q89 102 56 85'),
+ hook:P('p','M37 68Q56 48 87 55Q105 59 116 79Q89 65 85 84L84 99 77 86Q76 53 37 68')+
+ P('s','M37 68Q70 45 109 70L149 86Q126 82 117 85L108 81 119 99Q99 85 85 88L94 106 81 94Q79 78 77 72Q68 54 37 68')+
+ P('p','M95 82Q116 88 120 108Q110 94 95 82M58 60Q82 61 86 80L78 75Q73 60 58 60')}
+const eyeNear=P('i','M119 92C132 99 153 89 166 117C147 111 139 119 119 92Z')+dot('b',149,104,2.25)+dot('u',153,107,1)
+const eyeFar=P('i','M173 118Q174 100 190 95C189 110 184 112 173 118Z')+dot('b',184,104,1.95)
+function head(kin){
+ const hook=kin==='hook'
+ return P('b',crowns[kin]+lower+'Z',2.15)+crownShade[kin]+
+ P('s','M105 88Q119 99 123 113Q139 119 150 140L120 123Q116 109 105 88M177 72Q181 87 174 102L191 90Z')+
+ P('i','M94 108Q106 114 114 121L123 147 111 134Z')+
+ P('s','M113 121L143 151 158 164 124 147Z')+
+ P('s',hook?'M117 80Q158 78 167 110Q152 90 134 89Z':'M110 83Q154 81 166 110Q151 89 137 92Z')+
+ P('s','M123 97Q143 116 166 117Q145 122 132 110ZM175 120L191 107Q184 119 175 120')+
+ (hook?P('p','M115 93Q146 89 157 102L138 100Z'):P('i','M116 89L145 97 130 100Z'))+eyeNear+eyeFar+
+ P('i','M163 131Q167 126 169 134ZM172 134Q174 128 177 129Z')+
+ P('i',hook?'M149 145L163 141 166 142 170 141 176 144 164 144Z':'M151 144Q158 143 164 141L167 142 170 141 176 144 165 144Z')+
+ P('s',hook?'M158 146L173 146Q170 151 158 146':'M158 146L172 146 168 149 164 149Z')
+}
+const coat=P('n','M0 256L10 218 75 192 86 169 159 169 180 194 238 217 256 256Z',2)+P('p','M0 256L10 218 30 230 38 256ZM222 256L231 217 238 218 256 256Z')+
+ P('i','M24 219L79 195 137 232 198 201 225 218 208 221 179 256H60Z')+P('s','M28 256L19 222 79 195 135 230 186 198 231 216 222 256Z')+
+ P('b','M20 223L72 201 120 232 74 217Z')+P('n','M32 256L27 243 59 224 46 256ZM211 256L192 225 218 238 222 256Z')+
+ P('i','M73 196L110 177 147 174 183 196 148 256H119Z')
+const collar=P('n','M86 205L68 171 101 168 108 190 136 219 154 191 155 176 182 169 177 206 151 232 151 256H111Z',2)+
+ P('m','M68 171L102 168 103 174 78 176 107 214 89 205ZM182 169L178 207 145 232 145 256 139 256 139 229 172 202 174 177 155 182 155 176Z')+
+ P('i','M78 176L103 174 111 195 134 219 134 231ZM156 182L174 177 172 202 141 224Z')+
+ P('s','M85 188L121 226 128 256 94 256 100 222ZM150 233L181 208 177 256H150Z')+dot('i',159,237,3)+dot('m',159,237,1.7)
+const pleated=P('p','M107 114Q138 127 159 124L170 119 181 124 190 118L182 144 174 164Q171 170 163 168L119 149Z',2)+
+ P('n','M110 117Q142 134 169 123L158 133 127 133ZM126 139L160 140 169 137 155 146ZM134 150L153 153 162 151 156 158Z')+
+ P('i','M110 118L125 134 159 134 169 127 160 138 128 138 160 150 165 145 156 155 121 148ZM169 168L181 132 188 122 181 145 173 164Z')
+const mirror=P('i','M57 86Q128 61 184 73L188 83Q119 72 69 92Z')+
+ dot('i',115,71,21)+dot('s',115,71,17)+P('b','M115 54A17 17 0 0 0 115 88Z')+dot('p',115,71,6)+dot('b',118,68,1.6)
+const seam=line('p',1.4,'M114 71Q111 40 141 34M114 63l6 -2M111 56l10 1M114 47l10 4M119 40l8 6M128 35l6 6')
+const loop=line('i',11,'M182 260C151 222 211 189 218 218C225 247 196 242 198 262')+
+ '<path fill="none" stroke="'+inks.s+'" stroke-width="1.6" stroke-dasharray="2 2" d="M182 260C151 222 211 189 218 218C225 247 196 242 198 262"/>'+
+ P('r','M204 200L218 206 213 216 200 210Z')+
+ P('b','M184 256L181 246 187 237 201 233 214 237 224 256Z',2)+P('s','M183 248L198 241 211 244 200 245ZM190 253L199 248 212 251 201 251Z')
+const families=['dome','hook','anvil','crest','heart','fan','spire','cowl']
+const profiles={
+ anvil:'M110 132C102 90 40 105 28 71Q30 52 93 55Q141 35 173 52Q218 55 222 69Q219 84 193 90L192 107',
+ crest:'M110 132Q88 98 26 75C65 45 151 45 201 39L176 73Q189 79 192 107',
+ heart:'M110 132C88 111 45 107 50 61C55 22 102 9 137 52C177 4 219 54 198 91L192 107',
+ fan:'M110 132L64 77 92 47 119 43 153 51 183 76 192 107',
+ spire:'M110 132L85 79 123 22Q149 56 184 78L192 107',
+ cowl:'M110 132L77 85 Q139 40 190 74L192 107'}
+Object.assign(crowns,profiles)
+const trim={
+ anvil:P('u','M28 71Q52 57 95 78L113 118Q91 97 61 94Q33 89 28 71M222 69Q207 59 178 87L192 98 193 90Z')+
+ P('k','M38 80Q79 75 104 111L85 100Z')+P('s','M52 63Q112 55 140 88L113 79 125 106Q83 61 52 63M165 59Q181 63 187 75L177 90Z'),
+ heart:P('s','M51 50Q47 72 108 86L122 110 97 95 110 119Q39 85 51 50M137 52Q157 63 165 95Q151 65 137 52M201 57Q203 73 179 88L179 99Q202 87 201 57')+
+ P('u','M63 78Q97 95 110 119L88 103Z'),
+ fan:P('s','M68 78L115 88 128 114 102 98 112 121Z')+P('m','M87 56L107 98 86 84 39 70 92 89 71 62ZM141 43L168 54 180 78Z'),
+ spire:P('s','M122 24Q116 66 133 85L120 76 126 101 107 90 111 111 96 94Z')+P('t','M96 74L123 22 111 66 104 94ZM132 51L147 76 173 88Z'),
+ crest:P('i','M25 75L124 62 201 39 154 72 159 90 126 70 137 91Q89 71 92 104Z')+
+ P('u','M29 75L97 86 111 111 72 93ZM112 52L176 42 142 52 162 51 146 69Z')+
+ P('n','M111 78L149 96 133 96 128 120 102 112ZM186 89L176 100 176 83Z'),
+ cowl:P('i','M75 85L131 63 186 73 151 75 126 88 112 80 119 103Z')+
+ P('n','M97 92L123 105 121 123 107 111Z')}
+Object.assign(crownShade,trim)
+function drape(k){
+ if(k==='fan')return P('m','M112 132L31 92 54 81 38 63 66 63 57 43 84 45 84 28 112 40 124 23 143 41 151 32 183 77Z',2)+
+ P('n','M100 112L49 86 104 103 51 70 114 92 72 47 131 90 96 36 131 54Z')+
+ P('b','M111 126L42 78 111 109 75 65 113 83 90 34 128 50 111 46 135 89Z')
+ if(k==='spire')return P('s','M70 144L75 89 123 22 153 89 190 142 158 166 119 148Z',2)+
+ P('b','M70 144L79 89 122 25 88 99 82 158 93 109 98 158Z')+P('t','M68 149L81 100 75 153ZM97 161L100 118 107 161ZM161 119L186 145 180 151Z')
+ if(k==='cowl')return P('n','M48 106L114 23Q159 33 208 85L184 162 146 170 97 159Z',2)+P('i','M48 106L128 66 197 79 178 155 110 171Z')+
+ P('m','M48 106Q131 28 208 85Q148 51 48 106L97 159Z')+P('p','M114 24L90 74 113 55 161 47Z')
+ return ''
+}
+function face(k){
+ const dark=k==='crest'||k==='cowl',n=families.indexOf(k)
+ if(n<2)return head(k)
+ const top=P(dark?'p':'b',crowns[k]+lower+'Z',2.15)
+ const shading=P(dark?'i':'s','M110 104L123 114 149 138 127 126 117 125 125 147 113 135ZM134 153L166 165 146 152Z')
+ const cheek=[null,null,'M112 89L143 95 161 110 128 102Z','M110 86L147 89 163 107 139 98Z','M122 88Q149 79 164 107Q145 91 122 88','M114 85L149 90 160 101 135 95Z','M119 78L157 99 123 91Z','M117 90Q150 79 162 106Q138 89 117 90'][n]
+ const near=['','','M116 93Q152 92 166 117Q141 115 116 93','M115 90L151 98 166 117Q134 109 115 90','M121 98Q154 87 166 116Q136 119 121 98','M117 90Q151 93 166 117Q133 115 117 90','M124 90Q157 98 166 117Q144 118 124 90','M116 93Q148 90 166 117Q132 113 116 93'][n]
+ const edge=k==='cowl'?line('m',3,'M48 106L114 23Q159 33 208 85L184 162')+line('s',2,'M87 85Q138 52 188 74L193 104 187 123'):k==='crest'?line('u',2.4,'M26 75C65 45 151 45 201 39L176 73Q189 79 192 107'):''
+ return drape(k)+top+crownShade[k]+edge+shading+P(dark?'n':'s',cheek)+
+ P('i',near)+dot('b',149,104,2.35)+eyeFar+
+ (dark?line('u',2.6,'M118 93Q139 116 165 117M176 118Q186 114 191 103')+dot('u',146,106,2.4)+dot('b',183,105,2.3)+line('s',1.45,'M119 145Q151 165 168 166Q175 165 181 139'):P('s','M123 104Q139 118 163 119Q136 120 123 104'))+
+ (k==='crest'?P('u','M170 116L185 136 169 133 164 131Z'):P('i','M163 131Q167 126 169 134ZM172 134Q174 128 177 129Z'))+
+ P(dark?'s':'i',k==='heart'||k==='anvil'?'M153 141L162 143 166 141 176 142Q167 149 153 141':'M152 145L164 141 167 142 171 141 176 144Z')+
+ P(dark?'n':'s','M158 147H172L167 150Z')
+}
+const beak=P('b','M108 112L158 126 172 119 190 122 187 142 164 173 119 148Z',2)+P('s','M164 173L172 119 190 122 187 142Z')+line('i',1.6,'M166 124L160 167M162 129L171 130M161 136L170 137M160 143L169 144M159 150L168 151M158 157L166 158')
+const border=line('s',1.4,'M112 124L120 148 164 167Q171 169 174 164L182 144 189 122')+dot('s',117,125,1.45)
+const broad=P('s','M97 121Q102 147 102 186L90 205 130 238 171 204 154 186Q151 167 165 158Z',2)+P('i','M105 128L161 151 152 180 132 166Z')+P('b','M103 149L139 219 104 193Z')
+function socket(k){
+ const part=['cowl','anvil'].includes(k)?broad:neck
+ if(k==='heart')return P('s','M92 109L105 149 110 186 146 186 155 148Z')+neck
+ return ['crest','cowl'].includes(k)?part.replaceAll(inks.s,inks.p).replaceAll(inks.b,inks.n):part
+}
+
+function parts(kin,masked=false,founder=false){
+ if(!Object.hasOwn(crowns,kin)||founder&&(kin!=='dome'||!masked))throw Error('Invalid study combination')
+ return {field,disc,garment:coat,neck:socket(kin),collar,head:face(kin),markings:founder?seam:'',mask:masked?(kin==='crest'?beak:pleated+border):'',headgear:founder?mirror:'',tool:founder?loop:''}
+}
+function render(kin,masked=false,founder=false){
+ const layers=parts(kin,masked,founder)
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256">'+Object.entries(layers).map(([id,value])=>value?'<g id="'+id+'">'+value+'</g>':'').join('')+'</svg>'
+}
+// Four founder studies, in the order of the mainland camera stops.
+const ring=(r,c,w)=>'<circle cx="128" cy="112" r="'+r+'" fill="none" stroke="'+inks[c]+'" stroke-width="'+w+'"/>'
+const square=(s,c)=>line(c,.86,'M'+(128-s)+' '+(112-s)+'h'+s*2+'v'+s*2+'h-'+s*2+'Z')
+const ground=field+dot('i',128,112,108)
+const hand=P('b','M182 256L176 237 181 228 195 220 211 219 218 224 213 228 222 232 227 256Z',1.6)+P('s','M178 238L197 227 214 227 198 230ZM184 246L199 236 219 235 201 239ZM193 251L206 244 222 245 207 247Z')
+const wrap=P('t','M0 256L18 216 89 181 164 173 237 216 256 256Z',2)+P('p','M3 256L23 215 61 197 109 256ZM92 178L162 168 205 197 141 256 98 247Z')+P('k','M34 256L45 216 77 201 66 256ZM152 256L206 204 230 220 179 256Z')
+const crossing=P('u','M62 189L91 168 158 219 130 243Z',1.5)+P('i','M71 183L80 176 144 222 138 228Z')+P('t','M38 256L160 169 195 192 119 256Z',2)+P('b','M45 256L161 174 171 181 72 256Z')+P('p','M86 256L183 186 192 194 111 256Z')
+const grill=P('i','M105 111Q143 134 167 120L185 124 190 118 181 149 173 166 161 168 115 145Z',1.9)+P('p','M106 114L159 128 165 164 120 143Z')+P('s','M132 136L177 139 175 149 134 146Z')+P('i','M135 139L175 142 173 146 135 144Z')+P('m','M140 133L145 134 146 150 141 149ZM153 135L158 135 159 152 154 151ZM166 136L171 136 170 152 165 152ZM111 124L117 124 124 140 119 140Z')+dot('s',128,129,1.5)
+const rivet=P('n','M107 114Q144 127 168 120L186 125 190 119 180 150 172 166 164 168 119 149Z',1.8)+P('i','M112 120L163 140 167 167 120 149Z')+P('u','M143 137L177 139 175 147 144 145Z')+[[117,124],[121,136],[126,146],[137,151],[149,156],[161,161],[171,162],[181,132],[149,141],[171,143]].map(([x,y])=>dot('s',x,y,1.35)).join('')
+function founder(name){
+ if(name==='lobo')return render('dome',true,true)
+ const layers={field:ground,disc:'',garment:wrap,overlay:'',neck:'',collar:'',head:'',markings:'',mask:'',tool:'',accent:''}
+ if(name==='graft'){
+  layers.disc=line('u',.9,'M23 93L139 51 230 130 45 165 150 21 210 163 54 66 183 44 210 152 31 102 150 188 206 55 137 195 27 138')+ring(101,'k',1)
+  layers.neck=socket('crest');layers.head=face('crest');layers.collar=crossing
+  layers.overlay=P('u','M26 256L34 207 48 201 41 256Z')
+  layers.mask=beak
+  layers.tool=P('s','M188 256L208 204 217 204 198 256Z',1.5)+P('b','M208 204Q217 183 235 170L217 204Z',1.2)+hand
+  layers.accent=P('r','M143 158L189 121 186 132 153 157 155 153Z')
+ }else if(name==='console'){
+  layers.disc=[53,67,80].map(r=>square(r,'u')).join('')+line('t',1,'M31 110L125 16 224 110 125 205Z')
+  layers.neck=socket('anvil');layers.head=face('anvil')
+  layers.collar=P('u','M69 179L100 169 103 181 146 201 158 180 173 172 191 186 173 244 117 256 80 222Z',2)+P('k','M70 180L111 205 153 210 188 186 159 222 114 222Z')+P('b','M72 178L115 191 156 189 183 177 180 193 150 205 109 204Z')+P('t','M37 198L67 180 97 256 59 256Z')
+  layers.mask=grill;layers.tool=P('n','M186 256L214 173 220 174 196 256Z',1.5)+P('s','M212 181L216 164 225 167 220 184Z',1)+hand
+  layers.accent=P('r','M216 164Q215 157 229 142Q230 160 224 168Z')
+ }else if(name==='vozinha'){
+  layers.disc=Array.from({length:15},(_,j)=>{let y=26+12*j,w=Math.round(Math.sqrt(104**2-(y-112)**2));return line('s',.8,'M'+(128-w)+' '+y+'h'+2*w)}).join('')
+  layers.neck=neck;layers.head=face('fan')
+  layers.garment=coat.replaceAll(inks.s,inks.n).replaceAll(inks.b,inks.p)
+  layers.overlay=P('t','M30 219L66 195 121 256 83 256ZM211 211L193 204 166 256 191 256Z',1.8)+P('u','M55 218L76 205 89 220 67 234Z')+P('k','M60 219L75 210 84 219 68 229Z')
+  layers.collar=P('n','M76 181L95 169 144 199 160 172 180 177 153 234Z',2)+P('s','M95 173L145 206 160 177 171 178 146 222Z')
+  layers.markings=line('i',1.45,'M121 44Q153 51 170 86M129 43L126 50M140 48L135 55M150 54L144 60M159 62L152 67M166 71L158 76')
+  layers.mask=rivet;layers.tool=P('s','M192 218L210 173 217 175 203 218Z',1.5)+P('b','M169 210H221L216 251H175Z',1.5)+P('u','M167 207H223V214H167Z')+hand
+  layers.accent=P('r','M171 215H220L219 223H171Z')
+ }else throw Error('Unknown founder')
+ return '<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 256 256">'+Object.entries(layers).filter(([,v])=>v).map(([k,v])=>'<g id="'+k+'">'+v+'</g>').join('')+'</svg>'
+}
+
+const $=s=>document.getElementById(s)
+if(location.protocol==='file:')$('back').hidden=true
+const groupNames=['Bare faces','Mask fit','Founders']
+const who=['Lobo','Dr. Graft','Console','Vozinha'], homes=['#0006 · O Farol','#0009 · A Sutura','#3132 · O Pórtico','#0043 · A Oficina']
+const detail=['Dome · Splicer. The mirror, crown seam and red film tab identify Lobo.','Crest · Vandal. The stitched beak carries the red slash.','Anvil · Captionist. The mint grille leaves the signal to the brush tip.','Fan · Billposter. The brow stitching sits above the riveted mask. The seal on the paste pot carries the signal.']
+const descriptions=['Compare the eight silhouettes with the same coat, collar and lighting. The two neck widths follow the rig.','One pleated mask fits seven flat faces. Crest wears a separate stitched beak. Switch back to Bare faces to check the eye line.','Four individual studies connect the Founders to their landmarks. Their clothes, tools and signals are specific to each pair.']
+let mode=0,size=0,circle=false
+function ctrl(container,txt,pressed,action){const el=document.createElement('button');el.textContent=txt;el.setAttribute('aria-pressed',pressed);el.onclick=()=>{action();paint();Array.from($(container).children).find(n=>n.textContent===txt)?.focus({preventScroll:true})};$(container).appendChild(el)}
+function paint(){
+ for(const id of ['cards','modes','sizes'])$(id).replaceChildren()
+ groupNames.forEach((label,i)=>ctrl('modes',label,i===mode,()=>mode=i))
+ ;[0,64,32].forEach(n=>ctrl('sizes',n?n+' px':'Fit',n===size,()=>size=n))
+ ctrl('sizes','Circle',circle,()=>circle=!circle)
+ $('lead').textContent=descriptions[mode]
+ $('cards').className='grid'+(circle?' circle':'')+(size?' mini':'')
+ $('cards').style.setProperty('--px',size+'px')
+ const people=mode===2?['lobo','graft','console','vozinha']:families
+ people.forEach((k,i)=>{
+   const svg=mode===2?founder(k):render(k,mode===1)
+   const title=mode===2?who[i]:k[0].toUpperCase()+k.slice(1)
+   const label=mode===2?homes[i]:mode===1?(k==='crest'?'Stitched · beaked':'Pleated · flat'):['anvil','cowl'].includes(k)?'Broad socket':'Slender socket'
+   const btn=document.createElement('button'),img=new Image(),b=document.createElement('b'),note=document.createElement('i')
+   img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);img.alt='';b.textContent=title;note.textContent=label
+   btn.className='card';btn.append(img,b,note);$('cards').appendChild(btn)
+   btn.onclick=()=>{$('full').src=img.src;$('full').alt=title;$('name').textContent=title;$('summary').textContent=(mode===2?detail[i]:label)+' · '+new Blob([svg]).size+' bytes';$('save').href=img.src;$('save').download=k+'-'+['bare','mask','founder'][mode]+'.svg';$('zoom').showModal()}
+ })
+}
+$('close').onclick=()=>$('zoom').close()
+$('zoom').onclick=e=>{if(e.target===$('zoom')&&e.offsetX<0)$('zoom').close()}
+paint()
+</script></html>
