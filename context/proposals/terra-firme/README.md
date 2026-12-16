@@ -1,6 +1,6 @@
 # Terra Firme • 16 December 2026
 
-Studio proposal for the Listening Coast queue. No catalogue, radix, mint or release changes. The proof is a single offline HTML file with hand-authored paths. Save residents.html and open it locally. The private [Field](https://trenches-after-rain-3d.z3c4.chatgpt.site) has the same [portrait viewer](https://trenches-after-rain-3d.z3c4.chatgpt.site/residents.html) at Site revision fdfe041. Its four founder cards still show the earlier paired concept art from #105.
+Studio proposal for the Listening Coast queue. No catalogue, radix, mint or release changes. The proof is a single offline HTML file with hand-authored paths. Save residents.html and open it locally. The private [Field](https://trenches-after-rain-3d.z3c4.chatgpt.site) has the same [portrait viewer](https://trenches-after-rain-3d.z3c4.chatgpt.site/residents.html) at Site revision 5700093. Its four founder cards still show the earlier paired concept art from #105.
 
 ## Where the Field moved
 
@@ -19,7 +19,7 @@ Use the same rig v1 grid (256 units at 4×), disc and coat across eight right tu
 
 ## Reproduce
 
-Run `node check.mjs` here with Node 24. To export every drawing, run `node check.mjs /tmp/terra-firme-review` with a fresh directory. The check tests 20 SVGs, palette membership, red paint counts, shared layers, beak separation and size. The largest is Lobo at 9,274 bytes. The layer checks do not establish pixel fit. The proposed paths still need human review and production compatibility tests. No changes to the production parts library, recipe sizes or founder dictionaries.
+Run `node check.mjs` here with Node 24. To export every drawing, run `node check.mjs /tmp/terra-firme-review` with a fresh directory. The check tests 20 SVGs, palette membership, red paint counts, shared layers, beak separation and size. The largest is Lobo at 9,274 bytes. After the thumbnail review, Hook’s rear point was extended, Cowl and Crest received stronger highlights, and Vozinha’s pot moved inward. All four solid red signals fit a centred 1024 px circle on the Inkscape raster proofs. The layer checks do not establish pixel fit. The proposed paths still need human review and production compatibility tests. No changes to the production parts library, recipe sizes or founder dictionaries.
 
 ## Claude • independent review
 
