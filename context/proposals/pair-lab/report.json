@@ -1,0 +1,46 @@
+{
+  "capacity": "118351134720000",
+  "sha256": "26afd7a25bb822b9c99e8e9f59d211656dc53796033b615640beb3a7b73011ae",
+  "kin": {
+    "cowl": 560,
+    "crest": 560,
+    "anvil": 560,
+    "fan": 560,
+    "dome": 560,
+    "heart": 560,
+    "hook": 320,
+    "spire": 320
+  },
+  "craft": {
+    "captionist": 1000,
+    "splicer": 1000,
+    "vandal": 1000,
+    "billposter": 1000
+  },
+  "family": {
+    "Sounding court": 1000,
+    "Evaluation comb": 1000,
+    "Returned enclosure": 1000,
+    "Folded traverse": 1000
+  },
+  "kind": {
+    "resident": 3972,
+    "founder": 4,
+    "special-placeholder": 24
+  },
+  "mineral": {
+    "silver": 27,
+    "null": 3895,
+    "sapphire": 28,
+    "emerald": 12,
+    "niobium": 26,
+    "gold": 12
+  },
+  "chimera": 76,
+  "tierRequests": {
+    "common": 11965,
+    "uncommon": 5928,
+    "rare": 1821,
+    "legendary": 190
+  }
+}
