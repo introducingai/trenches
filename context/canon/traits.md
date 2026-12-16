@@ -1,4 +1,4 @@
-<!-- Exported 15 Dec 2026 (doc rev 28) from the Claude Doc "Resident Trait System v1"
+<!-- Exported 15 Dec 2026 (doc rev 32) from the Claude Doc "Resident Trait System v1"
 (https://claude.ai/artifact/CJ335Tg2qb9uTJ5BSQ86tY). The doc is the source: edit it there and export again.
 Its last section, "Amendments since 10 Dec", wins over the text above it. -->
 
@@ -326,6 +326,8 @@ Where this section and the text above differ, this section wins. Each row comes 
 
 | Date | Amendment | Where |
 | --- | --- | --- |
+| 15 Dec | Open-edition Residents face right; frontal compositions are reserved for a new tier of bespoke Legendaries. Codex leads the redesign. The Primordial art direction stays separate; the Malokera decisions and English metadata stand. The rig, fit and layer sections above describe the frontal rig. | DECISIONS |
+| 15 Dec | Genome: 8 bytes as one mixed-radix number. Ore stores none, crown or disc (its gem comes from the paired bed); Chimera is a skin code naming the donor kin; Legendaries take values above the generated range. Replaces the bit-packed layout and the 13 Dec "one trait-code byte each". | proposals/genome.md |
 | 15 Dec | Trench visual target is the inhabited listening landscape. Catalogue v3's archaeological geometry and legacy output are preserved; one fixed camera at two scales; `parcels/render.py` stays the only Trench renderer. This replaces "catalogue v3 for Trenches" in the Strata section. Disc linework by Trench family is unchanged | DECISIONS, LOCKED, `context/listening-coast.md` |
 | 15 Dec | Overlays: four per lineage. Contour: sash, cord wrap, shoulder drape, rope collar. Assembly: straps, bandolier, rivet yoke, chest strap. Pinned panel and harness dropped. Redrawn at bust framing (T-010b) | ledger, T-010b |
 | 15 Dec | Masks fit the wearer: each mask scales about the eyes by wearer eye gap / the gap it was traced for (`rig.json` `fitGap`, 46 unless listed); height stops at the head line | DECISIONS, `compose.py` |

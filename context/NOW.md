@@ -29,7 +29,7 @@ The Trenches Genesis: paired NFTs (a Trench cut from a real excavation + the mas
 3. Port launch scripts + preflight to HyperEVM: chain config, big-block toggle for studio deploys, paged `eth_getLogs` (50-block cap). Rehearse on 998 with a throwaway wallet.
 4. Test on 998: `tokenURI` eth_call gas for an on-chain composed Resident (SVG under 24 KB).
 5. Terms 0.5.
-6. Resident art: Assembly garments (#74), collars and overlays (T-010b), tools, headgear, chaos parts. Trench pipeline: polygon extrusion, section windows and rock beds stay planned behind the landscape view; no format change without agreement.
+6. Resident art: open-edition Residents face right (15 Dec). Codex leads the redesign and decides whether frontal part work (T-010b, #74, #87) continues; the frontal parts serve the new bespoke Legendaries. Genome method decided (`proposals/genome.md`); the radix table freezes at generator lock. Trench pipeline: polygon extrusion, section windows and rock beds stay planned behind the landscape view; no format change without agreement.
 7. Kyun backend sync; domains.
 8. Rename Avózinha → Vozinha in code, file names and art (`./audit.sh` lists the files).
 9. Cut Room: remove the devnet paid rooms (entry fees, stakes, rake, SOL payouts) and pay prizes from the world share (Claude, then a non-Claude review).
@@ -37,7 +37,7 @@ The Trenches Genesis: paired NFTs (a Trench cut from a real excavation + the mas
 
 ## Queued for workers
 
-Briefs wait in `ledger/inbox/` with their model and reviewer. Antigravity, in this order: T-030 (review of #90: solid necks and faces), T-010b (once the image quota resets: collars Sheet 8, and overlays redrawn at bust framing, Sheets 9b and 10b, on draft #87), T-020 (listening-form targets), T-011 to T-015, T-021. Workers take the first one here without a file in `inbox/done/` or an open PR of theirs. T-009 (Assembly garments, Sheets 6, 7, 7b) is delivered as #74 and waits for Mr G's look and Claude's trace check. T-022 (Listening Array review) and T-023 (feed costs) moved to Antigravity after T-021, since Muse is out of tokens. Still open from earlier: T-004 to T-007.
+Briefs wait in `ledger/inbox/` with their model and reviewer. Antigravity, in this order (frontal art tasks only after Codex confirms, see Next 6): T-030 (review of #90: solid necks and faces), T-010b (once the image quota resets: collars Sheet 8, and overlays redrawn at bust framing, Sheets 9b and 10b, on draft #87), T-020 (listening-form targets), T-011 to T-015, T-021. Workers take the first one here without a file in `inbox/done/` or an open PR of theirs. T-009 (Assembly garments, Sheets 6, 7, 7b) is delivered as #74 and waits for Mr G's look and Claude's trace check. T-022 (Listening Array review) and T-023 (feed costs) moved to Antigravity after T-021, since Muse is out of tokens. Still open from earlier: T-004 to T-007.
 
 ## Blocked on Mr G
 
