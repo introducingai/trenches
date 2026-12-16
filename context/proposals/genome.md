@@ -57,10 +57,50 @@ This replaces "one trait-code byte each" (13 Dec).
 
 1. Codex's right-facing redesign settles the face and crown classes and every pool size.
 2. Freeze the field order and this table; recompute `P` and check `P + L < 2^64`, where `L` is the Legendary count.
-3. Ship the reference encoder and decoder with tests beside the generator. The ResidentRenderer's on-chain decoder must match it on every test vector.
-4. Seal: commit the seed hash and the genome table.
+3. Ship the reference encoder and decoder with tests beside the generator. The ResidentRenderer's on-chain decoder must match it on every test vector, in a second language.
+4. Decode rejects any index beyond the pool its lineage, craft, face or crown class selects (the radix is the largest pool, so shorter pools leave invalid codes).
+5. Every founder's genome is written out in full in `founders.json`. No field may fall back to a dictionary's first entry.
+6. Rarity: in every pool and face class, per-item odds keep tier order (each common at least each uncommon, each uncommon at least each rare, and so on). "None" has its own declared weight per slot. The rarity report gives realized counts from the sealed draw, overall and per kin.
+7. Seal one manifest binding the seed commit, the generator code hash, the codec version and dictionary hash (canonical JSON, order significant), the genome table root, the founder genomes, the Specials and Legendary manifests and the parts-library hash. The renderer contract holds the same dictionary hash.
+
+## Reconciled with Pair Lab 01 (#98, 16 Dec)
+
+Codex's lab is an earlier rehearsal; its dictionaries are not frozen. What this spec takes from it, and where it differs:
+
+| Topic | #98 | This spec |
+| --- | --- | --- |
+| Packing | 6-byte mixed radix, then a byte for Ore and a byte for the donor | One 8-byte mixed radix; the same dictionaries would take about 50.8 bits instead of 62.8 |
+| Versioning | Version and dictionary hash outside the bytes, bound in the manifest | Adopted (lock item 7) |
+| Invalid codes | Rejects unused Assembly indices, unsorted print pairs | Adopted as lock item 4; the joint overprint code has no unsorted pairs to reject |
+| Ore | Presence only; temple inlay and a bed facet; gem by bed, ironstone gold on even homes and emerald on odd | Placement open (2 or 3 values); the parity split is one answer to the five-gems question |
+| Chimera | Donor byte 1–8; skin plain and markings none when present | Skin codes 4–10; "no competing markings" kept as a compatibility filter |
+| Colourway | Stored, 3 values | Open: the master spec derives it from the paired Trench |
+| Rarity | Empty tiers fall back to common; uniform pick inside a tier | Lock item 6; the decision (60/30/9/1) is unchanged |
+| Specials | Placeholder flags on generated genomes | Open: generated range with dictionary entries of their own, or the bespoke range like Legendaries |
+| Workshop cues | Per craft, in the pair study view | Never in the Trench renderer (its input is the recipe alone); a pair card, or the Resident's field layer if Mr G wants them in birth art |
+
+## Hypothetical: a no-mask entry
+
+Analysis only. No drop rate is assigned and birth rules are unchanged.
+
+- **Genome:** the mask radix goes from 14 to 15 per face class. `P` grows from 56.80 to 56.90 bits, and the space above it stays 137 times `P`. No byte is added.
+- **Vandal:** the craft's one signal is the mask slash, so a no-mask Vandal has no signal slot. Either exclude no-mask for Vandals or move the slash to a reviewed slot.
+- **Odds by tier placement**, with today's drawn masks and #98's temporary bins:
+
+| No-mask placed in | Flat (7 kin) | Beaked (Crest) | All Residents, Vandals excluded |
+| --- | ---: | ---: | ---: |
+| Common | 10.17% | 14.00% | 8.03% |
+| Uncommon | 15.00% | 15.00% | 11.25% |
+| Rare | 4.50% | 9.00% | 3.85% |
+| Legendary | 1.00% | 1.00% | 0.75% |
+
+The same tier gives a different rate per face class, because the pools differ in size. Today, uniform picks inside a tier already give the stitched mask (the only uncommon flat mask) 30.0% against 12.2% for each common.
 
 ## Open for Mr G
+
+- Colourway: stored in the genome (3 values, fits in the spare range; founders keep their chosen colourways) or derived from the paired Trench.
+- Ore placement: fixed (temple inlay and bed facet) or a choice of crown or disc.
+- Specials: generated genomes with entries of their own, or bespoke values beside the Legendaries.
 
 - Five gems, four beds: map each bed to one gem (one gem drops, or stays for Legendaries), or let bed and colourway pick from all five.
 - "Legendary" now names both the 1% item tier and the bespoke frontal tier; one needs a different word before the metadata locks.
