@@ -1,0 +1,16 @@
+const fs=require('fs'),crypto=require('crypto'),assert=require('assert/strict')
+const read=p=>fs.readFileSync(p,'utf8')
+const index=JSON.parse(read('proofs/index.json'))
+const code=read(__dirname+'/art.cjs').replace('module.exports=portrait','')+'\nconst src='+JSON.stringify(read('Dome.svg'))+',pinned='+JSON.stringify({6:read('6p.svg'),9:read('9p.svg')})+',rows='+JSON.stringify(index.map(x=>x.fixture))+';function render(id){return pinned[id]||portrait(rows[id-1],src)}'
+const html=read(__dirname+'/view.html').replace('/*ART*/',()=>code)
+const scripts=html.split('<script>').slice(1).map(s=>s.split('</script>')[0])
+const render=Function(scripts[0]+';return render')()
+const els={},get=s=>els[s]??={value:'',add(){}}
+Function('document','Option',scripts.join('\n'))({querySelector:get,querySelectorAll:()=>[]},class{})
+assert(get('article').innerHTML.includes('Vozinha'))
+get('#next').onclick();assert(get('article').innerHTML.includes('#0001'))
+get('#kin').value='cowl';get('#kin').onchange();assert(get('#count').textContent.endsWith('/ 484'))
+get('input').value=4000;get('form').onsubmit({preventDefault(){}});assert(get('article').innerHTML.includes('#4000'))
+for(const x of index)assert.equal(crypto.createHash('sha256').update(render(x.id)).digest('hex'),x.sha256)
+fs.writeFileSync('Press-03.html',html)
+console.log('All portrait hashes reproduced')
