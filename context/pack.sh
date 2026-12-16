@@ -6,7 +6,7 @@ set -euo pipefail
 cd "$(dirname "$0")"
 mode="${1:-full}"
 core=(NOW.md LOCKED.md DECISIONS.md GLOSSARY.md)
-full=("${core[@]}" MAP.md canon/spine.md canon/traits.md ROUTING.md HANDOFF.md)
+full=("${core[@]}" MAP.md listening-coast.md canon/spine.md canon/traits.md ROUTING.md HANDOFF.md)
 if [ "$mode" = core ]; then files=("${core[@]}"); else files=("${full[@]}"); fi
 mkdir -p dist
 out="dist/trenches-pack${mode/full/}.md"; out="${out/core/-core}"

@@ -1,6 +1,6 @@
 # NOW
 
-Updated 2026-12-15 by Claude. Replace this file, don't append. One page.
+Updated 2026-12-15 by Claude and Codex. Replace this file, don't append. One page.
 
 ## The project in one line
 
@@ -10,9 +10,9 @@ The Trenches Genesis: paired NFTs (a Trench cut from a real excavation + the mas
 
 | Track | State | Where |
 | --- | --- | --- |
-| Resident art | Masked-alien PFP busts on a shared rig. All eight kin heads (Sheets 1 and 3, PR #48) and eight masks (Sheet 2, PR #47) traced and archived; every mask fits every head. Next: load traced parts into compose and the compat check (contrast swap, drape zone for Cowl and Spire), Sheets 2–5, all Gemini target sheets, the Lobo plate (#41) and palette v2 (#42) merged into `genesis/production-kit` 13 Dec. Rig v1 (#43) merged 13 Dec after agy's re-check. The eight Contour garments are traced, loaded into compose and compat, and merged (#61, 13 Dec): the first traced parts in use. All eight traced heads and eight traced masks are in the composer, merged into `genesis/production-kit` 14 Dec (#72, after T-027 and T-027b): busts are built from traced art, every genome is under 24 KB (worst 23.8 KB). Stitched redrawn full-face (Sheet 2b, #80) and traced in (#80 and #81, merged 15 Dec). Masks now scale to each kin's eye gap: busts are now built from traced art. The eight approved trait-test parts are traced and in the composer too (#72, merged). Next: trace the Contour garments, then Assembly garments (T-009), collars, tools, headgear, chaos parts | PR #43 `genesis/resident-rig`, Trait System v1 (canon/traits.md) |
+| Resident art | Eight heads, eight masks, Contour and the approved test parts are in compose. Stitched and eye-gap fit merged. #90 needs T-030. #74 needs visual and trace review. #87 needs T-010b. | canon/traits.md still needs the Claude export |
 | Palette | v2, ten inks, locked | PR #42, `genesis/palette.json` |
-| Trench art | Founder plates rebuild byte for byte. Next: polygon extrusion, rock beds as band orders (format STP2), section windows | `genesis/parcels/render.py` |
+| Trench art | Mr G chose inhabited coastal excavations. Keep the archaeological plans. Review #92 and prototype #0006 with Lobo, then #0009 as the tightest recipe. Preserve legacy rebuilds. | [Listening Coast](listening-coast.md) |
 | Chain | Moving Robinhood → HyperEVM (999 mainnet, 998 testnet, gas HYPE). Robinhood rehearsal passed 9 Dec, now historical | PR #36 `launch/open-doors`; HyperEVM port in PR #49 `launch/hyperevm-port` (998-fork preflight passes; review fixes in; merged into launch/open-doors 12 Dec; next: the 998 rehearsal) |
 | Terms | 0.4 approved 9 Dec; 0.5 needed (Hyperliquid, no allocation clauses, price in HYPE) | `strata/winning-print-v2/reference/` |
 | Lore | Spine v0.3 (grammar, world diagram, seasons, judging, money, governance) | canon/spine.md |
@@ -20,7 +20,7 @@ The Trenches Genesis: paired NFTs (a Trench cut from a real excavation + the mas
 | Listening Array | Decided 12 Dec as the heartbeat. Proposal v0.1; review (T-022) and feed costs (T-023) queued; build step 1 (open walls on Kyun) not started | proposals/listening-array.md |
 | Trench form | Listening shapes decided as direction 12 Dec. Ear targets (T-020) and renderer ear layer (T-021) queued | proposals/listening-array.md § art |
 | Underground | Season 2. Launch contracts support it; `Below: Sealed` merged into `launch/open-doors` 14 Dec | proposals/season-2-underground.md |
-| Orchestration | Claude is the only orchestrator (13 Dec). Workers take briefs from `ledger/inbox/` only | DECISIONS |
+| Orchestration | Codex leads Listening Coast integration and keeps this workstream current. Claude coordinates the wider queue and independent review. Agy uses the existing inbox. | DECISIONS |
 
 ## Next, in order
 
