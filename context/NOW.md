@@ -10,7 +10,7 @@ The Trenches Genesis: paired NFTs (a Trench cut from a real excavation + the mas
 
 | Track | State | Where |
 | --- | --- | --- |
-| Resident art | Eight heads, eight masks, Contour and the approved test parts are in compose. Stitched and eye-gap fit merged. #90 needs T-030. #74 needs visual and trace review. #87 needs T-010b. | canon/traits.md still needs the Claude export |
+| Resident art | Eight heads, eight masks, Contour and the approved test parts are in compose. Stitched and eye-gap fit merged. #90 needs T-030. #74 needs visual and trace review. #87 needs T-010b. | canon/traits.md (exported 15 Dec, with amendments) |
 | Palette | v2, ten inks, locked | PR #42, `genesis/palette.json` |
 | Trench art | Mr G chose inhabited coastal excavations. Keep the archaeological plans. Review #92 and prototype #0006 with Lobo, then #0009 as the tightest recipe. Preserve legacy rebuilds. | [Listening Coast](listening-coast.md) |
 | Chain | Moving Robinhood → HyperEVM (999 mainnet, 998 testnet, gas HYPE). Robinhood rehearsal passed 9 Dec, now historical | PR #36 `launch/open-doors`; HyperEVM port in PR #49 `launch/hyperevm-port` (998-fork preflight passes; review fixes in; merged into launch/open-doors 12 Dec; next: the 998 rehearsal) |
@@ -24,14 +24,16 @@ The Trenches Genesis: paired NFTs (a Trench cut from a real excavation + the mas
 
 ## Next, in order
 
-1. Port launch scripts + preflight to HyperEVM: chain config, big-block toggle for studio deploys, paged `eth_getLogs` (50-block cap). Rehearse on 998 with a throwaway wallet.
-2. Test on 998: `tokenURI` eth_call gas for an on-chain composed Resident (SVG under 24 KB).
-3. Terms 0.5.
-4. Art: masks sheet, garments, tools, chaos parts, open-edition kin; close-block Trench renderer.
-5. Kyun backend sync; domains.
-6. Rename Avózinha → Vozinha in code, file names and art (`./audit.sh` lists the files).
-7. Cut Room: remove the devnet paid rooms (entry fees, stakes, rake, SOL payouts) and pay prizes from the world share (Claude, then a non-Claude review).
-8. Listening Array step 1: Bluesky, Farcaster, Wikipedia, GDELT listeners + Distiller on Kyun; two weeks of "what we heard" logs before any round.
+1. Listening Coast, first deterministic landscape: Lobo #0006 (Codex builds a landscape view in `parcels/render.py`; Claude reviews it against the renderer checks in [listening-coast.md](listening-coast.md)). Show the v3 plate, the landscape and Lobo's bust together at 64 and 1024 px. The cut stays the recipe's rectilinear plan.
+2. Then Graft #0009 (485 of 512 recipe bytes), then check all four founders before expanding.
+3. Port launch scripts + preflight to HyperEVM: chain config, big-block toggle for studio deploys, paged `eth_getLogs` (50-block cap). Rehearse on 998 with a throwaway wallet.
+4. Test on 998: `tokenURI` eth_call gas for an on-chain composed Resident (SVG under 24 KB).
+5. Terms 0.5.
+6. Resident art: Assembly garments (#74), collars and overlays (T-010b), tools, headgear, chaos parts. Trench pipeline: polygon extrusion, section windows and rock beds stay planned behind the landscape view; no format change without agreement.
+7. Kyun backend sync; domains.
+8. Rename Avózinha → Vozinha in code, file names and art (`./audit.sh` lists the files).
+9. Cut Room: remove the devnet paid rooms (entry fees, stakes, rake, SOL payouts) and pay prizes from the world share (Claude, then a non-Claude review).
+10. Listening Array step 1: Bluesky, Farcaster, Wikipedia, GDELT listeners + Distiller on Kyun; two weeks of "what we heard" logs before any round.
 
 ## Queued for workers
 
