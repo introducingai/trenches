@@ -2,7 +2,7 @@ import unittest,json
 from pathlib import Path
 from listener import distil,digest
 class Checks(unittest.TestCase):
- def setUp(self): self.d=json.loads(Path('sample.json').read_text())
+ def setUp(self): self.d=json.loads(Path(__file__).with_name('sample.json').read_text())
  def test_match(self):
   r=distil(self.d);self.assertEqual(r['walls'],[0,2,3]);self.assertEqual(r,distil(self.d))
   self.assertEqual(r.pop('sha256'),digest(r));self.assertNotIn('sample-a',str(r))
