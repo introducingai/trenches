@@ -1,0 +1,47 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>The Trenches · 100 studies</title>
+<style>
+*{box-sizing:border-box}body{background:#201c21;color:#f5e5cc;font:16px system-ui;margin:3vw auto;width:94%;max-width:1540px}h1{font:clamp(36px,6vw,82px) Georgia;margin:.25em 0}small{letter-spacing:.13em;color:#91c9ab}p{color:#cbbca8;max-width:70ch;line-height:1.45}nav{position:sticky;top:0;display:flex;gap:7px;flex-wrap:wrap;background:#201c21;padding:12px 0;align-items:center;border-block:1px solid #57484a;z-index:2}button,select{background:#2c252a;color:inherit;border:1px solid #755e52;padding:10px 12px;border-radius:6px;font:inherit;cursor:pointer}button:hover,select:hover{border-color:#efc585}button[aria-pressed=true]{color:#1c2421;background:#91c9ab}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:18px 9px;margin:18px 0}main.double{grid-template-columns:repeat(auto-fill,minmax(min(100%,420px),1fr))}main button{padding:0;background:none;border:none;text-align:left}figure{display:flex;gap:3px;margin:0}img{width:100%;min-width:0;aspect-ratio:1;display:block}b{display:block;margin-top:8px;font:19px Georgia}span{font-size:13px;color:#c8b79c}dialog{background:#201c21;color:inherit;border:1px solid #83684e;width:min(1100px,96vw);max-height:95vh}dialog::backdrop{background:#100e12e8}dialog button{margin:4px}dialog figure{margin:12px 0}table{border-collapse:collapse;width:100%}td,th{text-align:left;padding:7px;border-bottom:1px solid #524449;font-size:14px}summary{cursor:pointer;padding:10px 0}#count{margin-left:auto}@media(max-width:640px){main{grid-template-columns:1fr 1fr}nav{position:static}button,select{font-size:13px;padding:8px}b{font-size:16px}dialog figure{flex-direction:column}td,th{font-size:11px;padding:4px}}
+</style>
+<small>THE TRENCHES　 /　 PRESS 25</small><h1>One hundred cuts</h1>
+<p>25 studies per trench family. Study numbers run in board order, left to right. Open a study to inspect the route and lighting.</p>
+<details><summary>Trait counts · 100 studies against the 4,000-row pool</summary><table id="stats"></table></details>
+<nav><button>Trenches</button><button>Resident pairs</button><button>Closest matches</button><select aria-label="Family" id="family"></select><select aria-label="Light" id="light"></select><select aria-label="Route" id="route"></select><span id="count"></span></nav>
+<p id="note"></p><main></main>
+<dialog><button id="close">Close</button><button id="prev">Previous</button><button id="next">Next</button><div id="focus"></div></dialog>
+<script>
+const [rows,images,portraits,stats]=/*DATA*/
+const $=s=>document.querySelector(s),buttons=[...document.querySelectorAll('nav button')],keys=['family','light','route']
+let mode=0,visible=[],index=0
+const label=r=>String(r.study).padStart(3,'0')+' · '+r.layout
+const photo=(src,alt)=>'<img alt="'+alt+'" src="'+src+'">'
+function pictures(r){
+ const alt=mode===1?photo(portraits[r.layout],r.layout+' reference'):''
+ return '<figure>'+alt+photo(images[r.study-1],label(r))+(mode===2?photo(images[r.neighbor-1],'Study '+r.neighbor):'')+'</figure>'
+}
+function caption(r){return '<b>'+label(r)+(mode===2?' / '+label(rows[r.neighbor-1]):'')+'</b><span>'+r.geology+' · '+r.light+' · '+r.route+'</span>'}
+function info(r){return '<b>'+label(r)+'　·　P24 / '+r.code+'</b><p>'+[r.family,r.span,r.depth,r.fracture,r.route,r.geology,r.light,r.weather,r.coast,r.architecture,r.workshop,r.vegetation,r.fixture].join(' · ')+'</p>'}
+function detail(i){
+ index=(i+visible.length)%visible.length
+ const r=visible[index]
+ $('#focus').innerHTML=pictures(r)+info(r)+(mode===2?info(rows[r.neighbor-1]):'')
+ if(!$('dialog').open)$('dialog').showModal()
+ $('dialog').scrollTop=0
+}
+function show(){
+ visible=rows.filter(r=>keys.every(k=>!$('#'+k).value||$('#'+k).value===r[k]))
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',i===mode))
+ $('#count').textContent=visible.length+' / 100'
+ $('#note').textContent=['Press 24 renderer. Filters change the sample view only.','The eight Press 14 portrait references repeat by layout. These are illustrative pairings.','Each study appears beside its closest match across all 100 thumbnails. The score compares colour and tonal structure below the skyline.'][mode]
+ $('main').className=mode?'double':''
+ $('main').innerHTML=visible.length?'':'No matches. Try a different filter.'
+ visible.forEach((r,i)=>{const b=document.createElement('button');b.innerHTML=pictures(r)+caption(r);b.onclick=()=>detail(i);$('main').append(b)})
+}
+buttons.forEach((b,i)=>b.onclick=()=>{mode=i;show()})
+for(const k of keys){const s=$('#'+k);s.add(new Option('All · '+k,''));for(const v of new Set(rows.map(r=>r[k])))s.add(new Option(v,v));s.onchange=show}
+$('#stats').innerHTML='<tr><th>Trait</th><th>Value</th><th>Sample</th><th>Pool</th></tr>'+stats.map(s=>'<tr><td>'+s.trait+'</td><td>'+s.value+'</td><td>'+s.sample_count+'%</td><td>'+(s.population_count/40).toFixed(2)+'%</td></tr>').join('')
+$('#close').onclick=()=>$('dialog').close()
+$('#next').onclick=()=>detail(index+1)
+$('#prev').onclick=()=>detail(index-1)
+show()
+</script>
