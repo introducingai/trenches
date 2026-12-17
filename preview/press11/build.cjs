@@ -2,7 +2,7 @@ const fs=require('fs'),assert=require('assert'),p=require('./load.cjs')
 const code=fs.readFileSync(__dirname+'/coat.js','utf8')
 const {cuts,dress}=Function(code+';return {cuts,dress}')()
 const h=fs.readFileSync('Press-09.html','utf8')
-const preview=h.replace('</script>',()=> '\n'+code+'\nconst original11=people.render;people.render=id=>[6,9,43,3132].includes(id)?original11(id):dress(original11(id),people.rows[id-1])\n</script>').replace('Press 09　','Press 11　').replace('url(pressEight(id))','url(original11(id))').replace('09 · ','11 · ').replace('08 · ','09 · ').replace('09-resident-','11-resident-').replace('08-resident-','09-resident-').replace('let id=3132,','let id=1,').replaceAll('Same tailoring in both versions','Wardrobe study').replaceAll('Anatomy study','Founder unchanged')
+const preview=h.replace('</script>',()=> '\n'+code+'\nconst original11=people.render;people.render=id=>[6,9,43,3132].includes(id)?original11(id):dress(original11(id),people.rows[id-1])\n</script>').replace('Press 09　','Press 11　').replace('url(pressEight(id))','url(original11(id))').replace('09 · ','11 · ').replace('08 · ','09 · ').replace('09-resident-','11-resident-').replace('08-resident-','09-resident-').replace('let id=3132,','let id=1,').replaceAll('Press 06 above · Press 06 below','Press 09 vs Press 11').replaceAll('Anatomy study','Founder unchanged')
 const next=Function(preview.split('<script>')[1].split('</script>')[0]+';return people')()
 Function(preview.split('<script>')[2].split('</script>')[0])
 let max=0,counts={}
