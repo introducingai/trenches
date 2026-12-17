@@ -1,0 +1,15 @@
+{
+  max: 18891,
+  over: 0,
+  counts: {
+    'tidal pools moonlight': 419,
+    'headland moonlight': 422,
+    'harbour moonlight': 493,
+    'tidal pools rain': 461,
+    'harbour first light': 387,
+    'headland first light': 473,
+    'headland rain': 433,
+    'harbour rain': 448,
+    'tidal pools first light': 460
+  }
+}
