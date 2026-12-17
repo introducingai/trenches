@@ -1,0 +1,3 @@
+const fs=require('fs'),h=fs.readFileSync('Press-08.html','utf8')
+require('assert').equal(require('crypto').createHash('sha256').update(h).digest('hex'),'ad6edad54968066be6cc073fb44a7dfaff5057899df074d6af95ae4d42e4034b')
+fs.writeFileSync('Press-09.html',h.replace('</script>',()=> '\n'+fs.readFileSync(__dirname+'/model.js','utf8')+'\n</script>').replace('Press 08　','Press 09　').replace('url(baseline(id))','url(pressEight(id))').replace('08 · ','09 · ').replace('07 · ','08 · ').replace('08-resident-','09-resident-').replace('07-resident-','08-resident-').replaceAll("Tailoring study","Anatomy study"))
