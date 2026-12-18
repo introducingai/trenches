@@ -1,0 +1,17 @@
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>The Trenches • Press 32</title>
+<style>
+body{background:#19171d;color:#ffebca;margin:4vw auto;width:92%;max-width:1440px;font:15px system-ui}small,span{color:#8acbb2}h1{font:normal clamp(38px,5vw,74px) Georgia;margin:12px 0}nav{display:flex;gap:7px;flex-wrap:wrap;align-items:center;margin:22px 0}select,button{font:inherit;color:inherit;background:#211e26;border:1px solid #605657;border-radius:5px;padding:9px;cursor:pointer}main{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(480px,100%),1fr))}main button{padding:0;text-align:left;border:0}button:hover,button:focus{outline:2px solid #8acbb2}figure{display:flex;gap:2px;margin:0}img{width:calc(50% - 1px)}p{margin:12px;text-transform:capitalize}dialog{background:#19171d;color:#ffebca;border:0;width:min(95%,1060px);padding:10px}dialog::backdrop{background:#000d}dialog button{margin:4px}
+</style>
+<small>THE TRENCHES　 /　 PRESS 32</small><h1>What remains</h1>
+100 provisional pairs. Select a pair for detail or compare the same cut across editions.
+<nav><button id="switch">Compare 31 / 32</button><select aria-label="Kin" id="kin"></select><select aria-label="History" id="build"></select><select aria-label="Setting" id="setting"></select><select aria-label="Family" id="family"></select><span></span></nav>
+<main></main><dialog><button onclick="this.parentNode.close()">Close</button><button onclick="focusPair(ix-1)">Previous</button><button onclick="focusPair(ix+1)">Next</button><section></section></dialog>
+<script>
+const rows=/*ROWS*/, qs=s=>document.querySelector(s),filters=[...document.querySelectorAll('select')]
+let list,ix,compare=false
+qs('#switch').onclick=()=>{compare=!compare;qs('#switch').textContent=compare?'Show pairs':'Compare 31 / 32';show()}
+function art(r){return '<figure><img loading="lazy" alt="'+(compare?'Press 31':r.kin)+'" src="'+(compare?r.before:r.face)+'"><img loading="lazy" alt="'+r.family+'" src="'+r.place+'"></figure><p><span>'+(compare?'31 → 32　':'')+r.study.padStart(3,'0')+' · '+r.kin+'</span>　'+r.family+' / '+r.build+' · '+r.setting+'</p>'}
+function focusPair(i){ix=(i+list.length)%list.length;const r=list[ix];qs('section').innerHTML=art(r)+'<p>Resident #'+r.resident+' · '+r.craft+' · '+r.coat+'　 /　 Trench study '+r.code+'</p>';if(!qs('dialog').open)qs('dialog').showModal()}
+function show(){list=rows.filter(r=>filters.every(f=>!f.value||r[f.id]===f.value));qs('span').textContent=list.length+' / 100';qs('main').innerHTML=list.map((r,i)=>'<button onclick="focusPair('+i+')">'+art(r)+'</button>').join('')||'No matches. Clear a filter.'}
+for(const f of filters){f.add(new Option('All · '+(f.id==='build'?'histories':f.id),''));for(const v of new Set(rows.map(r=>r[f.id])))f.add(new Option(v,v));f.onchange=show}show()
+</script>
