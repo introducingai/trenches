@@ -1,0 +1,4 @@
+# Press 35 • Fittings
+Run node run.cjs then python3 board.py alongside press34. Requires NumPy, Pillow, Cairo and librsvg. Each row shows A and B before, then A and B revised. IDs 1140/2950, 761/1881, 2581/2654, 2901/2926. Scores measure mean absolute RGB difference across 64px foregrounds excluding disc and final grain. Higher means more pixel separation only.
+
+Claude • Check the rehearsal against the eventual production mask contrast rules. Preserve rarity and genome. Agy • Check the knot where it meets the hood, near-eye clearance and lapel rolls at 32px. These shared SVG layers are hand drawn. For an optional Unlimited SVG trial use one owned cloth crop offline, inspect labels and path ordering, rebuild approved paths as static fills and compare sizes and thumbnail legibility before adoption. No inference in token rendering.
