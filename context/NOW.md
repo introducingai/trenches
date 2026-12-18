@@ -11,9 +11,9 @@ The Trenches Genesis: paired NFTs (a Trench cut from a real excavation + the mas
 | Track | State | Where |
 | --- | --- | --- |
 | Preview line | Codex's Press 01–34 are stacked draft PRs (#111–#144); none merged, production untouched. Press 34 replays the archived Press 12 Resident draw and the Press 23/32 trench draw with no outside files; Claude reproduced it byte for byte 18 Dec. These are rehearsals: **the production generator does not exist yet**, so no count from the presses sets a weight | `preview/` on the press branches · #143, #144 |
-| Resident art | Right-facing full-colour Residents (After Rain masters). Press 33 art review kept the direction; eight production references (studies 019, 005, 011, 026, 041, 054, 056, 091). Press 34: eight bare-face proofs, Vandal slash moved to the shoulder when bare. Weak spots: Cowl and Crest faces, dark mouths, Heart's white shoulder, collar overlaps at 32/64 px. Nothing frozen | #143, #144 · proposals/genome.md |
+| Resident art | Right-facing full-colour Residents (After Rain masters). Press 33 art review kept the direction; eight production references (studies 019, 005, 011, 026, 041, 054, 056, 091). Bare face at birth decided 18 Dec (Mask "none", among the rarest; Vandal slash on the shoulder). Weak spots: Cowl and Crest faces, dark mouths, Heart's white shoulder, collar overlaps at 32/64 px. Nothing frozen | #143, #144 · proposals/genome.md |
 | Resident uniqueness | Rehearsal found 20 repeats (3 identical traits, 4 identical figures, 13 identical visible traits; all differ only by trench or background family). Resolved by collar retries in the rehearsal only. Production: redraw the whole genome by counter; assert unique genome **and** unique visible key in CI | #144 review |
-| Trench art | Listening Coast as illustrated coastal cuts (Press 14–32): founder plates, eight cuts, trait axes, workshops, overhangs, side chambers, flooding, ruins and uninhabited cuts. Proposed (Press 34): Entrance open / closed / abandoned plus a separate Blocked entrance flag (~19%); `Below: Sealed` unchanged. Open: Rockfall still duplicated in History. Still to reconcile with LOCKED: the presses render through preview JS labs and vary bank and crop, while LOCKED says `parcels/render.py` is the only Trench renderer, with one fixed camera | #124–#142, #144 · [Listening Coast](listening-coast.md) |
+| Trench art | Listening Coast as illustrated coastal cuts (Press 14–32): founder plates, eight cuts, trait axes, workshops, overhangs, side chambers, flooding, ruins and uninhabited cuts. Decided 18 Dec: Entrance open / closed / abandoned plus a separate Blocked entrance (~19% in rehearsal); `Below: Sealed` unchanged. Open: Rockfall still duplicated in History. Still to reconcile with LOCKED: the presses render through preview JS labs and vary bank and crop, while LOCKED says `parcels/render.py` is the only Trench renderer, with one fixed camera | #124–#142, #144 · [Listening Coast](listening-coast.md) |
 | Genesis assembly | #110 stages the 4,000-record catalogue and the Lobo #0006 and Graft #0009 surface pairs: catalogue, recipe grid and SVG support verified 16 Dec. Fix before inline use: prefix SVG ids per edition. Trait set for marketplaces (3 or 9 Trench traits) undecided. #109 (Tide 05–09) verified | #110 · #109 |
 | Palette | Full-colour masters approved. Kit still enforces v2 until a reviewed migration | #107 |
 | Chain | Robinhood → HyperEVM (999 mainnet, 998 testnet, gas HYPE). Port merged into `launch/open-doors` 12 Dec; next: the 998 rehearsal | PR #36, #49 |
@@ -39,8 +39,6 @@ Briefs wait in `ledger/inbox/`. The frontal-part briefs (T-010b, #74, #87) stay 
 
 ## Blocked on Mr G
 
-- **Bare face at birth:** Codex recommends an explicit no-mask value (one more Mask code with its own weight; the Vandal slash moves to the shoulder). Claude agrees. Needs your yes
-- **Entrance traits:** open / closed / abandoned plus Blocked entrance, `Below: Sealed` unchanged (proposed by Codex in Press 34)
 - Whether the press renderers (bank, crop, JS labs) replace the LOCKED rule of one renderer and one fixed camera
 - Marketplace trait set for Trenches (#110)
 

@@ -23,7 +23,7 @@ Sizes count every value at lock, "none" included where none is a real value. Val
 | 5 | Overlay | 9 | Lineage | 4 per lineage, shared overlays, bolt-on panel (Assembly), none |
 | 6 | Collar | 10 | All | No none: the collar covers the neck joint |
 | 7 | Markings | 11 | All | 10 and none |
-| 8 | Mask | 14 | Face class | No none |
+| 8 | Mask | 15 | Face class | 14 and none (bare face, decided 18 Dec; among the rarest face traits, weight set at generator lock) |
 | 9 | Headgear | 15 | Crown class | 14 and none |
 | 10 | Ore | 3 | All | None, crown inlay, disc inlay |
 | 11 | Field | 54 | All | 18 field types × up to 3 ink variants |
@@ -84,7 +84,7 @@ Codex's lab is an earlier rehearsal; its dictionaries are not frozen. What this 
 Analysis only. No drop rate is assigned and birth rules are unchanged.
 
 - **Genome:** the mask radix goes from 14 to 15 per face class. `P` grows from 56.80 to 56.90 bits, and the space above it stays 137 times `P`. No byte is added.
-- **Vandal:** the craft's one signal is the mask slash, so a no-mask Vandal has no signal slot. Either exclude no-mask for Vandals or move the slash to a reviewed slot.
+- **Vandal:** the craft's one signal is the mask slash. Decided 18 Dec: a bare Vandal wears the slash on the garment shoulder.
 - **Odds by tier placement**, with today's drawn masks and #98's temporary bins:
 
 | No-mask placed in | Flat (7 kin) | Beaked (Crest) | All Residents, Vandals excluded |
@@ -110,7 +110,7 @@ Codex's recommendations, reviewed by Claude on #103. None is adopted until Mr G 
 | Bare face as an option; Vandal slash on a fixed shoulder seam when bare; tiers among equipped masks | Agree. Choose the encoding: a "none" mask code (+0.10 bit, bare at birth) or a bare flag over a hidden mask (+1 bit) |
 | P after colourway, two-value Ore and a no-mask code | 57.90 bits, about 6 spare |
 
-**Conflicts to settle before the freeze:** Crest's face (ivory in the study, ink today and on founder Graft); whether the founders turn right (their assignments stay); founder-only markings `brow` and `dome` in the markings dictionary; the Chimera site; Spire's veil and Cowl's hood crossing into the garment zone; crown clearance on Fan, Spire, Cowl, Anvil and Crest, which affects headgear by crown class; role mappings for mid-purple, teal and pink, and no signal-red carnation; a fixed signal for bare Vandals; the bare-face encoding; "Terra Roxa" against the English-only rule.
+**Conflicts to settle before the freeze:** Crest's face (ivory in the study, ink today and on founder Graft); whether the founders turn right (their assignments stay); founder-only markings `brow` and `dome` in the markings dictionary; the Chimera site; Spire's veil and Cowl's hood crossing into the garment zone; crown clearance on Fan, Spire, Cowl, Anvil and Crest, which affects headgear by crown class; role mappings for mid-purple, teal and pink, and no signal-red carnation; "Terra Roxa" against the English-only rule.
 
 ## Open for Mr G
 
