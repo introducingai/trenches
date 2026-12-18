@@ -1,9 +1,11 @@
 # DECISIONS
 
-Updated 2026-12-16. Newest first. Only Mr G makes a decision; anyone may record one he made. When a decision replaces an older one, the old row stays and gets its replacement in **Superseded by**, and its phrases go in `superseded.txt` so `audit.sh` can find leftovers.
+Updated 2026-12-18. Newest first. Only Mr G makes a decision; anyone may record one he made. When a decision replaces an older one, the old row stays and gets its replacement in **Superseded by**, and its phrases go in `superseded.txt` so `audit.sh` can find leftovers.
 
 | Date | Decision | Supersedes | Superseded by |
 | --- | --- | --- | --- |
+| 2026-12-18 | Residents can be born bare-faced: the Mask pool gains an explicit "none" value (one more code, about 0.1 bit; codec otherwise unchanged). It is meant to be among the rarest face traits, with its exact weight set with the production generator. Bare Vandals carry their signal slash on the shoulder of the garment | Mask has no none (genome v1, 15 Dec); every Resident masked | — |
+| 2026-12-18 | Trench entrance traits: **Entrance** open / closed / abandoned, plus a separate **Blocked entrance** attribute (rockfall), independent of the entrance. `Below: Sealed` stays as it is. Weights provisional until the production generator | Every sealed entrance gets rockfall (Press 32 rehearsal) | — |
 | 2026-12-16 | Preserve the full colour and illustration detail of After Rain for Resident and Trench art. New masters can use more than ten inks. The production kit still enforces v2 pending a separately tested migration. Keep historical rebuilds intact. See [the colour checks](proposals/terra-firme/README.md). | The ten-ink ceiling for new artwork only | — |
 | 2026-12-15 | Open-edition Residents face right. Frontal compositions are reserved for a new tier of bespoke Legendaries. Codex leads the Resident redesign, and decides whether frontal part work continues meanwhile. The separate Primordial art direction is preserved; the adopted Malokera decisions and English metadata stand | Frontal open-edition busts | — |
 | 2026-12-15 | The genome stays 8 bytes, packed as one mixed-radix number (`proposals/genome.md`). Ore stores none, crown or disc, its gem coming from the paired Trench's bed; Chimera is a skin code naming the donor kin; Legendaries take values above the generated range. Rarity weights and deterministic generation unchanged. The radix table freezes at generator lock | Ore and Chimera skin get one trait-code byte each (13 Dec) | — |

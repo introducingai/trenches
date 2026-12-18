@@ -1,6 +1,6 @@
 # NOW
 
-Updated 2026-12-16 by Claude and Codex. Replace this file, don't append. One page.
+Updated 2026-12-18 by Claude (reconciled through Press 34). Replace this file, don't append. One page.
 
 ## The project in one line
 
@@ -10,36 +10,37 @@ The Trenches Genesis: paired NFTs (a Trench cut from a real excavation + the mas
 
 | Track | State | Where |
 | --- | --- | --- |
-| Resident art | Right-facing redesign led by Codex; frontal parts kept for fitting and bespoke Legendaries. After Rain 04 faces and Tide 03 fit study reviewed 16 Dec: Cowl fails at 32 px (face and pleated mask melt on plum); Vozinha's and Lobo's fit coats miss their colourways; Crest dark or ivory still open. #90 merged; #74 and #87 wait on Codex's call. Nothing frozen. | canon/traits.md · proposals/genome.md · proposals/terra-firme |
-| Palette | Full-colour masters approved. Preserve the eight pairs and both vector originals. Current kit still uses v2. Test separate colour handling and rig conversion before release. | [After Rain and renderer probe](proposals/terra-firme/README.md) · #107 |
-| Trench art | Mr G chose inhabited coastal excavations. Keep the archaeological plans. Review #92 and prototype #0006 with Lobo, then #0009 as the tightest recipe. Preserve legacy rebuilds. | [Listening Coast](listening-coast.md) |
-| Chain | Moving Robinhood → HyperEVM (999 mainnet, 998 testnet, gas HYPE). Robinhood rehearsal passed 9 Dec, now historical | PR #36 `launch/open-doors`; HyperEVM port in PR #49 `launch/hyperevm-port` (998-fork preflight passes; review fixes in; merged into launch/open-doors 12 Dec; next: the 998 rehearsal) |
+| Preview line | Codex's Press 01–34 are stacked draft PRs (#111–#144); none merged, production untouched. Press 34 replays the archived Press 12 Resident draw and the Press 23/32 trench draw with no outside files; Claude reproduced it byte for byte 18 Dec. These are rehearsals: **the production generator does not exist yet**, so no count from the presses sets a weight | `preview/` on the press branches · #143, #144 |
+| Resident art | Right-facing full-colour Residents (After Rain masters). Press 33 art review kept the direction; eight production references (studies 019, 005, 011, 026, 041, 054, 056, 091). Bare face at birth decided 18 Dec (Mask "none", among the rarest; Vandal slash on the shoulder). Weak spots: Cowl and Crest faces, dark mouths, Heart's white shoulder, collar overlaps at 32/64 px. Nothing frozen | #143, #144 · proposals/genome.md |
+| Resident uniqueness | Rehearsal found 20 repeats (3 identical traits, 4 identical figures, 13 identical visible traits; all differ only by trench or background family). Resolved by collar retries in the rehearsal only. Production: redraw the whole genome by counter; assert unique genome **and** unique visible key in CI | #144 review |
+| Trench art | Listening Coast as illustrated coastal cuts (Press 14–32): founder plates, eight cuts, trait axes, workshops, overhangs, side chambers, flooding, ruins and uninhabited cuts. Decided 18 Dec: Entrance open / closed / abandoned plus a separate Blocked entrance (~19% in rehearsal); `Below: Sealed` unchanged. Open: Rockfall still duplicated in History. Still to reconcile with LOCKED: the presses render through preview JS labs and vary bank and crop, while LOCKED says `parcels/render.py` is the only Trench renderer, with one fixed camera | #124–#142, #144 · [Listening Coast](listening-coast.md) |
+| Genesis assembly | #110 stages the 4,000-record catalogue and the Lobo #0006 and Graft #0009 surface pairs: catalogue, recipe grid and SVG support verified 16 Dec. Fix before inline use: prefix SVG ids per edition. Trait set for marketplaces (3 or 9 Trench traits) undecided. #109 (Tide 05–09) verified | #110 · #109 |
+| Palette | Full-colour masters approved. Kit still enforces v2 until a reviewed migration | #107 |
+| Chain | Robinhood → HyperEVM (999 mainnet, 998 testnet, gas HYPE). Port merged into `launch/open-doors` 12 Dec; next: the 998 rehearsal | PR #36, #49 |
 | Terms | 0.4 approved 9 Dec; 0.5 needed (Hyperliquid, no allocation clauses, price in HYPE) | `strata/winning-print-v2/reference/` |
-| Lore | Spine v0.3 (grammar, world diagram, seasons, judging, money, governance) | canon/spine.md |
-| Judging | Bench, Rulebook, Ladder, Purse, Moot agreed in outline; nothing built | proposals/cut-room-judging.md |
-| Listening Array | Decided 12 Dec as the heartbeat. Proposal v0.1; review (T-022) and feed costs (T-023) queued; build step 1 (open walls on Kyun) not started | proposals/listening-array.md |
-| Trench form | Listening shapes decided as direction 12 Dec. Ear targets (T-020) and renderer ear layer (T-021) queued | proposals/listening-array.md § art |
-| Underground | Season 2. Launch contracts support it; `Below: Sealed` merged into `launch/open-doors` 14 Dec | proposals/season-2-underground.md |
-| Orchestration | Codex leads Listening Coast integration and keeps this workstream current. Claude coordinates the wider queue and independent review. Agy uses the existing inbox. | DECISIONS |
+| Lore · Judging · Listening Array · Underground | Unchanged since 14 Dec: Spine v0.3; judging in outline; Listening Array v0.1 queued (T-022, T-023); Season 2 `Below: Sealed` merged into `launch/open-doors` | canon/spine.md · proposals/ |
+| Orchestration | Codex leads Listening Coast and the press line. Claude coordinates the queue and independent review. Agy uses the inbox. Only Mr G decides | DECISIONS |
 
 ## Next, in order
 
-1. Listening Coast, first deterministic landscape: Lobo #0006 (Codex builds a landscape view in `parcels/render.py`; Claude reviews it against the renderer checks in [listening-coast.md](listening-coast.md)). Show the v3 plate, the landscape and Lobo's bust together at 64 and 1024 px. The cut stays the recipe's rectilinear plan.
-2. Then Graft #0009 (485 of 512 recipe bytes), then check all four founders before expanding.
-3. Port launch scripts + preflight to HyperEVM: chain config, big-block toggle for studio deploys, paged `eth_getLogs` (50-block cap). Rehearse on 998 with a throwaway wallet.
-4. Test on 998: `tokenURI` eth_call gas for an on-chain composed Resident (SVG under 24 KB).
-5. Terms 0.5.
-6. Resident art: open-edition Residents face right (15 Dec). Codex leads the redesign and decides whether frontal part work (T-010b, #74, #87) continues; the frontal parts serve the new bespoke Legendaries. Genome method decided (`proposals/genome.md`); the radix table freezes at generator lock. Trench pipeline: polygon extrusion, section windows and rock beds stay planned behind the landscape view; no format change without agreement.
-7. Kyun backend sync; domains.
-8. Rename Avózinha → Vozinha in code, file names and art (`./audit.sh` lists the files).
-9. Cut Room: remove the devnet paid rooms (entry fees, stakes, rake, SOL payouts) and pay prizes from the world share (Claude, then a non-Claude review).
-10. Listening Array step 1: Bluesky, Farcaster, Wikipedia, GDELT listeners + Distiller on Kyun; two weeks of "what we heard" logs before any round.
+1. **Press 35 (Codex, art):** illustration quality on the remaining similar Residents (faces, fabric, accessory fit), Cowl and Crest faces, a mouth per face class for bare faces. Agy reviews contrast and overlaps at 32 and 64 px.
+2. **Production generator (Codex builds, Claude reviews):** genome v1 sampler on `genesis/production-kit` with filters, counter redraw, both uniqueness asserts, tier-order check and the rarity report from the sealed draw. Rarity waits for it. Codec unchanged.
+3. Reconcile the press renderers with LOCKED (`parcels/render.py`, fixed camera) before any press output is promoted. Mr G decides if LOCKED should change.
+4. #110: id prefixes, then the marketplace trait set; release stays gated.
+5. Port launch scripts and preflight to HyperEVM; rehearse on 998 with a throwaway wallet; test `tokenURI` gas for a composed Resident (largest rehearsed 17,330 B).
+6. Terms 0.5.
+7. Kyun backend sync; domains. Rename Avózinha → Vozinha in code and files (`./audit.sh`).
+8. Cut Room: remove the devnet paid rooms; prizes from the world share (Claude, then a non-Claude review).
+9. Listening Array step 1 (listeners and Distiller on Kyun; two weeks of logs before any round).
 
 ## Queued for workers
 
-Briefs wait in `ledger/inbox/` with their model and reviewer. Antigravity, in this order (frontal art tasks only after Codex confirms, see Next 6): T-010b (once the image quota resets: collars Sheet 8, and overlays redrawn at bust framing, Sheets 9b and 10b, on draft #87), T-020 (listening-form targets), T-011 to T-015, T-021. Workers take the first one here without a file in `inbox/done/` or an open PR of theirs. T-009 (Assembly garments, Sheets 6, 7, 7b) is delivered as #74 and waits for Mr G's look and Claude's trace check. T-022 (Listening Array review) and T-023 (feed costs) moved to Antigravity after T-021, since Muse is out of tokens. Still open from earlier: T-004 to T-007.
+Briefs wait in `ledger/inbox/`. The frontal-part briefs (T-010b, #74, #87) stay paused: the press line replaced frontal parts for the open edition. Codex to confirm whether to close them. T-020 to T-023 and T-011 to T-015 wait behind the Press 35 art review. Still open from earlier: T-004 to T-007.
 
 ## Blocked on Mr G
+
+- Whether the press renderers (bank, crop, JS labs) replace the LOCKED rule of one renderer and one fixed camera
+- Marketplace trait set for Trenches (#110)
 
 - Price in HYPE, dates
 - Three Safe signers; who receives the 30 and the 70; what the 70% funds now there is no token
