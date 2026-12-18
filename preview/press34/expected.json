@@ -1,0 +1,264 @@
+{
+  "crafts": {
+    "captionist": 1000,
+    "billposter": 1000,
+    "splicer": 1000,
+    "vandal": 1000
+  },
+  "table": {
+    "open + blocked": 444,
+    "open + clear": 1821,
+    "closed + clear": 616,
+    "abandoned + clear": 990,
+    "closed + blocked": 129
+  },
+  "before": [
+    3993,
+    3992,
+    3976
+  ],
+  "after": [
+    3996,
+    3996,
+    3996
+  ],
+  "log": [
+    {
+      "id": 615,
+      "first": 227,
+      "why": "visible traits",
+      "diff": [
+        "family",
+        "trench"
+      ],
+      "from": "wrap",
+      "to": "band",
+      "counter": 0
+    },
+    {
+      "id": 1504,
+      "first": 1361,
+      "why": "visible traits",
+      "diff": [
+        "family",
+        "trench"
+      ],
+      "from": "cowl",
+      "to": "wrap",
+      "counter": 1
+    },
+    {
+      "id": 1556,
+      "first": 1140,
+      "why": "figure",
+      "diff": [
+        "family",
+        "trench"
+      ],
+      "from": "high",
+      "to": "band",
+      "counter": 0
+    },
+    {
+      "id": 1678,
+      "first": 1523,
+      "why": "visible traits",
+      "diff": [
+        "family",
+        "trench"
+      ],
+      "from": "high",
+      "to": "band",
+      "counter": 1
+    },
+    {
+      "id": 2068,
+      "first": 558,
+      "why": "visible traits",
+      "diff": [
+        "family",
+        "trench"
+      ],
+      "from": "band",
+      "to": "high",
+      "counter": 0
+    },
+    {
+      "id": 2205,
+      "first": 1630,
+      "why": "visible traits",
+      "diff": [
+        "family",
+        "trench"
+      ],
+      "from": "wrap",
+      "to": "high",
+      "counter": 0
+    },
+    {
+      "id": 2278,
+      "first": 1656,
+      "why": "figure",
+      "diff": [
+        "family",
+        "trench"
+      ],
+      "from": "high",
+      "to": "cowl",
+      "counter": 0
+    },
+    {
+      "id": 2389,
+      "first": 1970,
+      "why": "visible traits",
+      "diff": [
+        "family",
+        "trench"
+      ],
+      "from": "wrap",
+      "to": "high",
+      "counter": 0
+    },
+    {
+      "id": 2809,
+      "first": 1277,
+      "why": "figure",
+      "diff": [
+        "family",
+        "trench"
+      ],
+      "from": "band",
+      "to": "high",
+      "counter": 1
+    },
+    {
+      "id": 2820,
+      "first": 2817,
+      "why": "visible traits",
+      "diff": [
+        "family",
+        "trench"
+      ],
+      "from": "cowl",
+      "to": "high",
+      "counter": 2
+    },
+    {
+      "id": 2864,
+      "first": 1106,
+      "why": "visible traits",
+      "diff": [
+        "family",
+        "trench"
+      ],
+      "from": "cowl",
+      "to": "high",
+      "counter": 1
+    },
+    {
+      "id": 3060,
+      "first": 672,
+      "why": "visible traits",
+      "diff": [
+        "family",
+        "trench"
+      ],
+      "from": "band",
+      "to": "wrap",
+      "counter": 0
+    },
+    {
+      "id": 3383,
+      "first": 2364,
+      "why": "visible traits",
+      "diff": [
+        "family",
+        "trench"
+      ],
+      "from": "high",
+      "to": "band",
+      "counter": 0
+    },
+    {
+      "id": 3578,
+      "first": 1287,
+      "why": "visible traits",
+      "diff": [
+        "family",
+        "trench"
+      ],
+      "from": "high",
+      "to": "wrap",
+      "counter": 0
+    },
+    {
+      "id": 3628,
+      "first": 2915,
+      "why": "traits",
+      "diff": [
+        "trench"
+      ],
+      "from": "cowl",
+      "to": "high",
+      "counter": 0
+    },
+    {
+      "id": 3686,
+      "first": 969,
+      "why": "visible traits",
+      "diff": [
+        "family",
+        "trench"
+      ],
+      "from": "high",
+      "to": "wrap",
+      "counter": 0
+    },
+    {
+      "id": 3690,
+      "first": 1512,
+      "why": "figure",
+      "diff": [
+        "family",
+        "trench"
+      ],
+      "from": "wrap",
+      "to": "cowl",
+      "counter": 0
+    },
+    {
+      "id": 3918,
+      "first": 3707,
+      "why": "traits",
+      "diff": [
+        "trench"
+      ],
+      "from": "high",
+      "to": "band",
+      "counter": 0
+    },
+    {
+      "id": 3986,
+      "first": 1711,
+      "why": "visible traits",
+      "diff": [
+        "family",
+        "trench"
+      ],
+      "from": "high",
+      "to": "cowl",
+      "counter": 0
+    },
+    {
+      "id": 3995,
+      "first": 1399,
+      "why": "traits",
+      "diff": [
+        "trench"
+      ],
+      "from": "band",
+      "to": "wrap",
+      "counter": 0
+    }
+  ]
+}
