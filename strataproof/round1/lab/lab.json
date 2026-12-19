@@ -1,0 +1,119 @@
+{
+  "schema": "strata.profile-discovery/1",
+  "trainingCount": 3,
+  "trainingCorpusSha256": "bbfcb715e384136cb87c061a64b9c2dd97e378aeeac059188616361321264fdf",
+  "candidates": 124,
+  "selection": "Smallest complete training archive. Ties use reader size then ASCII profile key.",
+  "scope": "Offchain experimental format search. Reader code is portable UTF-8 JavaScript, executed locally. All archive bytes are counted, including the specialized reader, identifiers, palette, framing, timing and payload. EVM runtime bytes and gas require a separate port and measurement.",
+  "baseline": {
+    "profile": {
+      "predictor": "zero",
+      "stride": 1,
+      "algebra": "xor",
+      "packet": "bits"
+    },
+    "description": "Exact bit-packed palette indices and a dedicated literal reader; the same container charges the reader once."
+  },
+  "best": {
+    "profile": {
+      "predictor": "frame",
+      "stride": 1,
+      "algebra": "xor",
+      "packet": "zero-runs"
+    },
+    "key": "frame/1/xor/zero-runs",
+    "runnerUp": {
+      "profile": {
+        "predictor": "frame",
+        "stride": 1,
+        "algebra": "mod-delta",
+        "packet": "zero-runs"
+      },
+      "bytes": 6488,
+      "readerBytes": 2511,
+      "payloadAndFramingBytes": 3977
+    },
+    "minimumWithin": "124 predeclared predictor, stride, residual and packet combinations on the training sample"
+  },
+  "training": {
+    "baseline": {
+      "bytes": 12552,
+      "readerBytes": 2034,
+      "payloadAndFramingBytes": 10518,
+      "bundleSha256": "a9847b1425325ea3a6b4e7ed051899c683d820cdb18ff8c2b97804dd591a47e4"
+    },
+    "winner": {
+      "bytes": 6479,
+      "readerBytes": 2502,
+      "payloadAndFramingBytes": 3977,
+      "bundleSha256": "4242087a8094074ab4377bbcfd6d5e27946ca992d810b74e3ce3445d52f08f62"
+    },
+    "bytesSaved": 6073,
+    "clips": [
+      {
+        "id": "tide-register",
+        "width": 32,
+        "height": 24,
+        "frames": 12,
+        "fps": 8,
+        "rgbaSha256": "0a56aa171ed9cfe41af305de36a42d4dacd133d003293155fb946407923c5e38"
+      },
+      {
+        "id": "press-relay",
+        "width": 32,
+        "height": 24,
+        "frames": 12,
+        "fps": 8,
+        "rgbaSha256": "623b55e775069364f00c7ec79e1cd1a9b3ae935de4bdad529d3c999c93b7e2ae"
+      },
+      {
+        "id": "fault-bloom",
+        "width": 32,
+        "height": 24,
+        "frames": 12,
+        "fps": 8,
+        "rgbaSha256": "3af233ff11f99ea6eaaf9b11a445e8082af0d73c3fff2fd93c7dd7073ee28c64"
+      }
+    ],
+    "exactProfilesChecked": 124
+  },
+  "holdout": {
+    "baseline": {
+      "bytes": 4603,
+      "readerBytes": 2034,
+      "payloadAndFramingBytes": 2569,
+      "bundleSha256": "2f8363ffd8d8042e6fd4f26e08966573a9435225a15c041498f41df1aa9b35cc"
+    },
+    "winner": {
+      "bytes": 3841,
+      "readerBytes": 2502,
+      "payloadAndFramingBytes": 1339,
+      "bundleSha256": "9feb84d391e5b8f7e2ee972c018436a198a82ea9bb8389a9b9af891d310e6967"
+    },
+    "bytesSaved": 762,
+    "clips": [
+      {
+        "id": "unseen-pendulum",
+        "width": 29,
+        "height": 21,
+        "frames": 11,
+        "fps": 9,
+        "rgbaSha256": "99631f3e55e6a85e90a93c094e7789f3ef9a0ea7cf4ba3439333dacabbdc2303"
+      }
+    ],
+    "generatorSha256": "a617197bcadc43c2eb609e1eaf81f09495f55e9e3c3c86a552fb281caa1e3928",
+    "selectionAccess": "The runner selects and freezes the winning profile before constructing the held-out clip; no holdout score enters selection. This initially unseen clip is public for subsequent replays."
+  },
+  "conventionalControl": {
+    "format": "gzip level 9 of the entire literal archive",
+    "trainingBytes": 3023,
+    "holdoutBytes": 2266,
+    "requires": "External gzip inflater in addition to the included JavaScript reader. Its bytes and EVM gas are uncharged. These transport figures provide context; they are outside the self-contained profile ranking."
+  },
+  "measurement": {
+    "runtime": "v24.22.3",
+    "localTrainingSweepMs": 128.36,
+    "includes": "Candidate generation, encoding and serializing; independent verification timed separately."
+  },
+  "recommendedNext": "Preregister the search space and score on independently revealed external clips with at least one camera-like or grainy source. Compare a second decoder family, EVM deployment bytes/gas and per-frame read costs before proposing a standard revision."
+}

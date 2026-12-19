@@ -1,0 +1,47 @@
+{
+  "schema": "strata.finite-press-rehearsal/1",
+  "venue": "private loopback Anvil, chain ID 46630; no public inclusion",
+  "pinnedVerifierCode": "0xdb5761606475baf94709e61efef0892cb673ce9269261f5590dc213167de2b8f",
+  "trial": {
+    "schema": "strata.finite-press-receipt/1",
+    "state": "confirmed",
+    "chainId": 46630,
+    "transactionHash": "0x8d611726efb47330ec29c59ddb99cc02be55054b8e78cee6fc549a4087f4a9d6",
+    "contractAddress": "0x5FbDB2315678afecb367f032d93F642f64180aa3",
+    "blockNumber": 1,
+    "blockHash": "0xc526b3da9bf7a12c11fffe36924f28bbab01956192d86a477e162466b0257323",
+    "minedTimestamp": 1796686153,
+    "sender": "0xf39Fd6e51aad88F6F4ce6aB8827279cffFb92266",
+    "edition": "0x3a04b7443ce924b1c0d60b7eb274a69b7c9e0ba500220e77dbf10a96f599c0eb",
+    "gasUsed": "15489391",
+    "root": "0xab9f6dac92918458436bd71cdceb290dc3bae443b9aac8c3655299eeb98d75aa",
+    "signedDigest": "0xe1dd2df2842434b0a01813760060bce77010c843c0b41b14be944f9cf0a98f81",
+    "controllerKeyHash": "0x7684be133845f8760774a4fa6164c80c1b7ac8670582f63f960b0c3cd9d6f7a2",
+    "issued": 2,
+    "impressions": [
+      1,
+      2
+    ],
+    "mlDsa65Checks": 1,
+    "cap": 2,
+    "usedMask": 3,
+    "validAfter": 1796686092,
+    "expiresAt": 1796689752
+  },
+  "policyNegativeControls": [
+    "batch cannot open before validAfter",
+    "window capped at seven days",
+    "open nonce cannot repeat",
+    "receipt leaf cannot be substituted",
+    "controller digest binds instance",
+    "out-of-range print refused",
+    "cached authorization expires exactly at cutoff",
+    "open signature cannot revoke",
+    "revocation retires open root",
+    "revocation retires signed unopened root",
+    "old revocation cannot replay",
+    "action can be consumed once",
+    "distinct batches cannot issue same numbered impression",
+    "zero recipient refused"
+  ]
+}

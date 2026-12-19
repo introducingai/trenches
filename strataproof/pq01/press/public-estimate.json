@@ -1,0 +1,18 @@
+{
+  "schema": "strata.finite-press-estimate/1",
+  "venue": "public RPC read-only gas estimate, no block inclusion",
+  "chainId": 46630,
+  "rpc": "https://robinhood-sepolia-rpc.publicnode.com",
+  "head": {
+    "number": 162335112,
+    "hash": "0x4ba206696b44c3be7a2a23671aeea558a53b4a027cde7ed13d300ac0be2fb206"
+  },
+  "gasEstimate": "15621217",
+  "indicativeWeiPerGas": "10000000",
+  "sender": "0x05E09b56eC91620f9bAB354C573712e446F8eB11",
+  "pendingNonceAtBuild": 31,
+  "initCodeHash": "0xbd0f56d3352758e8210ddc5c213da04f8181ef09c1e578c01ac2583e9000ce94",
+  "signatureChecks": 1,
+  "actionCount": 2,
+  "stateOverrides": false
+}

@@ -1,0 +1,7 @@
+# Research replay environment. The native OpenSSL verifier needs neither library.
+dilithium-py==1.5.1 \
+    --hash=sha256:21ab0cbd56e959d22b9dca59bd8af0e2a6f73703b14ad71d483ecf70438c73d7 \
+    --hash=sha256:b86b734445d1dddf41179e901f82c92412a9c22cdec98075790de8882f0bf2c1
+pycryptodome==3.23.0 \
+    --hash=sha256:c8987bd3307a39bc03df5c8e0e3d8be0c4c3518b7f044b0f4c15d1aa78f52575 \
+    --hash=sha256:447700a657182d60338bab09fdb27518f8856aecd80ae4c6bdddb67ff5da44ef

@@ -1,0 +1,10 @@
+{
+  "name": "strata-pq01-finite-press",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Compile and replay the finite research press",
+  "dependencies": {
+    "ethers": "6.16.0",
+    "solc": "0.8.28"
+  }
+}

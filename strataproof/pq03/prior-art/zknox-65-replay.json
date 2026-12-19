@@ -1,0 +1,34 @@
+{
+  "schema": "strata.pq03.prior-art-replay/1",
+  "repository": "ZKNoxHQ/ETHDILITHIUM",
+  "branch": "mldsa-65",
+  "commit": "4c370bb5ff90d98e1ce8fb96f867126f0fbb9046",
+  "venue": "local Anvil / Osaka, no Robinhood transactions",
+  "compiler": "solc 0.8.30+commit.73712a01",
+  "optimizer": {
+    "viaIR": true,
+    "runs": 1000000
+  },
+  "unlinkedRuntimeBytes": 24272,
+  "source": {
+    "src/ZKNOX_dilithium65.sol": "f0eaa73e654fb412fad1be240e39fc274b1373c071b959f20e0ac85877080169",
+    "src/ZKNOX_dilithium65_utils.sol": "6126194b99ef6ed5d1bdaa0042153a27d60cddc4103366f75d65015d8b51f2a2",
+    "src/ZKNOX_dilithium65_core_packed.sol": "fb9dc2ce2a897141e9d825207bc97013598c709b0f8eb805cf8688092ce1daba",
+    "src/ZKNOX_shake_fast.sol": "43bcac8e3e46ca3ccf8447e099adbf9ee2fa3039314cc3150056a091f0b3f14a",
+    "test/KAT/mldsa65_vectors.json": "1df0db2b7efd76144bd4e9dc61ec63dea2ab8f7b3778aa705271ef9c74d8397a",
+    "test/dilithium65_vectors.t.sol": "7d23527c76067276ab4a9e2ab5f7238a3082cb661488b8a4d8869c969176329d"
+  },
+  "test": {
+    "file": "https://github.com/ZKNoxHQ/ETHDILITHIUM/blob/4c370bb5ff90d98e1ce8fb96f867126f0fbb9046/test/KAT/mldsa65_vectors.json",
+    "passed": 28,
+    "accepted": 15,
+    "rejected": 13,
+    "nistACVPCases": 15,
+    "extraDigestOverload": true
+  },
+  "dependencies": {
+    "InterfaceVerifier": "5ec0596c7fad2fcdde8bdb2dd50565858c84007c",
+    "sstore2": "0a28fe61b6e81de9a05b462a24b9f4ba8c70d5b7",
+    "helperRuntimeKeccak256": "0x4afb4435879cdf8e50474c7aab2bc3a679caed432550ad6dba64f509309a817b"
+  }
+}

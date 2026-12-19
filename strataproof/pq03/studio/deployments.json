@@ -1,0 +1,46 @@
+{
+  "schema": "strata.pq03.studio-deployments/1",
+  "chainId": 46630,
+  "deployments": [
+    {
+      "role": "reference",
+      "chainId": 46630,
+      "address": "0xbec40bA6D32830026d4979c33fC5BAeBAE5E232f",
+      "payer": "0x6145eCa20AEd882F15b1138a6D06Be3716Bf9674",
+      "nonce": 10,
+      "transactionHash": "0x63ea9f713a58237b477ccf19be287cfba819b3fa98768d84f79da043a0e2391d",
+      "blockNumber": 162362573,
+      "blockHash": "0x400654dfb899941ab55a7fc5b8ee854086818b527a6d7d206494c79b976b3ef9",
+      "status": "success",
+      "valueWei": "0",
+      "gasUsed": 2812644,
+      "effectiveGasPriceWei": "10000000",
+      "feeWei": "28126440000000",
+      "initCodeSha256": "ae44ac9183fed1371e26f7e9a08c60bece48b12eb70d96f39b08fa2458c870d5",
+      "runtimeSha256": "8be9f4e5b3929efb1fe653da6944c0bd4dc1cc665ea8c7dacd091385259296c1",
+      "runtimeKeccak256": "0x7cc5a2e080cee07cc7c4f8857d08682b9d13b9e02572746adc22a5002e0bc6af",
+      "runtimeBytes": 12854,
+      "explorer": "https://explorer.testnet.chain.robinhood.com/tx/0x63ea9f713a58237b477ccf19be287cfba819b3fa98768d84f79da043a0e2391d"
+    },
+    {
+      "role": "optimized",
+      "chainId": 46630,
+      "address": "0x1c01482c2783fe1a0192B26aF448d8F7b1b3DeFa",
+      "payer": "0x6145eCa20AEd882F15b1138a6D06Be3716Bf9674",
+      "nonce": 11,
+      "transactionHash": "0x5ecf2db79a44abbefc9467855bfdd87238d4da4abebdc3ca00cb0bf643351134",
+      "blockNumber": 162363262,
+      "blockHash": "0xb322df9ab59d0d2ed3132c7dc4ff4b92d76c44fcd580d4332026d6ce268e54b1",
+      "status": "success",
+      "valueWei": "0",
+      "gasUsed": 3161630,
+      "effectiveGasPriceWei": "10000000",
+      "feeWei": "31616300000000",
+      "initCodeSha256": "552b9022362050ec51025a631e858511839232fd2b03380fa683c2744bd20c72",
+      "runtimeSha256": "0c567409c5858df395ccbe4d833ae5c5417adf3d7e550b5cee5fcec09bf61393",
+      "runtimeKeccak256": "0x113d2941e28f2dfce593b8f174bb3f004f899da10766cfcee3b45b55f6411600",
+      "runtimeBytes": 14475,
+      "explorer": "https://explorer.testnet.chain.robinhood.com/tx/0x5ecf2db79a44abbefc9467855bfdd87238d4da4abebdc3ca00cb0bf643351134"
+    }
+  ]
+}

@@ -1,0 +1,179 @@
+{
+  "schema": "strata.pq01.adoption.chain-replay/1",
+  "venue": "Robinhood Chain Testnet",
+  "chainId": 46630,
+  "passed": true,
+  "press": "0x88Df2ef59C3036732Ee50dEdEbAC077F21a084A8",
+  "pressRuntimeKeccak256": "0x01a3d04e95a924a44ab25ed14bc37e6c6d4a7ab7da25287835e9dc3d29d6b4a7",
+  "adapter": "0xAc6d446337C1251bC71D8798a4687C4cD9AC0B29",
+  "release": "0xdbb487de7402e3afe12990162bf6bc75df69f11f0bcdfcd8308b27a4d5f87414",
+  "controllerKeyHash": "0x3453db2515e53803660e8a94d3a96643b15f4fe360f6c9024673bdbbf45c8152",
+  "rawKeySha256": "0x0f8dc76f853ec0162efb83eee2725eeb7f7cecc8277477c837d646a3e2439719",
+  "edition": "0x72b4eb229f3b468a554494e9bf5db5af1e7e0156ba3e5853020ce78e129d8998",
+  "cap": 16,
+  "issued": 8,
+  "impressionIds": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "recipient": "0x6145eCa20AEd882F15b1138a6D06Be3716Bf9674",
+  "epoch": 1,
+  "spentMask": 255,
+  "openedRoot": "0x7bbac6d1ed0ceaa0a1730d67e04f58b183ec4b7ea3e0ef6a36fa8a648840f61b",
+  "openingDigest": "0xb8135ffe356cdf96f298bb271eb1f2afdb85181d43886e41331640df4d0cea6b",
+  "originalDeploymentBlock": 162373673,
+  "keySetupTransition": {
+    "before": false,
+    "after": true,
+    "checkedWith": "Mined opening signature at canonical parent block and key setup block"
+  },
+  "signatureIndependentCheck": "ML-DSA-65 / Node OpenSSL, on digest reconstructed from mined calldata",
+  "transactions": [
+    {
+      "step": "keySetup",
+      "transactionHash": "0x1eb22d391b33167e3a4e29517d03bdadb1a620a0eb9bbf9d1f072bd318b0508a",
+      "blockNumber": 162373561,
+      "blockHash": "0x1445ed641d41408f9883044eadbf656d1943538ecdcf889c00090a7d45cb84c6",
+      "transactionIndex": 1,
+      "gasUsed": 19896954
+    },
+    {
+      "step": "deployPress",
+      "transactionHash": "0x0e8882b8b5196c63267655b782e309f250408ea214875525d5c38872f029f77f",
+      "blockNumber": 162373673,
+      "blockHash": "0xec0c5d4668333cbf6558e1142a6e0e0312d4896636f78bb30f2daf05261cb386",
+      "transactionIndex": 2,
+      "gasUsed": 1299646
+    },
+    {
+      "step": "open",
+      "transactionHash": "0x5524f0bd02933ac4b36a2c04e6a94602c384a1b168739c5dc0d813cfba465f7a",
+      "blockNumber": 162373780,
+      "blockHash": "0x180b5bbfcbdea5827f62d8e1e1782f164dd045585f1e3b097592cc1ca8d50bda",
+      "transactionIndex": 1,
+      "gasUsed": 1732642
+    },
+    {
+      "step": "claim-1",
+      "transactionHash": "0xd810517498b2dc7c6a04d9443fede9678d32d13b41b78592483b7f3cc58ef883",
+      "blockNumber": 162373870,
+      "blockHash": "0x8ff42738c5d154e49b5fc9d3d5e43a053b095c61df0b71867c7f32ada6a1ba8b",
+      "transactionIndex": 1,
+      "gasUsed": 65015
+    },
+    {
+      "step": "claim-2",
+      "transactionHash": "0x0dc55b62f2eaa79bbbb2118051bc08cd0711da04e9838e28270478a438955a72",
+      "blockNumber": 162373917,
+      "blockHash": "0xd107b2b554b4cfbc2332d1ed419c5de7eaa0d1a0bebcd4f1916f9f9de090790d",
+      "transactionIndex": 1,
+      "gasUsed": 65037
+    },
+    {
+      "step": "claim-3",
+      "transactionHash": "0x396c0154d7a01d4d192ba5233ee3bf8cb6ffe72e1cb6ca81f17c561bc05fe5b6",
+      "blockNumber": 162373925,
+      "blockHash": "0xd5a93104ed36e8470e66e50c920a3c0771180b1cd0bad526fc53d2237a660dd0",
+      "transactionIndex": 1,
+      "gasUsed": 65037
+    },
+    {
+      "step": "claim-4",
+      "transactionHash": "0x74097d5ba8fc5d95f6c34f5c50a9cfc23f4c2f7596b816f4c68a24f90b95b1da",
+      "blockNumber": 162373934,
+      "blockHash": "0x6c887820df408e869251ccfa302c384ecf37cd03c9a8682f4e3b058c03273348",
+      "transactionIndex": 1,
+      "gasUsed": 65047
+    },
+    {
+      "step": "claim-5",
+      "transactionHash": "0x4c103802c220e62f22c54a545744e0c192d01fdd5a61f13b03c56482062677fc",
+      "blockNumber": 162373942,
+      "blockHash": "0x321f1fda5cd429ffecf7ef4c775daacc82bb2340d90fe6fb03ee511bb78669e8",
+      "transactionIndex": 1,
+      "gasUsed": 65037
+    },
+    {
+      "step": "claim-6",
+      "transactionHash": "0x52b9621227c85aff89e23f499c1b8638c9b222920e05b5edbb0012d105b4c1d4",
+      "blockNumber": 162373955,
+      "blockHash": "0x471d3db1f955285973ac03fb336dfcbc202c4b649b079dbb3dc137997461f1a0",
+      "transactionIndex": 1,
+      "gasUsed": 65047
+    },
+    {
+      "step": "claim-7",
+      "transactionHash": "0x12dcdf75476e192c8fbbaf8916906e44058e142aaaa8c48d0605203beb13d24c",
+      "blockNumber": 162373969,
+      "blockHash": "0x6b60541319fc4bf220c84bc859c5a71b0fe5f3edb612c2c2e21cb40d54428c66",
+      "transactionIndex": 1,
+      "gasUsed": 65047
+    },
+    {
+      "step": "claim-8",
+      "transactionHash": "0x0dbf202c57494d9abb348b8979d77e7130cc135064c749ac473d38959c7180e9",
+      "blockNumber": 162373976,
+      "blockHash": "0x59c4eb675fc3b98a507691020ad71a03219dc1aac0661b26ed227d484c52eff9",
+      "transactionIndex": 1,
+      "gasUsed": 65057
+    }
+  ],
+  "readOnlyRefusals": [
+    {
+      "case": "open authorization cannot repeat",
+      "reason": "nonce used",
+      "block": 162373976,
+      "blockHash": "0x59c4eb675fc3b98a507691020ad71a03219dc1aac0661b26ed227d484c52eff9"
+    },
+    {
+      "case": "spent claim cannot repeat",
+      "reason": "claimed",
+      "block": 162373976,
+      "blockHash": "0x59c4eb675fc3b98a507691020ad71a03219dc1aac0661b26ed227d484c52eff9"
+    },
+    {
+      "case": "redirected recipient",
+      "reason": "membership",
+      "block": 162373780,
+      "blockHash": "0x180b5bbfcbdea5827f62d8e1e1782f164dd045585f1e3b097592cc1ca8d50bda"
+    },
+    {
+      "case": "out-of-range number with an unspent position",
+      "reason": "impression",
+      "block": 162373780,
+      "blockHash": "0x180b5bbfcbdea5827f62d8e1e1782f164dd045585f1e3b097592cc1ca8d50bda"
+    }
+  ],
+  "signedCapControl": {
+    "method": "eth_simulateV1",
+    "mined": false,
+    "anchorBlock": 162373976,
+    "anchorHash": "0x59c4eb675fc3b98a507691020ad71a03219dc1aac0661b26ed227d484c52eff9",
+    "simulatedTimestamp": 1796693823,
+    "requestNumber": 17,
+    "cap": 16,
+    "validControllerAuthorization": true,
+    "signedLeafIncluded": true,
+    "freshBatchOpenSucceeded": true,
+    "unspentLeafBeforeClaim": true,
+    "issueReverted": "impression",
+    "issuedAfter": 8,
+    "usedMaskAfter": 0,
+    "recipientAfter": "0x0000000000000000000000000000000000000000"
+  },
+  "gas": {
+    "keySetup": 19896954,
+    "deployPress": 1299646,
+    "open": 1732642,
+    "claims": 520324,
+    "totalForPreparedKey": 2252966,
+    "totalForFirstKeyExcludingPressDeployment": 22149920
+  },
+  "sourceBenchmarkSha256": "8fb3f908eec50c2e4753fa4ac388be0e6d2687b5b739647f6f7858342ff5a73d"
+}

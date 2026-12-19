@@ -1,0 +1,14 @@
+{
+  "schema": "strata.full-photo-source/1",
+  "file": "brallier-formation.jpg",
+  "title": "Brallier Formation",
+  "credit": "Daniel H. Doctor, USGS",
+  "sourceUrl": "https://www.usgs.gov/media/images/folded-sandstone-siltstone-and-shale-brallier-formation",
+  "originalUrl": "https://d9-wret.s3.us-west-2.amazonaws.com/assets/palladium/production/s3fs-public/thumbnails/image/Folded%20Sandstone%20silstone%20and%20shale_0.jpg",
+  "rights": "Public Domain (USGS source record)",
+  "sourceScope": "Complete USGS-published JPEG as downloaded from its source record. It is not asserted to be the camera raw master.",
+  "width": 1607,
+  "height": 908,
+  "bytes": 739913,
+  "sha256": "11ef7f43ce834afe72ab77048876809a02010ad15ac3a0d9b9499ed4ed573fbc"
+}

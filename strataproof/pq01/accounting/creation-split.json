@@ -1,0 +1,84 @@
+{
+  "schema": "strata.pq01.creation-gas-attribution/1",
+  "network": "Robinhood Chain testnet",
+  "chainId": 46630,
+  "transactionHash": "0x8733a3aad8ceb6a3793888de290e65d0dbc4f12fc9b4e89d59384fb317ecbaed",
+  "contractAddress": "0x1f9e58487c9f132abab3e390f3516e26aa5cd60c",
+  "blockNumber": 162338748,
+  "blockHash": "0xa5d1f52758715a4ae82bc6a36860fd4422b651697c18dd30db13bd80ca0534b5",
+  "publicMeasurement": {
+    "gasUsed": 15490618,
+    "gasUsedForL1": 0,
+    "source": "eth_getTransactionReceipt"
+  },
+  "method": "Cancun EVM replay of mined calldata, sender, nonce, timestamp, verifier code and chain ID. Only the original total is a public receipt measurement. Attributions are reconstructed from initialization bytecode checkpoints.",
+  "replay": {
+    "engine": "anvil/v1.7.1",
+    "gasUsed": 15490618,
+    "differenceFromPublic": 0,
+    "allThreeEventsMatch": true,
+    "cutoffs": [
+      {
+        "phase": "initialized",
+        "programCounter": 277,
+        "normalizedCumulativeGas": 362600
+      },
+      {
+        "phase": "beforeVerifierCall",
+        "programCounter": 1089,
+        "normalizedCumulativeGas": 382274
+      },
+      {
+        "phase": "afterVerifierCall",
+        "programCounter": 1090,
+        "normalizedCumulativeGas": 14414714
+      },
+      {
+        "phase": "opened",
+        "programCounter": 1273,
+        "normalizedCumulativeGas": 14460333
+      },
+      {
+        "phase": "firstImpression",
+        "programCounter": 1642,
+        "normalizedCumulativeGas": 14487686
+      },
+      {
+        "phase": "secondImpression",
+        "programCounter": 1993,
+        "normalizedCumulativeGas": 14514922
+      }
+    ]
+  },
+  "gas": {
+    "sharedTransactionAndInput": 281810,
+    "oneTimeDeploymentAndInitialization": 1056486,
+    "openAndAuthorize": 14097733,
+    "claimFirst": 27353,
+    "claimSecond": 27236,
+    "openAndIssueTwo": 14152322,
+    "deploymentIncludingAllSharedOverhead": 1338296,
+    "partsSum": 15490618
+  },
+  "detail": {
+    "intrinsic": {
+      "transactionBase": 21000,
+      "createSurcharge": 32000,
+      "initcodeWordMetering": 914,
+      "creationBytecodeCalldata": 142040,
+      "constructorArgumentsCalldata": 85856
+    },
+    "setupExecution": 80790,
+    "runtimeDeposit": 975200,
+    "runtimeBytes": 4876,
+    "constructorReturn": 496,
+    "verifierCallIncludingStaticcall": 14032440
+  },
+  "sourceFiles": {
+    "compiler": "0.8.28+commit.7893614a.Emscripten.clang",
+    "creationCodeHash": "0xf213c3141be26dcaae083e51b348bbc1786b2da43fefccdeb8de260a44ca3cae",
+    "runtimeCodeHash": "0x295295c89155f3829deabdf58e75b5af2af7db537e063077883486ee02d48fdb",
+    "verifierRuntimeKeccak256": "0xdb5761606475baf94709e61efef0892cb673ce9269261f5590dc213167de2b8f"
+  },
+  "interpretation": "One-time deployment includes initializing edition, cap, epoch and controller key hash, runtime deposit and constructor return. Transaction and input overhead is shown separately because the same transaction carries setup and authorization bytes. Opening includes root construction, the verifier call, storage and Opened emission. Claim slices end at each Impression event. Separate transactions have their own intrinsic gas, calldata and storage-access conditions."
+}

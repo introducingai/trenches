@@ -1,0 +1,131 @@
+{
+  "schema": "strata.recurring-press.comparison/1",
+  "chainId": 46630,
+  "contractAddress": "0xFf0fcbe46eD0aD6B6B089ef98f77f25f4f82BB65",
+  "runtimeCodeHash": "0x295295c89155f3829deabdf58e75b5af2af7db537e063077883486ee02d48fdb",
+  "edition": "0x72b4eb229f3b468a554494e9bf5db5af1e7e0156ba3e5853020ce78e129d8998",
+  "controllerKeyHash": "0xa594a98572e2511bb1a1ca567267827e16cddb5029884a940a792548dff857b6",
+  "batchRoot": "0x7bbac6d1ed0ceaa0a1730d67e04f58b183ec4b7ea3e0ef6a36fa8a648840f61b",
+  "openedOnce": true,
+  "signatureChecks": 1,
+  "setup": {
+    "transactionHash": "0x8365f21c62f7316f940c905fae2871acb3d075aaeeba41e8ddb829ebb900714c",
+    "block": 162348606,
+    "blockHash": "0xbbccc81b430bfe5a4d2243722309e30dc3398625ace325b7ed8b4bb70106f7c0",
+    "gasUsed": 1179745
+  },
+  "open": {
+    "transactionHash": "0x5de563474d9b7612e9fd3671aac0fbfeffcd68354bd129d85430746e1bf69357",
+    "block": 162348621,
+    "blockHash": "0x512920c044a2a7e4636cbc63eb30de125befacbab507ca696f48036fbee7be81",
+    "gasUsed": 14213890
+  },
+  "claims": [
+    {
+      "id": 1,
+      "position": 0,
+      "recipient": "0x6145eCa20AEd882F15b1138a6D06Be3716Bf9674",
+      "transactionHash": "0xc7e4bdc509313d66ff4ca7fcf9810e3cdf1c8c9e7454373d4633f6251c5106d8",
+      "block": 162348634,
+      "blockHash": "0x529dc087a51231552e29ac596304a48761484cc82de5cf0f3408b0dfc6e9dcd3",
+      "gasUsed": 64993
+    },
+    {
+      "id": 2,
+      "position": 1,
+      "recipient": "0x6145eCa20AEd882F15b1138a6D06Be3716Bf9674",
+      "transactionHash": "0xc38855765053ea90dffe26fca79035bc9d43b0158e95f4e746d744ad4d16cef9",
+      "block": 162348645,
+      "blockHash": "0xc427470890e507838e70edeb4ad8e3903449f2173d461cda4d32f596f5355d92",
+      "gasUsed": 65015
+    },
+    {
+      "id": 3,
+      "position": 2,
+      "recipient": "0x6145eCa20AEd882F15b1138a6D06Be3716Bf9674",
+      "transactionHash": "0x3f2739a9dc54501bc49260248280895b8261506dff783ee6c13c90f00a3e6358",
+      "block": 162348658,
+      "blockHash": "0xcbaf4f94c7ad612ab25dedfc1a0009586f500f3b9db728228daf03760d223572",
+      "gasUsed": 65015
+    },
+    {
+      "id": 4,
+      "position": 3,
+      "recipient": "0x6145eCa20AEd882F15b1138a6D06Be3716Bf9674",
+      "transactionHash": "0xce0d16c2499a291dc71605ffb60fedb27dcc267997f7214db23e39408ff162c6",
+      "block": 162348672,
+      "blockHash": "0xdaab2b470ebee42aae2e844e1f7c3db8621c89edb4a1a8400c24d50b08d668d0",
+      "gasUsed": 65025
+    },
+    {
+      "id": 5,
+      "position": 4,
+      "recipient": "0x6145eCa20AEd882F15b1138a6D06Be3716Bf9674",
+      "transactionHash": "0x73335fe35a839d3d354636d673b8b8a8be36ab8139511172fd2737674eed063c",
+      "block": 162348685,
+      "blockHash": "0x12fdb4bf79db9c1ec15aa9d55bc658fa16e17fb0b2ad1b2490ab78149e4027b6",
+      "gasUsed": 65015
+    },
+    {
+      "id": 6,
+      "position": 5,
+      "recipient": "0x6145eCa20AEd882F15b1138a6D06Be3716Bf9674",
+      "transactionHash": "0x6dc7bfd60445a476b06946eaa5bc8df837b017c5c7d69d9d6d856eb7b37eb91c",
+      "block": 162348700,
+      "blockHash": "0xe9fb434f0c025f341cd7fe1369facbaca18c088d6104b81088116641c3711f6c",
+      "gasUsed": 65025
+    },
+    {
+      "id": 7,
+      "position": 6,
+      "recipient": "0x6145eCa20AEd882F15b1138a6D06Be3716Bf9674",
+      "transactionHash": "0xa5a466c84a1e5d91d679adf9a9227fa5044a9316358ea7e5fb7184194330253f",
+      "block": 162348718,
+      "blockHash": "0x39fbd72fc38e8269ff0955ad62234a147c0bed4795974a3b46f9499efd04b30a",
+      "gasUsed": 65025
+    },
+    {
+      "id": 8,
+      "position": 7,
+      "recipient": "0x6145eCa20AEd882F15b1138a6D06Be3716Bf9674",
+      "transactionHash": "0x1fa5971cc953a6df41e4b541dd923e0293a3e7e0ea73154953f5d220ab944c4d",
+      "block": 162348734,
+      "blockHash": "0xf16ff022f4bc91d83c3045243f44ade6dcc32f82eb2c27a53682a14d3b62bf92",
+      "gasUsed": 65035
+    }
+  ],
+  "postState": {
+    "block": 162348734,
+    "blockHash": "0xf16ff022f4bc91d83c3045243f44ade6dcc32f82eb2c27a53682a14d3b62bf92",
+    "cap": 16,
+    "issued": 8,
+    "spentMask": 255
+  },
+  "baseline": {
+    "transactionHash": "0x200760939db8ccbd7cb9a375d66a44b7e7896618d3429acbb0705da2cff14069",
+    "block": 160736435,
+    "blockHash": "0xdb4b2a3a6257c182222314b3e7026d5469b5af771a862a45972de216a5664c2d",
+    "printCount": 5,
+    "gasUsed": 17945918,
+    "gasPerPrint": 3589183.6
+  },
+  "gas": {
+    "setup": 1179745,
+    "open": 14213890,
+    "claims": 520148,
+    "openPlusClaims": 14734038,
+    "openPlusClaimsPerPrint": 1841754.75,
+    "setupOpenAndClaims": 15913783,
+    "perPrintMinusBaseline": -1747428.85,
+    "percentChangeFromBaseline": -48.68596997935687
+  },
+  "validation": {
+    "venue": "Robinhood Chain testnet",
+    "rpc": "https://rpc.testnet.chain.robinhood.com",
+    "explorer": "https://explorer.testnet.chain.robinhood.com",
+    "observedAt": "2026-12-08T00:20:48.799Z",
+    "payer": "0x6145eCa20AEd882F15b1138a6D06Be3716Bf9674",
+    "canonicalReceipts": 10,
+    "explorerGasReadbacks": 10
+  }
+}

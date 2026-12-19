@@ -1,0 +1,30 @@
+{
+  "schema": "strata.archive-witness-rehearsal/1",
+  "chainId": 31337,
+  "hardfork": "cancun",
+  "runtime": "Anvil 1.7.1",
+  "collection": "0xa586074fa4fe3e546a132a16238abe37951d41fe",
+  "tokenId": 3001,
+  "mediaType": "image/jpeg",
+  "fileSha256": "11ef7f43ce834afe72ab77048876809a02010ad15ac3a0d9b9499ed4ed573fbc",
+  "fileBytes": 739913,
+  "pages": 31,
+  "keyId": "49528003908dda0fe985c503c5c98b1e9a63512a6da4ff8eff1c8f298c6c2b94",
+  "messageSha256": "1a69f2b633be95a06ed7a8786e999ecd6acc2dde4d9140ffd9aad6a1423c5482",
+  "pressVerifier": "0x970e8f18ebfea0b08810f33a5a40438b9530fbcf",
+  "pressVerifierRuntimeKeccak256": "0xdb5761606475baf94709e61efef0892cb673ce9269261f5590dc213167de2b8f",
+  "pressVerifierDeployGas": 4263613,
+  "witnessRegistry": "0x5b9b42d6e4b2e4bf8d42eba32d46918e10899b66",
+  "witnessRegistryDeployGas": 540953,
+  "endorsementTransaction": "0x3142556d27b41f03df4b31cd1679496399c14a7fd818ad8ec49fe0299b8f174c",
+  "blockNumber": 36,
+  "endorsementGas": 19201148,
+  "checks": {
+    "sameArchiveAndOrderedPages": true,
+    "all739913BytesHashedInContract": true,
+    "validSignatureRecorded": true,
+    "alteredSignatureRejected": true,
+    "duplicateRejected": true,
+    "ownerPreserved": true
+  }
+}

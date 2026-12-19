@@ -1,0 +1,15 @@
+{
+  "schema": "strata.pq03.baseline-observation/1",
+  "chainId": 46630,
+  "blockTag": "0x9ad4d41",
+  "blockHash": "0x2bda0770171083ec384a6cddaad3493a4638ec6edddf35250bf5281b6a2ff7d7",
+  "endpoint": "https://rpc.testnet.chain.robinhood.com",
+  "address": "0xB758993b30a4Ac00dDd45592551a6d35C33388d6",
+  "runtimeSha256": "9455212a2d05daf31d2179f0440724bd6be77c5d717cab6c8a1d6c54c766c3a4",
+  "id": "captionist-1",
+  "expected": true,
+  "valid": true,
+  "gas": 14034834,
+  "kind": "read-only fixed-meter eth_call",
+  "observedAt": "2026-12-08T00:32:06.891Z"
+}

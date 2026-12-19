@@ -1,0 +1,11 @@
+{
+  "name": "strata-pq03-shake65",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Stateless ML-DSA-65 with specialized SHAKE-256",
+  "dependencies": {
+    "ethers": "6.16.0",
+    "solc": "0.8.28"
+  },
+  "type": "module"
+}

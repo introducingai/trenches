@@ -1,0 +1,10 @@
+{
+  "schema": "strata.studio-holdout-seal/1",
+  "corpusManifestSha256": "2d5b2c9f49b2aabf80195b9b430186ae1cdeb7d8c06c62087037fa9ca2fbb272",
+  "corpusSealedAt": "2026-12-07T21:10:14Z",
+  "priorArtReportSha256": "a0d3e2efc62785e4127c2e35f306e6a22b0daf549e36e31980056e6a8f1b3ffc",
+  "priorArtSealedAt": "2026-12-07T21:11:42Z",
+  "scope": "Custodian record in shared studio, no external timestamp or signer.",
+  "contestFreezeSha256": "4ef28af928c548de1a02d0a75f4ab793e87deb661c0a152e1443434d5920db38",
+  "revealedAt": "2026-12-07T21:12:00Z"
+}

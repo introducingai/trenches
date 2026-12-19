@@ -1,0 +1,18 @@
+[
+  {
+    "name": "Studio reference",
+    "role": "baseline",
+    "address": "0xbec40ba6d32830026d4979c33fc5baebae5e232f",
+    "runtimeSha256": "8be9f4e5b3929efb1fe653da6944c0bd4dc1cc665ea8c7dacd091385259296c1",
+    "sourceCommit": "e84c0c919b63cdc8601ac3af2b58075952f133f2",
+    "sourceRepository": "https://github.com/introducingai/trenches"
+  },
+  {
+    "name": "Studio SHAKE-256",
+    "role": "contender",
+    "address": "0x1c01482c2783fe1a0192b26af448d8f7b1b3defa",
+    "runtimeSha256": "0c567409c5858df395ccbe4d833ae5c5417adf3d7e550b5cee5fcec09bf61393",
+    "sourceCommit": "a80db497d0b4122f1847ba89d684b34bdbfb283d",
+    "sourceRepository": "https://github.com/introducingai/trenches"
+  }
+]
