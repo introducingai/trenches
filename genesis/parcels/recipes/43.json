@@ -1,0 +1,23 @@
+{
+  "editionId": 43,
+  "catalogueVersion": 3,
+  "family": "Evaluation comb",
+  "source": {
+    "form": "Evaluation comb",
+    "site": "Bursledon, Hampshire",
+    "kind": "Excavation method",
+    "url": "https://archaeologydataservice.ac.uk/library/browse/issue.xhtml?recordId=1223548&recordType=GreyLitSeries",
+    "observation": "The evaluation sampled 4% of the area with 30 trial trenches measuring 30 × 1.8 m.",
+    "translation": "Repeated narrow slots cut across a low sampling slab; their count, orientation and connecting aisle are composed."
+  },
+  "referencePlanSha256": "303783a86f1407c795159024a38f2d61ae91b7c716874aeb6a66f790211fd5a0",
+  "recipeSha256": "1dd020b02df4267e5b2fa42d414253d25427fbe6cda72c36141c43cef9b7c5aa",
+  "recipeBytes": 123,
+  "sourceRouteSamples": 168,
+  "encodedCorners": 6,
+  "slots": 5,
+  "windows": 0,
+  "simplificationTolerance": 0.000035,
+  "routeRadius": "half the catalogue width",
+  "fixedPointUnits": 4096
+}

@@ -1,0 +1,60 @@
+{
+  "canonical": "plate.svg",
+  "studyKey": "traverse",
+  "editionInputs": [
+    {
+      "path": "parcels/recipes/9.bin",
+      "bytes": 485,
+      "sha256": "62021e4fa41f652847cc35d2ba9e049d3c6056cf511fdf2da2beaa38980ee784"
+    }
+  ],
+  "bytes": 485,
+  "recipeOnlyBytes": 485,
+  "countedDerived": [],
+  "shared": [
+    {
+      "path": "palette.json",
+      "bytes": 487,
+      "sha256": "58c70e7acd79c8b591048761d52309d51b9e04d355b4a7089b8dec16322c5ec9"
+    },
+    {
+      "path": "parcels/lines.py",
+      "bytes": 3963,
+      "sha256": "35a030d4a2d0d6ec0a9eb6397ecce631a448d88582c745cc0c477560a9b49b3f"
+    },
+    {
+      "path": "parcels/relief.py",
+      "bytes": 6127,
+      "sha256": "69d65fb6bfdae741d326f32c618303489890ab45860c87403f35208c140455aa"
+    },
+    {
+      "path": "parcels/render.py",
+      "bytes": 3392,
+      "sha256": "d4daf95bd59c1d4f6cff3b86edbd47aa0c26fc11e05de865665fdce5764d8918"
+    },
+    {
+      "path": "parcels/sample.py",
+      "bytes": 3349,
+      "sha256": "3ca68d3031e6da9e0fd1313908d47718c96664c99b77eb8b2eb74bc539c9118f"
+    },
+    {
+      "path": "type/archivo-atlas.json",
+      "bytes": 86488,
+      "sha256": "5228f4c3da8c8f17bf49f6c588dc61e0855d78c1f9f988fc1646246471ef883d"
+    },
+    {
+      "path": "type/colophon.py",
+      "bytes": 2036,
+      "sha256": "e9d7891c46ad8e0a268f899f6aae1f24bf0b16f9765afd6eb3b00b7be67da43e"
+    },
+    {
+      "path": "type/palette.py",
+      "bytes": 582,
+      "sha256": "54d37bd88d9b29fcb4b95465859316f866d8ca02307c72307edbe39a7dd47f18"
+    }
+  ],
+  "sharedBytes": 106424,
+  "generatorSha256": "542367b7918feadfc406e4c901e5d15317bb881b850fcebf4a6468fbfe96e95d",
+  "editionInputSha256": "72063d58768db8110eb1f79466f6e68c7f48088d0e15fe3bcaf3fc2ec6c2d576",
+  "hashConvention": "SHA-256 over UTF-8 JSON with sorted keys, no whitespace, in path order."
+}

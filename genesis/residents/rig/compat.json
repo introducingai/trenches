@@ -1,0 +1,192 @@
+{
+ "anvil": {
+  "crown": "wide",
+  "face": "flat",
+  "neck": "broad",
+  "mask": [
+   "bandana",
+   "grill",
+   "pleated",
+   "riveted",
+   "stitched",
+   "toothgrill",
+   "toothpick"
+  ],
+  "headgear": [
+   "mirror",
+   "shades"
+  ],
+  "collar": [
+   "band",
+   "cowl",
+   "high",
+   "wrap"
+  ]
+ },
+ "crest": {
+  "crown": "swept",
+  "face": "beaked",
+  "neck": "slender",
+  "mask": [
+   "bandana",
+   "grill",
+   "pleated",
+   "riveted",
+   "stitched"
+  ],
+  "headgear": [
+   "mirror",
+   "shades"
+  ],
+  "collar": [
+   "band",
+   "cowl",
+   "high",
+   "wrap"
+  ]
+ },
+ "fan": {
+  "crown": "tall",
+  "face": "flat",
+  "neck": "slender",
+  "mask": [
+   "bandana",
+   "grill",
+   "pleated",
+   "riveted",
+   "stitched",
+   "toothgrill",
+   "toothpick"
+  ],
+  "headgear": [
+   "dish",
+   "mirror",
+   "shades"
+  ],
+  "collar": [
+   "band",
+   "cowl",
+   "high",
+   "wrap"
+  ]
+ },
+ "dome": {
+  "crown": "tall",
+  "face": "flat",
+  "neck": "slender",
+  "mask": [
+   "bandana",
+   "grill",
+   "pleated",
+   "riveted",
+   "stitched",
+   "toothgrill",
+   "toothpick"
+  ],
+  "headgear": [
+   "dish",
+   "mirror",
+   "shades"
+  ],
+  "collar": [
+   "band",
+   "cowl",
+   "high",
+   "wrap"
+  ]
+ },
+ "heart": {
+  "crown": "wide",
+  "face": "flat",
+  "neck": "slender",
+  "mask": [
+   "bandana",
+   "grill",
+   "pleated",
+   "riveted",
+   "stitched",
+   "toothgrill",
+   "toothpick"
+  ],
+  "headgear": [
+   "mirror",
+   "shades"
+  ],
+  "collar": [
+   "band",
+   "cowl",
+   "high",
+   "wrap"
+  ]
+ },
+ "cowl": {
+  "crown": "none",
+  "face": "flat",
+  "neck": "broad",
+  "mask": [
+   "bandana",
+   "grill",
+   "pleated",
+   "riveted",
+   "stitched",
+   "toothgrill",
+   "toothpick"
+  ],
+  "headgear": [],
+  "collar": [
+   "band",
+   "cowl",
+   "high",
+   "wrap"
+  ]
+ },
+ "spire": {
+  "crown": "tall",
+  "face": "flat",
+  "neck": "slender",
+  "mask": [
+   "bandana",
+   "grill",
+   "pleated",
+   "riveted",
+   "stitched",
+   "toothgrill",
+   "toothpick"
+  ],
+  "headgear": [
+   "dish",
+   "mirror",
+   "shades"
+  ],
+  "collar": [
+   "band",
+   "cowl",
+   "high",
+   "wrap"
+  ]
+ },
+ "hook": {
+  "crown": "swept",
+  "face": "flat",
+  "neck": "slender",
+  "mask": [
+   "bandana",
+   "grill",
+   "pleated",
+   "riveted",
+   "stitched",
+   "toothgrill",
+   "toothpick"
+  ],
+  "headgear": [
+   "mirror",
+   "shades"
+  ],
+  "collar": [
+   "band",
+   "cowl",
+   "high",
+   "wrap"
+  ]
+ }
+}

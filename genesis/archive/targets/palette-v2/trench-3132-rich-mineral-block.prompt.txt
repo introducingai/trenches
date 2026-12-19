@@ -1,0 +1,5 @@
+Rich Mineral architectural close-up Trench #3132 Room-Cube cutaway reference (paired companion biome to trench-3132-acid-terracotta-block.png).
+
+Source: Mr G's approved Rich Mineral close-up architectural block study featuring the sculpted faceted mountain ridge with cast shadows, sandbag parapet, wooden ladder, corrugated-iron + timber dugout doorway, fire step, duckboards, deep navy/terracotta/mint mineral strata bands, and single signal-red #F24723 interior wall slash.
+
+Post-processing: top crop bar trimmed, centered on square bone #F3E7D2 ground, 4x supersampled quantization to the exact 10 hexes in genesis/palette.json (v2) + 3x3 ModeFilter + Lanczos downscale to 1024x1024.
