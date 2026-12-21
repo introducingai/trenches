@@ -1,0 +1,79 @@
+{
+  "schema": "trenches/scouts/1",
+  "origin": "demo",
+  "asOf": "2026-12-21T15:00:00.000Z",
+  "posts": [
+    {
+      "id": "901",
+      "url": "https://x.com/DemoDesk/status/901",
+      "handle": "DemoDesk",
+      "text": "A trading bot asked for custody of the hardware wallet in the divorce.",
+      "createdAt": "2026-12-21T14:00:00.000Z",
+      "views": 9500,
+      "likes": 380,
+      "reposts": 20,
+      "replies": 18,
+      "quotes": 5,
+      "followers": 9200,
+      "score": 83,
+      "angle": "Who got the prenup? Draw the one clause nobody read.",
+      "flags": [
+        "review-source"
+      ],
+      "lanes": [
+        "ct",
+        "markets"
+      ],
+      "activityPerHour": 496,
+      "basis": "since-publication"
+    },
+    {
+      "id": "902",
+      "url": "https://x.com/DemoWire/status/902",
+      "handle": "DemoWire",
+      "text": "The market opened for 9 seconds, then took a mental health day.",
+      "createdAt": "2026-12-21T13:00:00.000Z",
+      "views": 12250,
+      "likes": 490,
+      "reposts": 20,
+      "replies": 18,
+      "quotes": 6,
+      "followers": 42000,
+      "score": 76,
+      "angle": "Make the number painfully small. Show the same move in a $50 wallet.",
+      "flags": [
+        "review-source"
+      ],
+      "lanes": [
+        "markets"
+      ],
+      "activityPerHour": 305,
+      "basis": "since-publication"
+    },
+    {
+      "id": "903",
+      "url": "https://x.com/DemoLab/status/903",
+      "handle": "DemoLab",
+      "text": "Satire: AI agents hired a human to click “I am not a robot”.",
+      "createdAt": "2026-12-21T12:00:00.000Z",
+      "views": 4750,
+      "likes": 190,
+      "reposts": 20,
+      "replies": 18,
+      "quotes": 7,
+      "followers": 52000,
+      "score": 67,
+      "angle": "Write the HR complaint from the machine.",
+      "flags": [
+        "review-source",
+        "possible-satire-or-rumour"
+      ],
+      "lanes": [
+        "tech"
+      ],
+      "activityPerHour": 105,
+      "basis": "since-publication"
+    }
+  ],
+  "skipped": 1
+}

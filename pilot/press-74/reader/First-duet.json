@@ -1,0 +1,16 @@
+{
+  "schema": "trenches/counterpoint/73",
+  "score": "0xd14dc4739dd86388c4fdcdfc9fa9eb4bee3ce904227c1f3e1be35ab3d852cae3",
+  "turns": [
+    {
+      "parent": "0xff2d21d1ab098a404fff091c34051f53d92622a7205557e16e8f1fd50e71ed48",
+      "turn": 1,
+      "from": 6,
+      "input": 20326,
+      "room": 9,
+      "hz": 20814,
+      "wavSha256": "0x5d5574755b6ecc371218cbc7e2ce9069c6b45c32eff6f15192ba9d7473612b41",
+      "head": "0x9a8a459c7877275df0e9ae800eac3a67c663532fb303b1656cd0907fafbc2a20"
+    }
+  ]
+}

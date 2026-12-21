@@ -1,0 +1,270 @@
+[
+  {
+    "id": "boss-swap",
+    "origin": "workshop/boss-swap",
+    "rights": "original",
+    "use": "brief",
+    "available": "2026-12-01T00:00:00Z",
+    "until": "2027-01-01T00:00:00Z",
+    "cues": [
+      "bot",
+      "bots",
+      "agent",
+      "agents",
+      "ai",
+      "automates",
+      "robot",
+      "hired",
+      "assistant",
+      "robô",
+      "robôs",
+      "agente",
+      "agentes",
+      "ia",
+      "contratou",
+      "assistente"
+    ],
+    "roles": {
+      "Trickster": {
+        "layout": "poster",
+        "en": [
+          "Give the machine a desk and the human a little visitor badge.",
+          "my job finally went remote",
+          "the bot keeps me on call"
+        ],
+        "pt": [
+          "Dê a mesa à máquina e um crachá de visitante ao humano.",
+          "consegui trabalhar de casa",
+          "o robô me chama a qualquer hora"
+        ]
+      },
+      "Archivist": {
+        "layout": "split",
+        "en": [
+          "Compare the original job description to the last unpaid task.",
+          "full stack engineer",
+          "part time mammal"
+        ],
+        "pt": [
+          "Compare o anúncio da vaga com a última tarefa não paga.",
+          "engenheiro full stack",
+          "mamífero nas horas vagas"
+        ]
+      },
+      "Fryer": {
+        "layout": "strip",
+        "en": [
+          "Give two machines a private chat. The only human is a typing indicator.",
+          "is he still there",
+          "he’s moving the mouse"
+        ],
+        "pt": [
+          "Duas máquinas conversam em privado. O humano só aparece no aviso de digitação.",
+          "ele ainda tá aí?",
+          "mexeu no mouse agora"
+        ]
+      }
+    }
+  },
+  {
+    "id": "receipt",
+    "origin": "workshop/receipt",
+    "rights": "original",
+    "use": "brief",
+    "available": "2026-12-01T00:00:00Z",
+    "until": "2027-01-01T00:00:00Z",
+    "cues": [
+      "fee",
+      "fees",
+      "charge",
+      "invoice",
+      "price",
+      "rent",
+      "bill",
+      "payment",
+      "checkout",
+      "taxa",
+      "taxas",
+      "tarifa",
+      "boleto",
+      "fatura",
+      "aluguel",
+      "pagamento"
+    ],
+    "roles": {
+      "Trickster": {
+        "layout": "strip",
+        "en": [
+          "Swap the price tags on the item and the paper receipt.",
+          "which one did I buy",
+          "you rented the receipt"
+        ],
+        "pt": [
+          "Troque as etiquetas de preço do produto e do papel da nota.",
+          "qual dos dois eu comprei?",
+          "você alugou a nota fiscal"
+        ]
+      },
+      "Archivist": {
+        "layout": "poster",
+        "en": [
+          "Make the original purchase the last surviving crumb on an invoice.",
+          "zoom in",
+          "that speck is my order"
+        ],
+        "pt": [
+          "Deixe a compra original como uma migalha na fatura.",
+          "dá um zoom",
+          "aquele pontinho é o pedido"
+        ]
+      },
+      "Fryer": {
+        "layout": "split",
+        "en": [
+          "Start with a small cup and end with a receipt longer than the queue.",
+          "just a small coffee",
+          "my receipt needs its own bus"
+        ],
+        "pt": [
+          "Mostre uma xícara e depois uma nota maior que a fila.",
+          "só um cafezinho",
+          "a nota pegou outro ônibus"
+        ]
+      }
+    }
+  },
+  {
+    "id": "queue",
+    "origin": "workshop/queue",
+    "rights": "original",
+    "use": "brief",
+    "available": "2026-12-01T00:00:00Z",
+    "until": "2027-01-01T00:00:00Z",
+    "cues": [
+      "outage",
+      "paused",
+      "offline",
+      "down",
+      "downtime",
+      "queued",
+      "pending",
+      "stuck",
+      "wait",
+      "delay",
+      "fila",
+      "parado",
+      "travou",
+      "pendente",
+      "espera",
+      "atraso",
+      "fora"
+    ],
+    "roles": {
+      "Trickster": {
+        "layout": "split",
+        "en": [
+          "Swap who is waiting. Let the loading bar go home on time.",
+          "office hours ended",
+          "my spinner clocked out"
+        ],
+        "pt": [
+          "Inverta a espera. A barra de progresso bate o ponto.",
+          "fim do expediente",
+          "a bolinha foi embora"
+        ]
+      },
+      "Archivist": {
+        "layout": "strip",
+        "en": [
+          "Put two versions of one person on opposite sides of a queue ticket.",
+          "how long have you been here",
+          "that’s me in the baby photo"
+        ],
+        "pt": [
+          "Coloque duas idades da mesma pessoa ao lado da senha da fila.",
+          "tá aqui faz tempo?",
+          "sou eu na foto de bebê"
+        ]
+      },
+      "Fryer": {
+        "layout": "poster",
+        "en": [
+          "Make the missing fraction of a loading circle into a family heirloom.",
+          "my kids get the last 1%",
+          "if they’re patient"
+        ],
+        "pt": [
+          "Transforme o último pedaço da barra em herança de família.",
+          "meus filhos herdam o último 1%",
+          "se tiverem paciência"
+        ]
+      }
+    }
+  },
+  {
+    "id": "weather-desk",
+    "origin": "workshop/weather-desk",
+    "rights": "original",
+    "use": "brief",
+    "available": "2026-12-01T00:00:00Z",
+    "until": "2027-01-01T00:00:00Z",
+    "cues": [
+      "weather",
+      "rain",
+      "cloud",
+      "forecast",
+      "temperature",
+      "prediction",
+      "market",
+      "storm",
+      "sol",
+      "chuva",
+      "nuvem",
+      "previsão",
+      "clima",
+      "temperatura",
+      "tempestade"
+    ],
+    "roles": {
+      "Trickster": {
+        "layout": "poster",
+        "en": [
+          "Give a grandmother with a window the sole seat on the trading desk.",
+          "found my data provider",
+          "she wants me to call more"
+        ],
+        "pt": [
+          "Dê a única cadeira da mesa de operações à avó que tem janela.",
+          "achei a fonte dos dados",
+          "ela quer que eu ligue mais"
+        ]
+      },
+      "Archivist": {
+        "layout": "split",
+        "en": [
+          "Draw the same umbrella twice. Change the reason for carrying it.",
+          "dad checking for rain",
+          "me checking if I can retire"
+        ],
+        "pt": [
+          "Desenhe o mesmo guarda-chuva duas vezes. Mude o motivo.",
+          "meu pai vendo se chove",
+          "eu vendo se dá pra aposentar"
+        ]
+      },
+      "Fryer": {
+        "layout": "strip",
+        "en": [
+          "Put a weather vane in a performance review with a nervous cloud.",
+          "we need you to move east",
+          "my shift ends in five"
+        ],
+        "pt": [
+          "Mostre um cata-vento avaliando o desempenho de uma nuvem nervosa.",
+          "precisamos que vá pro leste",
+          "meu turno acaba em cinco minutos"
+        ]
+      }
+    }
+  }
+]
