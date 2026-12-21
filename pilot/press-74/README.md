@@ -10,6 +10,7 @@ From this directory, with Python 3.9+ and Node 24, use fresh output directory na
 python3 -B reader/replay.py reader/First-duet.json --answer 43 9709 --out reply
 node roundtrip.mjs reply
 node projects.mjs cuts
+node rehearse.mjs practice
 node culture/evaluate.mjs
 python3 -B check.py
 ```
@@ -17,6 +18,12 @@ python3 -B check.py
 1. Listen to `reply/take-01.wav` then `take-02.wav`. Dr. Graft's last note begins the second take. A different publisher can pick their own room. See [the reader instructions](reader/README.md) for the full pitch table and how to bind a JPEG. The roundtrip command tests the specific reply above using the original JS and exporter.
 2. Look at `cuts/editor-notes.json`. It supplies the framing, source references and intended visual gag. In the existing Press 73 studio choose **Projects → Open file** and load `cuts/Archivist-en.json` or any of the other five projects. All elements can be edited. The original editor draws stock layers. The bespoke art direction still needs a maker. [Culture](culture/README.md) describes the fictional example and editorial control.
 3. Run the tests. The basic run needs no network or packages. EVM cases skip if dependencies are missing. Use the complete command below to require them. The demo directory, model CLI and paid scout are separate. Tests use fixtures. No service credentials are needed.
+
+## The private rehearsal and the public control
+
+`node rehearse.mjs practice` produces four fictional source packets and 24 editable projects, with no model call. It also writes two language versions of [a studio-directed response](badge.mjs) under `practice/badge`. In the original badge project all 41 layers are text, ink or geometric marks. The employee’s portrait becomes a crosswalk test. Compare this with the stock first draft to see the actual visual invention still missing from the card engine. Keep this example out of any blind test that uses the same prompt.
+
+With authorized access to the original studio HTML, `node rehearse.mjs private-practice /path/to/Meme-Surgery-73.html` also creates `private-practice/Meme-Surgery-74.html` locally after checking the original digest. Open that copy offline. **X inbox → Edit badge** loads the 41 layers. Private media is excluded from this repository. Keep the rehearsal private and obtain rights before any public use.
 
 ## Full reproduction
 
@@ -32,7 +39,7 @@ NODE_PATH="$tools/node_modules" REQUIRE_EVM=1 "$tools/venv/bin/python" -B check.
 
 The check unpacks four STP1 inputs and an XY trace from `inputs.json` to a temporary directory. With `--geometry` it recompiles the modal table and compares the entire room module to the studio digest. Library versions and numerical backends can affect the solve. Replay uses the frozen registry and integer arithmetic. The solver assumes three metres per unit, an enclosed void, and a simplified acoustic model. It cannot certify real acoustics.
 
-The local run passed 9 Python cases and 38 Node cases including the EVM tests. The geometry rebuild matched. A distinct Python implementation and the original JS agreed on both 1,382,444-byte WAVs. Tests include artist-independent continuations, false media claims and swapped covers. These are same-team tests. External replication and security review are outstanding.
+The local run passed 9 Python cases and 39 Node cases including the EVM tests. The geometry rebuild matched. A distinct Python implementation and the original JS agreed on both 1,382,444-byte WAVs. Tests include artist-independent continuations, false media claims and swapped covers. These are same-team tests. External replication and security review are outstanding.
 
 ## What is here
 

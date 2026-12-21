@@ -8,7 +8,7 @@ import {join} from 'node:path'
 import {pathToFileURL} from 'node:url'
 
 const cast = {
-  Trickster: ['blonde-elf','dry'], Archivist:['glasses-wojak','retro'], Fryer:['devil-girl','feral']
+  Trickster: ['blonde-elf','dry'], Archivist:['penguin-blue-cap','retro'], Fryer:['devil-girl','feral']
 }
 const worlds = {'boss-swap':'x-feed', receipt:'casino', queue:'hell', 'weather-desk':'beach'}
 const assets = new Set(MemeVoice.cutouts)
@@ -22,10 +22,11 @@ export function projects(input) {
     const place=worlds[d.mechanic]
     if (!place) throw Error('Card needs an art direction')
     const scene=Wire73.compiled({place,face,layout:d.layout,[lang]:d[lang].example},lang)
+    if(d.layout==='strip') scene.layers[1].value='ct:smug-orb'
     const anchor=d[lang].anchor
     // A human-edited detail is the only story fragment printed onto the canvas.
     // Leave the source credit and the drawing direction outside the pixels.
-    const [x,y,angle]=({poster:[520,765,-6],split:[719,759,7],strip:[550,401,-4]})[d.layout]
+    const [x,y,angle]=({poster:[520,765,-6],split:[777,839,7],strip:[540,269,-4]})[d.layout]
     scene.layers.push({kind:'text',font:'Mono',color:'#101412',box:'#a8ffd7',angle,
       value:anchor,x,y,size:Math.min(58,Math.floor(950/[...anchor].length))})
     if(d.role==='Fryer') scene.fry=1

@@ -19,3 +19,15 @@ test('three distinct cuts in two languages with local layers and the editor’s 
 test('an outdated story yields zero canvases',()=>{
  assert.deepEqual(projects({...fixture,asOf:'2026-12-30T00:00:00Z'}).drafts,[])
 })
+
+import {badge} from './badge.mjs'
+test('the studio control is editable, asset-free and bilingual',()=>{
+ for(const lang of ['en','pt']){
+   const doc=badge(lang)
+   assert.equal(doc.scene.layers.length,41)
+   assert.equal(doc.scene.layers[1].value,lang==='en'?'VISITOR':'VISITANTE')
+   assert.ok(Scene70.check(doc.scene,new Set()))
+   assert.ok(doc.scene.layers.every(l=>['text','mark','ink'].includes(l.kind)))
+ }
+ assert.throws(()=>badge('fr'))
+})

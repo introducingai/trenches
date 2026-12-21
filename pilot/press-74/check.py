@@ -40,3 +40,4 @@ with tempfile.TemporaryDirectory() as tmp:
     run('node','--test','counterpoint.test.mjs',cwd=chain)
     run('node','roundtrip.mjs',out)
     run('node','projects.mjs',dest/'drafts')
+    run('node','rehearse.mjs',dest/'rehearsal')
