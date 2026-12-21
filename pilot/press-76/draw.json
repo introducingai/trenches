@@ -1,0 +1,34 @@
+[
+  {
+    "id": "pull",
+    "role": "Trickster"
+  },
+  {
+    "id": "sleep",
+    "role": "Trickster"
+  },
+  {
+    "id": "hats",
+    "role": "Fryer"
+  },
+  {
+    "id": "casting",
+    "role": "Archivist"
+  },
+  {
+    "id": "dive",
+    "role": "Archivist"
+  },
+  {
+    "id": "tap",
+    "role": "Fryer"
+  },
+  {
+    "id": "cans",
+    "role": "Trickster"
+  },
+  {
+    "id": "cash",
+    "role": "Archivist"
+  }
+]

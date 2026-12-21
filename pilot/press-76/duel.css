@@ -1,0 +1,71 @@
+.press73 .nav73 .launch76{background:#ff5936;color:#110e0d}
+@media(max-width:1170px){.press73 .nav73 .sbtn{padding-inline:6px}.press73 .sbar{gap:6px}}
+@media(max-width:960px){.press73 .nav73 .sbtn{padding-inline:4px;font-size:13px}}
+@media(max-width:456px){.press73 .nav73 .sbtn{font-size:13px;min-height:32px}.press73 .nav73{gap:4px;overflow-x:auto;scrollbar-width:none;flex-wrap:nowrap}.press73 .nav73 .sbtn{flex:none}}
+.g70 .ssheet.arena76{border:none;border-radius:0;background:#101412;color:#fff2d9;width:100%;max-height:none;padding:0;overscroll-behavior:contain;outline:0}
+.arena76 .page76{width:min(100%,960px);margin:auto;font:16px/1.32 Body;padding:0 20px max(32px,env(safe-area-inset-bottom))}
+.arena76 button,.arena76 a{font:15px/1.15 Sans;text-decoration:none;color:inherit}
+.arena76 button:focus-visible,.arena76 a:focus-visible{outline:3px solid #ff6037;outline-offset:1px}
+.top76,.decision76,.buttons76,.record76,.progress76,.source76 div,.foot76,.top76>div,.decision76>div,.why76 div{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.top76,.progress76,.decision76,.record76,.foot76{justify-content:space-between}
+.top76{height:68px;border-bottom:1px solid #394039}
+.top76 b{font:26px/1 Barlow;display:flex;align-items:center;gap:7px;letter-spacing:-.01em}
+.top76 em{font:16px/1 Mono;color:#ff673f;letter-spacing:-.03em}
+.top76 i{display:inline-block;width:13px;height:23px;margin-right:3px;background:linear-gradient(151deg,#ff5632 35%,transparent 36% 44%,#ff5632 45%)}
+.arena76 .d76{border-radius:8px;background:#242b26;border:1px solid #414b43;padding:10px 16px;min-height:42px}
+.arena76 .ton76,.arena76 .d76[aria-pressed=true]{background:#9cfcc9;color:#141710;border-color:#9cfcc9}
+.arena76 .skip76,.arena76 .small76,.arena76 .plain76{background:transparent;color:#b7c8bc}
+.arena76 .small76,.arena76 .plain76{border:none;font-size:14px;min-height:38px;padding:6px 0;text-decoration:underline;text-underline-offset:3px}
+.arena76 button:hover{border-color:#9cfcc9}
+.arena76 .progress76{margin:10px 0 3px;gap:18px;flex-wrap:nowrap}
+.progress76 b{font:14px Mono;text-transform:uppercase;color:#9cfcc9}
+.progress76 span{flex:1;display:flex;gap:3px}
+.progress76 i{flex:1;display:block;background:#323e35;height:4px;border-radius:2px}
+.progress76 i.now{background:#ff5e32}.progress76 i.done{background:#9cfcc9}
+.arena76 .source76 div{margin-top:3px;font:13px Mono;color:#a9b9ad;gap:10px}
+.arena76 .source76 a{color:#a4ffce}.arena76 .source76 a:last-child{font:13px Mono;color:#c6cec7;text-decoration:underline;text-underline-offset:3px}
+.arena76 .source76 p{font:clamp(19px,2vw,25px)/1.15 Sans;letter-spacing:-.023em;max-width:850px;overflow-wrap:anywhere;margin:9px 0 18px}
+.twins76{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:auto;width:min(100%,max(64dvh,calc(200dvh - 800px)))}
+.arena76 .pick76,.strip76 button{background:#202821;padding:0;overflow:hidden;border:1px solid #435246;border-radius:10px;width:100%;display:block}
+.arena76 .square76{width:100%;display:block;aspect-ratio:1;height:auto}
+.pick76 strong{color:#a0ffcd;display:block;text-align:center;font:26px/1 Barlow;padding:8px}
+.arena76 .pick76[aria-pressed=true]{box-shadow:0 0 0 3px #a0ffcd;border-color:#a0ffcd}
+.arena76 .pick76[aria-pressed=true] strong{background:#a0ffcd;color:#101412}
+.twins76.expand76{grid-template-columns:1fr;width:min(100%,720px)}
+.decision76{margin:18px auto 12px}.decision76 strong{font:22px/1.15 Sans;letter-spacing:-.03em}
+.why76:not(:empty){border-top:1px solid #405144;padding:13px 0;scroll-margin-bottom:18px}
+.why76 b{font:18px Sans;display:block;margin-bottom:11px}
+.arena76 p.smallnote76,.arena76 .strip76 p{font:14px/1.33 Body;color:#b2bfb6;margin:9px 0}
+.foot76{border-top:1px solid #364238;margin-top:14px}
+.arena76 :is(.lead76,.buttons76){margin:18px 0}
+.arena76 .lead76 small,.arena76 .story76 span,.arena76 .record76 small,.strip76 small{font:14px Mono;color:#a1ffd0}
+.arena76 .lead76 h2{font:clamp(45px,7vw,72px)/1.06 Barlow;letter-spacing:-.02em;margin:6px 0 10px}
+.arena76 .lead76 h2 span{color:#ff623b}
+.arena76 p{font:17px/1.42 Body}
+.arena76 .story76,.arena76 .record76{border-top:1px solid #3c473e;padding:16px 0;width:100%;text-align:left}
+.arena76 .story76 b{font:20px/1.15 Sans;display:block;margin-top:6px;overflow-wrap:anywhere}
+.arena76 .record76{flex-wrap:nowrap}.record76>div{flex:1}.record76 .d76{max-width:35%}.arena76 .record76 p{margin:5px 0;font-size:16px}
+.strip76{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.arena76 .strip76 button{padding-bottom:9px;text-align:left;margin-bottom:7px}
+.strip76 strong,.strip76 button span{display:inline-block;margin:9px 8px 0}
+.strip76 button span{float:right;color:#a1ffd0}
+.arena76 .strip76 .spot76 button{border-color:#a0ffcd}
+.arena76 .page76 h3{font:27px Barlow;margin:20px 0 9px}
+@media(max-width:680px){
+ .arena76 .page76{padding-inline:14px}.top76{height:57px;flex-wrap:nowrap;gap:6px}
+ .top76 b{font-size:20px;gap:4px}.top76 i{width:10px;height:19px}.top76 em{font-size:13px}
+ .arena76 .d76{font-size:14px;padding:9px 11px;min-height:42px}
+ .arena76 .top76 .d76{padding:8px;min-height:36px}.top76>div{gap:5px;flex-wrap:nowrap}
+ .arena76 .progress76{gap:10px;margin:6px 0 10px}.progress76 b{font-size:13px}
+ .arena76 .small76,.arena76 .plain76{min-height:36px;padding:5px 0}
+ .arena76 .source76 p{font-size:19px;margin-bottom:14px}.twins76{width:100%;gap:9px}
+ .pick76 strong{padding:9px}.decision76>div{width:100%}.decision76 .d76{flex:1}
+ .arena76 .decision76 strong{font-size:19px}.arena76 .record76 small,.strip76 small{font-size:13px}
+ .strip76{grid-template-columns:1fr;gap:14px}.strip76>div{display:grid;grid-template-columns:58% auto;grid-template-rows:auto 1fr;gap:8px 12px}
+ .strip76 button{grid-row:1/3}.strip76 small{align-self:end}.strip76 p{align-self:start}
+ .arena76 .strip76 button span{font-size:14px}.arena76 .buttons76{gap:5px}
+}
+@media(max-width:370px){.top76 em{display:none}.arena76 .top76 b{font-size:18px}.arena76 .top76 .d76{font-size:13px;padding:6px}.arena76 .page76{padding-inline:10px}.foot76 .d76{font-size:13px}}
+
+
+.arena76 .d76.ton76:hover,.arena76 .d76[aria-pressed=true]:hover{color:#141710;box-shadow:0 0 0 1px #fff2d9}
