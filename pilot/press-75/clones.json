@@ -1,0 +1,98 @@
+[
+  {
+    "id": "recursive-rsvp",
+    "place": "CT",
+    "cue": ["wedding", "rsvp", "plus one", "guests", "bride", "casamento", "acompanhante", "convidados", "noiva", "convite"],
+    "en": {
+      "name": "Recursive invitation",
+      "story": "At the AI group wedding, every plus one can bring a clone.",
+      "anchor": "plus one",
+      "rule": "Give the guest the same privilege as the host and let the guest list eat the invitation.",
+      "skip": "Skip if the rule only works once or the extra guests are real targets.",
+      "local": "Try it when CT starts handing out invites to an exclusive beta.",
+      "angles": ["Family portrait", "Seating plan", "Catering bill"]
+    },
+    "pt": {
+      "name": "Convite sem fim",
+      "story": "No casamento coletivo das IAs, cada acompanhante pode levar um clone.",
+      "anchor": "acompanhante",
+      "rule": "Estenda ao convidado o direito de convidar e deixe a lista engolir o convite.",
+      "skip": "Pule se a regra só vale uma vez ou se a piada expõe convidados reais.",
+      "local": "Use a treta de quem pode levar quem e conte a lotação em bem-casados.",
+      "angles": ["Foto de família", "Mapa das mesas", "Conta do bufê"]
+    },
+    "roles": ["Grafter", "Dramaturge", "Archivist"]
+  },
+  {
+    "id": "palm-alibi",
+    "place": "BR",
+    "cue": ["palm tree", "palm", "palms", "duplicate", "copy paste", "palmeira", "coqueiro", "repetida", "copia", "paisagem"],
+    "en": {
+      "name": "Red circle alibi",
+      "story": "A painter insists the same palm was at three beaches at once.",
+      "anchor": "same palm",
+      "rule": "Circle a repeated detail as evidence and give the suspect an impossible alibi.",
+      "skip": "Use only when the copy is obvious at thumbnail size.",
+      "local": "Best under a process reveal. Keep the joke on the asset, away from fraud claims.",
+      "angles": ["Sightings", "Tour dates", "Disguise"]
+    },
+    "pt": {
+      "name": "Flagrante em vermelho",
+      "story": "Pintor jura que a mesma palmeira estava em três praias ao mesmo tempo.",
+      "anchor": "mesma palmeira",
+      "rule": "Circule a figura repetida como prova e dê à suspeita um álibi impossível.",
+      "skip": "Se a cópia não salta aos olhos na miniatura, guarde o círculo.",
+      "local": "Vista a piada de plantão local. Três praias cariocas e o horário exato já dão o tom.",
+      "angles": ["Flagrante", "Agenda de shows", "Disfarce"]
+    },
+    "roles": ["Vandal", "Captionist", "Trickster"]
+  },
+  {
+    "id": "human-intern",
+    "place": "CT",
+    "cue": ["captcha", "captchas", "crosswalk", "human", "hired", "automated", "faixa", "humano", "contratou", "automação", "robô"],
+    "en": {
+      "name": "Job title inflation",
+      "story": "Two bots start a company. Their first human hire solves 14 captchas.",
+      "anchor": "14 captchas",
+      "rule": "Give the human a grand job title, then show the one tiny task the bots left them.",
+      "skip": "Pass when there is no specific chore or the worker is the butt of the joke.",
+      "local": "Quote an automation demo with a screenshot of the chore everyone skipped.",
+      "angles": ["Corner office", "Executive perk", "Promotion"]
+    },
+    "pt": {
+      "name": "Cargo de fachada",
+      "story": "Dois robôs abrem uma firma. O primeiro funcionário humano resolve 14 captchas.",
+      "anchor": "14 captchas",
+      "rule": "Dê ao humano um cargo pomposo e mostre a única tarefa que os robôs deixaram pra ele.",
+      "skip": "Pule se não há tarefa concreta ou se a piada é às custas do funcionário.",
+      "local": "Puxe pro anúncio de vaga com nome em inglês e benefício que nem deveria ser benefício.",
+      "angles": ["Sala da diretoria", "Benefício", "Promoção"]
+    },
+    "roles": ["Dramaturge", "Fryer", "Grafter"]
+  },
+  {
+    "id": "empty-live",
+    "place": "BR",
+    "cue": ["detox", "offline", "streamer", "viewers", "log off", "espectadores", "público", "desconectar", "live", "telas"],
+    "en": {
+      "name": "Empty victory",
+      "story": "A streamer teaches people to log off. The live class has 0 viewers.",
+      "anchor": "0 viewers",
+      "rule": "Treat an empty room as proof the audience took the advice.",
+      "skip": "Skip when the audience never had a reason to leave.",
+      "local": "Use when a founder announces a screen break in a marathon thread.",
+      "angles": ["Graduation", "Pass rate", "Last holdout"]
+    },
+    "pt": {
+      "name": "Sucesso de ausência",
+      "story": "Streamer ensina a largar o celular. A live tem 0 espectadores.",
+      "anchor": "0 espectadores",
+      "rule": "Mostre a sala vazia como prova de que o público seguiu o conselho.",
+      "skip": "Pule se a plateia não tinha motivo pra sair.",
+      "local": "Cabe em anúncio de curso de detox digital. Use a pompa da formatura com foto oficial.",
+      "angles": ["Formatura", "Aprovação", "Último online"]
+    },
+    "roles": ["Archivist", "Distiller", "Fryer"]
+  }
+]

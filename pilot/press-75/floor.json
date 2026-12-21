@@ -1,0 +1,98 @@
+[
+  {
+    "id": "crop-the-dip",
+    "place": "CT",
+    "cue": ["zoom", "chart", "gráfico", "candle", "pump", "dump", "recorte", "timeframe", "queda", "zoom out", "recovery", "repique"],
+    "en": {
+      "name": "Crop the dip",
+      "story": "Coin down 98%. The team posts a green chart covering the last 8 seconds.",
+      "anchor": "8 seconds",
+      "rule": "Show the tiny window where the brag is true, then let the rest of the chart snitch.",
+      "skip": "Skip if the full view agrees with the crop or the time window is unknown.",
+      "local": "Use the deadpan tone of a CT call. Let the timeframe give it away.",
+      "angles": ["Investor update", "Long term", "Museum label"]
+    },
+    "pt": {
+      "name": "Recorta a queda",
+      "story": "Moeda cai 98%. A equipe posta o gráfico verdinho dos últimos 8 segundos.",
+      "anchor": "8 segundos",
+      "rule": "Mostre o pedacinho em que a comemoração faz sentido e deixe o resto do gráfico entregar o jogo.",
+      "skip": "Não cabe se o gráfico inteiro confirma a alta ou se falta a escala de tempo.",
+      "local": "Puxe o tom de quem solta uma call no grupo e já manda o print da vitória.",
+      "angles": ["Aos cotistas", "Longo prazo", "Obra de arte"]
+    },
+    "roles": ["Vandal", "Trickster", "Archivist"]
+  },
+  {
+    "id": "farm-resume",
+    "place": "CT",
+    "cue": ["airdrop", "claim", "check-in", "check-ins", "farm", "farmar", "elegível", "inelegível", "eligible", "allocation", "alocação", "tarefas"],
+    "en": {
+      "name": "Unpaid internship",
+      "story": "Farmer logs 180 check-ins. The airdrop checker awards zero tokens.",
+      "anchor": "180 check-ins",
+      "rule": "Translate the streak into a job, then reveal what the platform thinks that work was worth.",
+      "skip": "Pass if the outcome is still pending or the joke would be about a real victim.",
+      "local": "Drop this when the checker opens and the feed fills with allocation screenshots.",
+      "angles": ["Six months on staff", "Reward tier", "Farm to table"]
+    },
+    "pt": {
+      "name": "Estágio sem bolsa",
+      "story": "Após 180 check-ins, o site do airdrop libera um total de zero tokens.",
+      "anchor": "180 check-ins",
+      "rule": "Trate a sequência de tarefas como emprego e abra o holerite pra mostrar quanto ele rendeu.",
+      "skip": "Pule se o resultado ainda não saiu ou se a piada expõe alguém que perdeu dinheiro.",
+      "local": "Abra o holerite no quinto dia útil. O farm rendeu um belo salário emocional.",
+      "angles": ["Tempo de casa", "Prêmio", "Do campo à mesa"]
+    },
+    "roles": ["Archivist", "Captionist", "Fryer"]
+  },
+  {
+    "id": "two-key-trade",
+    "place": "CT",
+    "cue": ["liquidation", "liquidação", "liquidado", "liquidated", "perps", "100x", "gm", "leverage", "alavancagem", "long", "short", "rekt"],
+    "en": {
+      "name": "Two-key trade",
+      "story": "A trader opens a 100x long, types ‘gm’ and gets liquidated between the two letters.",
+      "anchor": "100x",
+      "rule": "Measure the entire trade in something shorter than a second, like the gap between two keystrokes.",
+      "skip": "Avoid if the timing is the only funny detail and you have to invent it for real news.",
+      "local": "Keep the lower-case gm ritual. The second letter is the reveal.",
+      "angles": ["Trade history", "Space between keys", "In memoriam"]
+    },
+    "pt": {
+      "name": "Duas teclas",
+      "story": "Trader abre um long de 100x, digita ‘gm’ e é liquidado entre uma letra e outra.",
+      "anchor": "100x",
+      "rule": "Meça a duração da operação com um gesto minúsculo, como passar o dedo de uma tecla pra outra.",
+      "skip": "Não use se tiver que inventar o tempo de uma operação real pra piada funcionar.",
+      "local": "No CT BR, mantenha o gm em inglês. Deixe o bom dia de grupo da família pra lápide.",
+      "angles": ["Histórico", "Entre teclas", "Saudades"]
+    },
+    "roles": ["Distiller", "Grafter", "Dramaturge"]
+  },
+  {
+    "id": "gas-headliner",
+    "place": "CT",
+    "cue": ["gas", "gas fee", "taxa", "taxas", "mint", "mintar", "fees", "network fee", "frete", "custo", "gás", "checkout"],
+    "en": {
+      "name": "Fee gets top billing",
+      "story": "Collector mints a $2 artwork and pays $19 in gas.",
+      "anchor": "$19",
+      "rule": "Give the incidental fee the starring role and shrink the thing you actually came for.",
+      "skip": "Pass if the fee is ordinary or the totals compare different currencies.",
+      "local": "Use the pause before Confirm. A tiny dollar amount reads faster than a gwei breakdown.",
+      "angles": ["Tour poster", "Like father, like son", "Collector edition"]
+    },
+    "pt": {
+      "name": "Taxa em cartaz",
+      "story": "Colecionador paga US$ 2 na arte e US$ 19 de taxa de rede.",
+      "anchor": "US$ 19",
+      "rule": "Dê à taxa o papel principal e esprema a compra de verdade nas letras miúdas.",
+      "skip": "Pule se a taxa é normal ou se a comparação mistura moedas diferentes.",
+      "local": "Use o susto do frete no carrinho. Mantenha os dois preços em dólar, sem converter.",
+      "angles": ["Cartaz de turnê", "Tal pai, tal filho", "Edição de luxo"]
+    },
+    "roles": ["Dramaturge", "Trickster", "Vandal"]
+  }
+]

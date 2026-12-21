@@ -1,0 +1,98 @@
+[
+  {
+    "id": "sol-varal",
+    "place": "BR",
+    "cue": ["sol", "sun", "varal", "wallet", "carteira", "solana", "laundry", "lavanderia", "exposure", "exposição"],
+    "en": {
+      "name": "Ticker trouble",
+      "story": "Mom washed my jeans and told me to put my entire wallet in SOL.",
+      "anchor": "SOL",
+      "rule": "Take a ticker literally and give the trade a mundane household consequence.",
+      "skip": "Pass if the visual needs a second sentence to explain the pun.",
+      "local": "On CT, let the laundry line translate the Portuguese word for sun.",
+      "angles": ["Dry cycle", "Exposure", "Weather desk"]
+    },
+    "pt": {
+      "name": "Ticker literal",
+      "story": "Minha mãe lavou minha calça e mandou botar a carteira toda no SOL.",
+      "anchor": "SOL",
+      "rule": "Faça o conselho de casa virar uma ordem de compra com uma única palavra em caixa alta.",
+      "skip": "Pule se o ticker precisar de uma legenda pra soar natural.",
+      "local": "Deixe a mãe falar como quem está estendendo roupa. Só SOL ganha caixa alta.",
+      "angles": ["Varal", "Exposição", "Previsão"]
+    },
+    "roles": ["Grafter", "Fryer", "Distiller"]
+  },
+  {
+    "id": "audio-da-tia",
+    "place": "BR",
+    "cue": ["áudio", "audio", "voice note", "whatsapp", "zap", "top", "topo", "aunt", "tia", "family", "família", "2x"],
+    "en": {
+      "name": "Buried alpha",
+      "story": "My aunt called the market top at 8:53 in a nine-minute family voice note.",
+      "anchor": "8:53",
+      "rule": "Hide the one useful trading tip at the exact point everyone has already stopped listening.",
+      "skip": "Skip if nobody has a reason to quit halfway through the message.",
+      "local": "Try it after a missed call on CT. The timestamp should hurt more than the chart.",
+      "angles": ["Unread", "Speed run", "Transcript"]
+    },
+    "pt": {
+      "name": "Áudio da tia",
+      "story": "Minha tia cravou o topo aos 8:53 de um áudio de nove minutos no grupo da família.",
+      "anchor": "8:53",
+      "rule": "Enterre a dica certeira nos últimos segundos daquele áudio que ninguém teve coragem de abrir.",
+      "skip": "Sem um detalhe banal de família, o áudio vira só um cronômetro.",
+      "local": "No zap, a tia pode gastar oito minutos com o almoço de domingo e sete segundos com a bolsa.",
+      "angles": ["Nem abri", "Acelerado", "Transcrição"]
+    },
+    "roles": ["Captionist", "Vandal", "Archivist"]
+  },
+  {
+    "id": "pix-do-ex",
+    "place": "BR",
+    "cue": ["pix", "memo", "centavo", "cent", "ex", "blocked", "bloqueado", "transferência", "transfer", "saudade", "yield", "rendimento"],
+    "en": {
+      "name": "Paid DMs",
+      "story": "My ex sent me one cent through Pix just to put “hey” in the payment memo.",
+      "anchor": "Pix",
+      "rule": "Read one tiny payment as both an emotional bid and a source of passive income.",
+      "skip": "Skip real receipts, identifying details and advice for evading a block.",
+      "local": "Give CT the transfer amount first. A tiny yield lands harder with a big financial label.",
+      "angles": ["Interest", "Recurring", "Exit liquidity"]
+    },
+    "pt": {
+      "name": "Saudade remunerada",
+      "story": "Meu ex mandou um Pix de um centavo só pra escrever “oi” na descrição.",
+      "anchor": "Pix",
+      "rule": "Leia o menor Pix do mundo com a seriedade de quem acabou de descobrir uma renda passiva.",
+      "skip": "Evite comprovantes reais, dados pessoais e dicas pra furar bloqueio.",
+      "local": "Um “oi sumida” na descrição já conta a história. Deixe o banco dar a resposta.",
+      "angles": ["Juros", "Recorrência", "Saída"]
+    },
+    "roles": ["Distiller", "Dramaturge", "Trickster"]
+  },
+  {
+    "id": "pote-de-feijao",
+    "place": "BR",
+    "cue": ["sorvete", "ice cream", "pote", "tub", "rug", "rug pull", "beans", "feijão", "freezer", "avó", "grandma", "reveal"],
+    "en": {
+      "name": "Kitchen rug pull",
+      "story": "Grandma's ice cream tub was full of frozen beans. My first rug pull.",
+      "anchor": "ice cream",
+      "rule": "Give the gap between a token's promise and its reveal a childhood object anyone can open.",
+      "skip": "Pass if the container and its contents don't tell the whole story.",
+      "local": "On CT, let the lid do the marketing and the beans do the reveal.",
+      "angles": ["Unboxing", "Audit", "The scoop"]
+    },
+    "pt": {
+      "name": "Golpe do pote",
+      "story": "Abri o pote de sorvete da vó e era feijão. Meu primeiro rug pull.",
+      "anchor": "sorvete",
+      "rule": "Traga a decepção de um lançamento pra casa com um pote que prometia outra coisa.",
+      "skip": "Se a surpresa não couber numa imagem, guarde o formato pra outra pauta.",
+      "local": "Na cozinha brasileira, uma colher na mão já entrega o tamanho da expectativa.",
+      "angles": ["Abrindo o pote", "Auditoria", "A concha"]
+    },
+    "roles": ["Grafter", "Archivist", "Fryer"]
+  }
+]
