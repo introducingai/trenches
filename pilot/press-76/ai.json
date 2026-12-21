@@ -1,0 +1,482 @@
+[
+  {
+    "n": 1,
+    "id": "casting",
+    "lang": "en",
+    "role": "Archivist",
+    "which": "B",
+    "pick": "B",
+    "reason": "Three identical faces for joy, grief and a six-hour bridge wait sell the audition joke.",
+    "outcome": "resident"
+  },
+  {
+    "n": 2,
+    "id": "dive",
+    "lang": "en",
+    "role": "Archivist",
+    "which": "B",
+    "pick": "B",
+    "reason": "Freefall is the worst possible time for a 47-post thread to start with a history lesson.",
+    "outcome": "resident"
+  },
+  {
+    "n": 3,
+    "id": "pull",
+    "lang": "en",
+    "role": "Trickster",
+    "which": "A",
+    "pick": "A",
+    "reason": "Turning $14,000 into 14,000 common gm cards is a good collector self-own.",
+    "outcome": "resident"
+  },
+  {
+    "n": 4,
+    "id": "cash",
+    "lang": "en",
+    "role": "Archivist",
+    "which": "B",
+    "pick": "neither",
+    "reason": "The eye chart needs a second look to even see BTC, and the R$50 reminiscence goes nowhere.",
+    "outcome": "neither"
+  },
+  {
+    "n": 5,
+    "id": "sleep",
+    "lang": "en",
+    "role": "Trickster",
+    "which": "A",
+    "pick": "A",
+    "reason": "The helmet and checkered blanket make rolling over count as work on the game.",
+    "outcome": "resident"
+  },
+  {
+    "n": 6,
+    "id": "cans",
+    "lang": "en",
+    "role": "Trickster",
+    "which": "A",
+    "pick": "A",
+    "reason": "A flip-flop crushing a can is a great mining rig. Size 9 and air cooled finish the bit.",
+    "outcome": "resident"
+  },
+  {
+    "n": 7,
+    "id": "tap",
+    "lang": "en",
+    "role": "Fryer",
+    "which": "A",
+    "pick": "neither",
+    "reason": "Slippage over a spilled drink is an easy pun that could go on any crypto bar flyer.",
+    "outcome": "neither"
+  },
+  {
+    "n": 8,
+    "id": "hats",
+    "lang": "en",
+    "role": "Fryer",
+    "which": "A",
+    "pick": "A",
+    "reason": "All the missing hats stacked on one head make the whale accusation land immediately.",
+    "outcome": "resident"
+  },
+  {
+    "n": 9,
+    "id": "sleep",
+    "lang": "en",
+    "role": "Archivist",
+    "which": "B",
+    "pick": "B",
+    "reason": "The wife's you_DO_snore.m4a as the V8 sound is a specific payoff to the overnight build.",
+    "outcome": "resident"
+  },
+  {
+    "n": 10,
+    "id": "pull",
+    "lang": "en",
+    "role": "Archivist",
+    "which": "B",
+    "pick": "B",
+    "reason": "The boss reading the deleted resignation on a watch is a brutal last line.",
+    "outcome": "resident"
+  },
+  {
+    "n": 11,
+    "id": "cash",
+    "lang": "en",
+    "role": "Fryer",
+    "which": "A",
+    "pick": "A",
+    "reason": "Just the top line, doc makes the rider's selective eyesight the whole joke.",
+    "outcome": "resident"
+  },
+  {
+    "n": 12,
+    "id": "dive",
+    "lang": "en",
+    "role": "Fryer",
+    "which": "B",
+    "pick": "B",
+    "reason": "The ripcord doubles as pull to refresh. You get both halves of the list in one glance.",
+    "outcome": "resident"
+  },
+  {
+    "n": 13,
+    "id": "hats",
+    "lang": "en",
+    "role": "Trickster",
+    "which": "A",
+    "pick": "A",
+    "reason": "The dog's sideways glance and the hat on the X-ray give away the lie about the cat.",
+    "outcome": "resident"
+  },
+  {
+    "n": 14,
+    "id": "cans",
+    "lang": "en",
+    "role": "Archivist",
+    "which": "B",
+    "pick": "neither",
+    "reason": "Self custody on a bag of cans labels the image, but the 100 L detail adds little.",
+    "outcome": "neither"
+  },
+  {
+    "n": 15,
+    "id": "casting",
+    "lang": "en",
+    "role": "Fryer",
+    "which": "B",
+    "pick": "B",
+    "reason": "Opening the wallet to cry on cue works as both an audition and a holder joke.",
+    "outcome": "resident"
+  },
+  {
+    "n": 16,
+    "id": "tap",
+    "lang": "en",
+    "role": "Trickster",
+    "which": "A",
+    "pick": "A",
+    "reason": "The lightning bolt into the toilet makes the beer withdrawal gag instantly readable.",
+    "outcome": "resident"
+  },
+  {
+    "n": 17,
+    "id": "dive",
+    "lang": "en",
+    "role": "Trickster",
+    "which": "B",
+    "pick": "B",
+    "reason": "Bookmarking parachute instructions in freefall nails the habit of saving posts you'll never read.",
+    "outcome": "resident"
+  },
+  {
+    "n": 18,
+    "id": "cash",
+    "lang": "en",
+    "role": "Trickster",
+    "which": "A",
+    "pick": "A",
+    "reason": "The Bitcoin CAPTCHA showing only a banknote gives SKIP a perfect second meaning.",
+    "outcome": "resident"
+  },
+  {
+    "n": 19,
+    "id": "cans",
+    "lang": "en",
+    "role": "Fryer",
+    "which": "A",
+    "pick": "A",
+    "reason": "The guy eyeing someone else's unfinished drink as his bitcoin sounds like actual group chat banter.",
+    "outcome": "resident"
+  },
+  {
+    "n": 20,
+    "id": "sleep",
+    "lang": "en",
+    "role": "Fryer",
+    "which": "B",
+    "pick": "B",
+    "reason": "Asking for five more minutes of sleep to get a sequel neatly ups the absurdity.",
+    "outcome": "resident"
+  },
+  {
+    "n": 21,
+    "id": "pull",
+    "lang": "en",
+    "role": "Fryer",
+    "which": "B",
+    "pick": "B",
+    "reason": "The read receipts and Delete for me make the rage quit painfully permanent.",
+    "outcome": "resident"
+  },
+  {
+    "n": 22,
+    "id": "hats",
+    "lang": "en",
+    "role": "Archivist",
+    "which": "A",
+    "pick": "neither",
+    "reason": "The tiny outlines inside the dog barely read as Santa hats at phone size, so the reveal gets lost.",
+    "outcome": "neither"
+  },
+  {
+    "n": 23,
+    "id": "casting",
+    "lang": "en",
+    "role": "Trickster",
+    "which": "B",
+    "pick": "B",
+    "reason": "The filmstrip and the request to keep falling forever turn a GIF loop into a market joke.",
+    "outcome": "resident"
+  },
+  {
+    "n": 24,
+    "id": "tap",
+    "lang": "en",
+    "role": "Archivist",
+    "which": "A",
+    "pick": "A",
+    "reason": "The mug full of foam gives the plea for a middleman a convincing reason.",
+    "outcome": "resident"
+  },
+  {
+    "n": 1,
+    "id": "casting",
+    "lang": "pt",
+    "role": "Archivist",
+    "which": "B",
+    "pick": "B",
+    "reason": "O pinguim com a mesma cara no luto e na bridge travada vende a piada.",
+    "outcome": "resident"
+  },
+  {
+    "n": 2,
+    "id": "pull",
+    "lang": "pt",
+    "role": "Fryer",
+    "which": "A",
+    "pick": "A",
+    "reason": "O duplo tique e o “apagar só pra mim” entregam o arrependimento.",
+    "outcome": "resident"
+  },
+  {
+    "n": 3,
+    "id": "cash",
+    "lang": "pt",
+    "role": "Trickster",
+    "which": "B",
+    "pick": "B",
+    "reason": "O botão “PULAR” dá a resposta do motoqueiro no próprio captcha.",
+    "outcome": "resident"
+  },
+  {
+    "n": 4,
+    "id": "tap",
+    "lang": "pt",
+    "role": "Archivist",
+    "which": "B",
+    "pick": "B",
+    "reason": "O copo só de espuma explica a saudade do intermediário.",
+    "outcome": "resident"
+  },
+  {
+    "n": 5,
+    "id": "cans",
+    "lang": "pt",
+    "role": "Trickster",
+    "which": "B",
+    "pick": "B",
+    "reason": "A “mineradora” 39/40 amassando latinha é muito Brasil.",
+    "outcome": "resident"
+  },
+  {
+    "n": 6,
+    "id": "dive",
+    "lang": "pt",
+    "role": "Fryer",
+    "which": "B",
+    "pick": "B",
+    "reason": "O puxador do paraquedas vira o gesto de atualizar o feed.",
+    "outcome": "resident"
+  },
+  {
+    "n": 7,
+    "id": "hats",
+    "lang": "pt",
+    "role": "Archivist",
+    "which": "B",
+    "pick": "B",
+    "reason": "Os dois gorros na barriga do cachorro rendem uma boa segunda olhada.",
+    "outcome": "resident"
+  },
+  {
+    "n": 8,
+    "id": "sleep",
+    "lang": "pt",
+    "role": "Trickster",
+    "which": "A",
+    "pick": "neither",
+    "reason": "A captura de movimento é forçada e o “já tava no preço” fica solto.",
+    "outcome": "neither"
+  },
+  {
+    "n": 9,
+    "id": "casting",
+    "lang": "pt",
+    "role": "Fryer",
+    "which": "B",
+    "pick": "B",
+    "reason": "“Abre a carteira” resolve o teste de choro na hora.",
+    "outcome": "resident"
+  },
+  {
+    "n": 10,
+    "id": "dive",
+    "lang": "pt",
+    "role": "Trickster",
+    "which": "A",
+    "pick": "A",
+    "reason": "Salvar o tutorial pra depois em plena queda é bem a cara do X.",
+    "outcome": "resident"
+  },
+  {
+    "n": 11,
+    "id": "cans",
+    "lang": "pt",
+    "role": "Archivist",
+    "which": "A",
+    "pick": "A",
+    "reason": "O saco de lixo de 100 litros como carteira de bitcoin me pegou.",
+    "outcome": "resident"
+  },
+  {
+    "n": 12,
+    "id": "tap",
+    "lang": "pt",
+    "role": "Fryer",
+    "which": "B",
+    "pick": "B",
+    "reason": "O chope derramado dá sentido ao “slippage depois da 3ª”.",
+    "outcome": "resident"
+  },
+  {
+    "n": 13,
+    "id": "sleep",
+    "lang": "pt",
+    "role": "Archivist",
+    "which": "B",
+    "pick": "neither",
+    "reason": "O ronco de V8 é piada velha e o outro texto para em “Diz”.",
+    "outcome": "neither"
+  },
+  {
+    "n": 14,
+    "id": "cash",
+    "lang": "pt",
+    "role": "Archivist",
+    "which": "A",
+    "pick": "neither",
+    "reason": "O BTC no exame quase some no celular e “já tive R$ 50” é genérico.",
+    "outcome": "neither"
+  },
+  {
+    "n": 15,
+    "id": "pull",
+    "lang": "pt",
+    "role": "Trickster",
+    "which": "A",
+    "pick": "A",
+    "reason": "Trocar US$ 14 mil por 14 mil “gm” repetidos é muito CT.",
+    "outcome": "resident"
+  },
+  {
+    "n": 16,
+    "id": "hats",
+    "lang": "pt",
+    "role": "Fryer",
+    "which": "B",
+    "pick": "neither",
+    "reason": "A pilha de gorros até sugere uma baleia, mas cadê os cachorros?",
+    "outcome": "neither"
+  },
+  {
+    "n": 17,
+    "id": "tap",
+    "lang": "pt",
+    "role": "Trickster",
+    "which": "B",
+    "pick": "B",
+    "reason": "O raio no mictório fecha a piada do saque depois do chope.",
+    "outcome": "resident"
+  },
+  {
+    "n": 18,
+    "id": "dive",
+    "lang": "pt",
+    "role": "Archivist",
+    "which": "B",
+    "pick": "B",
+    "reason": "“1/47” e “Antes, um pouco de história” em queda livre. Perfeito.",
+    "outcome": "resident"
+  },
+  {
+    "n": 19,
+    "id": "hats",
+    "lang": "pt",
+    "role": "Trickster",
+    "which": "A",
+    "pick": "A",
+    "reason": "O cachorro culpando o gato com o gorro no próprio raio X funciona.",
+    "outcome": "resident"
+  },
+  {
+    "n": 20,
+    "id": "casting",
+    "lang": "pt",
+    "role": "Trickster",
+    "which": "A",
+    "pick": "neither",
+    "reason": "A tira explica o loop do GIF, mas o tombo sozinho rende pouco.",
+    "outcome": "neither"
+  },
+  {
+    "n": 21,
+    "id": "sleep",
+    "lang": "pt",
+    "role": "Fryer",
+    "which": "A",
+    "pick": "A",
+    "reason": "A soneca de cinco minutos pra lançar a sequência é uma boa sacada.",
+    "outcome": "resident"
+  },
+  {
+    "n": 22,
+    "id": "pull",
+    "lang": "pt",
+    "role": "Archivist",
+    "which": "A",
+    "pick": "A",
+    "reason": "“Li tudo no relógio” acaba com a tentativa de salvar o emprego.",
+    "outcome": "resident"
+  },
+  {
+    "n": 23,
+    "id": "cans",
+    "lang": "pt",
+    "role": "Fryer",
+    "which": "A",
+    "pick": "A",
+    "reason": "“Já terminou de beber meu bitcoin?” soa como conversa de bar.",
+    "outcome": "resident"
+  },
+  {
+    "n": 24,
+    "id": "cash",
+    "lang": "pt",
+    "role": "Fryer",
+    "which": "A",
+    "pick": "A",
+    "reason": "“Só a primeira, doutor” fecha o exame de vista com a voz do motoqueiro.",
+    "outcome": "resident"
+  }
+]

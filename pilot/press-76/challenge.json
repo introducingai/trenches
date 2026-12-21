@@ -1,0 +1,162 @@
+[
+  {
+    "n": 1,
+    "id": "pull",
+    "lang": "en",
+    "role": "Trickster",
+    "which": "A",
+    "pick": "B",
+    "reason": "The read receipt gives Mom just enough time to quit before the perfectly panicked “mom unretire.”",
+    "outcome": "general"
+  },
+  {
+    "n": 2,
+    "id": "cash",
+    "lang": "en",
+    "role": "Archivist",
+    "which": "B",
+    "pick": "A",
+    "reason": "Calling the jaguar on the note a doxxed founder makes the rider’s choice sound like impeccable crypto due diligence.",
+    "outcome": "general"
+  },
+  {
+    "n": 3,
+    "id": "tap",
+    "lang": "en",
+    "role": "Fryer",
+    "which": "A",
+    "pick": "B",
+    "reason": "The tiny strip of beer sells the 94% fee at a glance, and the self-pour makes it his own fault.",
+    "outcome": "general"
+  },
+  {
+    "n": 4,
+    "id": "cans",
+    "lang": "en",
+    "role": "Trickster",
+    "which": "B",
+    "pick": "B",
+    "reason": "The bright crushed can reads instantly, and “size 9 / air cooled” is a great deadpan hardware spec for a flip-flop.",
+    "outcome": "resident"
+  },
+  {
+    "n": 5,
+    "id": "hats",
+    "lang": "en",
+    "role": "Fryer",
+    "which": "A",
+    "pick": "A",
+    "reason": "One smug little face under a hoard of Santa hats answers where all the missing hats went in a single glance.",
+    "outcome": "resident"
+  },
+  {
+    "n": 6,
+    "id": "sleep",
+    "lang": "en",
+    "role": "Trickster",
+    "which": "A",
+    "pick": "B",
+    "reason": "“Don’t wake him” sets up the delightful assumption that another hour of sleep might ship multiplayer.",
+    "outcome": "general"
+  },
+  {
+    "n": 7,
+    "id": "dive",
+    "lang": "en",
+    "role": "Archivist",
+    "which": "B",
+    "pick": "A",
+    "reason": "The two-foot drop between closing and reopening X nails the reflex and uses both items on Coinbase’s list.",
+    "outcome": "general"
+  },
+  {
+    "n": 8,
+    "id": "casting",
+    "lang": "en",
+    "role": "Archivist",
+    "which": "B",
+    "pick": "B",
+    "reason": "Three identical expressions under “Range” make a great audition gag, and treating a six-hour bridge delay as an emotion lands a second punchline.",
+    "outcome": "resident"
+  },
+  {
+    "n": 1,
+    "id": "cash",
+    "lang": "pt",
+    "role": "Archivist",
+    "which": "B",
+    "pick": "B",
+    "reason": "No exame de vista do motoqueiro, o 50 salta aos olhos e o BTC quase some, e o carimbo fecha a piada.",
+    "outcome": "resident"
+  },
+  {
+    "n": 2,
+    "id": "hats",
+    "lang": "pt",
+    "role": "Fryer",
+    "which": "B",
+    "pick": "neither",
+    "reason": "Nem a carteira do dev nem a baleia explicam a graça de procurar o cachorro sem gorro.",
+    "outcome": "neither"
+  },
+  {
+    "n": 3,
+    "id": "casting",
+    "lang": "pt",
+    "role": "Archivist",
+    "which": "B",
+    "pick": "A",
+    "reason": "“Lê meu preço de entrada” é a resposta perfeita pra fazer o pinguim chorar no teste de elenco.",
+    "outcome": "general"
+  },
+  {
+    "n": 4,
+    "id": "cans",
+    "lang": "pt",
+    "role": "Trickster",
+    "which": "A",
+    "pick": "B",
+    "reason": "“1 latinha / pisão” transforma o chinelo em minerador com direito a unidade de medida.",
+    "outcome": "general"
+  },
+  {
+    "n": 5,
+    "id": "pull",
+    "lang": "pt",
+    "role": "Trickster",
+    "which": "A",
+    "pick": "B",
+    "reason": "O silêncio de dois minutos entre “pode se aposentar” e “desaposenta” dá tempo de sentir a ficha cair.",
+    "outcome": "general"
+  },
+  {
+    "n": 6,
+    "id": "sleep",
+    "lang": "pt",
+    "role": "Trickster",
+    "which": "B",
+    "pick": "B",
+    "reason": "O cobertor de bandeirada já liga o sono à corrida, e a captura de movimento dá graça à virada na cama.",
+    "outcome": "resident"
+  },
+  {
+    "n": 7,
+    "id": "tap",
+    "lang": "pt",
+    "role": "Fryer",
+    "which": "A",
+    "pick": "B",
+    "reason": "A caneca quase só de espuma entrega de cara o que custou tirar o próprio chope.",
+    "outcome": "general"
+  },
+  {
+    "n": 8,
+    "id": "dive",
+    "lang": "pt",
+    "role": "Archivist",
+    "which": "A",
+    "pick": "A",
+    "reason": "O cara em queda livre preso no primeiro de 47 posts junta os dois riscos numa piada só.",
+    "outcome": "resident"
+  }
+]
