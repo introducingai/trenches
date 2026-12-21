@@ -1,0 +1,300 @@
+;(()=>{
+'use strict'
+const score=__SCORE__
+const xy='__TRACE__'
+const rate=48000, twoPi=2*Math.PI
+const rooms=score.map(({id,name,shape,cells,points,signature,depthRaw,decay,recipe,fieldHz})=>({id,name,shape,cells,points,signature,depthRaw,seconds:decay,recipe,fieldHz}))
+const get=id=>{const r=score.find(x=>x.id===String(id).padStart(4,'0')); if(!r)throw RangeError('Room ID');return r}
+const cache=new Map()
+function peaks(ch){
+ let pk=0;for(const x of ch)for(let i=0;i<x.length;++i)pk=Math.max(pk,Math.abs(x[i]));return pk
+}
+function scale(ch,g){
+ for(const x of ch)for(let i=0;i<x.length;++i)x[i]*=g
+ return ch
+}
+function impulse(id){
+ const r=get(id)
+ if(!cache.has(r.id)){
+  const n=Math.round(rate*r.decay),l=new Float64Array(n),b=new Float64Array(n)
+  for(const [centsHz,lg,rg] of r.modes){
+   const f=centsHz/100,theta=twoPi*f/rate
+   const t=r.decay/(1+.00058*f)
+   const loss=Math.exp(-Math.log(1000)/(rate*t)), c=loss*Math.cos(theta),s=loss*Math.sin(theta)
+   let x=1,y=0
+   const len=Math.min(n,Math.round(t*1.3*rate))
+   for(let i=0;i<len;++i){
+    l[i]+=y*lg; b[i]+=y*rg
+    const p=x*c-y*s;y=x*s+y*c;x=p
+   }
+  }
+  let energy=0
+  for(let i=n-960;i<n;i++)l[i]*=(n-1-i)/959,b[i]*=(n-1-i)/959
+  for(let i=0;i<n;i++)energy+=l[i]*l[i]+b[i]*b[i]
+  const gain=Math.sqrt(2/energy)
+  cache.set(r.id,[l,b].map(a=>Float32Array.from(a,v=>Math.round(v*gain*8388607)/8388607)))
+ }
+ return cache.get(r.id).map(c=>c.slice())
+}
+// A mono 2-bar dub pattern from the 512 original X/Y samples. No added samples.
+function dry(){
+ const v=Uint8Array.from(atob(xy),ch=>ch.charCodeAt(0)),dw=new DataView(v.buffer)
+ const tables=[0,2].map(offset=>{
+  const a=Float64Array.from({length:512},(_,i)=>dw.getInt16(4*i+offset,true)/32768)
+  const mean=a.reduce((s,v)=>s+v)/a.length
+  return a.map(v=>v-mean)
+ })
+ const wave=(channel,ph)=>{
+  const k=Math.floor(ph),z=ph-k,a=tables[channel]
+  return a[k&511]*(1-z)+a[(k+1)&511]*z
+ }
+ const out=new Float32Array(230400)
+ function hit(pos,voice,amp){
+  let ph=0,lp=0,hp=0
+  for(let j=0;j<rate*.7;j++){
+   const i=pos*7200+j;if(i>=out.length)break
+   const t=j/rate
+   ph+=voice===0?.56+4*Math.exp(-55*t):voice===1?1.14+2.4*Math.exp(-68*t):.32+38*Math.exp(-36*t)
+   const x=wave(voice===1?1:0,ph)
+   lp+=(x-lp)*(voice===0?.021:.25)
+   hp+=(x-hp)*.08
+   const sample=voice===0?lp*1.5+2*(x-hp)*Math.exp(-200*t):voice===1?wave(1,ph)*.6+wave(0,ph*2.007)*.2:(x-hp)
+   out[i]+=amp*sample*Math.min(1,j/14)*Math.exp(-t*[10,22,50][voice])
+  }
+ }
+ for(const p of [0,6,16,19])hit(p,0,1)
+ for(const p of [4,12,20])hit(p,1,.82)
+ for(const p of [2,5,10,11,14,18,22])hit(p,2,p===11?.32:.58)
+ return scale([out],.72/peaks([out]))[0]
+}
+function wav(ch){
+ if(ch.length<1||ch.length>2||ch.some(c=>c.length!==ch[0].length))throw RangeError('PCM channels')
+ const block=ch.length*3,size=ch[0].length*block
+ const out=new Uint8Array(44+size+(size&1)),v=new DataView(out.buffer)
+ const str=(i,s)=>{for(const c of s)out[i++]=c.charCodeAt(0)}
+ const w16=(p,n)=>v.setUint16(p,n,true),w32=(p,n)=>v.setUint32(p,n,true)
+ str(0,'RIFF');w32(4,out.length-8);str(8,'WAVEfmt ');w32(16,16);w16(20,1);w16(22,ch.length);w32(24,rate);w32(28,rate*block);w16(32,block);w16(34,24);str(36,'data');w32(40,size)
+ let k=44
+ for(let i=0;i<ch[0].length;i++)for(const c of ch){
+  const n=Math.round(Math.min(1,Math.max(-1,c[i]))*8388607)
+  out[k++]=n;out[k++]=n>>8;out[k++]=n>>16
+ }
+ return out
+}
+function mount(host,lang='en',onTake){
+ const pt=String(lang).toLowerCase().startsWith('pt'), t=(a,b)=>pt?b:a
+ const root=document.createElement('section')
+ host.replaceChildren(root);root.className='room73'
+ const $=sel=>root.querySelector(sel)
+ root.innerHTML=`
+ <style>
+ .room73{width:min(100%,1040px);margin:clamp(12px,3vw,36px) auto 56px;color:#fff3dc;font:16px/1.45 Body,sans-serif;--gr:#9dfac9}
+ .room73 *{box-sizing:border-box}
+ .room73 h2{letter-spacing:-.02em;font:clamp(38px,6.3vw,73px)/1 Barlow,sans-serif;margin:6px 0 12px}
+ .room73 .r73tip{margin:0 0 20px;max-width:650px;color:#d5d7cd}
+ .room73 .r73tag,.room73 .r73id{font:12px/1.4 Mono,monospace;color:var(--gr);letter-spacing:.05em;text-transform:uppercase}
+ .room73 .r73desk{display:grid;grid-template-columns:1.14fr 1fr;gap:24px;align-items:center}
+ .room73 .r73box{border:1px solid #424a41;border-radius:13px;overflow:hidden;position:relative;background:radial-gradient(ellipse at center,#173729,#0b100e 75%)}
+ .room73 .r73box canvas{width:100%;display:block;max-width:none;height:auto;aspect-ratio:1.35;background:none;border:0;border-radius:0;touch-action:auto}
+ .room73 .r73label,.room73 .r73freq{position:absolute;left:16px;right:16px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;z-index:1;pointer-events:none}
+ .room73 .r73label{top:12px}.room73 .r73freq{bottom:10px;font:14px Mono,monospace}.room73 .r73freq span:first-child{font:clamp(24px,3vw,36px) Barlow,sans-serif}
+ .room73 .r73rack{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:9px 0 13px}
+ .room73 button{padding:9px 13px;min-height:45px;color:#fff3dc;background:#1b211d;border-radius:8px;border:1px solid #3c463f;text-align:center;font:15px/1.3 Sans,sans-serif;cursor:pointer}
+ .room73 button:hover{border-color:var(--gr)}.room73 button:disabled{opacity:.5;cursor:wait}
+ .room73 .r73rack button{text-align:left;line-height:1.25;padding:8px 11px;overflow-wrap:anywhere}
+ .room73 button small{display:block;font:12px Mono,monospace;color:#adb8ad;margin-bottom:4px}
+ .room73 button[aria-pressed=true]{border-color:#9dfac9;background:#1d3528;color:var(--gr)}
+ .room73 button[aria-pressed=true] small{color:#9dfac9}
+ .room73 .r73flex{display:flex;align-items:center;gap:8px}.room73 .r73flex>*{flex:1}
+ .room73 .r73play{background:var(--gr);border-color:var(--gr);color:#0a1511;font-size:18px}
+ .room73 .r73status{min-height:23px;display:block;overflow-wrap:anywhere;font:13px/1.5 Mono,monospace;color:#c3c9bf;margin:10px 0 4px}
+ .room73 .r73files button{font:14px Body,sans-serif;border-radius:0;border:none;border-bottom:1px solid #556258;background:transparent;min-height:36px;padding:8px 3px;color:var(--gr)}
+ .room73 .r73files button:hover{color:#fff3dc}
+ .room73 .r73desc{font:14px/1.5 Body,sans-serif;color:#b1b9ad;margin:18px 0 0}
+ .room73 details{border-top:1px solid #38433c;margin-top:20px;padding:14px 0;font-size:15px;color:#cdd7ca}
+ .room73 summary{cursor:pointer;color:#fff3dc;font:16px Sans,sans-serif}
+ .room73 details p{max-width:730px;margin:10px 0;line-height:1.55}
+ @media(max-width:750px){.room73 .r73desk{grid-template-columns:minmax(0,1fr);gap:13px}.room73 .r73box{max-width:500px;width:100%;margin:auto}.room73 .r73tip{font-size:15px;margin:0 0 12px}.room73 .r73rack button{padding:7px 9px;font-size:14px}}
+ </style>
+ <div class="r73tag">The Trenches &nbsp; / &nbsp; ${t('Sound lab','Laboratório de som')}</div>
+ <h2>${t('Play the excavation.','Toque a escavação.')}</h2>
+ <p class="r73tip">${t('One beat from #0852. Switch rooms while it plays, then try your own recording.','Uma batida de #0852. Troque de sala enquanto toca e depois teste com uma gravação sua.')}</p>
+ <div class="r73desk"><div class="r73box">
+ <div class="r73label r73tag"><span></span><span></span></div>
+ <canvas width="1000" height="740" role="img" aria-label="${t('Excavation relief with a standing wave in the cut','Escavação em relevo com uma onda estacionária no corte')}"></canvas>
+ <div class="r73freq"><span></span><span></span></div></div>
+ <div><div class="r73tag">${t('Choose a resonator','Escolha o ressonador')}</div>
+ <div class="r73rack">${rooms.map(r=>`<button data-room="${r.id}"><small>#${r.id} · ${Math.round(r.signature[0])} Hz</small>${r.name}</button>`).join('')}</div>
+ <div class="r73flex"><button class="r73play"></button><button class="r73dry">${t('Dry / bypass','Som seco')}</button></div>
+ <span role="status" class="r73status"></span>
+ <div class="r73flex"><button class="r73original">${t('Beat','Batida')} #0852</button><button class="r73load">+ ${t('My recording','Meu áudio')}</button>
+ <input hidden type="file" accept="audio/*"></div>
+ <div class="r73flex r73files"><button class="r73mix">↓ ${t('Render WAV','Baixar mix WAV')}</button><button class="r73ir">↓ ${t('Impulse WAV','Impulso WAV')}</button></div>
+ </div></div>
+ <p class="r73desc">${t('The impulse turns the selected Trench into an effect for your music software. Load it in a convolution reverb. Local files stay on your device. The preview takes the first 12 seconds.','O impulso transforma a trincheira em efeito para o seu programa de música. Carregue o WAV num reverb de convolução. O arquivo fica no seu aparelho. A prévia usa os primeiros 12 segundos.')}</p>
+ <details><summary>${t('Where do the pitches come from?','De onde vêm as frequências?')}</summary>
+ <p class="r73math"></p>
+ <p>${t('The point cloud follows the actual excavated cells. Its motion shows one horizontal vibration in slow motion. The model treats the cut as a closed stone instrument at 3 metres per survey unit, a quarter of the earlier 12 m study. We selected the damping and pickup positions. These are synthesized resonances.','Os pontos seguem as células escavadas. O movimento mostra uma vibração horizontal em câmera lenta. O modelo trata o corte como um instrumento fechado de pedra com 3 metros por unidade, um quarto da escala do estudo anterior. Escolhemos o amortecimento e os captadores. As ressonâncias são sintetizadas.')}</p>
+ <p>${t('The beat uses the 512 XY pairs from #0852. The rhythm and envelopes were written by the studio. The processed WAV mixes the direct hit with the stereo response. The impulse WAV contains only the filter.','A batida usa os 512 pares XY de #0852. O estúdio definiu o ritmo e os envelopes. A mixagem combina o ataque direto com a resposta estéreo. O impulso contém apenas o filtro.')}</p>
+ <button class="r73json">↓ ${t('Mode score','Partitura de modos')} · JSON</button></details>`
+ let room=score[0],ctx,source,gainNode,startedAt=0,playing=false,bypass=false,gone=false
+ let dryAudio=dry(),dryName='#0852 · XY',current=[],version=0,anim,step=0,cacheWet=new Map(),status=''
+ const play=$('.r73play'),plain=$('.r73dry'),message=$('.r73status'),mix=$('.r73mix')
+ const canvas=$('canvas'), g=canvas.getContext('2d'),motion=!globalThis.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+ let dots=[],outline=[]
+ function project(x,y,h){
+  return [500+4.95*(x-y),360+2.66*(x+y)-h*13]
+ }
+ function view(){
+  const data=atob(room.field),d=room.depthRaw/241
+  dots=[];let k=0
+  for(const [x,y,n] of room.spans)for(let i=0;i<n;i++){
+   const [u,v]=project(x+i,y,0),a=(data.charCodeAt(k++)<<24>>24)/127
+   dots.push([u,v,a])
+  }
+  dots.sort((a,b)=>a[1]-b[1])
+  outline=[[-54,-38],[54,-38],[54,38],[-54,38]].map(([x,y])=>[project(x,y,-d*.5),project(x,y,d*.5)])
+  $('.r73label span').textContent='#'+room.id+' / '+room.shape
+  $('.r73label span:last-child').textContent=room.cells+' '+t('cells','células')
+  $('.r73freq span').textContent=room.signature[0].toFixed(2)+' Hz'
+  $('.r73freq span:last-child').textContent='IR · '+room.decay.toFixed(3)+' s'
+  $('.r73math').textContent=t(
+   'At this scale the cut is '+(3*room.depthRaw/4096).toFixed(3)+' m deep. One vertical round trip at 343 m/s gives '+room.signature[0]+' Hz. The model also solves for side-to-side vibrations across the floor. The moving field shows '+room.fieldHz+' Hz. The stereo filter combines '+room.modes.length+' modes.',
+   'Nessa escala o corte tem '+(3*room.depthRaw/4096).toFixed(3)+' m de profundidade. Uma ida e volta vertical a 343 m/s dá '+room.signature[0]+' Hz. O modelo também calcula vibrações laterais na planta. O campo em movimento mostra '+room.fieldHz+' Hz. O filtro estéreo combina '+room.modes.length+' modos.')
+  draw(0)
+ }
+ function draw(now){
+  const d=room.depthRaw/241,phase=playing&&!bypass&&motion?Math.cos(now*.006):.65
+  g.clearRect(0,0,1000,740)
+  g.lineWidth=1.4;g.strokeStyle='#4e7265'
+  g.beginPath()
+  for(let z=0;z<=1;z++){outline.forEach((p,i)=>i?g.lineTo(...p[z]):g.moveTo(...p[z]));g.closePath()}
+  for(const p of outline){g.moveTo(...p[0]);g.lineTo(...p[1])}
+  g.stroke()
+  for(let h=0;h<5;h++){
+   g.fillStyle=['#21534b','#337868','#46997b','#61d9ae','#b2ffdf'][h]
+   g.beginPath()
+   const offset=(2-h)*d*3.25
+   for(const [x,y,a] of dots){
+    const u=y+offset-a*phase*(4+h*3)
+    g.moveTo(x+3.8,u);g.arc(x,u,3.8,0,twoPi)
+   }
+   g.fill()
+  }
+  for(const [x,y,a] of dots)if(a*phase>.20||a*phase<-.20){
+   g.fillStyle=a*phase>0?'#fff7cb':'#ff7951'
+   g.beginPath();g.arc(x,y-d*6.5-a*phase*16,3.6,0,twoPi);g.fill()
+  }
+  g.fillStyle='#ff5739'
+  const [x,y]=room.pickups[0],p=project(x,y,d*.5);g.beginPath();g.arc(...p,9,0,twoPi);g.fill()
+ }
+ function tick(ts){
+  if(gone||!playing)return
+  if(ts-step>48){draw(ts);step=ts}
+  if(motion)anim=requestAnimationFrame(tick)
+ }
+ function ui(){
+  for(const b of root.querySelectorAll('[data-room]'))b.setAttribute('aria-pressed',!bypass&&b.dataset.room===room.id)
+  play.textContent=playing?t('■ Stop','■ Parar'):t('▶ Play','▶ Tocar')
+  plain.setAttribute('aria-pressed',bypass)
+  message.textContent=status||dryName+' → '+(bypass?t('Dry','Seco'):'#'+room.id)
+ }
+ function cut(){
+  const old=source,gn=gainNode
+  if(!old)return
+  const now=ctx.currentTime
+  gn.gain.cancelScheduledValues(now);gn.gain.setValueAtTime(gn.gain.value,now);gn.gain.linearRampToValueAtTime(0,now+.024)
+  old.stop(now+.026);source=null
+ }
+ function start(restart=false){
+  if(!playing||!current.length||gone)return
+  cut()
+  const buf=ctx.createBuffer(current.length,current[0].length,rate)
+  current.forEach((c,k)=>buf.copyToChannel(c,k))
+  source=ctx.createBufferSource();source.buffer=buf;source.loop=true;gainNode=ctx.createGain()
+  const now=ctx.currentTime
+  if(restart)startedAt=now
+  gainNode.gain.setValueAtTime(0,now);gainNode.gain.linearRampToValueAtTime(.75,now+.025)
+  source.connect(gainNode).connect(ctx.destination)
+  source.start(now,(now-startedAt)%buf.duration)
+ }
+ async function render(restart=false){
+  const id=room.id,v=++version
+  status='';current=[]
+  if(bypass)current=[dryAudio]
+  else if(cacheWet.has(id))current=cacheWet.get(id)
+  else{
+   mix.disabled=true;status=t('Rendering…','Processando…');ui()
+   try{
+    const ir=impulse(id),n=dryAudio.length
+    const oc=new OfflineAudioContext(2,n,rate)
+    const src=oc.createBufferSource(),cv=oc.createConvolver()
+    src.buffer=oc.createBuffer(1,n,rate);src.buffer.copyToChannel(dryAudio,0)
+    const ib=oc.createBuffer(2,ir[0].length,rate)
+    ir.forEach((x,i)=>ib.copyToChannel(x,i))
+    cv.normalize=false;cv.buffer=ib;src.connect(cv).connect(oc.destination);src.start()
+    const out=await oc.startRendering()
+    if(v!==version||gone)return
+    current=[0,1].map(i=>Float32Array.from(out.getChannelData(i),(y,j)=>(.58*dryAudio[j]+.29*y)*Math.min(1,(n-1-j)/960)))
+    scale(current,Math.min(1,.86/(peaks(current)||1)))
+    cacheWet.set(id,current)
+   }catch{
+    if(v!==version||gone)return
+    bypass=true;current=[dryAudio];status=t('Dry only. Try a browser with offline audio.','Só som seco. Use um navegador com áudio offline.')
+   }
+  }
+  mix.disabled=false;if(!bypass)status=''
+  ui();start(restart)
+ }
+ for(const b of root.querySelectorAll('[data-room]'))b.onclick=()=>{room=get(b.dataset.room);bypass=false;view();render()}
+ plain.onclick=()=>{bypass=!bypass;render()}
+ play.onclick=async()=>{
+  if(playing){playing=false;cut();cancelAnimationFrame(anim);draw(0);ui();return}
+  try{
+   ctx??=new AudioContext()
+   await ctx.resume()
+   if(gone)return
+   window.dispatchEvent(new Event("room73-play"))
+   playing=true;startedAt=ctx.currentTime;ui();start(true);anim=requestAnimationFrame(tick)
+  }catch{status=t('Could not start audio','Não foi possível iniciar o áudio');ui()}
+ }
+ function setInput(x,name){dryAudio=x;dryName=name;cacheWet.clear();render(true)}
+ const file=$('input');let loadVersion=0
+ $('.r73original').onclick=()=>{++loadVersion;setInput(dry(),'#0852 · XY')}
+ $('.r73load').onclick=()=>file.click()
+ file.onchange=async()=>{
+  const f=file.files[0];if(!f)return
+  const v=++loadVersion
+  file.value=''
+  try{
+   if(f.size>24*1024*1024)throw Error('size')
+   const b=await new OfflineAudioContext(1,1,rate).decodeAudioData(await f.arrayBuffer())
+   if(v!==loadVersion||gone)return
+   const n=Math.min(rate*12,b.length)
+   if(n<2400)throw Error('length')
+   const x=new Float32Array(n+rate*1.5)
+   for(let c=0;c<b.numberOfChannels;c++){
+    const a=b.getChannelData(c)
+    for(let i=0;i<n;i++)x[i]+=a[i]/b.numberOfChannels*Math.min(1,i/96,(n-1-i)/480)
+   }
+   const pk=peaks([x]);if(!(pk>1e-6))throw Error('silent')
+   setInput(scale([x],.72/pk)[0],f.name.slice(0,32))
+  }catch{if(v===loadVersion){status=t('Use audible audio under 24 MB.','Use um áudio audível de até 24 MB.');ui()}}
+ }
+ function save(data,name,type='audio/wav'){
+  const a=document.createElement('a'),url=URL.createObjectURL(new Blob([data],{type}))
+  a.href=url;a.download=name;root.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+ }
+ mix.onclick=()=>save(wav(current),bypass?'source.wav':room.id+'-mix.wav')
+ $('.r73ir').onclick=()=>save(wav(impulse(room.id)),room.id+'-IR.wav')
+ $('.r73json').onclick=()=>save(JSON.stringify({version:1,rate,modeUnits:['0.01 Hz','left × 10000','right × 10000'],...room}),room.id+'-score.json','application/json')
+ const stopIfPlaying=()=>{if(playing){playing=false;cut();cancelAnimationFrame(anim);draw(0);ui()}}
+ window.addEventListener('relay73-play',stopIfPlaying)
+ view();render()
+ const relayHost=document.createElement('div')
+ host.append(relayHost)
+ const disposeRelay=globalThis.Resonator73?.mount?.(relayHost,lang,onTake)
+ return ()=>{window.removeEventListener('relay73-play',stopIfPlaying);disposeRelay?.();relayHost.remove();gone=true;playing=false;version++;loadVersion++;cancelAnimationFrame(anim);cut();ctx?.close().catch(()=>{});root.remove()}
+}
+globalThis.Room73={rooms,rate,impulse,dry,wav,mount}
+})()

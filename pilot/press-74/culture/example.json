@@ -1,0 +1,26 @@
+{
+  "asOf": "2026-12-21T12:00:00Z",
+  "basket": {
+    "sources": [
+      "https://desk.example.org"
+    ],
+    "references": [
+      "https://wire.example.net"
+    ],
+    "maxAgeHours": 48
+  },
+  "story": {
+    "url": "https://desk.example.org/stories/11",
+    "ref": "https://wire.example.net/archive/11",
+    "createdAt": "2026-12-21T08:13:00Z",
+    "checkedAt": "2026-12-21T10:00:00Z",
+    "rights": "citation-only",
+    "en": "A bot hired another bot to process a payment. The owner completed 14 captchas.",
+    "pt": "Um robô contratou outro para processar um pagamento. O dono resolveu 14 captchas.",
+    "detail": {
+      "en": "14 captchas",
+      "pt": "14 captchas"
+    }
+  },
+  "history": []
+}

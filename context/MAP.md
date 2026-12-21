@@ -1,11 +1,12 @@
 # MAP
 
-Updated 2026-12-15. Where everything lives and whether to trust it. **Current** = matches DECISIONS. **History** = keep for evidence, don't build from it.
+Updated 2026-12-21. Where everything lives and whether to trust it. **Current** = matches DECISIONS. **History** = keep for evidence, don't build from it.
 
 ## Repo: github.com/introducingai/trenches
 
 | Path or branch | What | Status |
 | --- | --- | --- |
+| [Press 74](proposals/press-74.md) · [portable pilot](../pilot/press-74/README.md) | Studio, Resonance and Strata handoff. Contains selected Press 73 source and offline interoperability tests. | Proposal and integration evidence only. No release decision. |
 | [Genome v1](proposals/genome.md) | 8-byte mixed-radix genome, fields, Ore and Chimera, Legendary range, lock checklist | Method decided 15 Dec; table freezes at generator lock |
 | [Listening Coast](listening-coast.md) | Founder direction, pairing checks, renderer checks, Kyun rehearsal and handoff | Current; studies and `pairs.py` merged into production-kit (#92, 15 Dec) |
 | `context/` | This vault | Current |
