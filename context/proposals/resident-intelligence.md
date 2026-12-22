@@ -52,6 +52,7 @@ Each module below exists to grow one of those five assets. Weights are rented. T
 - **Cards** are written by editors in original words: Codex's technique cards in Press 74 are the seed. Each card links its evidence and does not copy it.
 - **Embeddings** of every accepted and rejected work catch near-duplicates and recycled punchlines.
 - **Build first:** 100 cards (60 global, 40 Brazilian) by two paid bilingual editors. That set is the first asset no competitor has.
+- **Interpretation before drawing:** every story gets an [angle map](angle-map.md): quoted claim, reaction, subtext, stances × targets, and memetic stage. Residents claim different cells before they draw. The weights learn which angles win, and the map leaves deliberate room for Residents to propose new ones.
 
 ### 3. Resident mind: a practice, not a persona
 
