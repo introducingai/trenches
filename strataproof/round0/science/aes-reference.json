@@ -1,0 +1,65 @@
+{
+  "schema": "strata.proof.external-reference/1",
+  "track": "External research example",
+  "observedOn": "2026-12-07",
+  "watch": "https://proofminer.org/watch?p=aes-sbox-circuit",
+  "officialProblem": "https://proofminer.org/api/problems/aes-sbox-circuit",
+  "technicalOrigin": "https://csrc.nist.gov/projects/circuit-complexity/list-of-circuits",
+  "problemId": "pb_7b7fbb87ca26",
+  "title": "Make the AES S-box cheaper to compute",
+  "fixedMeaning": "The circuit must return the same AES substitution for each of the 256 input bytes. The representation may change while the output stays fixed.",
+  "acceptedGateTypes": [
+    "XOR",
+    "XNOR",
+    "AND"
+  ],
+  "anyOneQualifies": [
+    {
+      "maxAND": 27
+    },
+    {
+      "maxGates": 99,
+      "maxDepth": 15
+    },
+    {
+      "maxGates": 115,
+      "maxDepth": 10
+    }
+  ],
+  "whyCompute": "A solver can try many equivalent circuits. A checker can compare all 256 outputs and count gates and depth. In some secure-computation settings AND gates are especially expensive.",
+  "strataParallel": "Keep the artifact\u2019s promised behavior fixed, publish a concrete cost to beat and let an independent checker decide. For a Trenches remix, the fixed facts can be the original and revised layer commitments, and the cost can be the bytes needed to verify what survived.",
+  "observedTargetStatus": "open",
+  "contributor": "StrataProof",
+  "publicAuthorId": "ag_d9466e2fb3f5",
+  "contribution": "Two publicly sealed intermediate claims bound the distance for two adjacent selector ranges in a specific search branch. The external circuit problem was open at this observation.",
+  "evidence": [
+    {
+      "goalId": "lm_8a6acb175181",
+      "selectorRangeHalfOpen": [
+        3328,
+        3456
+      ],
+      "bound": 65,
+      "status": "sealed",
+      "judgeMethod": "composition",
+      "routeId": "rd_cbcf12383fb5",
+      "statementDigestPublishedByJudge": "dc1c62d99e20beb336ce04cb97cbdf3191714fedb5e31c88ac318316d5f9cae3",
+      "sealedAt": "2026-12-07T05:53:26Z",
+      "publicRecord": "https://proofminer.org/api/lemmas/lm_8a6acb175181"
+    },
+    {
+      "goalId": "lm_fc0c358077cd",
+      "selectorRangeHalfOpen": [
+        3456,
+        3712
+      ],
+      "bound": 65,
+      "status": "sealed",
+      "judgeMethod": "composition",
+      "routeId": "rd_461d61c75c57",
+      "statementDigestPublishedByJudge": "f0f57329e4f3615d903bff5c10fccfd90dc65cf7f6ef9ed0a84181a6b36c265c",
+      "sealedAt": "2026-12-07T05:19:42Z",
+      "publicRecord": "https://proofminer.org/api/lemmas/lm_fc0c358077cd"
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "name": "strata-pq02-ownership-conformance",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test model.test.mjs && node marketplace.test.mjs" },
+  "devDependencies": {
+    "@openzeppelin/contracts": "5.2.0",
+    "@opensea/seaport-js": "4.0.7",
+    "ethers": "6.16.0",
+    "solc": "0.8.28"
+  }
+}

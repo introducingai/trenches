@@ -1,0 +1,7 @@
+# Captionist v2 reference workload
+
+The Captionist controller issued five ochre prints on Robinhood Chain testnet in one signed action. Its existing registry used **17,945,918 gas**, averaging **3,589,183.6 gas per print**. The receipt contains one five-output batch event and five distinct print events. The transaction included the controller’s ML-DSA-65 public key and signature. Each output bound an ID, revision and recipient key hash. Each print advanced the branch sequence and receipt head. [Mined transaction](https://explorer.testnet.chain.robinhood.com/tx/0x200760939db8ccbd7cb9a375d66a44b7e7896618d3429acbb0705da2cff14069)
+
+The denominator is the five prints issued by that transaction. Earlier verifier and registry deployment, opening the edition, and delegating its rights are outside this measurement. For the recurring PQ-01 workload, sum the gas used to open the signed root and to claim all eight impressions, then divide by eight. Show deployment separately. Captionist settles all outputs at once and records branch history. PQ-01 allows individual callers to exercise their claims over time.
+
+To reproduce the recorded evidence, run `node verify.mjs` with Node 24 and OpenSSL 3.5 exposing Keccak-256 and ML-DSA-65. The read-only verifier fetches the mined transaction, receipt and canonical block from two public RPC providers. It reconstructs the signed digest from calldata, verifies the signature, decodes each emitted print, and checks all five per-output IDs, recipient commitments and branch heads.

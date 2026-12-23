@@ -1,0 +1,20 @@
+// Node 24 with OpenSSL 3.5+. Download policy.mjs, pins.json, issuer.json beside this file.
+import {createHash,createPublicKey,verify} from 'node:crypto';
+import {readFile} from 'node:fs/promises';
+import {receiptPolicy} from './policy.mjs';
+const [sealFile,bytesFile,trustedFingerprint]=process.argv.slice(2);
+if(!sealFile||!bytesFile||!/^[a-f0-9]{64}$/.test(trustedFingerprint||''))throw Error('Usage: node verify.mjs seal.json receipt.json TRUSTED_ISSUER_SHA256');
+const readJSON=async file=>JSON.parse(await readFile(file));
+const issuer=await readJSON(new URL('issuer.json',import.meta.url));
+const pins=await readJSON(new URL('pins.json',import.meta.url));
+const seal=await readJSON(sealFile);
+const exactKeys=['schema','problem','source','bytesUrl','sha256','suite','issuerSha256','signatureBase64'].sort();
+if(JSON.stringify(Object.keys(seal).sort())!==JSON.stringify(exactKeys)||seal.schema!=='strata.studio.receipt-seal/1'||seal.suite!=='ML-DSA-65'||seal.issuerSha256!==trustedFingerprint||issuer.publicKeySha256!==trustedFingerprint)throw Error('Unexpected issuer, scheme or envelope');
+if(seal.bytesUrl!==(seal.source.startsWith('/records/')?'/api/proof/receipts/bytes'+seal.source:seal.source))throw Error('Unexpected evidence locator');
+const hash=b=>createHash('sha256').update(b).digest('hex');
+const raw=Buffer.from(issuer.publicKeyBase64,'base64'),sig=Buffer.from(seal.signatureBase64,'base64');
+if(raw.length!==1952||hash(raw)!==trustedFingerprint||sig.length!==3309||sig.toString('base64')!==seal.signatureBase64||hash(await readFile(bytesFile))!==seal.sha256)throw Error('Key, signature encoding or evidence digest mismatch');
+const key=createPublicKey({key:Buffer.concat([Buffer.from('308207b2300b0609608648016503040312038207a100','hex'),raw]),format:'der',type:'spki'});
+const msg=receiptPolicy(pins).message(seal.problem,seal.source,seal.sha256,trustedFingerprint);
+if(!verify(null,Buffer.from(msg),key,sig))throw Error('Invalid receipt signature');
+console.log('Verified',seal.problem,seal.source,seal.sha256);

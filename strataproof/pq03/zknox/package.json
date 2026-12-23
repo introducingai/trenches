@@ -1,0 +1,14 @@
+{
+  "name": "strata-pq03-zknox-replay",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "build": "node compile.cjs",
+    "check:build": "node compile.cjs --check",
+    "check:local": "node local-check.cjs"
+  },
+  "dependencies": {
+    "solc": "0.8.30",
+    "ethers": "6.16.0"
+  }
+}

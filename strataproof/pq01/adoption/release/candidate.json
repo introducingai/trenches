@@ -1,0 +1,146 @@
+{
+  "schema": "strata.pq01.protocol-adoption-candidate/1",
+  "releaseId": "strata/pq-01/testnet-press/adoption/1",
+  "previousAdoption": null,
+  "scope": "Testnet PQ-01 press implementation and its prepared-key ML-DSA-65 verification path for the specified deployment.",
+  "authority": {
+    "role": "protocol-steward",
+    "suite": "ML-DSA-65",
+    "scope": "Protocol release adoption",
+    "checkpoint": "External designation for this exact statement and public key"
+  },
+  "chainId": 46630,
+  "press": "0x88df2ef59c3036732ee50dedebac077f21a084a8",
+  "pressRuntimeKeccak256": "0x01a3d04e95a924a44ab25ed14bc37e6c6d4a7ab7da25287835e9dc3d29d6b4a7",
+  "adapter": "0xac6d446337c1251bc71d8798a4687c4cd9ac0b29",
+  "adoptionEvidence": {
+    "priorArtMatch": "PQ-03 public calibration",
+    "qualifyingWorkload": "PQ-01 one open and eight mined claims",
+    "referenceRecurringGas": 14734038,
+    "candidateRecurringGas": 2252966,
+    "setupGas": 19896954,
+    "conformance": "pq01/adoption/conformance/local.json",
+    "chainReplay": "pq01/adoption/conformance/robinhood.json"
+  },
+  "credit": {
+    "verifier": {
+      "author": "ZKNox",
+      "repository": "https://github.com/ZKNoxHQ/ETHDILITHIUM",
+      "commit": "4c370bb5ff90d98e1ce8fb96f867126f0fbb9046",
+      "license": "MIT"
+    },
+    "adapter": {
+      "author": "The Trenches studio",
+      "repository": "https://github.com/introducingai/trenches",
+      "commit": "9e28822206760707cf853073a5b21ca158f8e748"
+    },
+    "notices": [
+      "pq03/zknox/vendor/LICENSE-ZKNOX",
+      "pq03/zknox/vendor/LICENSE-SHAKE",
+      "pq03/zknox/vendor/LICENSE-SSTORE2",
+      "pq03/zknox/vendor/LICENSE-INTERFACEVERIFIER"
+    ]
+  },
+  "files": [
+    {
+      "path": "matches/charter.md",
+      "sha256": "6b39a653f8c2c1f77e329a191feee08af34c43b60c7440b7ba317878d3b69ba7"
+    },
+    {
+      "path": "pq01/press/local-rehearsal.json",
+      "sha256": "f399371d3468fca33fe1df982b9be0d26d4cbe3d6aa9bc027acf0b61ce13144a"
+    },
+    {
+      "path": "pq01/recurring/robinhood-comparison.json",
+      "sha256": "0a34937e510e11ef9bcddd60f3ef1eb274ac5f3f49664289557f90bd57d75197"
+    },
+    {
+      "path": "pq03/prior-art/entry.json",
+      "sha256": "3290c92f0e62c9dfe74f664df1113a81c09fa008424892cd0c7d51aa3f3d905e"
+    },
+    {
+      "path": "pq03/prior-benchmark/robinhood-comparison.json",
+      "sha256": "c1ab9bdd515e375d4cce9d0ad392646d2a3a0afa2c3ca790ae134e6e847f6204"
+    },
+    {
+      "path": "pq03/prior-deploy/deployments.json",
+      "sha256": "312d2dcbbd077f024a96f47a41e0c1a74683fc615bed7d47e56bf528bb434ec5"
+    },
+    {
+      "path": "pq03/zknox/README.md",
+      "sha256": "6f4481e39b0fbb620d15ce349b861368d6bb93a86141416b1baebfd8c338c8f9"
+    },
+    {
+      "path": "pq03/zknox/PriorArt65.sol",
+      "sha256": "d25d3d58a398b6720df02bf11140dd3d0bb043e42e6b888fb817e92c48f91e61"
+    },
+    {
+      "path": "pq03/zknox/artifact.json",
+      "sha256": "a10cd6c78abc8044658aa1e5ff1c4fd4b8ed58c507f226fafb708664fbae5692"
+    },
+    {
+      "path": "pq03/zknox/vendor/LICENSE-ZKNOX",
+      "sha256": "feff45fda3ab04255d665bba3d4474c04efb7d52cb97663c66d857d6cb160934"
+    },
+    {
+      "path": "pq03/zknox/vendor/LICENSE-SHAKE",
+      "sha256": "85cc38acb6c50515031c4a49b45ece44319836905ca675dc09cfc42784a28ae4"
+    },
+    {
+      "path": "pq03/zknox/vendor/LICENSE-SSTORE2",
+      "sha256": "22d31c3c9381251fd542f1b27120cd278c8819de586a7372d4c9a68fc0c4f2dc"
+    },
+    {
+      "path": "pq03/zknox/vendor/LICENSE-INTERFACEVERIFIER",
+      "sha256": "21c64be56399603b092db2f1c1362994621c67d1a574f07321ca704cc591d9b8"
+    },
+    {
+      "path": "pq01/adoption/contract/PreparedFinitePress.sol",
+      "sha256": "6a1455bc8669e9ec2e0853e12b00a533bddc257f15987047a72c62fc38791761"
+    },
+    {
+      "path": "pq01/adoption/contract/compile.cjs",
+      "sha256": "dd71c38691517be994dca07c8ff500fe199e3bb9cdc4565bc070b762ce99a641"
+    },
+    {
+      "path": "pq01/adoption/contract/README.md",
+      "sha256": "7b2dab625dd0fde97335d5a9527634a275270285a8cb1ccbaf97985669889afe"
+    },
+    {
+      "path": "pq01/adoption/contract/artifact.json",
+      "sha256": "6bcfca38aef9e1369ab75c9592cf7ff987e1074885962bb6ecbcccf79ab3db63"
+    },
+    {
+      "path": "pq01/adoption/benchmark/robinhood.json",
+      "sha256": "8fb3f908eec50c2e4753fa4ac388be0e6d2687b5b739647f6f7858342ff5a73d"
+    },
+    {
+      "path": "pq01/adoption/conformance/local.json",
+      "sha256": "4e64f054a03259b38f1503ba179c4ea212bf9e6b49400247a0274d57bc34e9c4"
+    },
+    {
+      "path": "pq01/adoption/conformance/robinhood.json",
+      "sha256": "315ccdbf36190ef2c4034f91eda4314ab78c30d3c3f04356284df8b9ac1d7b26"
+    },
+    {
+      "path": "pq01/adoption/conformance/local.mjs",
+      "sha256": "0121190e45bcad3cbd967f06da966d7d52663ba1f1475e7abde5689398312a8f"
+    },
+    {
+      "path": "pq01/adoption/conformance/verify.mjs",
+      "sha256": "569eb8f65ec1de89c86ff04cf7f2fcb739e9567a0813f88ebb24a780a6130624"
+    },
+    {
+      "path": "pq01/adoption/conformance/expired-cap17.json",
+      "sha256": "27175ec916708d7e6449122fb8c96f2c79f333b5b4dd01fc4453f229a8a13195"
+    },
+    {
+      "path": "pq01/adoption/release/steward.mjs",
+      "sha256": "9eefd23faf0c986fa7e43e77e1b6b9936a0391cf63971bb3ff1216e5e284f997"
+    },
+    {
+      "path": "pq01/adoption/release/crosscheck.py",
+      "sha256": "5def544c720e24bfec8d388aa14c61be70b05718c79c06cfab5aeca2405f6804"
+    }
+  ]
+}

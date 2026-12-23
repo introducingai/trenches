@@ -1,0 +1,47 @@
+{
+  "schema": "strata.still.challenger/1",
+  "zlibRuntime": "1.3.2",
+  "referenceBytes": 31839,
+  "packetBytes": 30112,
+  "clips": [
+    {
+      "id": "channel-islands",
+      "referenceBytes": 10943,
+      "packetBytes": 10702,
+      "packetSha256": "248ddaa2ab321e13ee24b139c8191eb9ac7257438f778258831529d272152e3c",
+      "pixelSha256": "08ab056048c63957e649ff43027cd2194828486c4c74b8f4960f8ae5034a480b",
+      "evaluated": 96,
+      "method": {
+        "entropyRefinements": 1,
+        "rowsPerBlock": 72,
+        "zlibStrategy": "huffman"
+      }
+    },
+    {
+      "id": "brallier-fold",
+      "referenceBytes": 11110,
+      "packetBytes": 10050,
+      "packetSha256": "49acf60897498794652e4809827fa5d4f49c6f01d02e4bb8408dbaf15363736d",
+      "pixelSha256": "00d3bfed22c6e800c54943c96d328219d3dbf72db6a4e9727cc46863691c2cec",
+      "evaluated": 96,
+      "method": {
+        "entropyRefinements": 3,
+        "rowsPerBlock": 60,
+        "zlibStrategy": "huffman"
+      }
+    },
+    {
+      "id": "foredune",
+      "referenceBytes": 9786,
+      "packetBytes": 9360,
+      "packetSha256": "33d2c18968a5773bc33d2ecea2dd2a8cb757f3ffab2aacf08ed1143e35cbb053",
+      "pixelSha256": "7ced5188295aa6cb071d066d84b91c6f716b8f64f7d0836ab74fbde0f5f91b0c",
+      "evaluated": 72,
+      "method": {
+        "entropyRefinements": 2,
+        "rowsPerBlock": 32,
+        "zlibStrategy": "huffman"
+      }
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "id": "strata/round-0/captionist-remix/1",
+  "title": "Prove the Captionist’s remix",
+  "specimen": "Captionist #0852 · Bridge Restored",
+  "question": "Can a reader verify two rewritten captions and all six preserved layers while seeing only two unchanged-subtree hashes?",
+  "profile": "trenches/press/winning-print/2",
+  "definitionSha256": "4a3ccc9612f16d143efa5003418f2a522145779ee016e7f12e564e03f5b5488a",
+  "originalRecipeHex": "020208020d03702c4141021a02702c4141022a00458945450107037d3f1e1e010902567210100314000811ba0f42524944474520524553544f524544030e0208d2c8174556454e205448452044454e5420434f53545320474153030d026a72610c2250415920414741494e2e22",
+  "originalRecipeSha256": "f9dbe39632c5b8928f05d372e2aa1ff423f8d73d56406ba00838faa9ae75519a",
+  "originalSvgSha256": "f7e0df99fd0605b57ea593a1b63e3c5ee561a28150259c60d892f9264cd03dab",
+  "source": "https://github.com/introducingai/trenches/blob/d60ca50720eea7495117600bcb930369ff4e82e2/strata/winning-print-v2/spec/captionist-challenge.json",
+  "edits": [
+    {
+      "index": 6,
+      "layer": "Footer caption",
+      "before": "EVEN THE DENT COSTS GAS",
+      "after": "THE DENT KEEPS THE SCORE"
+    },
+    {
+      "index": 7,
+      "layer": "Speech caption",
+      "before": "\"PAY AGAIN.\"",
+      "after": "\"SHOW RECEIPT.\""
+    }
+  ],
+  "scope": "The original eight layers come from the published print recipe. The new captions and both tree commitments are a modeled research revision. The score counts auxiliary 32-byte SHA-256 digests only. The old and new root, changed records and their positions are public inputs. A reader can determine witness positions from the edit mask.",
+  "grammar": "Fixed ordered binary tree; indices 0–7. A witness consists of subtree hashes partitioning the untouched leaves. Every witness subtree must contain only untouched leaves. Its digest must be used in both root reconstructions."
+}

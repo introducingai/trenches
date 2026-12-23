@@ -1,0 +1,75 @@
+name: strataproof
+x-runtime: &runtime
+  image: ${STRATAPROOF_IMAGE:-strataproof-kyun:local}
+  build:
+    context: ..
+    dockerfile: deploy/Dockerfile
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  read_only: true
+  logging:
+    driver: json-file
+    options:
+      max-size: 4m
+      max-file: '2'
+
+services:
+  init-volumes:
+    <<: *runtime
+    user: '0:0'
+    cap_add: [CHOWN]
+    network_mode: none
+    command: ["chown","1000:1000","/state","/board"]
+    volumes:
+      - ledger:/state
+      - board:/board
+    mem_limit: 32m
+    pids_limit: 16
+  fleet:
+    <<: *runtime
+    depends_on:
+      init-volumes:
+        condition: service_completed_successfully
+    user: '1000:1000'
+    command: ["sh","deploy/watch.sh"]
+    network_mode: none
+    init: true
+    restart: unless-stopped
+    volumes:
+      - ledger:/state
+      - board:/board
+    mem_limit: 384m
+    cpus: '0.75'
+    pids_limit: 64
+    stop_grace_period: 20s
+  projection:
+    <<: *runtime
+    depends_on:
+      init-volumes:
+        condition: service_completed_successfully
+    command: ["node","deploy/projection.mjs"]
+    user: '1000:1000'
+    init: true
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:${STRATAPROOF_PORT:-8765}:8765"
+    volumes:
+      - board:/board:ro
+    environment:
+      STRATAPROOF_PUBLIC: /board
+    healthcheck:
+      test: ["CMD","node","-e","fetch('http://127.0.0.1:8765/healthz').then(r=>process.exit(r.ok?0:1)).catch(()=>process.exit(1))"]
+      interval: 1m
+      timeout: 5s
+      start_period: 15s
+    mem_limit: 80m
+    cpus: '0.20'
+    pids_limit: 32
+
+volumes:
+  ledger:
+    name: strataproof_ledger_v1
+  board:
+    name: strataproof_public_v1

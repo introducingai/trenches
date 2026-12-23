@@ -1,0 +1,77 @@
+{
+  "format": "strata.press.challenge-baseline.v0.1",
+  "network": "Robinhood Chain Testnet",
+  "chainId": 46630,
+  "referenceBlock": 160737081,
+  "referenceBlockHash": "0xf977927bd1bb0e678b8c5ea7402851a148a8abf4a3d79fbcf2361801ec0c0cdc",
+  "registry": "0x988261f3B9E2CF18EB1f6D7538b6A253F81cf8ac",
+  "verifier": "0xB758993b30a4Ac00dDd45592551a6d35C33388d6",
+  "registryRuntimeHash": "0xa2ae7ebfad6140baa33e2bb40e4ad901c9a4b64eba31c9e5fab998064e18b317",
+  "verifierRuntimeHash": "0xdb5761606475baf94709e61efef0892cb673ce9269261f5590dc213167de2b8f",
+  "source": "Strata-Press-Settlement.html, embedded JSON receipt",
+  "transactions": [
+    {
+      "operation": "Deploy the signature verifier",
+      "tx": "0xfa7957f9851e8af3db2fb490d4eeb380f58913b98c09a285c634d8b316fafeac",
+      "block": 160736174,
+      "blockHash": "0x0506d65d13e4238cfe7a1a1da3c24a5a0ab403c5cc24e58e3463d17b7fdc1a0d",
+      "gasUsed": 9578697
+    },
+    {
+      "operation": "Open eight exhibition rights",
+      "tx": "0xefe43a5854d21e5be3559e969c4d718b9eb4de9b76e5aebba8fc6bbdb8c52ac7",
+      "block": 160736218,
+      "blockHash": "0xab6b84135f5c530baafc54a88fdeda05fcca3fafb0920315540ac8c189d92516",
+      "gasUsed": 3363402
+    },
+    {
+      "operation": "Pass three rights to the studio",
+      "tx": "0x6e604fbf170f512d35958e6b97840021dcac76e297d3e9831e8fbfb8a3a808b1",
+      "block": 160736290,
+      "blockHash": "0xe41abfd157be65ec6d4ec9c68bee4451a0ec0ec823698e4d88dc8727ad93f095",
+      "gasUsed": 17360782
+    },
+    {
+      "operation": "Pass one studio right to the guest",
+      "tx": "0x4fc311e899e01621e9866e0ebedfff9de02be6e343619de09905b455bcb458ee",
+      "block": 160736371,
+      "blockHash": "0x72e621d1985af115d1de99cd4acbf15002208cfaaa998108e42275993904fc27",
+      "gasUsed": 17391674
+    },
+    {
+      "operation": "Issue five ochre prints",
+      "tx": "0x200760939db8ccbd7cb9a375d66a44b7e7896618d3429acbb0705da2cff14069",
+      "block": 160736435,
+      "blockHash": "0xdb4b2a3a6257c182222314b3e7026d5469b5af771a862a45972de216a5664c2d",
+      "gasUsed": 17945918
+    },
+    {
+      "operation": "Issue two blue prints",
+      "tx": "0x633456b1d5e39d5f93dfc14c2a704cf081b97e5fbbec1899e71a41ceaf6d54d0",
+      "block": 160736530,
+      "blockHash": "0x7df7f8a7e1cf20084cbad611af830574f3925e61199e1713704e06b5aa80f720",
+      "gasUsed": 17524765
+    },
+    {
+      "operation": "Issue one rose print",
+      "tx": "0xe993e8fd3f22dd6c35b12cf449b76ee4c67ab816b93b33358745f579204b739a",
+      "block": 160736629,
+      "blockHash": "0xa5d20ea54d2a5faf6430b9ef08b09202cf9c576a906a824c49e6599946b03939",
+      "gasUsed": 17382359
+    }
+  ],
+  "impressions": {
+    "ochre": 5,
+    "blue": 2,
+    "rose": 1
+  },
+  "remaining": 0,
+  "ninthReadOnly": {
+    "validMlDsa65Signature": true,
+    "matchesCurrentHead": true,
+    "function": "execute",
+    "outcome": "InsufficientCapacity()",
+    "revertSelector": "0x5cef583a",
+    "mode": "read-only eth_call; no transaction submitted"
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "strata-still-evm-rehearsal",
+  "private": true,
+  "version": "0.1.0",
+  "scripts": { "test": "node replay.cjs" },
+  "dependencies": {
+    "@foundry-rs/anvil": "1.7.1",
+    "@openzeppelin/contracts": "5.0.2",
+    "ethers": "6.15.0",
+    "solc": "0.8.30"
+  }
+}

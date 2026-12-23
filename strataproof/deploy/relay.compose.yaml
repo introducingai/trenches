@@ -1,0 +1,43 @@
+services:
+  init-volumes:
+    command: ["chown","1000:1000","/state","/board","/publisher"]
+    volumes:
+      - publisher:/publisher
+  sender:
+    image: ${STRATAPROOF_IMAGE:-strataproof-kyun:local}
+    depends_on:
+      init-volumes:
+        condition: service_completed_successfully
+    user: '1000:1000'
+    init: true
+    read_only: true
+    restart: unless-stopped
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    command: ["node","relay/sender.mjs","watch"]
+    environment:
+      STRATAPROOF_BOARD: /board
+      STRATAPROOF_PUBLISHER: /publisher
+      STRATAPROOF_SITE: ${STRATAPROOF_SITE:?Set production HTTPS relay origin}
+      STRATAPROOF_ENROLL_FILE: /enroll/ticket
+    volumes:
+      - board:/board:ro
+      - publisher:/publisher
+      - type: bind
+        source: ${STRATAPROOF_TICKET_PATH:?Set private ticket path}
+        target: /enroll/ticket
+        read_only: true
+        bind:
+          create_host_path: false
+    mem_limit: 96m
+    cpus: '0.20'
+    pids_limit: 32
+    logging:
+      driver: json-file
+      options:
+        max-size: 4m
+        max-file: '2'
+
+volumes:
+  publisher:
+    name: strataproof_publisher_v1

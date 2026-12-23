@@ -1,0 +1,153 @@
+{
+  "schema": "strata.proof.round-zero.run/1",
+  "runId": "795ba8fd-1af0-4f3b-a2d8-ea8ca1236266",
+  "problemId": "strata/round-0/captionist-remix/1",
+  "status": "sealed",
+  "startedAt": "2026-12-07T06:41:23.932Z",
+  "finishedAt": "2026-12-07T06:41:24.294Z",
+  "events": [
+    {
+      "id": 1,
+      "seq": 1,
+      "at": "2026-12-07T06:41:24.016Z",
+      "role": "archivist",
+      "worker": "archivist",
+      "kind": "started",
+      "stage": "archive",
+      "message": "Matched the published 109-byte Captionist recipe and committed eight ordered layers before and after the two caption edits.",
+      "summary": "Matched the published 109-byte Captionist recipe and committed eight ordered layers before and after the two caption edits.",
+      "data": {
+        "layers": 8,
+        "changed": [
+          6,
+          7
+        ],
+        "oldRoot": "afcfd725d56f7ce9ce7da8072fc045331ee7d7bdf348465f79e52cf0bd800951",
+        "newRoot": "188b200e5d6c9810de3b2c3b90de03c90b3a830f93fb981bbfc6825784f47706"
+      }
+    },
+    {
+      "id": 2,
+      "seq": 2,
+      "at": "2026-12-07T06:41:24.096Z",
+      "role": "solver",
+      "worker": "solver",
+      "kind": "baseline",
+      "stage": "baseline",
+      "message": "Reconstructed both roots using one digest per untouched layer: six digests, 192 witness bytes.",
+      "summary": "Reconstructed both roots using one digest per untouched layer: six digests, 192 witness bytes.",
+      "data": {
+        "bytes": 192,
+        "nodes": 6,
+        "frontier": [
+          8,
+          9,
+          10,
+          11,
+          12,
+          13
+        ]
+      }
+    },
+    {
+      "id": 3,
+      "seq": 3,
+      "at": "2026-12-07T06:41:24.152Z",
+      "role": "solver",
+      "worker": "solver",
+      "kind": "candidate",
+      "stage": "solve",
+      "message": "Enumerated all ten allowed partitions. Combining original layers 1–4 and 5–6 produced a two-digest candidate.",
+      "summary": "Enumerated all ten allowed partitions. Combining original layers 1–4 and 5–6 produced a two-digest candidate.",
+      "data": {
+        "bytes": 64,
+        "nodes": 2,
+        "frontier": [
+          2,
+          6
+        ],
+        "feasibleFrontiers": 10,
+        "frontierSizes": {
+          "2": 1,
+          "3": 2,
+          "4": 3,
+          "5": 3,
+          "6": 1
+        }
+      }
+    },
+    {
+      "id": 4,
+      "seq": 4,
+      "at": "2026-12-07T06:41:24.232Z",
+      "role": "verifier",
+      "worker": "verifier",
+      "kind": "check",
+      "stage": "verify",
+      "message": "Rebuilt both committed roots with only the disclosed records and witness. An independent boundary count agreed with exhaustive search for all 255 nonempty edit masks.",
+      "summary": "Rebuilt both committed roots with only the disclosed records and witness. An independent boundary count agreed with exhaustive search for all 255 nonempty edit masks.",
+      "data": {
+        "masksChecked": 255,
+        "optimalNodes": 2
+      }
+    },
+    {
+      "id": 5,
+      "seq": 5,
+      "at": "2026-12-07T06:41:24.294Z",
+      "role": "verifier",
+      "worker": "verifier",
+      "kind": "sealed",
+      "stage": "certify",
+      "message": "Sealed a 64-byte auxiliary witness. The same two subtree digests preserve the six untouched layers under both roots.",
+      "summary": "Sealed a 64-byte auxiliary witness. The same two subtree digests preserve the six untouched layers under both roots.",
+      "data": {
+        "receiptSha256": "d678a0d9d432beddcbdae3b12560683ae897cc2f21d5372b6aff389014caa056",
+        "bestBytes": 64
+      }
+    }
+  ],
+  "result": {
+    "schema": "strata.remix-witness.receipt/1",
+    "problemId": "strata/round-0/captionist-remix/1",
+    "originalRecipeSha256": "f9dbe39632c5b8928f05d372e2aa1ff423f8d73d56406ba00838faa9ae75519a",
+    "modeledRecipeSha256": "c8a16c77643c9ff5d6a79d654e536f9f9c5794ba63d456e59724f900a534c090",
+    "oldRoot": "afcfd725d56f7ce9ce7da8072fc045331ee7d7bdf348465f79e52cf0bd800951",
+    "newRoot": "188b200e5d6c9810de3b2c3b90de03c90b3a830f93fb981bbfc6825784f47706",
+    "baselineBytes": 192,
+    "bestBytes": 64,
+    "savedBytes": 128,
+    "optimalNodes": 2,
+    "masksChecked": 255,
+    "feasibleFrontiers": 10,
+    "frontier": [
+      2,
+      6
+    ],
+    "proof": {
+      "edits": [
+        {
+          "index": 6,
+          "before": "030e0208d2c8174556454e205448452044454e5420434f53545320474153",
+          "after": "030e0208d2c8185448452044454e54204b45455053205448452053434f5245"
+        },
+        {
+          "index": 7,
+          "before": "030d026a72610c2250415920414741494e2e22",
+          "after": "030d026a72610f2253484f5720524543454950542e22"
+        }
+      ],
+      "witness": [
+        {
+          "node": 2,
+          "digest": "265e582673da8b5e4ef8a0ed489ffdcb55bab1d6a0718b0052ae30f3708e04ea"
+        },
+        {
+          "node": 6,
+          "digest": "2f7230a558efa4bb90bc17f3640deb262916e81e920aa2ea14b0a7b0a8779571"
+        }
+      ]
+    },
+    "receiptSha256": "d678a0d9d432beddcbdae3b12560683ae897cc2f21d5372b6aff389014caa056"
+  }
+}

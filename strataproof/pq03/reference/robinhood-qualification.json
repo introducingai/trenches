@@ -1,0 +1,162 @@
+{
+  "schema": "strata.pq03.reference-public-corpus/1",
+  "environment": "robinhood",
+  "evidence": "read-only eth_call with runtime code override at an unused address",
+  "chainId": 46630,
+  "rpc": "https://rpc.testnet.chain.robinhood.com",
+  "blockNumber": 162352296,
+  "blockHash": "0xaed27b8b12e407a64aff4c3c3171e987339cec936d5c59ec8b2e05f61db1d4a7",
+  "overrideAddress": "0x0000000000000000000000000000000000000303",
+  "corpusSha256": "d907198299623c174a578f2da4808f36d4c5471374226e14135434514bb77bb5",
+  "runtimeKeccak256": "0x7cc5a2e080cee07cc7c4f8857d08682b9d13b9e02572746adc22a5002e0bc6af",
+  "passed": 21,
+  "cases": [
+    {
+      "id": "nist-31",
+      "method": "verifyRaw",
+      "calldataKeccak256": "0x84e3eac253fba43a34be3ad32f469fb41044c69309dd26aa25302a17a3583d65",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "nist-32",
+      "method": "verifyRaw",
+      "calldataKeccak256": "0x6b80d1d07757dbefbf02ea705ae9f9a59f165046e4792798fde85c5dcfe72dbb",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "nist-33",
+      "method": "verifyRaw",
+      "calldataKeccak256": "0x17df04be2d018cd37775db60222f50f18b5b025edeb6c761390a8d0fa1a9a197",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "nist-34",
+      "method": "verifyRaw",
+      "calldataKeccak256": "0xb00b575d5858be8e38766a2dce5398b81097f4d022b23be73d9118b6ffebaac7",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "nist-35",
+      "method": "verifyRaw",
+      "calldataKeccak256": "0x7f838b6834e79623e7c205de8954b50d53c33ff287c121007e2094def0b745bd",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "nist-36",
+      "method": "verifyRaw",
+      "calldataKeccak256": "0xc78f2854c6b25980974f66076a15a6b7095f0713e48c872c7e3b2bc424a4c722",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "nist-37",
+      "method": "verifyRaw",
+      "calldataKeccak256": "0x18b347d971fa5964423855d04996a2058ee144b7ffe1a9d208714d7f07a8ebc8",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "nist-38",
+      "method": "verifyRaw",
+      "calldataKeccak256": "0x2f486466133b71c257270d2ab9322458d30ed08ce96c11f65b4fa350ec94bc1a",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "nist-39",
+      "method": "verifyRaw",
+      "calldataKeccak256": "0x4d003c64cddbd78acfa489f0725edbee33d573ed0c9ee552fb20a64be8412a88",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "nist-40",
+      "method": "verifyRaw",
+      "calldataKeccak256": "0x81b7ce060ac301940272d13c93849332d87534ea26906d868520fa056f3c9457",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "nist-41",
+      "method": "verifyRaw",
+      "calldataKeccak256": "0xe50b2585c08d0c539c179ccbf645c2bf83317f45e715d9709712dd886d953157",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "nist-42",
+      "method": "verifyRaw",
+      "calldataKeccak256": "0x0ff23193a98177359dce57bcf11a557c3fea449be1cbf248d4498a4146628c85",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "nist-43",
+      "method": "verifyRaw",
+      "calldataKeccak256": "0x5cae06ed4525fd71aad6a5ecca748ab04c1d154ba21cf57dac60713ac205021a",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "nist-44",
+      "method": "verifyRaw",
+      "calldataKeccak256": "0x1cda504e71b603a3e4d027fe44804061c9599e6a05e5e3859aa1fcbc3ff98e99",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "nist-45",
+      "method": "verifyRaw",
+      "calldataKeccak256": "0xec508ce9dec330b7417add72215f4bcd35e8d57361b7d37b4c1f1e999b0182e8",
+      "expected": false,
+      "actual": false
+    },
+    {
+      "id": "captionist-1",
+      "method": "verify",
+      "calldataKeccak256": "0xa730bb234338c03f9e33b0badb99b9d49b4b1f4fe0cd9d7d3b906a060509c754",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "captionist-2",
+      "method": "verify",
+      "calldataKeccak256": "0x8b525565e4a12c5e9cdd86b20d0fd112b9325a9764126dc6e56e03e27151b47e",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "captionist-3",
+      "method": "verify",
+      "calldataKeccak256": "0x6ae7d214f666f33aa32fdfb73778c0695c02e6adc391a3dad62bb68de7d37481",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "captionist-4",
+      "method": "verify",
+      "calldataKeccak256": "0x452ba7f5be25fe1e5802fdf532ee8b7da3d11e234ae219819d6d5b1576560e54",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "captionist-5",
+      "method": "verify",
+      "calldataKeccak256": "0x3f14684333317c352b84774cb5ea399e59ffce80b86ee62130797f551d79f605",
+      "expected": true,
+      "actual": true
+    },
+    {
+      "id": "captionist-6",
+      "method": "verify",
+      "calldataKeccak256": "0xe02c49f910ed2ffe2a16b36980bf36db36423f97dc6745fcb00b26eb6d5e70ed",
+      "expected": true,
+      "actual": true
+    }
+  ]
+}

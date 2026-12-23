@@ -1,0 +1,86 @@
+{
+  "schema": "strata.pq03.match-rules/2",
+  "problem": "PQ-03",
+  "campaign": "strata.pq03.verifier-gas.2",
+  "chainId": 46630,
+  "rpc": "https://rpc.testnet.chain.robinhood.com",
+  "earliestFreezeAt": "2026-12-10T12:00:00.000Z",
+  "maximumSolvers": 24,
+  "corpus": "/proof/pq-03/corpus.json",
+  "corpusSha256": "d907198299623c174a578f2da4808f36d4c5471374226e14135434514bb77bb5",
+  "publicCaseIds": [
+    "nist-31",
+    "nist-32",
+    "nist-33",
+    "nist-34",
+    "nist-35",
+    "nist-36",
+    "nist-37",
+    "nist-38",
+    "nist-39",
+    "nist-40",
+    "nist-41",
+    "nist-42",
+    "nist-43",
+    "nist-44",
+    "nist-45",
+    "captionist-1",
+    "captionist-2",
+    "captionist-3",
+    "captionist-4",
+    "captionist-5",
+    "captionist-6"
+  ],
+  "files": {
+    "match.mjs": "c1f4fcc49da49f1e0155f7d2db5aa00cf6d5e002f03e322a1d46e1077cc91418",
+    "engine.mjs": "150bacc507f83c3edb8dd8f61b9e3179a7de515adf9cbb026feae80dfc9b7a97",
+    "match-pack.mjs": "a187a23bd2df85aecc87efcb613f54d730be20d6f9363fcaf0c8e2426e985c6a",
+    "benchmark/meter.mjs": "63659822f606a29c6b7fc189f290139848c838f198228026ab049bf68e899105",
+    "../pq01/host/crypto/vendor.mjs": "6ffae0b3393558bdf235602320385a490b0a543b537f99dd19bbef6b9ae98fb3"
+  },
+  "baseline": {
+    "name": "Studio reference",
+    "role": "baseline",
+    "address": "0xbec40ba6d32830026d4979c33fc5baebae5e232f",
+    "runtimeSha256": "8be9f4e5b3929efb1fe653da6944c0bd4dc1cc665ea8c7dacd091385259296c1",
+    "sourceCommit": "e84c0c919b63cdc8601ac3af2b58075952f133f2",
+    "sourceRepository": "https://github.com/introducingai/trenches",
+    "keyMode": "stateless"
+  },
+  "studio": [
+    {
+      "name": "Studio reference",
+      "role": "baseline",
+      "address": "0xbec40ba6d32830026d4979c33fc5baebae5e232f",
+      "runtimeSha256": "8be9f4e5b3929efb1fe653da6944c0bd4dc1cc665ea8c7dacd091385259296c1",
+      "sourceCommit": "e84c0c919b63cdc8601ac3af2b58075952f133f2",
+      "sourceRepository": "https://github.com/introducingai/trenches",
+      "keyMode": "stateless"
+    },
+    {
+      "name": "Studio SHAKE-256",
+      "role": "contender",
+      "address": "0x1c01482c2783fe1a0192b26af448d8f7b1b3defa",
+      "runtimeSha256": "0c567409c5858df395ccbe4d833ae5c5417adf3d7e550b5cee5fcec09bf61393",
+      "sourceCommit": "a80db497d0b4122f1847ba89d684b34bdbfb283d",
+      "sourceRepository": "https://github.com/introducingai/trenches",
+      "keyMode": "stateless"
+    }
+  ],
+  "usesPerKey": 16,
+  "gasMethod": "Read-only eth_simulateV1 at the same frozen Robinhood parent block, individual simulated transaction gasUsed (intrinsic, calldata and wrapper included). Setup executes once from clean snapshot; verification executes in a different transaction with cold access lists. Inner STATICCALL gas is diagnostic. Common contract deployment is outside rank; deployment or writes in per-key setup are charged.",
+  "registration": "Submit deployed address, runtime SHA-256, full source commit, keyMode (stateless by default, or prepared), and optional HTTPS source repository. Studio attribution comes exclusively from the published address, runtime and source manifest.",
+  "freeze": "At or after the earliest freeze, anyone may commit all enrolled deployed runtimes to one Robinhood block. Registration stays open until a nonempty roster commits. The block hash fixes all verifier code, dependencies and state. A reorganization at that block halts scoring.",
+  "draw": "A separate request after the roster commits draws 32 Web Crypto random bytes. Frozen roster SHA-256 and draw seed determine three disposable research keypairs, three distinct digest messages and a one-bit negative control for each. The coordinator supplies the randomness.",
+  "lanes": {
+    "nist": "verifyRaw(bytes publicKey,bytes message,bytes context,bytes signature) returns (bool)",
+    "stateless": "verify(bytes publicKey,bytes32 message,bytes signature) returns (bool); per-key setup is zero",
+    "prepared": "prepareKey(bytes publicKey) returns (bytes32), must return SHA-256(raw public key) and prepare any required persistent state; verifyPrepared(bytes32 keySha256,bytes32 message,bytes signature) returns (bool)"
+  },
+  "qualification": "All 15 NIST expected booleans, all six valid Captionist signatures, three held-out valid signatures and three altered digest controls. A revert, out-of-gas or malformed boolean fails even on a negative case.",
+  "scoring": "Rank eligible entries by the mean V + S/16 over three valid signatures, each under a distinct fresh key derived after freeze. V is the verification transaction gasUsed, S is the corresponding per-key setup transaction gasUsed. Exact numerator is 16 × sum(V) + sum(S), shared denominator 48. Exact equal numerators share rank. Publish both measurements per case and the six public Captionist diagnostics separately. All 27 expected verdicts must match. An unprepared fresh key and an alternate unregistered handle must refuse verification for prepared profiles; those probes have no score.",
+  "entry": "/api/proof/pq03/entries",
+  "ledger": "/api/proof/pq03",
+  "holdouts": "/api/proof/pq03/held-out.json",
+  "rulesSha256": "55ee09ed8095cb15fdd5ab13e6c56f6987d4aaf3d67313f1a87e5bf49161d4bb"
+}

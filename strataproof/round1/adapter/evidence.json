@@ -1,0 +1,82 @@
+{
+  "schema": "strata.motion.token-adapter.local-evm/1",
+  "execution": "disposable Ganache Shanghai chain, chain ID 1337; all addresses are local only",
+  "compiler": "0.8.30+commit.73712a01.Emscripten.clang",
+  "oz": "5.0.2",
+  "compilerTarget": "shanghai; viaIR; optimization 1; no metadata",
+  "corpusSha256": "bbfcb715e384136cb87c061a64b9c2dd97e378aeeac059188616361321264fdf",
+  "profile": "0x99804b0b69d509ac135507a77adb679d70353b02ec2c5fd8af096b22ef23741a",
+  "interfaces": {
+    "sourceId": "0x355e6c40",
+    "resolverId": "0x8dc40234"
+  },
+  "sourceSHA256": "23b4c6ab54b7d1e36febc5cabdfe25a204f0fc826f9ef7977a1432bf7ffedd10",
+  "assetInitcodeFileSHA256": "b89ddb32ad39fdaf191a14de467e054e4610bcced1f6965eef549710afefda37",
+  "localCollection": "0x254dffcd3277c0b1660f6d42efbb754edababc2b",
+  "adapter": "0xd833215cbcc3f914bd1c9ece3ee7bf8b14f841bb",
+  "adapterRuntimeBytes": 1235,
+  "adapterDeployGas": 565450,
+  "singleCollectionEndorsementGas": 47430,
+  "testEditionWithThreeMintsDeployGas": 903779,
+  "threeReaderDeployGas": 2149392,
+  "rows": [
+    {
+      "tokenId": 7001,
+      "clip": "tide-register",
+      "reader": "0xe78a0f7e598cc8b0bb87894b0f60dd2a88d6a8ab",
+      "runtimeKeccak256": "0xa8fdd48f07799234d5875dc5ec4194cb55793d14455817840efce0da9ddad230",
+      "rgbaSHA256": "0a56aa171ed9cfe41af305de36a42d4dacd133d003293155fb946407923c5e38",
+      "frames": 12,
+      "width": 32,
+      "height": 24,
+      "fps": 8,
+      "rgbaBytes": 36864,
+      "mediaOfGas": 17940,
+      "directReadGas": 2315669,
+      "checkedAdapterReadGas": 2607796,
+      "adapterReadOverheadGas": 292127
+    },
+    {
+      "tokenId": 7002,
+      "clip": "press-relay",
+      "reader": "0x5b1869d9a4c187f2eaa108f3062412ecf0526b24",
+      "runtimeKeccak256": "0xb3fe9a47daa16e5157ab7a1aded198922b6fab163f0bbcc5960e4f19923931c5",
+      "rgbaSHA256": "623b55e775069364f00c7ec79e1cd1a9b3ae935de4bdad529d3c999c93b7e2ae",
+      "frames": 12,
+      "width": 32,
+      "height": 24,
+      "fps": 8,
+      "rgbaBytes": 36864,
+      "mediaOfGas": 17940,
+      "directReadGas": 2340634,
+      "checkedAdapterReadGas": 2632761,
+      "adapterReadOverheadGas": 292127
+    },
+    {
+      "tokenId": 7003,
+      "clip": "fault-bloom",
+      "reader": "0xcfeb869f69431e42cdb54a4f4f105c19c080a601",
+      "runtimeKeccak256": "0x7bf3a80301afa430317d53aa95b173e233f7027e2f3b19f525be4cce0b268dd4",
+      "rgbaSHA256": "3af233ff11f99ea6eaaf9b11a445e8082af0d73c3fff2fd93c7dd7073ee28c64",
+      "frames": 12,
+      "width": 32,
+      "height": 24,
+      "fps": 8,
+      "rgbaBytes": 36864,
+      "mediaOfGas": 17940,
+      "directReadGas": 2396040,
+      "checkedAdapterReadGas": 2688167,
+      "adapterReadOverheadGas": 292127
+    }
+  ],
+  "checks": {
+    "genuineERC721": true,
+    "sourceAndResolverERC165": true,
+    "issuerOptIn": true,
+    "wrongCollectionAndUnknownIdRejected": true,
+    "transferWithoutAuthorizationRejected": true,
+    "regularTransferPreservesMedia": true,
+    "independentFullRgbaMatch": true
+  },
+  "gasMeasurement": "Individual read gas is a cold staticcall from the measurement harness including call and returndata copy. Full read checks the frozen SHA-256 in the adapter. Adapter and issuer deployment/endorsement gas are separate from reader deployment."
+}

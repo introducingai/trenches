@@ -1,0 +1,320 @@
+{
+  "schema": "strata.pq01.adoption.claim-depth/1",
+  "venue": "local Anvil, Osaka, chain ID 46630",
+  "runtimeKeccak256": "0x01a3d04e95a924a44ab25ed14bc37e6c6d4a7ab7da25287835e9dc3d29d6b4a7",
+  "recipient": "0x6145eCa20AEd882F15b1138a6D06Be3716Bf9674",
+  "method": "Each fixture starts with a new press and one already prepared local controller. The controller signs every batch. Every leaf is claimed once in its own transaction. Local receipt gasUsed includes intrinsic and calldata gas. The summary uses the change in total claim gas from the eight-leaf fixture. Public deployment and opening costs are supplied by the Robinhood receipts.",
+  "fixtures": [
+    {
+      "impressions": 8,
+      "batchSize": 8,
+      "depth": 3,
+      "editionCap": 16,
+      "batches": [
+        {
+          "nonce": 1,
+          "first": 1,
+          "root": "0x7bbac6d1ed0ceaa0a1730d67e04f58b183ec4b7ea3e0ef6a36fa8a648840f61b",
+          "claimGas": [
+            65015,
+            65037,
+            65037,
+            65047,
+            65037,
+            65047,
+            65047,
+            65057
+          ]
+        }
+      ],
+      "totalClaimGas": 520324
+    },
+    {
+      "impressions": 16,
+      "batchSize": 8,
+      "depth": 3,
+      "editionCap": 16,
+      "batches": [
+        {
+          "nonce": 1,
+          "first": 1,
+          "root": "0x7bbac6d1ed0ceaa0a1730d67e04f58b183ec4b7ea3e0ef6a36fa8a648840f61b",
+          "claimGas": [
+            65015,
+            65037,
+            65037,
+            65047,
+            65037,
+            65047,
+            65047,
+            65057
+          ]
+        },
+        {
+          "nonce": 2,
+          "first": 9,
+          "root": "0xeddf427ce58873a47902d41ddb5296cfae184d9dcd7e0efe3b7fe3daf8131447",
+          "claimGas": [
+            65015,
+            65025,
+            65037,
+            65047,
+            65025,
+            65035,
+            65035,
+            65057
+          ]
+        }
+      ],
+      "totalClaimGas": 1040600
+    },
+    {
+      "impressions": 64,
+      "batchSize": 8,
+      "depth": 3,
+      "editionCap": 64,
+      "batches": [
+        {
+          "nonce": 1,
+          "first": 1,
+          "root": "0x7bbac6d1ed0ceaa0a1730d67e04f58b183ec4b7ea3e0ef6a36fa8a648840f61b",
+          "claimGas": [
+            65015,
+            65037,
+            65037,
+            65047,
+            65037,
+            65047,
+            65047,
+            65057
+          ]
+        },
+        {
+          "nonce": 2,
+          "first": 9,
+          "root": "0xeddf427ce58873a47902d41ddb5296cfae184d9dcd7e0efe3b7fe3daf8131447",
+          "claimGas": [
+            65015,
+            65025,
+            65037,
+            65047,
+            65025,
+            65035,
+            65035,
+            65057
+          ]
+        },
+        {
+          "nonce": 3,
+          "first": 17,
+          "root": "0xf89a7da7f71303226ba6f2b6d3845a4e30532e640f61821c2fb6b1223c338f44",
+          "claimGas": [
+            65003,
+            65025,
+            65025,
+            65035,
+            65037,
+            65047,
+            65035,
+            65045
+          ]
+        },
+        {
+          "nonce": 4,
+          "first": 25,
+          "root": "0x7b4d18b70daede84d4c0ee24fd3a47a2f2d46000c1fcb8b83bc27aea8110c560",
+          "claimGas": [
+            65015,
+            65037,
+            65037,
+            65035,
+            65037,
+            65047,
+            65047,
+            65045
+          ]
+        },
+        {
+          "nonce": 5,
+          "first": 33,
+          "root": "0x9c34fdd5be5ea868fec507ea3ab2af0fa946630386a2f1c6cac8d13727f363b2",
+          "claimGas": [
+            65015,
+            65037,
+            65037,
+            65047,
+            65037,
+            65047,
+            65047,
+            65057
+          ]
+        },
+        {
+          "nonce": 6,
+          "first": 41,
+          "root": "0x38d150e0a5dff160be6980e103239b30f2b29f0bcea7772530d89c6d64a1f364",
+          "claimGas": [
+            65015,
+            65037,
+            65037,
+            65047,
+            65037,
+            65047,
+            65047,
+            65057
+          ]
+        },
+        {
+          "nonce": 7,
+          "first": 49,
+          "root": "0x5671105c177e7da26942a7daebd50885b3da42d75679d843c744d627be0b8639",
+          "claimGas": [
+            65015,
+            65037,
+            65025,
+            65047,
+            65037,
+            65047,
+            65047,
+            65057
+          ]
+        },
+        {
+          "nonce": 8,
+          "first": 57,
+          "root": "0x4d690e0c1cf84a668dd6164a172431bc663c932088706344ca22af24b73c2da9",
+          "claimGas": [
+            65003,
+            65025,
+            65013,
+            65035,
+            65025,
+            65035,
+            65035,
+            65045
+          ]
+        }
+      ],
+      "totalClaimGas": 4162328
+    },
+    {
+      "impressions": 16,
+      "batchSize": 16,
+      "depth": 4,
+      "editionCap": 16,
+      "batches": [
+        {
+          "nonce": 1,
+          "first": 1,
+          "root": "0x72dd99752372d75579d179bb3d40756dfaf0d2c272a7fea4239315b9ed0875fc",
+          "claimGas": [
+            66181,
+            66203,
+            66203,
+            66213,
+            66203,
+            66213,
+            66213,
+            66223,
+            66215,
+            66225,
+            66225,
+            66235,
+            66225,
+            66235,
+            66223,
+            66245
+          ]
+        }
+      ],
+      "totalClaimGas": 1059480
+    },
+    {
+      "impressions": 64,
+      "batchSize": 32,
+      "depth": 5,
+      "editionCap": 64,
+      "batches": [
+        {
+          "nonce": 1,
+          "first": 1,
+          "root": "0x7acf92c0d78b7f1acd4e4a8a53e0469ddf2a9a8aa856ec50428a0514b926a323",
+          "claimGas": [
+            67358,
+            67380,
+            67380,
+            67390,
+            67380,
+            67390,
+            67390,
+            67400,
+            67392,
+            67402,
+            67402,
+            67412,
+            67402,
+            67412,
+            67400,
+            67422,
+            67380,
+            67390,
+            67402,
+            67412,
+            67378,
+            67376,
+            67376,
+            67398,
+            67402,
+            67412,
+            67400,
+            67422,
+            67412,
+            67422,
+            67422,
+            67432
+          ]
+        },
+        {
+          "nonce": 2,
+          "first": 33,
+          "root": "0x4c20bf7bededaac4d3d6646a14327f4b47b18c7886443f98ba58677a7bc7ff93",
+          "claimGas": [
+            67370,
+            67392,
+            67392,
+            67402,
+            67392,
+            67402,
+            67402,
+            67412,
+            67380,
+            67402,
+            67402,
+            67412,
+            67402,
+            67412,
+            67412,
+            67422,
+            67380,
+            67390,
+            67390,
+            67400,
+            67390,
+            67388,
+            67400,
+            67410,
+            67402,
+            67412,
+            67412,
+            67422,
+            67400,
+            67398,
+            67410,
+            67420
+          ]
+        }
+      ],
+      "totalClaimGas": 4313580
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schema": "strata.pq01.studio-crosscheck/1",
+  "kind": "unsigned studio replay observation",
+  "operator": "Strata studio verification session",
+  "independentOperator": false,
+  "recordedAt": "2026-12-07T22:13:53+00:00",
+  "receiptUrl": "https://strataproof.z3c4.chatgpt.site/api/proof/pq01/receipts/8424e6178447086aaeb49d54acd832cbc61782d4b66f1d5037f4eb5c073d95af.json",
+  "rulesUrl": "https://strataproof.z3c4.chatgpt.site/api/proof/pq01/rules.json",
+  "checkerSha256": "9944b55e5afea81491231e18e864bb944456f3ee0fbb27e21fd7a393edb50d71",
+  "result": {
+    "schema": "strata.pq01.crosscheck/1",
+    "receiptSha256": "8424e6178447086aaeb49d54acd832cbc61782d4b66f1d5037f4eb5c073d95af",
+    "rulesSha256": "3ceeee610599a2e6beb0ee807dc8eaedc7ad2d71a3df64e24b1a3d909f33cb70",
+    "seed": "90b0af73de28e4ea2efa76231e2b5538929904ddd66b6ae0cdddffacdfbfc2a2",
+    "actionTraceRegenerated": true,
+    "researchPublicKeysRegenerated": true,
+    "python": "3.12.16",
+    "openssl": "OpenSSL 3.5.9 29 Sep 2026 (Library: OpenSSL 3.5.9 29 Sep 2026)",
+    "dilithiumPy": "1.5.1",
+    "pycryptodome": "3.23.0",
+    "measurements": [
+      {
+        "strategy": "per-action",
+        "actions": 56,
+        "mldsaVerifications": 56,
+        "evidenceBytes": 187264,
+        "pythonReferenceControlsRejected": 4,
+        "openSSLReaderControlsRejected": 9
+      },
+      {
+        "strategy": "merkle",
+        "actions": 56,
+        "mldsaVerifications": 3,
+        "evidenceBytes": 18746,
+        "pythonReferenceControlsRejected": 4,
+        "openSSLReaderControlsRejected": 9
+      }
+    ]
+  }
+}

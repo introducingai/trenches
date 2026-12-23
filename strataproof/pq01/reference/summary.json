@@ -1,0 +1,114 @@
+{
+  "schema": "strata.pq01.reference-replay/1",
+  "operator": "Strata studio work session",
+  "independentOperator": false,
+  "researchDomain": "strata.pq-01.research.v0",
+  "algorithm": "pure ML-DSA-65, empty context",
+  "hash": "SHA3-256 (FIPS 202)",
+  "source": {
+    "archive": "strata-pq-01-kit.tar.gz",
+    "archiveSha256": "f3c1a04af45f681a8c3bebb11aa238f010c27be5257d6e19c585f1aa6bff3146",
+    "originalArchiveMemberSha256": {
+      "match.py": "b3c2ed7a60f850631a3c80d46e3248cb6c86f4cbc52d552b56b96542a92cab9c",
+      "problem-book-0.2.json": "4af0e33edf3bd8c5e2fd1de356dc312dbd39ebdbe0ef6a2595929d549b8e2f44",
+      "spec-1207.json": "514499886b37560d2460af90810a438db93e61c6ee5ac005d4c069aea338530f",
+      "entry-1207-merkle.json": "81bca2319c4be76623150823eaa1a10a4acb6ba662e9ebeee09c2df57ee08a05"
+    }
+  },
+  "referenceReplay": {
+    "python": "3.12.16",
+    "dilithium-py": "1.5.1",
+    "pycryptodome": "3.23.0",
+    "originalControlsPerSubmission": 4,
+    "publicKeyAndTraceRegenerated": true
+  },
+  "readerReplay": {
+    "checker": "verify.py",
+    "openssl": "3.5.9",
+    "negativeControlsPerSubmission": 9
+  },
+  "measurement": {
+    "evidenceBytes": "3309 + 32 + 1 per signature, 2 per item, 32 per sibling",
+    "evmGas": null,
+    "funded": false,
+    "freshScoringDraw": false
+  },
+  "fixtures": {
+    "1207": {
+      "fileSha256": "1e3b09301b6406924241548e55bd198b8a28b0b40e24a23d6c9b120883ddaf2d",
+      "strategies": {
+        "merkle": {
+          "actions": 49,
+          "mldsaVerifications": 3,
+          "evidenceBytes": 17260,
+          "rejectedControls": [
+            "modified output",
+            "modified sequence",
+            "wrong signer",
+            "missing action",
+            "duplicate action",
+            "signature bit change",
+            "wrong domain",
+            "noncanonical index",
+            "different path"
+          ]
+        },
+        "per-action": {
+          "actions": 49,
+          "mldsaVerifications": 49,
+          "evidenceBytes": 163856,
+          "rejectedControls": [
+            "modified output",
+            "modified sequence",
+            "wrong signer",
+            "missing action",
+            "duplicate action",
+            "signature bit change",
+            "wrong domain",
+            "noncanonical index",
+            "different path"
+          ]
+        }
+      },
+      "traceOrigin": "original public trace and original signed Merkle entry, regenerated per-action submission"
+    },
+    "90210": {
+      "fileSha256": "7a178f8df99690268845d2542311191d324e11a3129c6e2b3dc048c25c27bddb",
+      "strategies": {
+        "merkle": {
+          "actions": 50,
+          "mldsaVerifications": 3,
+          "evidenceBytes": 17294,
+          "rejectedControls": [
+            "modified output",
+            "modified sequence",
+            "wrong signer",
+            "missing action",
+            "duplicate action",
+            "signature bit change",
+            "wrong domain",
+            "noncanonical index",
+            "different path"
+          ]
+        },
+        "per-action": {
+          "actions": 50,
+          "mldsaVerifications": 50,
+          "evidenceBytes": 167200,
+          "rejectedControls": [
+            "modified output",
+            "modified sequence",
+            "wrong signer",
+            "missing action",
+            "duplicate action",
+            "signature bit change",
+            "wrong domain",
+            "noncanonical index",
+            "different path"
+          ]
+        }
+      },
+      "traceOrigin": "regenerated public trace and both submissions using the known published seed"
+    }
+  }
+}
