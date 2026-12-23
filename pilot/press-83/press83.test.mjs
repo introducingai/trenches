@@ -63,7 +63,8 @@ test('blind read catches the repeated joke that relabelling hid', () => {
   const row = (i, who, does, to) => ({sha256: works[i].sha256, who, does, to, plain: [who, does, to].join(' ')})
   const read = {reader: 'agy', planner: 'desk', sawLabels: false, rows: [row(0, 'machine', 'removes', 'trader'), row(1, 'machine', 'removes', 'trader'), row(2, 'machine', 'sells', 'trader')]}
   assert.equal(compare(works, read).decision, 'redraw')
-  read.rows[1] = row(1, 'speaker', 'contradicts', 'speaker'); assert.equal(compare(works, read).decision, 'pass')
+  read.rows[1] = row(1, 'speaker', 'contradicts', 'speaker'); assert.equal(compare(works, read).decision, 'look-again')
+  read.differs = [{pair: [works[0].sha256, works[2].sha256], why: 'One throws him out, the other puts a price on him.'}]; assert.equal(compare(works, read).decision, 'pass')
   assert.equal(compare(works, {...read, alike: [works[0].sha256, works[2].sha256]}).decision, 'redraw')
   assert.throws(() => compare(works, {...read, reader: 'Fryer'}), /cannot be/); assert.throws(() => compare(works, {...read, sawLabels: true}), /blind/)
 })

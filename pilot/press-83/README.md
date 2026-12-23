@@ -6,7 +6,7 @@
 
 ```sh
 cd pilot/press-83
-npm test        # 20 tests, Node 22+, no install
+npm test        # 29 tests, Node 22+, no install
 npm run demo    # the same new story, planned before and after two earlier rounds
 ```
 
@@ -14,9 +14,9 @@ Every story, joke vote and source in `fixtures/` is invented. The demo shows the
 
 | File | Job |
 | --- | --- |
-| `memory.mjs` | One list of votes across all editions. Seven shared stances and seven targets; a new name goes in `twist`. Each row is chained to the last, so an edited or missing row shows |
+| `memory.mjs` | One list of votes across all editions. Eight shared stances and eight targets; a new name goes in `twist`. Each row is chained to the last, so an edited or missing row shows |
 | `plan.mjs` | Picks three different angles before drawing. Uses earlier wins, credits the work it builds on, refuses used jokes unless marked as a callback, and gives one take in five to the least tried angle |
-| `sameness.mjs` | A separate reader sees only the pictures and writes who does what to whom. Two alike means redraw |
+| `sameness.mjs` | A separate reader sees only the pictures and writes who does what to whom. Two alike means redraw. Same actors with a different verb means the reader must say what differs |
 | `imagebrief.mjs` | Writes a prompt for one background. No lettering, logos, real people or artist names. Off until a budget is approved. The raw image never ships |
 | `outbox.mjs` | Prepares a post and stops. A person approves each one; any edit cancels the approval. Pause switch and daily limit |
 
@@ -31,6 +31,7 @@ Every story, joke vote and source in `fixtures/` is invented. The demo shows the
 - The approver's name is typed, not verified. It prevents accidents, not attacks. A real poster needs login, its own keys and a separate review.
 - The chain shows tampering inside the file. Someone who rewrites the whole file is caught only if the latest `head` was saved elsewhere.
 - The sameness check is only as good as its reader.
+- The prompt filter knows a list of words, not every brand, person or artist. A person reads each prompt.
 
 ## Posting rules that shape the design (checked 22 December 2026)
 | Channel | What the platform says | So |
@@ -42,8 +43,10 @@ Every story, joke vote and source in `fixtures/` is invented. The demo shows the
 ## Reviewed
 Codex tested this on 22 December and found six real gaps; its patch and tests are applied (`review84.test.mjs`). Checking that patch turned up four more, fixed here: a vote in English blocked the Portuguese round of the same story, X posts were assumed not to be trending, a brand name passed as a color, and a full-width ＠ passed the tagging rule.
 
+Agy then reviewed it on 23 December (T-031) and broke approvals, prompts, the repeat check and test-vote isolation. Every reported break is now a test in `review31.test.mjs`. `wordplay` and `object` joined the shared list because 5 of the 24 Press 76 jokes had no home.
+
 ## Next
-1. Agy's independent review (T-031), covering these last fixes too.
+1. Agy's recheck of the T-031 fixes.
 2. Real votes from people on the Press 82 round, entered as the first human rows. Map its private stance names to the shared list first.
 3. One new story planned with that memory, drawn by the three Residents and checked by a blind reader.
 4. Wire `memory.mjs` into the player.

@@ -2,8 +2,8 @@
 import {createHash} from 'node:crypto'
 
 // Shared words, so a win on one story can inform another. Coined names go in `twist`.
-export const STANCES = ['exaggerate', 'literal', 'turn-back', 'self-own', 'mock-crowd', 'wrong-scale', 'absurd']
-export const TARGETS = ['speaker', 'platform', 'crowd', 'promise', 'us', 'machine', 'industry']
+export const STANCES = ['exaggerate', 'literal', 'turn-back', 'self-own', 'mock-crowd', 'wrong-scale', 'absurd', 'wordplay']
+export const TARGETS = ['speaker', 'platform', 'crowd', 'promise', 'us', 'machine', 'industry', 'object']
 export const ARTISTS = ['Trickster', 'Fryer', 'Archivist']
 export const STAGES = ['fresh', 'rising', 'saturated', 'ironic', 'dead', 'revival', 'unknown']
 export const REASONS = ['art', 'line', 'idea', 'timing', 'pass']
@@ -12,6 +12,13 @@ const GENESIS = '0'.repeat(64)
 const slug = v => typeof v === 'string' && /^[a-z0-9][a-z0-9-]{0,60}$/.test(v)
 
 export function must(ok, message) { if (!ok) throw new Error(message) }
+// Full-width letters become plain, invisible characters go. Used wherever a name or prompt is checked.
+export const clean = s => typeof s === 'string' ? s.normalize('NFKC').replace(/\p{Cf}/gu, '').trim().replace(/\s+/g, ' ') : ''
+// Returns the cleaned name, or null for a Resident or a bot. It reads the name only; it cannot tell who typed it.
+export function person(name) {
+  const by = clean(name), blocked = [...ARTISTS.map(a => a.toLowerCase()), 'agent', 'bot', 'resident']
+  return by && !by.toLowerCase().split(/[^\p{L}]+/u).some(w => blocked.includes(w)) ? by : null
+}
 export const canonical = v => Array.isArray(v) ? `[${v.map(canonical).join(',')}]`
   : v && typeof v === 'object' ? `{${Object.keys(v).sort().map(k => JSON.stringify(k) + ':' + canonical(v[k])).join(',')}}`
   : JSON.stringify(v)
@@ -28,6 +35,7 @@ function checkVote(v) {
     must(slug(w.family) && slug(w.work), 'Work needs a joke family and an id')
   }
   must(v.pick === null || v.shown.some(w => w.artist === v.pick), 'Pick was not on show')
+  must(v.pick !== null || v.why === 'pass', '"None of these" cannot have a winning reason')
 }
 
 const FIELDS = ['story', 'locale', 'stage', 'kind', 'judge', 'shown', 'pick', 'why']
@@ -69,7 +77,7 @@ export function learn(log, {kinds = ['human']} = {}) {
   verify(log)
   const rows = log.map(r => r.vote).filter(v => kinds.includes(v.kind))
   const count = new Map(), families = new Map(), wins = []
-  for (const {vote} of log) for (const w of vote.shown) families.set(w.family, (families.get(w.family) ?? new Set()).add(vote.story)) // used is used, whoever judged it
+  for (const {vote} of log) if (kinds.includes(vote.kind) || vote.kind === 'ai') for (const w of vote.shown) families.set(w.family, (families.get(w.family) ?? new Set()).add(vote.story)) // drawn and shown is used, even if an AI judged it; test rows are not
   for (const v of rows) for (const w of v.shown) {
     // "None of these" still counts as three works that did not land.
     for (const k of levels(w.artist, v.locale, v.stage, w.stance, w.target)) {

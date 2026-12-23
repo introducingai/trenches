@@ -28,7 +28,7 @@ export function plan(brief, candidates, locale, log, {kinds = ['human'], explore
     return hold('Reaction needs its own evidence')
   if (candidates.some(c => c.reads === 'subtext' && !brief.sources.some(s => c.basis === s.url)))
     return hold('Mark the interpretation and its source')
-  if (log.some(r => r.vote.story === brief.id && r.vote.locale === locale)) return hold('This story was already judged in this language. Bring a new one')
+  if (local.some(r => r.vote.story === brief.id)) return hold('This story was already judged in this language. Bring a new one')
 
   const pool = {}
   for (const artist of ARTISTS) {
