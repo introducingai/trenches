@@ -1,0 +1,32 @@
+{
+  "note": "Two past stories and one new one, all fictional. Votes here are invented to test the machinery. They say nothing about real taste.",
+  "brief": {
+    "id": "cash-in-hand",
+    "quote": "I can see this one",
+    "stage": {"en": "unknown", "pt": "unknown"},
+    "summary": "Fictional brief: a rider picks a R$50 note over 0.001 bitcoin.",
+    "reactions": [{"url":"https://paper.example.net/reactions","excerpt":"Invented replies comparing zeros, snacks and a leather wallet."}],
+    "sources": [
+      {"url": "https://news.example.org/street-interview", "excerpt": "The rider pointed at the note: I can see this one."},
+      {"url": "https://paper.example.net/rider-picks-cash", "excerpt": "The rider pointed at the note: I can see this one."}
+    ]
+  },
+  "candidates": [
+    {"id": "cash-t1", "artist": "Trickster", "stance": "literal", "target": "promise", "reads": "claim", "family": "note-has-battery", "twist": "spec sheet", "turn": "The banknote is reviewed like a phone and wins.", "en": "Works offline. Battery: forever.", "pt": "Funciona sem internet. Bateria: eterna."},
+    {"id": "cash-t2", "artist": "Trickster", "stance": "wrong-scale", "target": "crowd", "reads": "reaction", "basis": "https://paper.example.net/reactions", "family": "zeros-need-a-truck", "twist": "decimal convoy", "turn": "The zeros after the comma arrive by truck.", "en": "Your 0.001 is here. Sign for the zeros.", "pt": "Chegou seu 0,001. Assina aqui pra receber os zeros."},
+    {"id": "cash-f1", "artist": "Fryer", "stance": "self-own", "target": "us", "reads": "subtext", "basis": "https://news.example.org/street-interview", "family": "still-explaining", "twist": "red light", "turn": "The light goes green while we are still explaining.", "en": "Light's green. I'm on slide 4.", "pt": "O sinal abriu. Eu tô no slide 4."},
+    {"id": "cash-f2", "artist": "Fryer", "stance": "mock-crowd", "target": "industry", "reads": "reaction", "basis": "https://paper.example.net/reactions", "family": "priced-in-snacks", "twist": "snack ticker", "turn": "Every price is quoted in fried snacks.", "en": "0.001 BTC = no pastel. R$50 = pastel.", "pt": "0,001 BTC = zero pastel. R$ 50 = pastel."},
+    {"id": "cash-a1", "artist": "Archivist", "stance": "turn-back", "target": "platform", "reads": "reaction", "basis": "https://paper.example.net/reactions", "family": "wallet-older-wallet", "twist": "museum wallet", "turn": "A leather wallet is catalogued as the original cold wallet.", "en": "Cold wallet, leather, 1987. Never hacked. Lost twice.", "pt": "Cold wallet de couro, 1987. Nunca hackeada. Perdida duas vezes."},
+    {"id": "cash-a2", "artist": "Archivist", "stance": "exaggerate", "target": "machine", "reads": "claim", "family": "atm-in-ruins", "twist": "excavated ATM", "turn": "Archaeologists queue at a buried cash machine.", "en": "Year 3026. The queue has not moved.", "pt": "Ano 3026. A fila não andou."}
+  ],
+  "votes": [
+    {"story": "past-one", "locale": "pt", "stage": "unknown", "kind": "synthetic", "judge": "test-1", "pick": "Fryer", "why": "line", "shown": [
+      {"artist": "Trickster", "stance": "literal", "target": "promise", "family": "joke-a", "work": "one-trickster"},
+      {"artist": "Fryer", "stance": "mock-crowd", "target": "us", "family": "joke-b", "work": "one-fryer"},
+      {"artist": "Archivist", "stance": "turn-back", "target": "platform", "family": "joke-c", "work": "one-archivist"}]},
+    {"story": "past-two", "locale": "pt", "stage": "rising", "kind": "synthetic", "judge": "test-1", "pick": "Fryer", "why": "idea", "shown": [
+      {"artist": "Trickster", "stance": "literal", "target": "machine", "family": "joke-d", "work": "two-trickster"},
+      {"artist": "Fryer", "stance": "mock-crowd", "target": "crowd", "family": "joke-e", "work": "two-fryer"},
+      {"artist": "Archivist", "stance": "turn-back", "target": "industry", "family": "joke-f", "work": "two-archivist"}]}
+  ]
+}
