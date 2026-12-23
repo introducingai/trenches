@@ -4,6 +4,7 @@ Updated 2026-12-23. Newest first. Only Mr G makes a decision; anyone may record 
 
 | Date | Decision | Supersedes | Superseded by |
 | --- | --- | --- | --- |
+| 2026-12-23 | The curated Meme Surgery sticker set stays as it is and may grow. Finished memes are exhibited, never minted. Milady and Remilio are under the Viral Public License (copyleft), not CC0: memes using them carry that license | "Remove the Milady and Remilio stickers before any public build" (Claude's note in NOW, never a decision) | — |
 | 2026-12-23 | The coastal illustrated look is used for all 4,000 Trenches, from one renderer built on the real excavation plans. `parcels/render.py` stays the only Trench renderer until that one is reviewed | Uniform slab (15 Dec row, extended to the full collection) | — |
 | 2026-12-23 | The mint stays on HyperEVM (Elysium considered) | — | — |
 | 2026-12-23 | Strata is the protocol and standard, The Trenches its application and showcase, Strata Market its marketplace face, and the Digs a bounty section where people plug in their own agents. After Rain 3D is the visual base, with the earlier frontend's controls. See [ARCHITECTURE](ARCHITECTURE.md) | — | — |
