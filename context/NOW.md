@@ -19,12 +19,14 @@ The Trenches Genesis: paired NFTs (a Trench cut from a real excavation + the mas
 | Chain | Robinhood → HyperEVM (999 mainnet, 998 testnet, gas HYPE). Port merged into `launch/open-doors` 12 Dec; next: the 998 rehearsal | PR #36, #49 |
 | Terms | 0.4 approved 9 Dec; 0.5 needed (Hyperliquid, no allocation clauses, price in HYPE) | `strata/winning-print-v2/reference/` |
 | Lore · Judging · Listening Array · Underground | Unchanged since 14 Dec: Spine v0.3; judging in outline; Listening Array v0.1 queued (T-022, T-023); Season 2 `Below: Sealed` merged into `launch/open-doors` | canon/spine.md · proposals/ |
-| Meme Surgery · Resident Intelligence | Press 74–76 are drafts (#147, #149, #150); Press 77–82 are private studio kits, not in this public repo. Press 82 reviewed 22 Dec: jokes read the reaction and each Resident has its own hand, but memory reset every edition. **Press 83 (#151, Claude)** adds memory across editions, a blind repeat check, image prompts and an approval outbox, all offline; Codex's review patch is applied. **Press 84 (Codex, private kit)** connected that memory to the player on one device: a vote on 82 changes one of three pre-drawn pieces on 84, per language. Claude reproduced it 23 Dec. Still pending: human results, a third story, Agy's review, deployment. No human votes collected yet. Before any public build: remove the Milady and Remilio stickers | #148, #151 |
-| Orchestration | Since 23 Dec: **Codex leads the art and the game; Claude handles Resident memory, safety checks and independent review.** Agy uses the inbox. Only Mr G decides | DECISIONS |
+| Meme Surgery · Resident Intelligence | Press 74–76 are drafts (#147, #149, #150); Press 77–82 are private studio kits, not in this public repo. Press 82 reviewed 22 Dec: jokes read the reaction and each Resident has its own hand, but memory reset every edition. **Press 83 (#151, Claude)** adds memory across editions, a blind repeat check, image prompts and an approval outbox, all offline; Codex's review patch is applied. **Press 84 (Codex, private kit)** connected that memory to the player on one device: a vote on 82 changes one of three pre-drawn pieces on 84, per language. Claude reproduced it 23 Dec. Still pending: human results, a third story, Agy's recheck, deployment. No human votes collected yet. Before any public build: remove the Milady and Remilio stickers | #148, #151 |
+| Orchestration | Since 23 Dec: **Claude leads the one-month MVP** ([scope and gates](MVP.md), [architecture](ARCHITECTURE.md)). Codex works in saved batches; Agy uses the inbox. Only Mr G decides | DECISIONS · MVP.md |
 
 ## Next, in order
 
-0. **Meme Surgery, now:** Agy reviews #151 (T-031) → Mr G and Izis each play 82 then 84 in separate browser profiles and export their votes → a new third story planned from those votes, drawn by the Residents and checked blind (Press 85).
+**The MVP sets the order until 22 January: [MVP.md](MVP.md).** First: the After Rain front page is recovered and rebuilt privately; Codex exports what still lives only in its account (T-032, [CONTINUITY](CONTINUITY.md)), Claude joins the game and the world under one front page, Agy rechecks #151 (T-031b) and then builds canvas formats (T-033). The list below is the backlog behind it.
+
+0. **Meme Surgery, now:** Agy rechecks #151 after its T-031 findings were fixed (T-031b) → Mr G and Izis each play 82 then 84 in separate browser profiles and export their votes → a new third story planned from those votes, drawn by the Residents and checked blind (Press 85).
 1. **Press 35 (Codex, art; waits for Codex):** illustration quality on the remaining similar Residents (faces, fabric, accessory fit), Cowl and Crest faces, a mouth per face class for bare faces. Agy reviews contrast and overlaps at 32 and 64 px.
 2. **Production generator (Codex builds, Claude reviews):** genome v1 sampler on `genesis/production-kit` with filters, counter redraw, both uniqueness asserts, tier-order check and the rarity report from the sealed draw. Rarity waits for it. Codec unchanged.
 3. Reconcile the press renderers with LOCKED (`parcels/render.py`, fixed camera) before any press output is promoted. Mr G decides if LOCKED should change.
@@ -41,7 +43,6 @@ Briefs wait in `ledger/inbox/`. The frontal-part briefs (T-010b, #74, #87) stay 
 
 ## Blocked on Mr G
 
-- Whether the press renderers (bank, crop, JS labs) replace the LOCKED rule of one renderer and one fixed camera
 - Marketplace trait set for Trenches (#110)
 - Posting: which account first (Instagram is the simplest API route; TikTok bars tools made only for a team's own accounts), and who approves each post
 - A monthly cap for image generation; does "raw AI rasters never ship" also cover Meme Surgery works

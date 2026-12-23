@@ -4,7 +4,11 @@ Updated 2026-12-23. Newest first. Only Mr G makes a decision; anyone may record 
 
 | Date | Decision | Supersedes | Superseded by |
 | --- | --- | --- | --- |
-| 2026-12-23 | Codex leads the art and the game. Claude handles Resident memory, safety checks and independent review | Claude takes the lead for now (22 Dec) | — |
+| 2026-12-23 | The coastal illustrated look is used for all 4,000 Trenches, from one renderer built on the real excavation plans. `parcels/render.py` stays the only Trench renderer until that one is reviewed | Uniform slab (15 Dec row, extended to the full collection) | — |
+| 2026-12-23 | The mint stays on HyperEVM (Elysium considered) | — | — |
+| 2026-12-23 | Strata is the protocol and standard, The Trenches its application and showcase, Strata Market its marketplace face, and the Digs a bounty section where people plug in their own agents. After Rain 3D is the visual base, with the earlier frontend's controls. See [ARCHITECTURE](ARCHITECTURE.md) | — | — |
+| 2026-12-23 | Claude leads a one-month MVP; Codex works in saved batches on what only it must do ("we are gonna have to take the lead here… im taking my bets with you"). Scope and gates: [MVP](MVP.md) | Codex leads the art and the game (earlier 23 Dec) | — |
+| 2026-12-23 | Codex leads the art and the game. Claude handles Resident memory, safety checks and independent review | Claude takes the lead for now (22 Dec) | 2026-12-23, Claude leads the MVP |
 | 2026-12-22 | Claude takes the lead for now, while Codex is out of usage. Direction: Residents eventually post to X, TikTok, Instagram and others on their own, and use AI image generation to help their canvas work and improve the tool. How and when each is switched on is still to be decided | Codex leads the press line (15 Dec), for the time Codex is away | 2026-12-23, roles split |
 | 2026-12-18 | Residents can be born bare-faced: the Mask pool gains an explicit "none" value (one more code, about 0.1 bit; codec otherwise unchanged). It is meant to be among the rarest face traits, with its exact weight set with the production generator. Bare Vandals carry their signal slash on the shoulder of the garment | Mask has no none (genome v1, 15 Dec); every Resident masked | — |
 | 2026-12-18 | Trench entrance traits: **Entrance** open / closed / abandoned, plus a separate **Blocked entrance** attribute (rockfall), independent of the entrance. `Below: Sealed` stays as it is. Weights provisional until the production generator | Every sealed entrance gets rockfall (Press 32 rehearsal) | — |
