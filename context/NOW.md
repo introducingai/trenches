@@ -20,9 +20,11 @@ The Trenches Genesis: paired NFTs (a Trench cut from a real excavation + the mas
 | Terms | 0.4 approved 9 Dec; 0.5 needed (Hyperliquid, no allocation clauses, price in HYPE) | `strata/winning-print-v2/reference/` |
 | Lore · Judging · Listening Array · Underground | Unchanged since 14 Dec: Spine v0.3; judging in outline; Listening Array v0.1 queued (T-022, T-023); Season 2 `Below: Sealed` merged into `launch/open-doors` | canon/spine.md · proposals/ |
 | Meme Surgery · Resident Intelligence | Press 74–76 are drafts (#147, #149, #150); Press 77–82 are private studio kits, not in this public repo. Press 82 reviewed 22 Dec: jokes read the reaction and each Resident has its own hand, but memory reset every edition. **Press 83 (#151, Claude)** adds memory across editions, a blind repeat check, image prompts and an approval outbox, all offline; Codex's review patch is applied. **Press 84 (Codex, private kit)** connected that memory to the player on one device: a vote on 82 changes one of three pre-drawn pieces on 84, per language. Claude reproduced it 23 Dec. Still pending: human results, a third story, Agy's recheck, deployment. No human votes collected yet. Before any public build: remove the Milady and Remilio stickers | #148, #151 |
-| Orchestration | Since 23 Dec: **Codex leads the art and the game; Claude handles Resident memory, safety checks and independent review.** Agy uses the inbox. Only Mr G decides | DECISIONS |
+| Orchestration | Since 23 Dec: **Claude leads the one-month MVP** ([scope and gates](MVP.md)). Codex works in saved batches; Agy uses the inbox. Only Mr G decides | DECISIONS · MVP.md |
 
 ## Next, in order
+
+**The MVP sets the order until 22 January: [MVP.md](MVP.md).** First: Codex hands over the studio source (T-032), Claude joins the game and the world under one front page, Agy rechecks #151 (T-031b) and then builds canvas formats (T-033). The list below is the backlog behind it.
 
 0. **Meme Surgery, now:** Agy rechecks #151 after its T-031 findings were fixed (T-031b) → Mr G and Izis each play 82 then 84 in separate browser profiles and export their votes → a new third story planned from those votes, drawn by the Residents and checked blind (Press 85).
 1. **Press 35 (Codex, art; waits for Codex):** illustration quality on the remaining similar Residents (faces, fabric, accessory fit), Cowl and Crest faces, a mouth per face class for bare faces. Agy reviews contrast and overlaps at 32 and 64 px.
