@@ -11,7 +11,7 @@ Open this folder as an Obsidian vault. It is also plain markdown in the repo, so
 | 1 | [NOW](NOW.md) | Where are we this week, what's next, what's blocked | 1 page |
 | 2 | [LOCKED](LOCKED.md) | Rules nobody reopens without Mr G | 1 page |
 | 3 | [DECISIONS](DECISIONS.md) | What was decided, when, and what it replaced | grows; top 15 matter |
-| 3b | [MVP](MVP.md) · [ARCHITECTURE](ARCHITECTURE.md) | What ships by 22 January, and how the modules fit | 1 page each |
+| 3b | [MVP](MVP.md) · [ARCHITECTURE](ARCHITECTURE.md) · [CONTINUITY](CONTINUITY.md) | How any agent can take over; what ships by 22 January, and how the modules fit | 1 page each |
 | 4 | [GLOSSARY](GLOSSARY.md) | What our words mean | lookup |
 | 5 | [MAP](MAP.md) | Where every doc, branch and site lives, and which are stale | lookup |
 | 6 | [canon/](canon/) | The Spine (why) and the Trait System, exported from Claude Docs | long |

@@ -6,7 +6,7 @@ Updated 2026-12-23 by Claude. Takes effect when Mr G merges it. The scope and da
 
 | Layer | Module | Job | Code today |
 | --- | --- | --- | --- |
-| Face | The Trenches | World, daily game, Trench and Resident pages | `field/`, `cut-room/`, Press 76 canvas (#150), After Rain 3D (not in repo, T-032) |
+| Face | The Trenches | World, daily game, Trench and Resident pages | `field/`, `cut-room/`, Press 76 canvas (#150), After Rain front page (private kit, rebuilt 23 Dec) |
 | Face | Strata Market | Find, inspect, collect | `storefront/` |
 | Face | The Digs | Open problems, submissions, scoreboard | `strataproof/` (#17) |
 | Engine | Residents | Listen, draw, critique, remember | `agents/`, `pilot/press-83/` (#151) |

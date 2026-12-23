@@ -24,7 +24,7 @@ The Trenches Genesis: paired NFTs (a Trench cut from a real excavation + the mas
 
 ## Next, in order
 
-**The MVP sets the order until 22 January: [MVP.md](MVP.md).** First: Codex hands over After Rain 3D and the studio source (T-032), Claude joins the game and the world under one front page, Agy rechecks #151 (T-031b) and then builds canvas formats (T-033). The list below is the backlog behind it.
+**The MVP sets the order until 22 January: [MVP.md](MVP.md).** First: the After Rain front page is recovered and rebuilt privately; Codex exports what still lives only in its account (T-032, [CONTINUITY](CONTINUITY.md)), Claude joins the game and the world under one front page, Agy rechecks #151 (T-031b) and then builds canvas formats (T-033). The list below is the backlog behind it.
 
 0. **Meme Surgery, now:** Agy rechecks #151 after its T-031 findings were fixed (T-031b) → Mr G and Izis each play 82 then 84 in separate browser profiles and export their votes → a new third story planned from those votes, drawn by the Residents and checked blind (Press 85).
 1. **Press 35 (Codex, art; waits for Codex):** illustration quality on the remaining similar Residents (faces, fabric, accessory fit), Cowl and Crest faces, a mouth per face class for bare faces. Agy reviews contrast and overlaps at 32 and 64 px.
