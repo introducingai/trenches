@@ -1,7 +1,8 @@
 import pilot from '../fixtures/cutroom-replay.json' with {type:'json'};
 
 export const activityPath = '/api/ecosystem/activity';
-const fieldOrigin = 'https://the-trenches-field-rehearsal.z3c4.chatgpt.site';
+import { origins } from './origins.mjs';
+const fieldOrigin = origins.field;
 const explorer = 'https://robinhoodchain.blockscout.com/tx/';
 const chainEvents = [
   {

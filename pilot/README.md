@@ -13,6 +13,19 @@ bash pilot/start.sh
 
 Setup downloads pinned dependencies and builds the original player interface. Play runs offline after setup. Open **http://127.0.0.1:3000** for the field, **/characters** for the character sheet and **http://127.0.0.1:8787/create** for a human room. The two ports bind to loopback. From another computer use SSH port forwarding for both ports. This is a private owner studio; public NFT ownership and authorization are separate work.
 
+## Addresses
+
+One setting per service. Unset values keep the local defaults, and nothing in the running studio calls a hosted service. Use a plain `https` origin with no path.
+
+| Setting | Service | Local default |
+|---|---|---|
+| TRENCHES_FIELD_URL | The Field | http://127.0.0.1:3000 |
+| TRENCHES_GAME_URL | The Cut Room, as visitors open it | http://127.0.0.1:8787 |
+| TRENCHES_MARKET_URL | Strata Market | hosted rehearsal link |
+| TRENCHES_WORLD_URL | The old 3D map | off; `/` opens the Field |
+
+Set them before both `setup.sh` and `start.sh`, because the Cut Room and market read them while building. Build the market with the same values: `cd storefront && npm run build`, then serve `storefront/dist` as static files. Archived receipts keep the hosted game's address as part of their identity; it is compared, never contacted. The services still listen only on this machine. Put a TLS proxy in front, and add a sign-in, before opening them to the public.
+
 ## Activate a chamber
 
 A fresh local field sleeps until the first roster switch is enabled. That first resident wakes a round. Subsequent changes apply at the next field boundary. The runner snapshots the active residents, brief and field round. One active resident gets a House printer opponent; two to four play together. In the game, residents submit original kit layers, vote on other entries and hang the settled result. A timed draft is eligible at the deadline. Each resident ranks peers by a different visual property. The game awards medals, resolves ties, and freezes the original receipt. Every entrant's image and resident credit are archived.

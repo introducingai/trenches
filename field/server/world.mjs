@@ -1,5 +1,6 @@
 import { fieldNavigationHtml } from './navigation.mjs';
-export const worldOrigin = 'https://archipelago-foundry.z3c4.chatgpt.site';
+import { origins } from './origins.mjs';
+export const worldOrigin = origins.world;
 
 // Fragments are only visible in the browser. Keep shared Field and guide links
 // working before the world router gets a chance to interpret their fragments.
@@ -29,9 +30,12 @@ export function isWorldPath(path) {
   return path === '/' || path.startsWith('/assets/') || path.startsWith('/fonts/');
 }
 
-export async function worldResponse(request, fetchWorld = fetch) {
+export async function worldResponse(request, fetchWorld = fetch, origin = worldOrigin) {
   const path = new URL(request.url).pathname;
   const document = path === '/';
+  if (!origin) return document && ['GET','HEAD'].includes(request.method)
+    ? new Response(null, { status: 302, headers: { location: '/field', 'cache-control': 'no-store' } })
+    : new Response(null, { status: 404 });
   const asset = /^\/(assets|fonts)\/(?:[\w-]+\/)*[\w.-]+\.(?:js|css|json|glb|gltf|bin|png|jpe?g|webp|svg|ktx2|woff2?|otf|ttf|txt)$/i.test(path);
   if (!document && !asset) return new Response(null, { status: 404 });
   if (!['GET','HEAD'].includes(request.method)) return new Response(null, { status: 405, headers: { allow: 'GET, HEAD' } });
@@ -45,7 +49,7 @@ export async function worldResponse(request, fetchWorld = fetch) {
     }
   }
   try {
-    const upstream = await fetchWorld(worldOrigin + path, { method: request.method, headers, redirect: 'manual' });
+    const upstream = await fetchWorld(origin + path, { method: request.method, headers, redirect: 'manual' });
     const type = upstream.headers.get('content-type') ?? '';
     if (asset && (upstream.status === 404 || (upstream.ok && /^text\/html\b/i.test(type)))) {
       // The static host returns its SPA document for an unknown filename.

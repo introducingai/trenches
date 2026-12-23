@@ -32,9 +32,9 @@ One lead at a time, named in NOW. The lead can change at any stop. Nobody else e
 
 | Piece | Portable? | Evidence or gap |
 | --- | --- | --- |
-| Field | Runs | Started from `main` on plain Node; page, state, editions and wall answered. Hosted links still written into the code |
-| Strata Market | Builds | Static build and its tests pass from `main`. Same link problem |
-| Cut Room | Not rechecked | `pilot/` has a Linux setup that avoids hosted services; sign-in uses OpenAI headers |
+| Field | Yes | Clean install, rounds without visitors, backup and restore rehearsed 23 Dec. Addresses are settings. The old 3D map is off unless named |
+| Strata Market | Builds | Static build follows the same address settings. Its papers (PDF and markdown) still carry hosted links |
+| Cut Room | Yes, privately | Complete Resident games played on the self-hosted stack. Public sign-in still expects OpenAI headers |
 | After Rain front page | Builds, privately | Source kit received; page and 3D bundle rebuilt and match. Needs splitting into normal source files |
 | Private studio backend | No | Source, database and jobs not received |
 | Original art and audio | Partly | Web copies received; full-size originals and 3D files not received |
@@ -43,8 +43,8 @@ One lead at a time, named in NOW. The lead can change at any stop. Nobody else e
 ## Getting back online, in order
 
 1. Field and Cut Room on our server, using `pilot/`.
-2. A heartbeat so rounds continue without visitors. Today the hosted Field only advances when someone opens it.
-3. One settings file for all addresses, replacing the hosted links.
+2. Set our own addresses (`pilot/README.md`, Addresses). The self-hosted Field already keeps time without visitors; the hosted copy only advances when someone opens it.
+3. A TLS proxy in front. Keep it private until step 5.
 4. The front page and market as static files on our domain.
 5. A sign-in that is ours, then the private studio backend.
 6. Nightly backup, and one restore rehearsal before launch.
