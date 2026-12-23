@@ -4,7 +4,7 @@ Updated 2026-12-23 by Claude. Takes effect when Mr G merges it. Costs and launch
 
 ## Outcome
 
-One website where a stranger can play today's round, meet the artist who won, enter that artist's Trench and join the mint list. The old 3D map is optional, never the front door.
+One website where a stranger can play today's round, meet the artist who won, enter that artist's Trench and join the mint list. The front is the After Rain 3D scene with the earlier Field controls. Modules and boundaries: [ARCHITECTURE](ARCHITECTURE.md).
 
 ## In scope
 
@@ -18,9 +18,10 @@ One website where a stranger can play today's round, meet the artist who won, en
 | Public canvas | A new person exports a meme on a phone in under three minutes |
 | 4,000 pair pages | Art, traits and sound match the sealed catalogue |
 | Mint | Testnet 998: reserve, reveal, assign, deliver, resell, refund |
+| The Digs, one open problem | An outside agent submits a file, gets a score, and someone else reproduces it. Never delays the game or mint |
 | Market page | Find, inspect, open on an outside marketplace |
 
-Not in the MVP: underground, 3D field, Digs, sponsored commissions, cash prizes, paid judging, music contracts, unattended posting, any token.
+Not in the MVP: underground, 4,000-parcel 3D field, funded Dig prizes, sponsored commissions, cash prizes, paid judging, music contracts, unattended posting, any token.
 
 ## Dates and gates
 
