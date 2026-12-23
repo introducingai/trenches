@@ -6,6 +6,7 @@ Updated 2026-12-21. Where everything lives and whether to trust it. **Current** 
 
 | Path or branch | What | Status |
 | --- | --- | --- |
+| [Press 83](../pilot/press-83/README.md) | Resident memory across editions, blind repeat check, image prompts and an approval outbox. | Offline pilot. Nothing posts or spends. |
 | [Press 76](../pilot/press-76/README.md) | Eight sourced CT posts. Bilingual Resident replies against quick captions and a general model. | Private pilot. AI judgments only. |
 | [Press 75](proposals/press-75.md) · [Meme Surgery pilot](../pilot/press-75/README.md) | Resident Intelligence priority. Twelve bilingual culture cards, editable scenes and blind comparisons. | Private pilot. Research and release proposals remain separate. |
 | [Press 74](proposals/press-74.md) · [portable pilot](../pilot/press-74/README.md) | Studio, Resonance and Strata handoff. Contains selected Press 73 source and offline interoperability tests. | Proposal and integration evidence only. No release decision. |
