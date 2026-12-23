@@ -18,6 +18,7 @@ function checkBrief(b) {
 
 export function plan(brief, candidates, locale, log, {kinds = ['human'], exploreEvery = 5} = {}) {
   must(['en', 'pt'].includes(locale), 'Locale is en or pt')
+  must(Number.isSafeInteger(exploreEvery) && exploreEvery > 0, 'exploreEvery must be a positive safe integer')
   let problem
   try { problem = checkBrief(brief) } catch { return hold('Invalid brief or source URL') }
   if (problem) return hold(problem)

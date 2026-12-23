@@ -19,7 +19,7 @@ export function imageBrief(a, {scene, palette, people = []}, budget) {
   const words = t => clean(t).normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().split(/[^\p{L}]+/u).filter(w => w.length > 2)
   for (const name of people) must(!words(name).some(w => words(scene).includes(w)), 'Prompt names a real person')
   must(budget && budget.capCents > 0 && budget.approvedBy, 'No approved image budget. Spending is off')
-  must(Number.isInteger(budget.maxPerCallCents) && budget.maxPerCallCents > 0 && Number.isInteger(budget.spentCents) && budget.spentCents >= 0, 'Unknown cost. Spending is off')
+  must(Number.isSafeInteger(budget.maxPerCallCents) && budget.maxPerCallCents > 0 && Number.isSafeInteger(budget.spentCents) && budget.spentCents >= 0, 'Unknown cost. Spending is off')
   must(budget.spentCents + budget.maxPerCallCents <= budget.capCents, 'This call could pass the cap')
   const prompt = [`Background plate only: ${scene}.`, 'Flat cut-paper shapes, hard edges, no gradients, no gloss.', `Limited palette: ${palette.map(c => INKS[c.toLowerCase()] ?? c).join(', ')}.`,
     'Leave the lower third calm for type. No text, letters, numbers, logos, watermarks or real people.'].join(' ')
