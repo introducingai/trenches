@@ -6,7 +6,7 @@
 
 ```sh
 cd pilot/press-83
-npm test        # 12 tests, Node 22+, no install
+npm test        # 20 tests, Node 22+, no install
 npm run demo    # the same new story, planned before and after two earlier rounds
 ```
 
@@ -39,8 +39,11 @@ Every story, joke vote and source in `fixtures/` is invented. The demo shows the
 | Instagram | [Professional account, JPEG at a public address, and an AI-generated flag](https://developers.facebook.com/documentation/instagram-platform/content-publishing) | The best first API connection |
 | TikTok | [Tools that only post to your own team's accounts are listed as unacceptable](https://developers.tiktok.com/docs/en/content-sharing-guidelines) | By hand, or through an approved third-party scheduler |
 
+## Reviewed
+Codex tested this on 22 December and found six real gaps; its patch and tests are applied (`review84.test.mjs`). Checking that patch turned up four more, fixed here: a vote in English blocked the Portuguese round of the same story, X posts were assumed not to be trending, a brand name passed as a color, and a full-width ＠ passed the tagging rule.
+
 ## Next
-1. A non-Claude review of this PR.
+1. Agy's independent review (T-031), covering these last fixes too.
 2. Real votes from people on the Press 82 round, entered as the first human rows. Map its private stance names to the shared list first.
 3. One new story planned with that memory, drawn by the three Residents and checked by a blind reader.
 4. Wire `memory.mjs` into the player.

@@ -84,13 +84,28 @@ test('nothing leaves without a person, and any edit voids approval', () => {
   assert.throws(() => release(ok, {...go, now: now + 86_400_000}), /expired/); assert.throws(() => release(ok, {...go, sentToday: 2}), /limit/)
 })
 test('channel rules: X label and no trends, TikTok by hand, no tagging, labels required', () => {
-  const x = {channel: 'x', media: {type: 'image/png', sha256: sha('m')}}
+  const x = {channel: 'x', trending: false, media: {type: 'image/png', sha256: sha('m')}}
   assert.throws(() => approve(post(x), {by: 'mr-g', now: 1}), /label/); assert.throws(() => post({...x, trending: true}), /trending/)
-  assert.throws(() => post({caption: 'oi @alguem'}), /tagging/); assert.throws(() => post({aiMade: false}), /AI-made/)
+  assert.throws(() => post({...x, trending: undefined}), /Say whether/)
+  assert.throws(() => post({caption: 'oi @alguem'}), /tagging/); assert.throws(() => post({caption: 'oi ＠alguem'}), /tagging/); assert.throws(() => post({aiMade: false}), /AI-made/)
   const t = approve(post({channel: 'tiktok', media: {type: 'video/mp4', sha256: sha('v')}}), {by: 'mr-g', now: 1})
   assert.equal(release(t, {now: 2, paused: false, sentToday: 0}).route, 'manual')
 })
 test('no module can reach the network or read a key', () => {
   for (const n of readdirSync(new URL('.', import.meta.url)).filter(n => n.endsWith('.mjs') && !n.includes('.test.')))
     assert.doesNotMatch(readFileSync(new URL(n, import.meta.url), 'utf8'), /fetch\(|node:(https?|net|tls|dgram|child_process)|process\.env|WebSocket/, n)
+})
+test('one story can be judged once per language, and its own translation is not a repeat', () => {
+  const p = plan(f.brief, f.candidates, 'en', [], opt)
+  const vote = {...c(f.votes[0]), story: f.brief.id, locale: 'en', shown: p.assignments.map(a => ({artist: a.artist, stance: a.stance, target: a.target, family: a.family, work: a.id}))}
+  const l = append([], vote)
+  assert.equal(ids(plan(f.brief, f.candidates, 'pt', l, opt)), ids(plan(f.brief, f.candidates, 'pt', [], opt)))
+  assert.match(plan(f.brief, f.candidates, 'en', l, opt).reason, /already judged/)
+  const later = plan({...f.brief, id: 'later-story'}, f.candidates, 'pt', l, opt) // a new story cannot reuse those jokes in any language
+  assert(!later.assignments?.some(a => vote.shown.some(w => w.family === a.family)))
+})
+test('a brand name is not a color', () => {
+  const pay = {capCents: 100, spentCents: 0, maxPerCallCents: 20, approvedBy: 'mr-g'}
+  assert.throws(() => imageBrief({id: 'x'}, {scene: 'a beach', palette: ['disney']}, pay), /Palette/)
+  assert(imageBrief({id: 'x'}, {scene: 'a beach', palette: ['#003bd4', 'cream']}, pay).prompt)
 })

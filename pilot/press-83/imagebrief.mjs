@@ -1,5 +1,6 @@
 // Turns a chosen angle into a prompt for ONE background plate. It writes text. It never calls a model.
 import {must, sha} from './memory.mjs'
+const COLORS = 'black white grey gray red orange yellow green blue purple pink brown teal navy cream ivory beige gold silver mint coral rust mustard lime cyan magenta violet indigo maroon olive sand charcoal'.split(' ')
 const BANNED = [
   [/\b(in the style of|inspired by the work of|by artist|no estilo d[eoa])\b/i, 'names another artist’s style'],
   [/\b(logo|brand mark|wordmark|logotipo)\b/i, 'asks for a logo'],
@@ -8,7 +9,7 @@ const BANNED = [
 ]
 export function imageBrief(a, {scene, palette, people = []}, budget) {
   must(a?.id && scene?.trim() && palette?.length, 'Needs an assigned angle, a scene and a palette')
-  must(Array.isArray(palette) && palette.length <= 12 && palette.every(c => typeof c === 'string' && /^(?:#[0-9a-f]{6}|[a-z]{2,18})$/i.test(c) && !BANNED.some(([rx]) => rx.test(c))), 'Bad palette')
+  must(Array.isArray(palette) && palette.length <= 12 && palette.every(c => typeof c === 'string' && (/^#[0-9a-f]{6}$/i.test(c) || COLORS.includes(c.toLowerCase()))), 'Palette takes hex values or plain color names')
   must(Number.isSafeInteger(budget?.capCents) && typeof budget.approvedBy === 'string' && budget.approvedBy.trim(), 'No approved budget. Spending is off')
   for (const [rx, why] of BANNED) must(!rx.test(scene), `Prompt ${why}`)
   for (const name of people) must(!scene.toLowerCase().includes(name.toLowerCase()), 'Prompt names a real person')

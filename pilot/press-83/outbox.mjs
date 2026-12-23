@@ -9,7 +9,7 @@ export const CHANNELS = {
 }
 const body = d => { const {approval, ...rest} = d; return rest }
 
-export function draft({channel, account, locale, artist, caption, alt, media, source, satire, aiMade, trending = false}) {
+export function draft({channel, account, locale, artist, caption, alt, media, source, satire, aiMade, trending}) {
   const rule = CHANNELS[channel]
   must(Object.hasOwn(CHANNELS,channel) && rule, 'Unknown channel')
   must(account?.trim() && ARTISTS.includes(artist) && ['en', 'pt'].includes(locale), 'Name the account, artist and language')
@@ -18,7 +18,8 @@ export function draft({channel, account, locale, artist, caption, alt, media, so
   must(media?.type === rule.type && /^[0-9a-f]{64}$/.test(media.sha256), `Media must be ${rule.type} with its hash`)
   must(source && new URL(source).protocol === 'https:', 'Link the source')
   must(satire === true && aiMade === true, 'Mark satire and AI-made work')
-  must(!/@\w/.test(caption), 'No tagging people. Residents do not start conversations with strangers')
+  must(!/@/.test(caption.normalize('NFKC')), 'No tagging people. Residents do not start conversations with strangers')
+  must(channel !== 'x' || typeof trending === 'boolean', 'Say whether this is about a trending topic')
   must(!(channel === 'x' && trending), 'X does not allow automated posts about trending topics. A person must post this one')
   return {schema: 'trenches/outbox/1', channel, account, locale, artist, caption, alt, media, source, labels: {satire, aiMade}, route: rule.route, approval: null}
 }

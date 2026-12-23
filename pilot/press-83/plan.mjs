@@ -28,7 +28,7 @@ export function plan(brief, candidates, locale, log, {kinds = ['human'], explore
     return hold('Reaction needs its own evidence')
   if (candidates.some(c => c.reads === 'subtext' && !brief.sources.some(s => c.basis === s.url)))
     return hold('Mark the interpretation and its source')
-  if (log.some(r => r.vote.story === brief.id)) return hold('This story was already judged. Bring a new one')
+  if (log.some(r => r.vote.story === brief.id && r.vote.locale === locale)) return hold('This story was already judged in this language. Bring a new one')
 
   const pool = {}
   for (const artist of ARTISTS) {
@@ -36,11 +36,12 @@ export function plan(brief, candidates, locale, log, {kinds = ['human'], explore
       must(STANCES.includes(c.stance) && TARGETS.includes(c.target), `${c.id}: use a shared stance and target; put the new name in twist`)
       must(['claim', 'reaction', 'subtext'].includes(c.reads) && c.family && c.turn && c[locale], `${c.id}: incomplete proposal`)
       return {...c, ...known.estimate(artist, locale, stage, c.stance, c.target)}
-    }).filter(c => !known.families.has(c.family) || c.callback === true)
+    // The other language's round of this same story is not a repeat.
+    }).filter(c => c.callback === true || ![...(known.families.get(c.family) ?? [])].some(s => s !== brief.id))
     if (!pool[artist].length) return hold(`${artist} has only repeated jokes. Ask for a new one`)
   }
 
-  // One take in five goes to the least tried angle. Counted across rounds, so it is predictable and auditable.
+  // One take in five goes to the least tried angle. Counted across rounds in one language, so it is predictable and auditable.
   const first = stories * ARTISTS.length
   const explorer = ARTISTS.find((_, i) => (first + i + 1) % exploreEvery === 0) ?? null
 

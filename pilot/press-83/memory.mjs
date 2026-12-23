@@ -69,7 +69,7 @@ export function learn(log, {kinds = ['human']} = {}) {
   verify(log)
   const rows = log.map(r => r.vote).filter(v => kinds.includes(v.kind))
   const count = new Map(), families = new Map(), wins = []
-  for (const {vote} of log) for (const w of vote.shown) families.set(w.family, vote.story) // used is used, whoever judged it
+  for (const {vote} of log) for (const w of vote.shown) families.set(w.family, (families.get(w.family) ?? new Set()).add(vote.story)) // used is used, whoever judged it
   for (const v of rows) for (const w of v.shown) {
     // "None of these" still counts as three works that did not land.
     for (const k of levels(w.artist, v.locale, v.stage, w.stance, w.target)) {
