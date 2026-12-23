@@ -1,0 +1,28 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>The Trenches • Founder Landmarks</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#09191e;color:#f3e7d2;font:16px Arial,sans-serif}main{margin:auto;max-width:1180px;padding:18px}header,nav,footer{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px}small,footer{font:12px monospace;letter-spacing:.08em;text-transform:uppercase;color:#b6cfc6}h1{font-size:clamp(28px,4vw,54px);letter-spacing:-.05em;margin:.22em 0}h2{margin:8px 0}button{cursor:pointer;font:inherit;color:inherit;background:#102c32;border:1px solid #658181;padding:10px 14px;border-radius:4px}button:hover,button:focus-visible{background:#f3e7d2;color:#11232b}section{position:relative;margin:14px 0}img{width:100%;display:block}section button{position:absolute;transform:translate(-50%,-50%);padding:7px 12px;background:#07171eee;border-color:#edb16b;border-radius:22px;box-shadow:0 3px 10px #0007;font-weight:bold;font-size:14px;white-space:nowrap}section button:before{content:'◆ ';color:#ed9745}section.hidden button{display:none}dialog{width:min(96vw,960px);max-height:96dvh;background:#102329;border:1px solid #71918d;color:inherit;padding:16px}dialog::backdrop{background:#020e13dc}#cards{display:grid;gap:18px;grid-template-columns:repeat(2,minmax(0,1fr))}.pair{aspect-ratio:2;overflow:hidden;margin:10px 0}.bottom img{transform:translateY(-50%)}#cards.single{grid-template-columns:1fr}p{line-height:1.45;margin:6px 0 12px}#keys{margin-top:16px;display:flex;gap:6px;flex-wrap:wrap}#keys button{flex:1;white-space:nowrap}footer{margin:18px 0}#cards article{min-width:0}@media(max-width:650px){main{padding:10px}#cards{grid-template-columns:1fr}section button{font-size:12px;padding:6px}dialog{padding:10px}#keys button{font-size:13px;padding:10px}}
+</style>
+<main><header><div><small>The Trenches / Listening Coast</small><h1>Founder landmarks</h1></div><nav><button id=toggle>Hide names</button><button id=all>All four pairs</button></nav></header>
+<section id=map><img src="archive/targets/field.webp" alt="Four excavations and a central amphitheater on a coastal hillside after rain"></section>
+<div id=keys></div><footer>Field study 05 · Proposed 1/1 pairs <span>Choose a location to explore</span></footer></main>
+<dialog id=panel><nav><small id=label></small><button id=close>Close ×</button></nav><div id=cards></div><nav><button id=prev>← Previous</button><button id=next>Next →</button></nav></dialog>
+<script>
+const data=[
+['Lobo','0006','O Farol','Dome · Splicer','Sounding court',29,25,'His forehead mirror becomes a listening dish. A blue tile path follows the straight chalk cut down to the tide.'],
+['Dr. Graft','0009','A Sutura','Crest · Vandal','Folded traverse',81,23,'Gold cables stitch two pylons together above the ravine. The path below follows the folds of the cut.'],
+['Console','3132','O Pórtico','Anvil · Captionist','Returned enclosure',18,63,'Three square frames repeat the diagram behind Console. The wave pattern on the robe continues across the wet promenade.'],
+['Vozinha','0043','A Oficina','Fan · Billposter','Evaluation comb',80,60,'Five folds of the roof echo the paper crown. Below the print gallery, parallel trenches open toward the harbor.'],
+['Meme Surgery','','A Concha','','',51,45,'The four walks converge at a public stage. During a round, a light could travel along the paths to the stage where the winning work is shown. The amphitheater is shared space and has no token.']]
+const $=id=>document.getElementById(id),panel=$('panel')
+let current=0
+function show(i){current=i;const group=i===-1?[0,1,2,3]:[i];$('label').textContent=i===-1?'The four founders':i===4?'Shared stage':'Founder study · 1/1'
+$('cards').className=i===-1?'':'single'
+$('cards').innerHTML=group.map(j=>{const [name,num,place,role,family,x,y,desc]=data[j]
+return '<article><h2>'+place+' · '+name+'</h2>'+(num?'<small>#'+num+' / '+role+' / '+family+'</small><div class="pair '+(j%2?'bottom':'')+'"><img src="archive/targets/'+(j<2?'north':'south')+'.webp" alt="'+name+' and '+place+'"></div>':'')+'<p>'+desc+'</p></article>'}).join('')
+$('prev').hidden=$('next').hidden=i===-1
+if(!panel.open)panel.showModal();panel.scrollTop=0}
+data.forEach(([n,id,p,r,f,x,y],i)=>{for(const parent of ['map','keys']){const b=document.createElement('button');b.textContent=parent==='map'?n:p;b.style.left=x+'%';b.style.top=y+'%';b.onclick=()=>show(i);$(parent).append(b)}})
+$('toggle').onclick=()=>{$('toggle').textContent=$('map').classList.toggle('hidden')?'Show names':'Hide names'}
+$('close').onclick=()=>panel.close();$('all').onclick=()=>show(-1);$('prev').onclick=()=>show((current+4)%5);$('next').onclick=()=>show((current+1)%5)
+panel.onclick=e=>{if(e.target===panel){const r=panel.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)panel.close()}}
+</script></html>
