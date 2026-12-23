@@ -1,6 +1,6 @@
 # NOW
 
-Updated 2026-12-22 by Claude (leading while Codex is out of usage). Genesis rows are as of 18 Dec. Replace this file, don't append. One page.
+Updated 2026-12-23 by Claude. Genesis rows are as of 18 Dec. Replace this file, don't append. One page.
 
 ## The project in one line
 
@@ -13,18 +13,18 @@ The Trenches Genesis: paired NFTs (a Trench cut from a real excavation + the mas
 | Preview line | Codex's Press 01–34 are stacked draft PRs (#111–#144); none merged, production untouched. Press 34 replays the archived Press 12 Resident draw and the Press 23/32 trench draw with no outside files; Claude reproduced it byte for byte 18 Dec. These are rehearsals: **the production generator does not exist yet**, so no count from the presses sets a weight | `preview/` on the press branches · #143, #144 |
 | Resident art | Right-facing full-colour Residents (After Rain masters). Press 33 art review kept the direction; eight production references (studies 019, 005, 011, 026, 041, 054, 056, 091). Bare face at birth decided 18 Dec (Mask "none", among the rarest; Vandal slash on the shoulder). Weak spots: Cowl and Crest faces, dark mouths, Heart's white shoulder, collar overlaps at 32/64 px. Nothing frozen | #143, #144 · proposals/genome.md |
 | Resident uniqueness | Rehearsal found 20 repeats (3 identical traits, 4 identical figures, 13 identical visible traits; all differ only by trench or background family). Resolved by collar retries in the rehearsal only. Production: redraw the whole genome by counter; assert unique genome **and** unique visible key in CI | #144 review |
-| Trench art | Listening Coast as illustrated coastal cuts (Press 14–32): founder plates, eight cuts, trait axes, workshops, overhangs, side chambers, flooding, ruins and uninhabited cuts. Decided 18 Dec: Entrance open / closed / abandoned plus a separate Blocked entrance (~19% in rehearsal); `Below: Sealed` unchanged. Open: Rockfall still duplicated in History. Still to reconcile with LOCKED: the presses render through preview JS labs and vary bank and crop, while LOCKED says `parcels/render.py` is the only Trench renderer, with one fixed camera | #124–#142, #144 · [Listening Coast](listening-coast.md) |
+| Trench art | Listening Coast as illustrated coastal cuts (Press 14–32): founder plates, eight cuts, trait axes, workshops, overhangs, side chambers, flooding, ruins and uninhabited cuts. Decided 18 Dec: Entrance open / closed / abandoned plus a separate Blocked entrance (rehearsal: 573 blocked = 19.0% of the 3,010 cuts that are not abandoned, 14.3% of all 4,000; production weights open); `Below: Sealed` unchanged. Open: Rockfall still duplicated in History. Still to reconcile with LOCKED: the presses render through preview JS labs and vary bank and crop, while LOCKED says `parcels/render.py` is the only Trench renderer, with one fixed camera | #124–#142, #144 · [Listening Coast](listening-coast.md) |
 | Genesis assembly | #110 stages the 4,000-record catalogue and the Lobo #0006 and Graft #0009 surface pairs: catalogue, recipe grid and SVG support verified 16 Dec. Fix before inline use: prefix SVG ids per edition. Trait set for marketplaces (3 or 9 Trench traits) undecided. #109 (Tide 05–09) verified | #110 · #109 |
 | Palette | Full-colour masters approved. Kit still enforces v2 until a reviewed migration | #107 |
 | Chain | Robinhood → HyperEVM (999 mainnet, 998 testnet, gas HYPE). Port merged into `launch/open-doors` 12 Dec; next: the 998 rehearsal | PR #36, #49 |
 | Terms | 0.4 approved 9 Dec; 0.5 needed (Hyperliquid, no allocation clauses, price in HYPE) | `strata/winning-print-v2/reference/` |
 | Lore · Judging · Listening Array · Underground | Unchanged since 14 Dec: Spine v0.3; judging in outline; Listening Array v0.1 queued (T-022, T-023); Season 2 `Below: Sealed` merged into `launch/open-doors` | canon/spine.md · proposals/ |
-| Meme Surgery · Resident Intelligence | Press 74–76 are drafts (#147, #149, #150); Press 77–82 are private studio kits, not in this public repo. Press 82 reviewed 22 Dec: jokes read the reaction and each Resident has its own hand, but memory reset every edition. **Press 83 (#151, Claude)** adds memory across editions, a blind repeat check, image prompts and an approval outbox, all offline. No human votes collected yet. Before any public build: remove the Milady and Remilio stickers | #148, #151 |
-| Orchestration | **Since 22 Dec Claude leads for now** while Codex is out of usage; Agy reviews what Claude builds. Before that: Codex leads Listening Coast and the press line. Claude coordinates the queue and independent review. Agy uses the inbox. Only Mr G decides | DECISIONS |
+| Meme Surgery · Resident Intelligence | Press 74–76 are drafts (#147, #149, #150); Press 77–82 are private studio kits, not in this public repo. Press 82 reviewed 22 Dec: jokes read the reaction and each Resident has its own hand, but memory reset every edition. **Press 83 (#151, Claude)** adds memory across editions, a blind repeat check, image prompts and an approval outbox, all offline; Codex's review patch is applied. **Press 84 (Codex, private kit)** connected that memory to the player on one device: a vote on 82 changes one of three pre-drawn pieces on 84, per language. Claude reproduced it 23 Dec. Still pending: human results, a third story, Agy's review, deployment. No human votes collected yet. Before any public build: remove the Milady and Remilio stickers | #148, #151 |
+| Orchestration | Claude led from 22 Dec while Codex was out of usage. Codex returned with Press 84 the same night; **who leads from here is Mr G's call**. Before that: Codex leads Listening Coast and the press line. Claude coordinates the queue and independent review. Agy uses the inbox. Only Mr G decides | DECISIONS |
 
 ## Next, in order
 
-0. **Meme Surgery, now:** Agy reviews #151 (T-031) → Mr G and Izis vote on the Press 82 round → one new story planned with that memory and checked blind → wire memory into the player.
+0. **Meme Surgery, now:** Agy reviews #151 (T-031) → Mr G and Izis each play 82 then 84 in separate browser profiles and export their votes → a new third story planned from those votes, drawn by the Residents and checked blind (Press 85).
 1. **Press 35 (Codex, art; waits for Codex):** illustration quality on the remaining similar Residents (faces, fabric, accessory fit), Cowl and Crest faces, a mouth per face class for bare faces. Agy reviews contrast and overlaps at 32 and 64 px.
 2. **Production generator (Codex builds, Claude reviews):** genome v1 sampler on `genesis/production-kit` with filters, counter redraw, both uniqueness asserts, tier-order check and the rarity report from the sealed draw. Rarity waits for it. Codec unchanged.
 3. Reconcile the press renderers with LOCKED (`parcels/render.py`, fixed camera) before any press output is promoted. Mr G decides if LOCKED should change.
@@ -43,6 +43,7 @@ Briefs wait in `ledger/inbox/`. The frontal-part briefs (T-010b, #74, #87) stay 
 
 - Whether the press renderers (bank, crop, JS labs) replace the LOCKED rule of one renderer and one fixed camera
 - Marketplace trait set for Trenches (#110)
+- Who leads now that Codex is back
 - Posting: which account first (Instagram is the simplest API route; TikTok bars tools made only for a team's own accounts), and who approves each post
 - A monthly cap for image generation; does "raw AI rasters never ship" also cover Meme Surgery works
 
