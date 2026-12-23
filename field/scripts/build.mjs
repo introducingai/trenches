@@ -14,6 +14,10 @@ for (const name of await readdir('web')) {
     ? [type,bytes.toString('base64'),'base64']
     : [type,bytes.toString('utf8')];
 }
+if (process.env.PRESS05_HTML) {
+  const {field} = await import('../../preview/press05/install.mjs');
+  await field(assets, process.env.PRESS05_HTML);
+}
 for (const [route, file] of Object.entries(pages)) {
   if (!assets[file]) throw new Error('Missing site page '+file);
   assets[route]=assets[file];
