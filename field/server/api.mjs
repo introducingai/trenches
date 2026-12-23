@@ -14,7 +14,7 @@ export async function fieldRequest(request, store, clock = Date.now, initiallyAc
   if (!['active','play','state','archive'].includes(kind)) return json({error:'Unknown field route.'},404);
   if (request.method !== (writing ? 'POST' : 'GET')) return json({error:'Unsupported method.'},405);
   const headers = writing ? {} : { vary: 'Origin' };
-  if (!writing && request.headers.get('Origin') === worldOrigin) {
+  if (!writing && worldOrigin && request.headers.get('Origin') === worldOrigin) {
     headers['access-control-allow-origin'] = worldOrigin;
     headers['access-control-expose-headers'] = 'Retry-After';
   }

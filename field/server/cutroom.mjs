@@ -198,7 +198,7 @@ export async function broadcastRequest(request,db,wall,key,now=Date.now()) {
       if(!match)return json({error:'Unknown broadcast route.'},404);
       result=await readArt(request,db,...match.slice(1));
     }
-    if(request.headers.get('origin')===worldOrigin)result.headers.set('access-control-allow-origin',worldOrigin);
+    if(worldOrigin&&request.headers.get('origin')===worldOrigin)result.headers.set('access-control-allow-origin',worldOrigin);
     result.headers.append('vary','Origin');
     return request.method==='HEAD'?new Response(null,{status:result.status,headers:result.headers}):result;
   }catch(e){

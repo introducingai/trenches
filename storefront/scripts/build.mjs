@@ -1,4 +1,5 @@
-import {cp,mkdir,readFile,writeFile} from 'node:fs/promises';
+import {cp,mkdir,readFile,writeFile,readdir} from 'node:fs/promises';
+import {readOrigins,localize} from '../../field/server/origins.mjs';
 const src=new URL('../public/',import.meta.url),dist=new URL('../dist/',import.meta.url);
 await mkdir(dist,{recursive:true});await cp(src,dist,{recursive:true});
 const template=await readFile(new URL('index.html',src),'utf8');
@@ -29,4 +30,11 @@ for(const name of ['trenches','marketplace-roadmap']) {
  const content=await readFile(new URL('papers/'+name+'.html',src),'utf8');
  const head=template.slice(0,template.indexOf('<body>')).replace('./storefront.mjs','./destinations.mjs').replace(/<title>.*?<\/title>/,'<title>'+name+' / Strata</title>');
  await writeFile(new URL(name+'.html',dist),head+'<body class="destination">'+header+'<main id="main" class="route-content paper">'+content+'</main></body></html>');
+}
+
+// Self-hosted builds name their own services. With no settings this changes nothing.
+const origins=readOrigins();
+for(const name of await readdir(dist,{recursive:true})) if(/\.(html|mjs|js|css)$/.test(name)){
+ const file=new URL(name,dist),text=await readFile(file,'utf8'),next=localize(text,origins);
+ if(next!==text)await writeFile(file,next);
 }

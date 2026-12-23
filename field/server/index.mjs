@@ -22,6 +22,7 @@ import { studyRequest, localStudy } from './print-study.mjs';
 import { localWallStore, wallRequest } from './wall.mjs';
 import { makeSurgerySource, surgeryStatus } from './surgery-source.mjs';
 import { isWorldPath, worldResponse, toolDocument } from './world.mjs';
+import { localize } from './origins.mjs';
 
 const project = fileURLToPath(new URL('../',import.meta.url));
 const dataDir = process.env.TRENCHES_DATA_DIR || path.join(project,'.trenches');
@@ -105,9 +106,7 @@ const server = http.createServer(async (input, output) => {
         if (error.code !== 'ENOENT') throw error;
         output.writeHead(404).end();return;
       }
-      if (pilot && ['surgery.html','surgery.mjs','wall-view.mjs'].includes(filename)) {
-        body = body.toString().replaceAll('https://meme-surgery-workflow.z3c4.chatgpt.site','http://127.0.0.1:8787');
-      }
+      if (!note && ['text/html','text/javascript'].includes(type)) body = localize(body.toString());
       if (note) body = readingPage(body.toString('utf8'));
       const isDocument = type === 'text/html' || note;
       if (isDocument) body = toolDocument(body.toString(), target, input.headers['sec-fetch-dest']);
