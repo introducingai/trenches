@@ -8,7 +8,7 @@ Updated 2026-12-23 by Claude. How the project survives any model, plan or host. 
 
 | Home | Holds | Never holds |
 | --- | --- | --- |
-| Public repo (`trenches`) | Code, specs, approved art, this vault | Private kits, votes, third-party stickers, secrets |
+| Public repo (`trenches`) | Code, specs, approved art, this vault | Private kits, votes, secrets |
 | Private repo (to be created by Mr G) | Studio source, original art and audio, kits, rejected studies, data exports | Secrets, ballots, live databases |
 | Our server (Kyun) | Running services and their databases, with a nightly copy elsewhere | The only copy of anything |
 | Mr G's password manager | Every key, token and login | n/a. Agents see names, never values |
