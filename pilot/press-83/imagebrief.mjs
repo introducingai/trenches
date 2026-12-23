@@ -8,6 +8,8 @@ const BANNED = [
 ]
 export function imageBrief(a, {scene, palette, people = []}, budget) {
   must(a?.id && scene?.trim() && palette?.length, 'Needs an assigned angle, a scene and a palette')
+  must(Array.isArray(palette) && palette.length <= 12 && palette.every(c => typeof c === 'string' && /^(?:#[0-9a-f]{6}|[a-z]{2,18})$/i.test(c) && !BANNED.some(([rx]) => rx.test(c))), 'Bad palette')
+  must(Number.isSafeInteger(budget?.capCents) && typeof budget.approvedBy === 'string' && budget.approvedBy.trim(), 'No approved budget. Spending is off')
   for (const [rx, why] of BANNED) must(!rx.test(scene), `Prompt ${why}`)
   for (const name of people) must(!scene.toLowerCase().includes(name.toLowerCase()), 'Prompt names a real person')
   must(budget && budget.capCents > 0 && budget.approvedBy, 'No approved image budget. Spending is off')

@@ -60,7 +60,7 @@ test('one take in five explores, on schedule', () => {
 })
 test('blind read catches the repeated joke that relabelling hid', () => {
   const works = ['a', 'b', 'c'].map((x, i) => ({sha256: sha(x), artist: ['Trickster', 'Fryer', 'Archivist'][i], maker: 'studio'}))
-  const row = (i, who, does, to) => ({sha256: works[i].sha256, who, does, to, plain: 'plain words'})
+  const row = (i, who, does, to) => ({sha256: works[i].sha256, who, does, to, plain: [who, does, to].join(' ')})
   const read = {reader: 'agy', planner: 'desk', sawLabels: false, rows: [row(0, 'machine', 'removes', 'trader'), row(1, 'machine', 'removes', 'trader'), row(2, 'machine', 'sells', 'trader')]}
   assert.equal(compare(works, read).decision, 'redraw')
   read.rows[1] = row(1, 'speaker', 'contradicts', 'speaker'); assert.equal(compare(works, read).decision, 'pass')
