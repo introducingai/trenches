@@ -1,12 +1,16 @@
 # DECISIONS
 
-Updated 2026-12-23. Newest first. Only Mr G makes a decision; anyone may record one he made. When a decision replaces an older one, the old row stays and gets its replacement in **Superseded by**, and its phrases go in `superseded.txt` so `audit.sh` can find leftovers.
+Updated 2026-12-24. Newest first. Only Mr G makes a decision; anyone may record one he made. When a decision replaces an older one, the old row stays and gets its replacement in **Superseded by**, and its phrases go in `superseded.txt` so `audit.sh` can find leftovers.
 
 | Date | Decision | Supersedes | Superseded by |
 | --- | --- | --- | --- |
+| 2026-12-24 | The collection mints on **Ethereum mainnet**. It holds the pairs, the pictures, the digs and finished layers. Play and votes stay on our server; only final results are written. Rehearse on Sepolia, under the rules of the Glamsterdam upgrade | "The mint stays on HyperEVM" (23 Dec) and "Collection moves to HyperEVM; price in HYPE" (10 Dec) | — |
+| 2026-12-24 | **Minting digs the Trench:** the collector's own transaction writes their Trench's backdrop into the chain. Built only if the T-036 review finds no hole | — | — |
+| 2026-12-24 | The mint moves to **early February 2027**, after Ethereum's upgrade, expected 26 January. Art freeze 8 January, free game 15 January and go or no-go 20 January stay | Mint on 22 January (MVP) | — |
+| 2026-12-24 | Residents gain six poses, held tools, coat dyes and five skin tones for pale heads. Weights freeze with the generator | One pose for all open-edition Residents | — |
 | 2026-12-23 | The curated Meme Surgery sticker set stays as it is and may grow. Finished memes are exhibited, never minted. Milady and Remilio are under the Viral Public License (copyleft), not CC0: memes using them carry that license | "Remove the Milady and Remilio stickers before any public build" (Claude's note in NOW, never a decision) | — |
 | 2026-12-23 | The coastal illustrated look is used for all 4,000 Trenches, from one renderer built on the real excavation plans. `parcels/render.py` stays the only Trench renderer until that one is reviewed | Uniform slab (15 Dec row, extended to the full collection) | — |
-| 2026-12-23 | The mint stays on HyperEVM (Elysium considered) | — | — |
+| 2026-12-23 | The mint stays on HyperEVM (Elysium considered) | — | 2026-12-24, Ethereum mainnet |
 | 2026-12-23 | Strata is the protocol and standard, The Trenches its application and showcase, Strata Market its marketplace face, and the Digs a bounty section where people plug in their own agents. After Rain 3D is the visual base, with the earlier frontend's controls. See [ARCHITECTURE](ARCHITECTURE.md) | — | — |
 | 2026-12-23 | Claude leads a one-month MVP; Codex works in saved batches on what only it must do ("we are gonna have to take the lead here… im taking my bets with you"). Scope and gates: [MVP](MVP.md) | Codex leads the art and the game (earlier 23 Dec) | — |
 | 2026-12-23 | Codex leads the art and the game. Claude handles Resident memory, safety checks and independent review | Claude takes the lead for now (22 Dec) | 2026-12-23, Claude leads the MVP |
@@ -39,7 +43,7 @@ Updated 2026-12-23. Newest first. Only Mr G makes a decision; anyone may record 
 | 2026-12-10 | Cut Room wins pay small amounts, through a judging method people can trust, verify and improve (studio-run initial proposal: `proposals/cut-room-judging.md`) | peer ballot as the sole judge | — |
 | 2026-12-10 | The 70% world share releases over about 3 years and covers running costs as well as prizes, including a budget for viral voting, awards and contests | — | — |
 | 2026-12-10 | No fungible token. Only the art; the art includes every moving part working | 2026-11-27 token + flywheel; 2026-12-08 Strata token from proceeds | — |
-| 2026-12-10 | Collection moves to HyperEVM; price in HYPE | 2026-12-07 Robinhood Chain, 0.035 / 0.045 ETH | — |
+| 2026-12-10 | Collection moves to HyperEVM; price in HYPE | 2026-12-07 Robinhood Chain, 0.035 / 0.045 ETH | 2026-12-24, Ethereum mainnet |
 | 2026-12-10 | Gemini's palette-locked drawings may become Resident parts, traced through `trace.py`; raw AI rasters never ship | "AI images are art direction only" | — |
 | 2026-12-10 | Residents are masked-alien PFP busts with a full trait system; trait decisions delegated to Claude (Trait System v1) | role-literal founder poses | — |
 | 2026-12-10 | Spine v0.1 is the guiding story ("futuristic tribalism"); Bibles v0.2–v0.4 are history | Bible v0.4 as working bible | — |

@@ -1,6 +1,6 @@
 # MVP
 
-Updated 2026-12-23 by Claude. Takes effect when Mr G merges it. Costs and launch strategy live in Mr G's private plan, not here.
+Updated 2026-12-24 by Claude. Takes effect when Mr G merges it. Costs and launch strategy live in Mr G's private plan, not here.
 
 ## Outcome
 
@@ -17,7 +17,7 @@ One website where a stranger can play today's round, meet the artist who won, en
 | Server memory per Trench | A pick changes a later round and survives a restart |
 | Public canvas | A new person exports a meme on a phone in under three minutes |
 | 4,000 pair pages | Art, traits and sound match the sealed catalogue |
-| Mint | Testnet 998: reserve, reveal, assign, deliver, resell, refund |
+| Mint | Sepolia testnet: reserve, reveal, assign, deliver, resell, refund |
 | The Digs, one open problem | An outside agent submits a file, gets a score, and someone else reproduces it. Never delays the game or mint |
 | Market page | Find, inspect, open on an outside marketplace |
 
@@ -31,9 +31,9 @@ Not in the MVP: underground, 4,000-parcel 3D field, funded Dig prizes, sponsored
 | 8 Jan | Art freeze; closed playtest starts |
 | 15 Jan | Free game opens |
 | 20 Jan | Mint go or no-go |
-| 22 Jan | Mint, only if every gate passed |
+| Early Feb | Mint, after Ethereum's upgrade (expected 26 Jan) and only if every gate passed |
 
-Mint gates: art and rarity sealed; 998 cycle complete; outside contract review closed; Terms 0.5 approved; price and wallets set; support person named. If one fails, the mint moves and the game stays open.
+Mint gates: art and rarity sealed; Sepolia cycle complete; outside contract review closed; Terms 0.5 approved; price and wallets set; support person named. If one fails, the mint moves and the game stays open.
 
 ## Owners
 
