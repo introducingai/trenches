@@ -10,8 +10,8 @@ Updated 2026-12-15. Where everything lives and whether to trust it. **Current** 
 | [Listening Coast](listening-coast.md) | Founder direction, pairing checks, renderer checks, Kyun rehearsal and handoff | Current; studies and `pairs.py` merged into production-kit (#92, 15 Dec) |
 | `context/` | This vault | Current |
 | `genesis/` on `genesis/production-kit` (PR #35) + stacked PRs #41 Lobo, #42 palette v2, #43 rig, #44 palette-v2 targets | Genesis art pipeline; its own `AGENTS.md`, `STATUS.md`, production standard | Current (STATUS says "five inks" in renderer notes: stale) |
-| `launch/open-doors` (PR #36) | Paid mint, revisions, mandates | Current code, Robinhood config: needs HyperEVM port |
-| `launch/hyperevm-port` (PR #49, merged into `launch/open-doors` 12 Dec) | Launch contracts on HyperEVM | Current |
+| `launch/open-doors` (PR #36) | Paid mint, revisions, mandates | Current code; needs moving to Ethereum |
+| `launch/hyperevm-port` (PR #49, merged into `launch/open-doors` 12 Dec) | Launch contracts on HyperEVM | Retired target since 24 Dec; the base for the Ethereum move |
 | `launch/below-sealed` (PR #51, into `launch/open-doors`) | Reserves `Below: Sealed` on Trench metadata for Season 2 | Proposal, awaiting Mr G |
 | `genesis/production-kit` (PR #35 into main) | Every target and part sheet, Lobo plate, palette v2 | Current; rig v1 merged, see NOW for follow-up sheets |
 | PRs #8, #14–16, #18, #19, #21–23, #25, #27, #32–34 | Robinhood-, token- and old-carrier-era work | Closed 13 Dec as history (branches kept) |

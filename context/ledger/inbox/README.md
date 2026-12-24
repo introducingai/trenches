@@ -9,7 +9,7 @@ Briefs waiting for a worker, one file per task, in the HANDOFF format. Open a fr
 | ~~T-003~~ done | IMG | Sheet 3, the four open-edition bare heads (Heart, Cowl, Spire, Hook), plus… | Gemini 4 Neon High (Nano Banana) | Mr G + Claude |
 | T-004 | MECH | the founder Avózinha is called Vozinha everywhere a name is shown or used … | Orchestrator (Neon) or Gemini 4 Hydrogen (experiment) | context/audit.sh + Genesis kit CI |
 | T-005 | LORE | Genesis Terms 0.5 for Mr G to choose from.… | Two drafts in parallel: Claude Opus 5.5 and Gemini 4 Neon High | Mr G picks; Claude Fable checks the pick |
-| T-006 | FE | the Field backend's log reads work on HyperEVM's 50-block `eth_getLogs` ca… | Gemini 4 Neon High | Claude Sonnet 5.5 |
+| ~~T-006~~ closed (HyperEVM only) | FE | the Field backend's log reads work on HyperEVM's 50-block `eth_getLogs` ca… | Gemini 4 Neon High | Claude Sonnet 5.5 |
 | T-007 | PIPE | `genesis/qa/palette.py` accepts texture patterns for the chaos layer witho… | Gemini 4 Neon High (experiment) | Claude Opus 5.5 |
 | ~~T-008~~ done | IMG | Sheets 4 and 5: the eight Contour garments (single-sheet cloth) on the sha… | Gemini 4 Neon High (Nano Banana) | Mr G (look) + Claude (trace, qa/compat.py) |
 | T-009 | IMG | Sheets 6 and 7: the eight Assembly garments (built clothing) on the shared… | Gemini 4 Neon High (Nano Banana) | Mr G (look) + Claude (trace, qa/compat.py) |

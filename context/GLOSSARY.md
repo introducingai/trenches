@@ -58,7 +58,8 @@ Updated 2026-12-13. One meaning per word. If a word has two meanings, it's liste
 ## Infra
 | Term | Means |
 | --- | --- |
-| HyperEVM | Hyperliquid's EVM; small blocks ~1 s / 3M gas, big blocks ~1 min / 30M |
+| Dig | The collector's mint, which writes their Trench's backdrop into the chain |
+| HyperEVM (retired 24 Dec) | Hyperliquid's EVM; small blocks ~1 s / 3M gas, big blocks ~1 min / 30M |
 | Kyun | The backend host |
 | drand | The randomness beacon for draws and rounds |
 | Palette v2 | The ten locked inks |

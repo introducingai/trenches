@@ -1,10 +1,10 @@
 # LOCKED
 
-Updated 2026-12-16. Do not reopen these in code, prose or a brief. If a task seems to need one changed, stop and ask Mr G.
+Updated 2026-12-24. Do not reopen these in code, prose or a brief. If a task seems to need one changed, stop and ask Mr G.
 
 ## Product
 - No fungible token. No allocation, vesting or LP language anywhere.
-- Chain: HyperEVM (999 mainnet, 998 testnet). Prices in HYPE.
+- Chain: Ethereum mainnet (1), rehearsed on Sepolia (11155111). Prices in ETH.
 - Each mint = one Trench + its Resident, the Resident held in the Trench's token-bound account (ERC-6551).
 - Winning Cut Room prints are exhibited (witnessed), never minted.
 

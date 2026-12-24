@@ -5,6 +5,8 @@ fungible token
 token allocation
 vesting
 Robinhood Chain
+price in HYPE
+HyperEVM testnet
 0.035 ETH
 0.045 ETH
 five-ink
