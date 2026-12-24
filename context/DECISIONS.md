@@ -4,6 +4,8 @@ Updated 2026-12-24. Newest first. Only Mr G makes a decision; anyone may record 
 
 | Date | Decision | Supersedes | Superseded by |
 | --- | --- | --- | --- |
+| 2026-12-24 | **Season 1's frame is "The First Words":** a people below us is making its first language. We bring them things, open the rock between them, and learn to read. A new module joins only if it gives them something to sense, do or say | — | — |
+| 2026-12-24 | Codex's redrawn Bubble lung mask and Kiln smock are approved; the rest of T-035 follows at that level | — | — |
 | 2026-12-24 | The collection mints on **Ethereum mainnet**. It holds the pairs, the pictures, the digs and finished layers. Play and votes stay on our server; only final results are written. Rehearse on Sepolia, under the rules of the Glamsterdam upgrade | "The mint stays on HyperEVM" (23 Dec) and "Collection moves to HyperEVM; price in HYPE" (10 Dec) | — |
 | 2026-12-24 | **Minting digs the Trench:** the collector's own transaction writes their Trench's backdrop into the chain. Built only if the T-036 review finds no hole | — | — |
 | 2026-12-24 | The mint moves to **early February 2027**, after Ethereum's upgrade, expected 26 January. Art freeze 8 January, free game 15 January and go or no-go 20 January stay | Mint on 22 January (MVP) | — |
