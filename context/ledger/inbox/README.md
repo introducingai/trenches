@@ -34,3 +34,5 @@ Briefs waiting for a worker, one file per task, in the HANDOFF format. Open a fr
 | T-028 | IMG | full-face stitched mask, flat and beaked (Sheet 2b); replaces the half one (no half-face masks, 14 Dec) | Gemini 4 Neon High (Nano Banana) | Mr G (look) + Claude |
 | T-032 | PIPE | export everything that lives only in Codex's account to the private repo | Codex (batch 1) | Claude |
 | T-033 | IMG | thirty original canvas formats, six built | Agy | Claude + Mr G (look) |
+| T-035 | IMG | redraw the weak masks and garments to the level of the best ones; two samples first | Codex | Mr G (look) + Claude |
+| T-036 | SOL | independent contract reader for the on-chain picture study, plus an attack on Claude's | Codex, after T-035 step 1 | Claude + Agy |
